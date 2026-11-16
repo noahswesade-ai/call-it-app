@@ -7,6 +7,7 @@ import { CategoryIcon } from '@/content/CategoryIcon';
 import type { Category } from '@/game/types';
 import { MyQuestionsList } from '@/room/MyQuestions';
 import { useProfile } from '@/state/profile';
+import { useAccount } from '@/state/account';
 import { Button, Card, Dim, H2, Row, Screen, Toggle } from '@/ui/kit';
 import { Bob } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
@@ -45,6 +46,8 @@ export default function Account() {
         <Stat label="Win rate" value={`${winRate}%`} />
         <Stat label="Coins" value={profile.tokens} />
       </Row>
+
+      <AccountCard />
 
       {!profile.premium && (
         <Pressable onPress={() => openPremium('general')}>
@@ -92,6 +95,56 @@ export default function Account() {
         )}
       </Card>
     </Screen>
+  );
+}
+
+/** Logged in: who, log out, delete account (required by the App Store). Guest: sign up. */
+function AccountCard() {
+  const account = useAccount();
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string>();
+  if (!account.user) {
+    return (
+      <Card>
+        <IconLabel icon="users" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>Account</IconLabel>
+        <Dim>You're playing as a guest. Your coins, avatar and questions are only on this phone.</Dim>
+        <Button icon="sparkles" label="Create account or log in" onPress={() => router.push('/login')} />
+      </Card>
+    );
+  }
+  return (
+    <Card>
+      <IconLabel icon="users" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>Account</IconLabel>
+      <Dim>Logged in as {account.user.email}. Your progress is saved to your account.</Dim>
+      {confirm ? (
+        <View style={{ gap: 8 }}>
+          <Text style={{ color: colors.white, fontFamily: fonts.bodySemi, fontSize: 14 }}>
+            Delete your account for good? Your coins, items, stats and saved questions are erased and can't be brought back.
+          </Text>
+          {error ? <Text style={{ color: colors.red, fontFamily: fonts.bodyBold }}>{error}</Text> : null}
+          <Button small variant="secondary" label="Keep my account" onPress={() => setConfirm(false)} />
+          <Button
+            small
+            variant="ghost"
+            label="Delete account forever"
+            loading={busy}
+            onPress={async () => {
+              setBusy(true);
+              const r = await account.deleteAccount();
+              setBusy(false);
+              if (!r.ok) setError(r.error);
+              else setConfirm(false);
+            }}
+          />
+        </View>
+      ) : (
+        <Row style={{ gap: 8 }}>
+          <Button small variant="secondary" label="Log out" style={{ flex: 1 }} onPress={() => void account.logOut()} />
+          <Button small variant="ghost" label="Delete account" style={{ flex: 1 }} onPress={() => setConfirm(true)} />
+        </Row>
+      )}
+    </Card>
   );
 }
 

@@ -5,6 +5,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { shouldShowIntro } from '@/state/intro';
 import { useRoom } from '@/net/RoomProvider';
 import { useProfile } from '@/state/profile';
+import { useAccount } from '@/state/account';
+import { launch, resetLaunch } from '@/state/launch';
+import { router } from 'expo-router';
 import { Icon, type IconName } from '@/ui/Icon';
 import { Button, tap } from '@/ui/kit';
 import { PopIn } from '@/ui/motion';
@@ -43,7 +46,6 @@ const TEASERS: { reason: PremiumReason; icon: IconName; title: string; body: str
 ];
 
 let popupsShown = 0;
-let launchDone = false;
 
 function useNudgeContext() {
   const path = usePathname();
@@ -99,33 +101,51 @@ export function PremiumNudges() {
   const startPath = useRef<string | undefined>(undefined);
   if (startPath.current === undefined) startPath.current = path;
 
-  // 1. Every app open: the Premium screen comes first (after the one-time intro), unless
-  // the app was opened straight into a game from an invite link.
+  const account = useAccount();
+  const [reopened, setReopened] = useState(0);
+
+  // Opened straight into a game from an invite: no sign-in screen and no Premium screen.
   useEffect(() => {
-    if (launchDone || !free || introPending) return;
     if (startPath.current === '/join' || startPath.current === '/room') {
-      launchDone = true;
-      return;
+      launch.authDone = true;
+      launch.premiumDone = true;
     }
-    if (path !== '/') return;
-    launchDone = true;
+  }, []);
+
+  // 1. Every app open: the Premium screen for free accounts, right after the sign-in
+  // screen (guests) and the one-time intro.
+  useEffect(() => {
+    if (launch.premiumDone || !free || introPending || !launch.authDone || path !== '/') return;
+    launch.premiumDone = true;
     const t = setTimeout(() => openPremium('launch'), 600);
     return () => clearTimeout(t);
-  }, [free, introPending, path]);
+  }, [free, introPending, path, reopened, account.user]);
 
-  // Coming back after a long break counts as a new app open.
+  // Coming back after a long break counts as a new app open: sign-in screen for guests,
+  // then the Premium screen. (Never in the middle of a game.)
+  const pathRef = useRef(path);
+  pathRef.current = path;
+  const accountRef = useRef(account);
+  accountRef.current = account;
   useEffect(() => {
     let leftAt = 0;
     const sub = AppState.addEventListener('change', (s) => {
-      if (s !== 'active') leftAt = Date.now();
-      else if (leftAt && Date.now() - leftAt > REOPEN_AFTER_MS) launchDone = false;
+      if (s !== 'active') {
+        leftAt = Date.now();
+        return;
+      }
+      if (!leftAt || Date.now() - leftAt < REOPEN_AFTER_MS || !MENU_SCREENS.includes(pathRef.current)) return;
+      resetLaunch();
+      if (accountRef.current.user) launch.authDone = true;
+      else router.push('/login');
+      setReopened((n) => n + 1);
     });
     return () => sub.remove();
   }, []);
 
   // 3. Now and then, a pop-up when moving between menu screens or arriving in the lobby.
   useEffect(() => {
-    if (!free || !onMenu || !launchDone || phase === 'podium') return;
+    if (!free || !onMenu || !launch.premiumDone || phase === 'podium') return;
     if (popupsShown >= POPUP_MAX || Date.now() - premiumPrompts.lastAt < POPUP_GAP_MS) return;
     if (Math.random() > POPUP_CHANCE) return;
     const t = setTimeout(() => {

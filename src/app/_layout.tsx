@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Platform, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ProfileProvider } from '@/state/profile';
+import { AccountProvider } from '@/state/account';
 import { RoomProvider } from '@/net/RoomProvider';
 import { FollowGame } from '@/room/FollowGame';
 import { colors } from '@/ui/theme';
@@ -59,6 +60,7 @@ export default function RootLayout() {
     <PhoneFrame>
     <SafeAreaProvider>
       <ProfileProvider>
+        <AccountProvider>
         <RoomProvider>
           <StatusBar style="light" />
           <FollowGame />
@@ -75,6 +77,7 @@ export default function RootLayout() {
           {/* Report-a-bug triangle, bottom-right on every screen. */}
           <BugReportButton />
         </RoomProvider>
+        </AccountProvider>
       </ProfileProvider>
     </SafeAreaProvider>
     </PhoneFrame>

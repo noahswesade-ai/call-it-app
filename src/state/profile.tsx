@@ -62,7 +62,7 @@ function storageKey(): string {
   return as ? `callit.profile.v1:${as}` : 'callit.profile.v1';
 }
 
-const KEY = storageKey();
+export const KEY = storageKey();
 
 /**
  * Play-test builds (EXPO_PUBLIC_PLAYTEST=1): everyone starts with Premium and a stack
@@ -98,6 +98,16 @@ function newProfile(): Profile {
   };
 }
 
+/** Fills in anything missing from a saved profile (older versions, or an account's cloud copy). */
+export function normalizeProfile(saved: Partial<Profile>): Profile {
+  // Profiles from before starter names: a saved name was chosen by the player.
+  const merged = { ...newProfile(), namedByUser: !!saved.name, ...saved };
+  // Older versions had different animals, colors and accessory slots.
+  merged.avatar = sanitizeLoadout(merged.avatar as never);
+  merged.owned = Array.from(new Set([...FREE_ITEMS, ...(merged.owned ?? []).filter((k) => !k.startsWith('color:'))]));
+  return merged;
+}
+
 /**
  * Coins for one finished game. Kept deliberately scarce so unlocks feel earned:
  * a Common animal (400) takes roughly 15–25 games for a free player.
@@ -120,6 +130,10 @@ interface ProfileApi {
   /** Saves questions to "My questions" (skips ones already there). */
   saveQuestions: (qs: Question[]) => void;
   removeQuestion: (id: string) => void;
+  /** Swaps in a whole profile (an account's saved profile after logging in). */
+  replaceProfile: (p: Profile) => void;
+  /** Starts a fresh guest profile on this phone (after logging out or deleting the account). */
+  resetProfile: () => void;
 }
 
 const Ctx = createContext<ProfileApi | null>(null);
@@ -132,13 +146,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
     AsyncStorage.getItem(KEY)
       .then((raw) => {
         if (!raw) return;
-        const saved = JSON.parse(raw) as Partial<Profile>;
-        // Profiles from before starter names: a saved name was chosen by the player.
-        const merged = { ...newProfile(), namedByUser: !!saved.name, ...saved };
-        // Older versions had different animals, colors and accessory slots.
-        merged.avatar = sanitizeLoadout(merged.avatar as never);
-        merged.owned = Array.from(new Set([...FREE_ITEMS, ...(merged.owned ?? []).filter((k) => !k.startsWith('color:'))]));
-        setProfile(merged);
+        setProfile(normalizeProfile(JSON.parse(raw) as Partial<Profile>));
       })
       .finally(() => setLoaded(true));
   }, []);
@@ -204,9 +212,12 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
+  const replaceProfile = useCallback((p: Profile) => setProfile(normalizeProfile(p)), []);
+  const resetProfile = useCallback(() => setProfile((old) => ({ ...newProfile(), seenIntro: old.seenIntro, soundOn: old.soundOn, hapticsOn: old.hapticsOn })), []);
+
   const api = useMemo(
-    () => ({ profile, loaded, update, owns, buy, addTokens, recordGame, saveQuestions, removeQuestion }),
-    [profile, loaded, update, owns, buy, addTokens, recordGame, saveQuestions, removeQuestion],
+    () => ({ profile, loaded, update, owns, buy, addTokens, recordGame, saveQuestions, removeQuestion, replaceProfile, resetProfile }),
+    [profile, loaded, update, owns, buy, addTokens, recordGame, saveQuestions, removeQuestion, replaceProfile, resetProfile],
   );
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }

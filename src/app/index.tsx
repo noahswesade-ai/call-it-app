@@ -1,4 +1,6 @@
 import { Redirect, router } from 'expo-router';
+import { useAccount } from '@/state/account';
+import { launch } from '@/state/launch';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
@@ -27,10 +29,14 @@ function HomeLogo() {
 
 export default function Home() {
   const { profile, loaded, update } = useProfile();
+  const account = useAccount();
   const { hostRoom, onlineAvailable } = useRoom();
   const [ageGate, setAgeGate] = useState(false);
 
-  if (!loaded) return <Screen>{null}</Screen>;
+  if (!loaded || !account.loaded) return <Screen>{null}</Screen>;
+  // Every app open: guests see sign up / log in first (state/launch.ts).
+  if (account.user) launch.authDone = true;
+  if (!launch.authDone) return <Redirect href="/login" />;
   if (shouldShowIntro(profile.seenIntro)) return <Redirect href="/welcome" />;
 
   const locked = !profile.premium && !DEV_UNLOCK_PARTY;
