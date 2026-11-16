@@ -60,7 +60,8 @@ export async function showRewardedAd(): Promise<boolean> {
 
 /**
  * End-of-game interstitial (skippable after 5s). Shown once per game, only on a free
- * host's phone; guests never see ads (see the Goals doc: growth & monetization).
+ * host's phone, after the last round and before the final standings (see AdBreak.tsx);
+ * guests never see ads (see the Goals doc: growth & monetization).
  */
 export async function showEndOfGameAd(skip: boolean): Promise<void> {
   if (skip) return;

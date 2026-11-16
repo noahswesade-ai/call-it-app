@@ -1,3 +1,4 @@
+import { openPremium } from '@/monetize/openPremium';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -39,11 +40,14 @@ function RoundHeader({ state }: { state: GameState }) {
           <HostPill state={state} />
         )}
       </Row>
-      {isFinalRound(state) && (
-        <Row style={{ justifyContent: 'flex-end' }}>
-          <HostPill state={state} />
-        </Row>
-      )}
+      {/* The room code is always visible in the game, so anyone who drops out can rejoin. */}
+      <Row style={{ justifyContent: 'space-between', marginLeft: 46 }}>
+        <View style={styles.codePill} accessibilityLabel={`Room code ${state.code.split('').join(' ')}`}>
+          <Text style={styles.codeLabel}>CODE</Text>
+          <Text style={styles.codeText}>{state.code}</Text>
+        </View>
+        {isFinalRound(state) && <HostPill state={state} />}
+      </Row>
     </View>
   );
 }
@@ -611,6 +615,12 @@ export function howToWin(state: GameState, actingName: string): { icon: string; 
   }
 }
 
+/** Puts the subject's name into a Know Your Friends prompt. With no name (never expected),
+ * it still reads as English: "What is your friend’s middle name?". */
+export function fillSubject(prompt: string, name: string | undefined): string {
+  return prompt.replace(/\{S\}/g, name ?? 'your friend');
+}
+
 const isChallengeType = (state: GameState) => state.round!.question.type === 'HOST_JUDGED';
 
 export function Challenge({ state }: { state: GameState }) {
@@ -633,7 +643,7 @@ export function Challenge({ state }: { state: GameState }) {
   const canJudge = acting === myId;
   const isChallenger = r.challengers.includes(myId);
   const isSubject = r.subjectId === myId;
-  const prompt = q.prompt.replace(/\{S\}/g, subject?.name ?? 'them');
+  const prompt = fillSubject(q.prompt, subject?.name);
   const answer = q.type === 'SUBJECT_JUDGED' ? r.subjectAnswer : q.answer;
   const dog = currentUnderdog(state);
   const rule = howToWin(state, actingName);
@@ -784,11 +794,12 @@ export function Challenge({ state }: { state: GameState }) {
           <Button
             small
             variant="ghost"
-            disabled={!regenOk}
-            icon={regenOk ? 'refresh' : 'lock'}
-            label={regenOk ? (hostPremium ? 'New question' : `New question (${freeLeft} left)`) : 'New question (Premium)'}
+            icon={regenOk ? 'refresh' : 'crown'}
+            label={regenOk ? (hostPremium ? 'New question' : `New question (${freeLeft} left)`) : 'More new questions with Premium'}
             onPress={() => {
               tap('light');
+              // Free swap used up: this is a Premium moment, not a dead button.
+              if (!regenOk) return openPremium('regen');
               dispatch({ type: 'regenQuestion', now: Date.now() });
             }}
           />
@@ -1097,6 +1108,9 @@ export function Result({ state }: { state: GameState }) {
 }
 
 const styles = StyleSheet.create({
+  codePill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(20,4,40,0.55)', borderRadius: 99, paddingHorizontal: 10, paddingVertical: 3, borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)' },
+  codeLabel: { color: colors.dim, fontFamily: fonts.bodyBold, fontSize: 10, letterSpacing: 1 },
+  codeText: { color: colors.gold, fontFamily: fonts.display, fontSize: 15, letterSpacing: 2 },
   catPill: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 99, paddingLeft: 4, paddingRight: 12, paddingVertical: 3 },
   catPillText: { color: colors.ink, fontFamily: fonts.display, fontSize: 14 },
   stage: { gap: 16, flexGrow: 1, justifyContent: 'center' },

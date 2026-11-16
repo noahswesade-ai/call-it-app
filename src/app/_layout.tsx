@@ -11,6 +11,7 @@ import { FollowGame } from '@/room/FollowGame';
 import { colors } from '@/ui/theme';
 import { Logo } from '@/ui/Logo';
 import { BugReportButton } from '@/ui/BugReport';
+import { PremiumNudges, UpgradeButton } from '@/monetize/PremiumNudges';
 
 /**
  * On the web (the preview link), show the app inside a phone-sized frame whenever the
@@ -68,6 +69,9 @@ export default function RootLayout() {
               animation: 'fade_from_bottom',
             }}
           />
+          {/* Free accounts: "Upgrade to Premium" on the menus, plus the launch / pop-up prompts. */}
+          <UpgradeButton />
+          <PremiumNudges />
           {/* Report-a-bug triangle, bottom-right on every screen. */}
           <BugReportButton />
         </RoomProvider>

@@ -35,7 +35,7 @@ AC = APP / 'assets' / 'accessories'
 
 L = {
     #           top  hl  hr  brow chin  jl  jr  jy  nose mouth
-    'dog':       (12, 22, 78, 30, 92, 17, 83, 75, 62, 78),
+    'dog':       (21, 20, 80, 33, 92, 17, 83, 75, 62, 78),
     'cat':       (14, 25, 75, 33, 95, 12, 88, 80, 66, 79),
     'frog':      (20, 25, 75, 22, 92, 5, 95, 75, 45, 63),
     'bear':      (8, 20, 80, 28, 97, 6, 94, 80, 62, 75),
@@ -69,18 +69,30 @@ FACE = {
     'narwhal': (10, 90), 'dragon': (15, 85),
 }
 
+# Where an earring hangs on the LEFT side of each head (percent; the right side mirrors it):
+# the bottom of a floppy ear (dog, lamb, koala) or, for ears on top, the side of the head
+# just below the eyes, on the outline, where a human ear would be.
+EAR = {
+    'dog': (8, 60), 'cat': (4, 58), 'frog': (5, 62), 'bear': (4, 62), 'bunny': (10, 66),
+    'pig': (8, 62), 'lamb': (7, 52), 'beaver': (5, 62), 'seal': (6, 62), 'squirrel': (5, 66),
+    'owl': (6, 64), 'koala': (9, 57), 'fawn': (8, 64), 'flamingo': (14, 62), 'chameleon': (5, 62),
+    'panda': (6, 64), 'fox': (5, 64), 'redpanda': (4, 62), 'pangolin': (5, 64), 'axolotl': (12, 62),
+    'narwhal': (7, 62), 'dragon': (17, 64),
+}
+
 # Eyewear art, measured: centres of the two lenses / eye holes (fraction of the art,
 # x left, x right, y), the part of the art's width that is frame (rest = side stubs),
-# and an optional crop that removes parts that would sit ON the face (visor arms).
+# and an optional crop [y0, y1, x0, x1] that removes parts that would sit ON the face:
+# arm stubs and visor earpieces (when worn, the arms run back past the face, out of sight).
 LENS = {
-    'roundglasses': dict(lx=0.266, rx=0.748, y=0.508),
+    'roundglasses': dict(lx=0.266, rx=0.748, y=0.508, crop=[0, 1, 0.055, 0.945]),
     'starglasses': dict(lx=0.26, rx=0.743, y=0.52),
-    'heartglasses': dict(lx=0.265, rx=0.757, y=0.478),
+    'heartglasses': dict(lx=0.265, rx=0.757, y=0.478, crop=[0, 1, 0.025, 0.975]),
     'cateyeglasses': dict(lx=0.27, rx=0.73, y=0.54),
     'heromask': dict(lx=0.264, rx=0.72, y=0.585),
     'masquerade': dict(lx=0.283, rx=0.712, y=0.698),
     'lacemask': dict(lx=0.27, rx=0.73, y=0.6),
-    'cybervisor': dict(lx=0.3, rx=0.7, y=0.5, crop=[0.335, 1, 0, 1]),
+    'cybervisor': dict(lx=0.3, rx=0.7, y=0.5, crop=[0.335, 1, 0.065, 0.935]),
 }
 
 # How each accessory is worn.
@@ -138,10 +150,10 @@ RULES = {
     'gemcollar': dict(kind='collar', w=0.64, sink=0.06),
     'goldchain': dict(kind='necklace', w=0.58, hide=0.22),
     'spikedcollar': dict(kind='collar', w=0.66, sink=0.06),
-    'boa': dict(kind='drape', w=1.02, sink=0.1),
+    'boa': dict(kind='drape', w=1.12, hide=0.18),
     'hoops': dict(kind='ears', w=0.17),
     'moonearrings': dict(kind='ears', w=0.15),
-    'diamondstuds': dict(kind='ears', w=0.13),
+    'diamondstuds': dict(kind='ears', w=0.15, stud=True),
     'diceearrings': dict(kind='ears', w=0.15),
 }
 
@@ -311,12 +323,13 @@ def place(animal, acc):
             out.append([0, round((limit - top_art) / canvas, 4), 0, 1])
         return [out]
     if k == 'drape':
-        # A feather boa draped around the neck, in front: the top of its arch sits just
-        # under the chin and the ends hang down.
+        # A feather boa round the neck: the arch goes behind the head (its top hidden behind
+        # the lower face) and both feathered ends hang down in front of the shoulders, one
+        # each side of the chin, the way a boa is worn.
         cw = r['w'] * jaw
         canvas, ch = sized(cw)
-        top = g['chin'] - r['sink']
-        out = [round(g['ecx'] - cw / 2 - bx0 * canvas, 4), round(top - by0 * canvas, 4), round(canvas, 4), round(canvas, 4), False]
+        top = g['jy'] - r['hide'] * ch
+        out = [round(g['ecx'] - cw / 2 - bx0 * canvas, 4), round(top - by0 * canvas, 4), round(canvas, 4), round(canvas, 4), True]
         limit = 1.12
         if top + ch > limit:
             out.append([0, round(by0 + (limit - top) / canvas, 4), 0, 1])
@@ -334,16 +347,16 @@ def place(animal, acc):
         return [out]
     if k == 'ears':
         out = []
-        for side, x in ((-1, g['jl']), (1, g['jr'])):
+        ex, ey = (v / 100 for v in EAR[animal])
+        for side, x in ((-1, ex), (1, 1 - ex)):
             hx0, hy0, hx1, hy1 = half_box(acc, side)
-            hw = hx1 - hx0
+            hw, hh = hx1 - hx0, hy1 - hy0
             content_w = r['w'] * W
             canvas = content_w / hw
-            # Hang from the side of the head (where ears would be), on its outline, a little
-            # below eye level, so they dangle beside the face rather than on the cheeks.
-            cxp = x - side * 0.015
-            left = cxp - content_w / 2 - hx0 * canvas
-            top = (g['eye_y'] + g['jy']) / 2 - 0.02 - hy0 * canvas
+            # Studs sit ON the ear point; dangling earrings hang from it.
+            top_content = ey - (hh * canvas) / 2 if r.get('stud') else ey - 0.01
+            left = x - content_w / 2 - hx0 * canvas
+            top = top_content - hy0 * canvas
             crop = [0, 1, 0, 0.5] if side < 0 else [0, 1, 0.5, 1]
             out.append([round(left, 4), round(top, 4), round(canvas, 4), round(canvas, 4), False, crop])
         return out

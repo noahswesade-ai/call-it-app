@@ -81,6 +81,9 @@ export interface PlayerTotals {
 export interface GameState {
   code: string;
   hostId: string;
+  /** Who created the room. If another phone stood in while theirs was asleep, hosting goes
+   * back to them as soon as they're back. */
+  creatorId?: string;
   settings: GameSettings;
   players: Player[];
   phase: Phase;
@@ -174,6 +177,7 @@ export function createGame(opts: {
   return {
     code: opts.code,
     hostId: opts.host.id,
+    creatorId: opts.host.id,
     settings: opts.settings,
     players: [opts.host],
     phase: 'lobby',
@@ -371,7 +375,7 @@ function beginRound(state: GameState, number: number, now: number, rng: Rng): Ga
   );
 
   const subjectId =
-    result.question.type === 'SUBJECT_JUDGED' ? pickSubject(everyone, challengers, state.timesSubject, rng) : undefined;
+    result.question.type === 'SUBJECT_JUDGED' || result.question.prompt.includes('{S}') ? pickSubject(everyone, challengers, state.timesSubject, rng) : undefined;
 
   const round: RoundState = {
     number,
@@ -487,7 +491,12 @@ export function reduce(state: GameState, action: Action, rng: Rng = Math.random)
     case 'join': {
       if (state.kicked?.includes(action.player.id)) return state;
       if (state.players.some((p) => p.id === action.player.id)) {
-        return reduce(state, { type: 'setConnected', playerId: action.player.id, connected: true }, rng);
+        const back = reduce(state, { type: 'setConnected', playerId: action.player.id, connected: true }, rng);
+        // The room's creator is back after another phone stood in: they host again.
+        if (state.creatorId === action.player.id && state.hostId !== action.player.id) {
+          return reduce(back, { type: 'transferHost', to: action.player.id }, rng);
+        }
+        return back;
       }
       if (!canJoin(state)) return state;
       const joinOrder = Math.max(0, ...state.players.map((p) => p.joinOrder)) + 1;
@@ -524,7 +533,18 @@ export function reduce(state: GameState, action: Action, rng: Rng = Math.random)
         }
         const bets = { ...r.bets };
         delete bets[action.playerId];
-        next = { ...next, round: { ...r, bettors, bets, judgeId } };
+        // The Know Your Friends subject left: hand the question to someone else still here,
+        // so the prompt never loses its name ("What is them's middle name?").
+        let subjectId = r.subjectId;
+        let subjectAnswer = r.subjectAnswer;
+        if (subjectId === action.playerId) {
+          subjectId = pickSubject(players.map((p) => p.id), r.challengers, state.timesSubject, rng);
+          subjectAnswer = undefined;
+          if (!subjectId && !r.challengers.includes(action.playerId)) {
+            return reduce({ ...next, round: { ...r, bettors, bets, judgeId } }, { type: 'skipRound', now: Date.now() }, rng);
+          }
+        }
+        next = { ...next, round: { ...r, bettors, bets, judgeId, subjectId, subjectAnswer } };
         // A challenger who left can't play this round: skip it.
         if (r.challengers.includes(action.playerId) && next.phase !== 'result') {
           return reduce(next, { type: 'skipRound', now: Date.now() }, rng);
@@ -741,8 +761,24 @@ export function reduce(state: GameState, action: Action, rng: Rng = Math.random)
     case 'takeOver': {
       const old = state.hostId;
       if (old === action.newHostId) return state;
-      const promoted = { ...state, hostId: action.newHostId, epoch: (state.epoch ?? 0) + 1 };
-      return reduce(promoted, { type: 'leave', playerId: old }, rng);
+      // The silent host stays in the game (marked away) so their phone can slip straight back
+      // in; it isn't removed. If they were running this round, someone else takes it over.
+      let promoted: GameState = {
+        ...state,
+        hostId: action.newHostId,
+        epoch: (state.epoch ?? 0) + 1,
+        players: state.players.map((p) => ({
+          ...p,
+          isHost: p.id === action.newHostId,
+          playing: p.id === action.newHostId ? true : p.playing,
+          connected: p.id === old ? false : p.connected,
+        })),
+      };
+      const r = promoted.round;
+      if (r && promoted.phase !== 'lobby' && promoted.phase !== 'podium' && r.judgeId === old) {
+        promoted = { ...promoted, round: { ...r, judgeId: chooseJudge(promoted, r.challengers, r.bettors, r.subjectId, rng) } };
+      }
+      return promoted;
     }
 
     case 'rematch': {

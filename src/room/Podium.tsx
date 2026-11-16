@@ -10,7 +10,7 @@ import { Haptics } from '@/ui/prefs';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { AWARD_BONUS, computeAwards } from '@/game/awards';
 import { host, rankings, type GameState } from '@/game/engine';
-import { showEndOfGameAd } from '@/monetize/store';
+import { AdBreak } from '@/monetize/AdBreak';
 import { isBotId, useRoom } from '@/net/RoomProvider';
 import { tokensForGame, useProfile } from '@/state/profile';
 import { Coin, CoinReward } from '@/ui/Coin';
@@ -48,7 +48,20 @@ function Step({ rank, children, revealAt }: { rank: number; children: React.Reac
   );
 }
 
+/**
+ * The end of the game. A free host first sees one ad break, then the reveal (3rd, 2nd,
+ * winner). Guests never see ads: they are tomorrow's hosts, and they play free
+ * (Goals: growth & monetization).
+ */
 export function Podium({ state }: { state: GameState }) {
+  const { isHost } = useRoom();
+  const { profile } = useProfile();
+  const [adDone, setAdDone] = useState(() => !isHost || profile.premium);
+  if (!adDone) return <AdBreak onDone={() => setAdDone(true)} />;
+  return <PodiumReveal state={state} />;
+}
+
+function PodiumReveal({ state }: { state: GameState }) {
   useEffect(() => {
     playSfx('podium');
   }, []);
@@ -83,10 +96,7 @@ export function Podium({ state }: { state: GameState }) {
     const coins = tokensForGame(mine.rank, mine.totals.correctBets, profile.premium) + myAwards * AWARD_BONUS;
     setEarned(coins);
     recordGame(mine.rank === 1 && mine.totals.points > 0, coins);
-    // One end-of-game ad, for a free host only. Guests never see ads: they are
-    // tomorrow's hosts, and they play free (Goals: growth & monetization).
-    void showEndOfGameAd(profile.premium || !isHost);
-  }, [mine, profile.premium, recordGame, awards, isHost]);
+  }, [mine, profile.premium, recordGame, awards]);
 
   // Ask for a store rating at a happy moment: a finished real game where this player
   // hosted or made the podium, at most once every 4 months (Apple allows 3 a year).

@@ -15,6 +15,7 @@ import {
 } from '@/avatar/catalog';
 import { ACCESSORY_IMAGES } from '@/avatar/images';
 import { useProfile } from '@/state/profile';
+import { UpgradeSpace } from '@/monetize/PremiumNudges';
 import { Coin, CoinCounter } from '@/ui/Coin';
 import { Button, Dim, Row, Screen, tap } from '@/ui/kit';
 import { Bob, PopIn } from '@/ui/motion';
@@ -130,6 +131,7 @@ export default function AvatarEditor() {
         <Text style={styles.title}>Your avatar</Text>
         <CoinCounter coins={profile.tokens} onPress={() => router.push('/shop')} />
       </Row>
+      <UpgradeSpace />
 
       <View style={{ alignItems: 'center', gap: 4 }}>
         <PopIn key={JSON.stringify(previewAvatar)} from={0.7} style={{ marginTop: 26 }}>

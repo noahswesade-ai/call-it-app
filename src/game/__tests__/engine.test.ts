@@ -376,13 +376,29 @@ describe('pause, kick and category odds', () => {
     expect(g.players.map((p) => p.id)).not.toContain(last);
   });
 
-  it('another phone can take over as host; the old host is removed', () => {
+  it('another phone can stand in as host; the old host stays (away) and gets hosting back on return', () => {
     let g = newGame(4);
     g = reduce(g, { type: 'takeOver', newHostId: 'p1' });
     expect(g.hostId).toBe('p1');
     expect(g.players.find((p) => p.id === 'p1')!.isHost).toBe(true);
-    expect(g.players.map((p) => p.id)).not.toContain('h');
+    expect(g.players.find((p) => p.id === 'h')!.connected).toBe(false);
+    const back = reduce(g, { type: 'join', player: g.players.find((p) => p.id === 'h')! });
+    expect(back.hostId).toBe('h');
+    expect(back.players.find((p) => p.id === 'h')!.connected).toBe(true);
     expect(g.epoch).toBe(1);
+  });
+
+  it('a Know Your Friends subject who leaves is replaced, so the prompt always has a name', () => {
+    const kyf = ALL_QUESTIONS.find((q) => q.category === 'kyf')!;
+    let g = newGame(5, { categories: ['kyf'] });
+    g = reduce(g, { type: 'start', now: 0 }, seededRng(3));
+    g = { ...g, round: { ...g.round!, question: kyf } };
+    if (!g.round!.subjectId) g = { ...g, round: { ...g.round!, subjectId: g.players.find((p) => !g.round!.challengers.includes(p.id))!.id } };
+    const gone = g.round!.subjectId!;
+    g = reduce(g, { type: 'leave', playerId: gone }, seededRng(4));
+    expect(g.round!.subjectId).toBeDefined();
+    expect(g.round!.subjectId).not.toBe(gone);
+    expect(g.players.map((p) => p.id)).toContain(g.round!.subjectId);
   });
 
   it('a lobby can add its own questions only when the host has Premium, without duplicates', () => {

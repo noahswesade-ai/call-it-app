@@ -13,6 +13,7 @@ import {
   showRewardedAd,
 } from '@/monetize/store';
 import { useProfile } from '@/state/profile';
+import { UpgradeSpace } from '@/monetize/PremiumNudges';
 import { CoinCounter, SpinningCoin } from '@/ui/Coin';
 import { Body, Button, Card, Dim, H1, H2, Row, Screen } from '@/ui/kit';
 import { Pulse, PopIn } from '@/ui/motion';
@@ -41,6 +42,7 @@ export default function Shop() {
         <H1>Shop</H1>
         <CoinCounter coins={profile.tokens} size="lg" />
       </Row>
+      <UpgradeSpace />
       {STORE_IS_PLACEHOLDER && (
         <Card style={{ backgroundColor: 'rgba(80,50,10,0.6)' }}>
           <Dim>Test mode: purchases and ads aren't connected yet, so these buttons just add coins.</Dim>

@@ -5,6 +5,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming } 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { ANIMALS } from '@/avatar/catalog';
+import { CATEGORIES } from '@/content/categories';
 import { CategoryIcon } from '@/content/CategoryIcon';
 import { ALL_QUESTIONS } from '@/content/questions';
 import type { Category } from '@/game/types';
@@ -37,6 +38,9 @@ const HEADLINES: Record<PremiumReason, { title: string; icon: IconName | 'chili'
   avatar: { title: 'Unlock Premium-only avatar items', icon: 'crown' },
   categories: { title: 'Pick your categories and rounds', icon: 'settings' },
   rounds: { title: 'Play as many rounds as you like', icon: 'settings' },
+  regen: { title: 'Swap questions as often as you like', icon: 'refresh' },
+  ads: { title: 'Skip the ads, forever', icon: 'ban' },
+  launch: { title: 'Make every game night bigger', icon: 'party' },
   general: { title: 'Make every game night bigger', icon: 'party' },
 };
 
@@ -65,15 +69,16 @@ function Preview({ reason }: { reason: PremiumReason }) {
   const { profile } = useProfile();
   const cards = useMemo(() => {
     if (reason === 'custom') return CUSTOM_EXAMPLES.map((prompt) => ({ prompt, category: 'kyf' as Category, label: 'YOUR CREW’S' }));
-    const cat: Category = reason === 'spicy' && profile.ageConfirmed ? 'spicy' : 'party';
+    const cat: Category = reason === 'spicy' && profile.ageConfirmed ? 'spicy' : reason === 'regen' ? 'kyf' : 'party';
     return ALL_QUESTIONS.filter((q) => q.category === cat && q.prompt.length < 90)
+      .map((q) => ({ ...q, prompt: q.prompt.replace(/\{S\}/g, 'Sam') }))
       .slice(0, 12)
-      .map((q) => ({ prompt: q.prompt, category: cat, label: cat === 'spicy' ? 'SPICY' : 'PARTY' }));
+      .map((q) => ({ prompt: q.prompt, category: cat, label: reason === 'regen' ? 'NEW QUESTION' : cat === 'spicy' ? 'SPICY' : 'PARTY' }));
   }, [reason, profile.ageConfirmed]);
   const [i, setI] = useState(0);
   const flip = useSharedValue(1);
   useEffect(() => {
-    if (reason === 'players' || reason === 'avatar' || cards.length < 2) return;
+    if (['players', 'avatar', 'categories', 'rounds', 'ads'].includes(reason) || cards.length < 2) return;
     const id = setInterval(() => {
       flip.value = withSequence(withTiming(0, { duration: 220 }), withTiming(1, { duration: 260 }));
       setTimeout(() => setI((n) => (n + 1) % cards.length), 220);
@@ -88,6 +93,39 @@ function Preview({ reason }: { reason: PremiumReason }) {
         {ANIMALS.slice(0, 14).map((a) => (
           <AnimalAvatar key={a.id} avatar={{ animal: a.id }} size={30} mood="happy" />
         ))}
+      </View>
+    );
+  }
+  if (reason === 'categories') {
+    // Every category as a chip: some on, some off, the way a Premium host sets them.
+    return (
+      <View style={styles.chips}>
+        {CATEGORIES.map((c, n) => (
+          <View key={c.id} style={[styles.chip, n % 3 === 1 && styles.chipOff]}>
+            <CategoryIcon category={c.id} size={14} />
+            <Text style={[styles.chipText, n % 3 === 1 && { color: colors.dim, textDecorationLine: 'line-through' }]}>{c.label}</Text>
+          </View>
+        ))}
+      </View>
+    );
+  }
+  if (reason === 'rounds') {
+    return (
+      <View style={styles.rounds}>
+        <Text style={styles.roundsOld}>10</Text>
+        <Icon name="next" size={26} color={colors.gold} />
+        <Text style={styles.roundsNew}>5 · 15 · 25 · 40</Text>
+      </View>
+    );
+  }
+  if (reason === 'ads') {
+    return (
+      <View style={styles.rounds}>
+        <View style={styles.adBox}>
+          <Text style={styles.adText}>AD</Text>
+        </View>
+        <Icon name="next" size={26} color={colors.gold} />
+        <Icon name="trophy" size={44} color={colors.gold} />
       </View>
     );
   }
@@ -220,6 +258,15 @@ const styles = StyleSheet.create({
   cardTop: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   cardLabel: { color: colors.neon, fontFamily: fonts.bodyBold, fontSize: 12, letterSpacing: 1 },
   cardPrompt: { color: colors.ink, fontFamily: fonts.display, fontSize: 16, lineHeight: 20 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6 },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(255,194,61,0.16)', borderColor: colors.gold, borderWidth: 1, borderRadius: 99, paddingHorizontal: 9, paddingVertical: 4 },
+  chipOff: { backgroundColor: 'transparent', borderColor: 'rgba(255,255,255,0.2)' },
+  chipText: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 12 },
+  rounds: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12, paddingVertical: 6 },
+  roundsOld: { color: colors.dim, fontFamily: fonts.display, fontSize: 40, textDecorationLine: 'line-through' },
+  roundsNew: { color: colors.gold, fontFamily: fonts.display, fontSize: 26 },
+  adBox: { width: 70, height: 50, borderRadius: 10, borderWidth: 2, borderColor: colors.dim, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-6deg' }] },
+  adText: { color: colors.dim, fontFamily: fonts.display, fontSize: 20, textDecorationLine: 'line-through' },
   crowd: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 4 },
   title: { color: colors.white, fontFamily: fonts.display, fontSize: 24, lineHeight: 27, textAlign: 'center', letterSpacing: -0.5 },
   sub: { color: '#E8DDF5', fontFamily: fonts.bodySemi, fontSize: 14, textAlign: 'center' },

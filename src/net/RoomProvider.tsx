@@ -71,9 +71,11 @@ function saveSeen() {
 const PING_MS = 5000;
 /** A guest silent for this long is removed from the game. */
 const GONE_MS = 45_000;
+const CREATOR_GONE_MS = 180_000;
 /** With no word from the host for this long, the next player in line takes over hosting. */
-const HOST_GONE_MS = 30_000;
-const HOST_PAUSED_GONE_MS = 45_000;
+// Long enough for a host to lock their phone or answer a text without losing the room.
+const HOST_GONE_MS = 60_000;
+const HOST_PAUSED_GONE_MS = 90_000;
 
 const BOT_NAMES = ['Mittens', 'Biscuit', 'Toad', 'Bruno', 'Pickles', 'Noodle', 'Waffles', 'Pepper', 'Ziggy'];
 const TICK_MS = 250;
@@ -223,7 +225,8 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
         if (p.id === profile.id || isBotId(p.id)) continue;
         const seen = lastSeenRef.current[p.id];
         if (seen === undefined) lastSeenRef.current[p.id] = now;
-        else if (now - seen > GONE_MS) {
+        // The room's creator gets longer: their phone may just be locked, and hosting goes back to them.
+        else if (now - seen > (p.id === s.creatorId ? CREATOR_GONE_MS : GONE_MS)) {
           delete lastSeenRef.current[p.id];
           applyLocal({ type: 'leave', playerId: p.id });
         }
@@ -305,8 +308,32 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
     [applyLocal],
   );
 
+  /** Says goodbye to the room this phone is in (if any) and disconnects from it. Called before
+   * hosting or joining another room too: otherwise the old room's phones keep sending moves
+   * into the new game (people "joining the previous game", rounds advancing on their own). */
+  const dropRoom = useCallback(() => {
+    const t = transportRef.current;
+    if (t) {
+      if (isHostRef.current && stateRef.current) {
+        const next = reduce(stateRef.current, { type: 'leave', playerId: profile.id });
+        t.publishState({ state: publishable(next), sentAt: Date.now() });
+      } else {
+        t.sendAction({ action: { type: 'leave', playerId: profile.id }, from: profile.id });
+      }
+      setTimeout(() => t.close(), 300);
+    }
+    botTimers.current.forEach(clearTimeout);
+    botTimers.current = [];
+    if (joinLoopRef.current) clearInterval(joinLoopRef.current);
+    transportRef.current = undefined;
+    stateRef.current = undefined;
+    isHostRef.current = false;
+    botsRef.current = new Set();
+  }, [profile.id]);
+
   const hostRoom = useCallback(
     ({ practiceBots, mode = 'classic' }: { practiceBots?: number; mode?: 'classic' | 'party' }) => {
+      dropRoom();
       const code = roomCode();
       const settings = { ...defaultSettings(), mode, categories: availableCategories(mode, false) };
       let game = createGame({ code, host: me(true), settings, bank: ALL_QUESTIONS });
@@ -347,7 +374,7 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
       setState(game);
       return code;
     },
-    [me, attachHostHandlers],
+    [me, attachHostHandlers, dropRoom],
   );
 
   /** Keep asking to join until the host's phone has us in the room. */
@@ -438,6 +465,7 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
 
   const joinRoom = useCallback(
     (code: string) => {
+      dropRoom();
       const { transport, connection: conn } = openTransport(code.toUpperCase());
       if (!transport) return;
       transportRef.current = transport;
@@ -448,31 +476,15 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
       transport.onState((m) => handleStateRef.current(transport, m.state, m.sentAt));
       startJoinLoop(transport);
     },
-    [startJoinLoop],
+    [startJoinLoop, dropRoom],
   );
 
   const leaveRoom = useCallback(() => {
-    const t = transportRef.current;
-    if (t) {
-      if (isHostRef.current && stateRef.current) {
-        const next = reduce(stateRef.current, { type: 'leave', playerId: profile.id });
-        t.publishState({ state: publishable(next), sentAt: Date.now() });
-      } else {
-        t.sendAction({ action: { type: 'leave', playerId: profile.id }, from: profile.id });
-      }
-      setTimeout(() => t.close(), 300);
-    }
-    botTimers.current.forEach(clearTimeout);
-    botTimers.current = [];
-    if (joinLoopRef.current) clearInterval(joinLoopRef.current);
-    transportRef.current = undefined;
-    stateRef.current = undefined;
-    isHostRef.current = false;
-    botsRef.current = new Set();
+    dropRoom();
     setIsHost(false);
     setConnection(undefined);
     setState(undefined);
-  }, [profile.id]);
+  }, [dropRoom]);
 
   const dispatch = useCallback(
     (action: Action) => {
