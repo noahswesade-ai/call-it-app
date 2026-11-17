@@ -90,7 +90,10 @@ export function defaultSettings(): GameSettings {
 }
 
 function openTransport(code: string): { transport?: RoomTransport; connection: Connection } {
-  if (supabaseConfigured()) return { transport: createSupabaseTransport(code), connection: 'supabase' };
+  // Supabase runs accounts; game rooms move onto it only when switched on explicitly
+  // (EXPO_PUBLIC_ROOMS_VIA_SUPABASE=1), after a full multiplayer test (Launch Plan, Phase 2).
+  if (supabaseConfigured() && process.env.EXPO_PUBLIC_ROOMS_VIA_SUPABASE === '1')
+    return { transport: createSupabaseTransport(code), connection: 'supabase' };
   if (relayConfigured()) return { transport: createRelayTransport(code), connection: 'relay' };
   if (broadcastAvailable()) return { transport: createBroadcastTransport(code), connection: 'broadcast' };
   return { connection: 'practice' };
@@ -530,7 +533,7 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
       joinRoom,
       leaveRoom,
       dispatch,
-      onlineAvailable: supabaseConfigured() || relayConfigured() || broadcastAvailable(),
+      onlineAvailable: (supabaseConfigured() && process.env.EXPO_PUBLIC_ROOMS_VIA_SUPABASE === '1') || relayConfigured() || broadcastAvailable(),
       hostAway: !isHost && !!state && state.phase !== 'lobby' && (stale || !!state.paused),
     }),
     [state, profile.id, isHost, connection, clockOffset, hostRoom, joinRoom, leaveRoom, dispatch, stale],
