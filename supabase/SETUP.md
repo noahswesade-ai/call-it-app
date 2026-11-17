@@ -12,10 +12,18 @@ screen says so. After these steps, accounts work across phones.
    on is safer (players get a link to confirm); the app handles both.
 4. Open **Authentication → URL Configuration**: set Site URL to your website (Launch
    Plan, Phase 1). Password-reset links go there.
-5. Open **Project Settings → API**, copy the **Project URL** and the **anon public**
-   key, and send both to Claude. (The anon key is safe in the app; never share the
-   `service_role` key.) They go in `.env` as `EXPO_PUBLIC_SUPABASE_URL` and
-   `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
+5. Get the two values the app needs. Supabase moved these in 2025; either way works:
+   - **Easiest:** on your project's main page, click the **Connect** button at the top.
+     It shows the **Project URL** and the key together.
+   - **Or** click the gear icon (**Project Settings**) at the bottom of the left sidebar:
+     - **Data API** shows the **Project URL** (looks like `https://abcdefgh.supabase.co`).
+     - **API Keys** shows the **Publishable key** (starts with `sb_publishable_`). If you
+       only see older keys, open the **Legacy API Keys** tab and copy the **anon public** key.
+
+   Send Claude the Project URL and the publishable (or anon) key. Both are safe to put
+   in the app. **Never share the Secret key** (`sb_secret_…`) or the legacy
+   `service_role` key: they bypass all security. They go in `.env` as
+   `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
 
 What's saved where:
 - `auth.users` (managed by Supabase): email and password (hashed by Supabase).

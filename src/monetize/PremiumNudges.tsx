@@ -104,12 +104,12 @@ export function PremiumNudges() {
   const account = useAccount();
   const [reopened, setReopened] = useState(0);
 
-  // Opened straight into a game from an invite: no sign-in screen and no Premium screen.
+  // Opened from an invite (/join) or straight back into a running game (/room): no
+  // Premium screen. Invited guests still see the sign-in screen (join.tsx); a phone
+  // rejoining a game in progress (/room) skips it so the game isn't held up.
   useEffect(() => {
-    if (startPath.current === '/join' || startPath.current === '/room') {
-      launch.authDone = true;
-      launch.premiumDone = true;
-    }
+    if (startPath.current === '/join' || startPath.current === '/room') launch.premiumDone = true;
+    if (startPath.current === '/room') launch.authDone = true;
   }, []);
 
   // 1. Every app open: the Premium screen for free accounts, right after the sign-in

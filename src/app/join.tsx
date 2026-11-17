@@ -1,5 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useAccount } from '@/state/account';
+import { launch } from '@/state/launch';
 import { StyleSheet, TextInput } from 'react-native';
 import { useRoom } from '@/net/RoomProvider';
 import { Body, Button, H1, Screen, theme } from '@/ui/kit';
@@ -9,6 +11,14 @@ export default function Join() {
   const params = useLocalSearchParams<{ code?: string }>();
   const [code, setCode] = useState((params.code ?? '').toUpperCase());
   const { joinRoom } = useRoom();
+  const account = useAccount();
+  // Guests (including friends opening an invite link) see sign up / log in first; after
+  // it (or "continue as guest") they come straight back here with the code filled in.
+  useEffect(() => {
+    if (!account.loaded) return;
+    if (account.user) launch.authDone = true;
+    if (!launch.authDone) router.push('/login');
+  }, [account.loaded, account.user]);
   const valid = /^[A-Z]{4}$/.test(code);
 
   const go = () => {
