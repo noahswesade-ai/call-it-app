@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import { getSupabase, supabaseConfigured } from '@/net/supabase';
 import { randomId } from '@/game/rng';
 import { KEY as PROFILE_KEY, useProfile, type Profile } from './profile';
@@ -37,6 +38,15 @@ interface AccountApi {
   resetPassword: (email: string) => Promise<AuthResult>;
   logOut: () => Promise<void>;
   deleteAccount: () => Promise<AuthResult>;
+  /** A gift just collected (Premium and/or coins given from the dashboard), to announce. */
+  gift?: Gift;
+  dismissGift: () => void;
+}
+
+/** What a collected gift changed: coins added, Premium switched on (true) or off (false). */
+export interface Gift {
+  coins: number;
+  premium?: boolean;
 }
 
 const Ctx = createContext<AccountApi | null>(null);
@@ -93,7 +103,8 @@ function toCloud(p: Profile): Partial<Profile> {
 
 export function AccountProvider({ children }: { children: React.ReactNode }) {
   const mode: AccountMode = supabaseConfigured() ? 'cloud' : 'local';
-  const { profile, loaded: profileLoaded, replaceProfile, resetProfile } = useProfile();
+  const { profile, loaded: profileLoaded, replaceProfile, resetProfile, update, addTokens } = useProfile();
+  const [gift, setGift] = useState<Gift>();
   const [user, setUser] = useState<AccountUser | null>(null);
   const [loaded, setLoaded] = useState(false);
   // After a fresh log-in, the account's saved profile replaces this phone's one (or, for
@@ -187,6 +198,39 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     const t = setTimeout(() => void save(user, profile).catch(() => {}), 1500);
     return () => clearTimeout(t);
   }, [user, synced, profileLoaded, profile, save]);
+
+  // ----- Gifts: Premium or coins given from the dashboard (supabase/migrations/0003_gifts.sql) -----
+  const claiming = useRef(false);
+  const claimGifts = useCallback(async () => {
+    if (mode !== 'cloud' || !user || claiming.current) return;
+    claiming.current = true;
+    try {
+      const { data, error } = await getSupabase()!.rpc('claim_my_gifts');
+      if (error || !Array.isArray(data) || data.length === 0) return;
+      const rows = data as { premium: boolean | null; coins: number }[];
+      const coins = rows.reduce((n, r) => n + (r.coins ?? 0), 0);
+      const lastPremium = [...rows].reverse().find((r) => r.premium !== null)?.premium ?? undefined;
+      if (coins) addTokens(coins);
+      if (lastPremium !== undefined) update({ premium: lastPremium });
+      if (coins > 0 || lastPremium !== undefined) setGift({ coins, premium: lastPremium });
+    } catch {
+      // Try again next time the app opens.
+    } finally {
+      claiming.current = false;
+    }
+  }, [mode, user, addTokens, update]);
+
+  // Collect on open / log-in (once this phone's profile and the account are in step),
+  // and whenever the app comes back to the foreground.
+  useEffect(() => {
+    if (user && synced && profileLoaded) void claimGifts();
+  }, [user, synced, profileLoaded, claimGifts]);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'active') void claimGifts();
+    });
+    return () => sub.remove();
+  }, [claimGifts]);
 
   const signUp = useCallback(
     async (rawEmail: string, password: string): Promise<AuthResult> => {
@@ -284,8 +328,8 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   }, [mode, user, resetProfile]);
 
   const api = useMemo(
-    () => ({ mode, loaded, user, signUp, logIn, resetPassword, logOut, deleteAccount }),
-    [mode, loaded, user, signUp, logIn, resetPassword, logOut, deleteAccount],
+    () => ({ mode, loaded, user, signUp, logIn, resetPassword, logOut, deleteAccount, gift, dismissGift: () => setGift(undefined) }),
+    [mode, loaded, user, signUp, logIn, resetPassword, logOut, deleteAccount, gift],
   );
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }

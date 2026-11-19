@@ -12,6 +12,7 @@ import { FollowGame } from '@/room/FollowGame';
 import { colors } from '@/ui/theme';
 import { Logo } from '@/ui/Logo';
 import { BugReportButton } from '@/ui/BugReport';
+import { GiftNotice } from '@/ui/GiftNotice';
 import { PremiumNudges, UpgradeButton } from '@/monetize/PremiumNudges';
 
 /**
@@ -74,6 +75,7 @@ export default function RootLayout() {
           {/* Free accounts: "Upgrade to Premium" on the menus, plus the launch / pop-up prompts. */}
           <UpgradeButton />
           <PremiumNudges />
+          <GiftNotice />
           {/* Report-a-bug triangle, bottom-right on every screen. */}
           <BugReportButton />
         </RoomProvider>

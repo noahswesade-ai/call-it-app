@@ -33,3 +33,20 @@ What's saved where:
 
 Note: connecting Supabase also switches multiplayer from the free test servers to
 Supabase Realtime (Launch Plan, Phase 2), so test a full game after connecting.
+
+## Giving a player Premium or coins
+
+One-time setup: SQL Editor → New query → paste all of `supabase/migrations/0003_gifts.sql` → Run.
+
+Then, any time (SQL Editor → New query → type one line → Run):
+
+```sql
+select give_premium('friend@example.com');
+select give_coins('friend@example.com', 1000);
+select remove_premium('friend@example.com');
+select * from gifts order by created_at desc;
+```
+
+The player needs an account (guests can't receive gifts). The gift arrives the next time
+they open the app while logged in, with a "You got a gift!" message. In the last query,
+`claimed_at` shows when it arrived (empty = still waiting).
