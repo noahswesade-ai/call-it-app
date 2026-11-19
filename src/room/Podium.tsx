@@ -95,7 +95,12 @@ function PodiumReveal({ state }: { state: GameState }) {
     const myAwards = awards.filter((a) => a.playerId === mine.player.id).length;
     const coins = tokensForGame(mine.rank, mine.totals.correctBets, profile.premium) + myAwards * AWARD_BONUS;
     setEarned(coins);
-    recordGame(mine.rank === 1 && mine.totals.points > 0, coins);
+    recordGame({
+      gameId: state.gameId,
+      won: mine.rank === 1 && mine.totals.points > 0,
+      coins,
+      practice: state.players.some((p) => isBotId(p.id)),
+    });
   }, [mine, profile.premium, recordGame, awards]);
 
   // Ask for a store rating at a happy moment: a finished real game where this player
@@ -283,7 +288,7 @@ function PodiumReveal({ state }: { state: GameState }) {
               router.replace('/');
             }}
           />
-          {state.players.some((p) => isBotId(p.id)) && <Dim style={{ textAlign: 'center' }}>Practice games still earn coins.</Dim>}
+          {state.players.some((p) => isBotId(p.id)) && <Dim style={{ textAlign: 'center' }}>Practice games earn coins but don’t count in your games and wins.</Dim>}
         </>
       )}
     </View>

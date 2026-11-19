@@ -57,6 +57,18 @@ async function readLocal(): Promise<Record<string, LocalAccount>> {
 const writeLocal = (all: Record<string, LocalAccount>) => AsyncStorage.setItem(LOCAL_ACCOUNTS, JSON.stringify(all));
 const hashPassword = (email: string, password: string) => Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, `underdog:${email}:${password}`);
 
+/** The user saved with the last login (Supabase's own storage key), for offline starts. */
+async function savedSessionUser(): Promise<{ id: string; email?: string } | undefined> {
+  try {
+    const ref = new URL(process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').hostname.split('.')[0];
+    const raw = await AsyncStorage.getItem(`sb-${ref}-auth-token`);
+    const user = raw ? (JSON.parse(raw)?.user as { id: string; email?: string } | undefined) : undefined;
+    return user?.id ? user : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 // ---------- Shared checks and friendly errors ----------
 export const normEmail = (e: string) => e.trim().toLowerCase();
 export const validEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normEmail(e));
@@ -95,12 +107,18 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     (async () => {
       if (mode === 'cloud') {
         const sb = getSupabase()!;
-        const { data } = await sb.auth.getSession();
-        const u = data.session?.user;
+        // The login is saved on the phone (AsyncStorage) and restored here, so players
+        // stay logged in until they log out. If the phone is offline and the access token
+        // has expired, the saved login is still used; it refreshes once back online.
+        const { data } = await sb.auth.getSession().catch(() => ({ data: { session: null } }));
+        const u = data.session?.user ?? (await savedSessionUser());
         if (!cancelled && u) setUser({ id: u.id, email: u.email ?? '' });
-        sb.auth.onAuthStateChange((_e, session) => {
+        sb.auth.onAuthStateChange((event, session) => {
           const su = session?.user;
-          setUser(su ? { id: su.id, email: su.email ?? '' } : null);
+          if (su) setUser({ id: su.id, email: su.email ?? '' });
+          // Only an actual log-out (or deleted account) logs the player out, never a
+          // failed refresh while offline.
+          else if (event === 'SIGNED_OUT') setUser(null);
         });
       } else {
         const email = await AsyncStorage.getItem(LOCAL_SESSION);

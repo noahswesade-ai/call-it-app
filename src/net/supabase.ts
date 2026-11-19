@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { AppState, Platform } from 'react-native';
 import type { ActionMessage, RoomTransport, StateMessage } from './transport';
 
 /**
@@ -30,6 +31,17 @@ export function getSupabase(): SupabaseClient | undefined {
     });
   }
   return client;
+}
+
+// Phones: refresh the login token while the app is open and pause when it's in the
+// background, so a login never quietly expires (Supabase's React Native setup).
+if (supabaseConfigured() && Platform.OS !== 'web') {
+  AppState.addEventListener('change', (state) => {
+    const sb = getSupabase();
+    if (!sb) return;
+    if (state === 'active') void sb.auth.startAutoRefresh();
+    else void sb.auth.stopAutoRefresh();
+  });
 }
 
 /** Realtime room channel: the host broadcasts state, guests broadcast actions. */

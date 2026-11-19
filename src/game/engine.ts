@@ -110,6 +110,8 @@ export interface GameState {
   epoch?: number;
   /** Counts every change the host makes, so phones can drop updates that arrive late or out of order. */
   rev?: number;
+  /** Unique per game (set at Start), so each phone counts a finished game in its stats once. */
+  gameId?: string;
 }
 
 export type Action =
@@ -581,7 +583,7 @@ export function reduce(state: GameState, action: Action, rng: Rng = Math.random)
 
     case 'start':
       if (state.phase !== 'lobby' || challengerPool(state).length < 2) return state;
-      return beginRound(state, 1, action.now, rng);
+      return beginRound({ ...state, gameId: `${state.code}-${action.now}-${Math.floor(rng() * 1e6)}` }, 1, action.now, rng);
 
     case 'pause': {
       if (state.paused) return state;

@@ -15,9 +15,10 @@ import { colors, fonts } from '@/ui/theme';
  * Sign up / log in. The first screen on every app open for guests (see state/launch.ts),
  * and reachable from the profile screen.
  *
- * Creating an account is the obvious path: big tabs, a big yellow button and the reasons
- * to do it. "Continue as guest" is deliberately plain small text at the bottom; it stays
- * readable and easy to tap (store reviewers and players must be able to find it).
+ * Opens on "Log in" so returning players are one step away. New players get a big,
+ * gold-outlined "Don't have an account? Sign up now" button that switches to the sign-up
+ * form (with the reasons to sign up). "Continue as guest" is deliberately plain small text
+ * at the bottom; it stays readable and easy to tap (store reviewers must be able to find it).
  */
 
 const WHY: [IconName, string][] = [
@@ -29,7 +30,7 @@ const WHY: [IconName, string][] = [
 export default function Login() {
   const account = useAccount();
   const { profile } = useProfile();
-  const [tab, setTab] = useState<'signup' | 'login'>('signup');
+  const [tab, setTab] = useState<'signup' | 'login'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
@@ -59,6 +60,13 @@ export default function Login() {
     done();
   };
 
+  const switchTo = (t: 'signup' | 'login') => {
+    tap('light');
+    setTab(t);
+    setError(undefined);
+    setNote(undefined);
+  };
+
   const forgot = async () => {
     setError(undefined);
     const r = await account.resetPassword(email);
@@ -72,7 +80,7 @@ export default function Login() {
         <View style={{ alignItems: 'center', gap: 6 }}>
           <Logo width={120} />
           <AnimalAvatar avatar={profile.avatar} size={64} mood="happy" />
-          <Text style={styles.title}>{tab === 'signup' ? 'Save your progress' : 'Welcome back'}</Text>
+          <Text style={styles.title}>{tab === 'signup' ? 'Create your free account' : 'Log in to Underdog'}</Text>
         </View>
       </FadeIn>
 
@@ -86,24 +94,6 @@ export default function Login() {
           ))}
         </View>
       )}
-
-      <View style={styles.tabs} accessibilityRole="tablist">
-        {(['signup', 'login'] as const).map((t) => (
-          <Pressable
-            key={t}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: tab === t }}
-            onPress={() => {
-              setTab(t);
-              setError(undefined);
-              setNote(undefined);
-            }}
-            style={[styles.tab, tab === t && styles.tabOn]}
-          >
-            <Text style={[styles.tabText, tab === t && styles.tabTextOn]}>{t === 'signup' ? 'Create account' : 'Log in'}</Text>
-          </Pressable>
-        ))}
-      </View>
 
       <View style={{ gap: 10 }}>
         <TextInput
@@ -147,6 +137,20 @@ export default function Login() {
           </Pressable>
         )}
         {tab === 'signup' && <Text style={styles.legal}>By creating an account you agree to the Terms and Privacy Policy.</Text>}
+        {tab === 'login' ? (
+          // New players: a clear second button, much more visible than "continue as guest".
+          <Pressable onPress={() => switchTo('signup')} accessibilityRole="button" style={styles.signupBtn}>
+            <Text style={styles.signupText}>
+              Don't have an account? <Text style={styles.signupStrong}>Sign up now</Text>
+            </Text>
+          </Pressable>
+        ) : (
+          <Pressable onPress={() => switchTo('login')} accessibilityRole="button" style={{ alignSelf: 'center', padding: 8 }}>
+            <Text style={styles.switchText}>
+              Already have an account? <Text style={styles.link}>Log in</Text>
+            </Text>
+          </Pressable>
+        )}
         {account.mode === 'local' && <Text style={styles.legal}>Test mode: accounts are saved on this phone only until the account server is connected.</Text>}
       </View>
 
@@ -163,11 +167,19 @@ const styles = StyleSheet.create({
   why: { gap: 8, backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 14, borderWidth: 1, borderColor: colors.cardBorder, padding: 12 },
   whyRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   whyText: { flex: 1, color: colors.white, fontFamily: fonts.bodySemi, fontSize: 14 },
-  tabs: { flexDirection: 'row', backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 14, padding: 4 },
-  tab: { flex: 1, borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
-  tabOn: { backgroundColor: colors.white },
-  tabText: { color: colors.dim, fontFamily: fonts.bodyBold, fontSize: 15 },
-  tabTextOn: { color: colors.ink },
+  signupBtn: {
+    borderRadius: 16,
+    borderWidth: 2,
+    borderColor: colors.gold,
+    backgroundColor: 'rgba(255,194,61,0.10)',
+    paddingVertical: 15,
+    paddingHorizontal: 14,
+    alignItems: 'center',
+    marginTop: 6,
+  },
+  signupText: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 16, textAlign: 'center' },
+  signupStrong: { color: colors.gold, fontFamily: fonts.display, fontSize: 17 },
+  switchText: { color: colors.white, fontFamily: fonts.bodySemi, fontSize: 14 },
   input: {
     backgroundColor: 'rgba(255,255,255,0.08)',
     borderRadius: 14,

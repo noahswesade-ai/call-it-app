@@ -45,6 +45,8 @@ export interface Profile {
   reviewAskedAt?: number;
   /** Birth year from the neutral age check (Party / Spicy). */
   birthYear?: number;
+  /** The last games already counted in the stats (so a game is never counted twice). */
+  recordedGames?: string[];
 }
 
 /** The most questions kept in "My questions". */
@@ -118,6 +120,32 @@ export function tokensForGame(rank: number, correctBets: number, premium: boolea
   return (place + correctBets) * (premium ? 2 : 1);
 }
 
+export interface GameResult {
+  /** Unique id of the finished game (GameState.gameId). */
+  gameId?: string;
+  won: boolean;
+  coins: number;
+  /** Practice games against bots earn coins but don't change games played or wins. */
+  practice: boolean;
+}
+
+/**
+ * Adds one finished game to a profile: coins always, and games played / wins for real
+ * games. A game already counted (same id, e.g. the app was reopened on the final
+ * standings) changes nothing.
+ */
+export function applyGameResult(p: Profile, r: GameResult): Profile {
+  const done = p.recordedGames ?? [];
+  if (r.gameId && done.includes(r.gameId)) return p;
+  return {
+    ...p,
+    tokens: p.tokens + r.coins,
+    gamesPlayed: p.gamesPlayed + (r.practice ? 0 : 1),
+    gamesWon: p.gamesWon + (!r.practice && r.won ? 1 : 0),
+    recordedGames: r.gameId ? [...done, r.gameId].slice(-30) : done,
+  };
+}
+
 interface ProfileApi {
   profile: Profile;
   loaded: boolean;
@@ -126,7 +154,7 @@ interface ProfileApi {
   /** Spends tokens on an item. Returns false if the player can't afford it. */
   buy: (key: string, price: number) => boolean;
   addTokens: (n: number) => void;
-  recordGame: (won: boolean, tokens: number) => void;
+  recordGame: (result: GameResult) => void;
   /** Saves questions to "My questions" (skips ones already there). */
   saveQuestions: (qs: Question[]) => void;
   removeQuestion: (id: string) => void;
@@ -184,16 +212,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
 
   const addTokens = useCallback((n: number) => setProfile((p) => ({ ...p, tokens: p.tokens + n })), []);
 
-  const recordGame = useCallback(
-    (won: boolean, tokens: number) =>
-      setProfile((p) => ({
-        ...p,
-        tokens: p.tokens + tokens,
-        gamesPlayed: p.gamesPlayed + 1,
-        gamesWon: p.gamesWon + (won ? 1 : 0),
-      })),
-    [],
-  );
+  const recordGame = useCallback((result: GameResult) => setProfile((p) => applyGameResult(p, result)), []);
 
   const saveQuestions = useCallback(
     (qs: Question[]) =>
