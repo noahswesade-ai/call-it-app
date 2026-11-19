@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
+import { router, usePathname } from 'expo-router';
+import { launch } from './launch';
 import { getSupabase, supabaseConfigured } from '@/net/supabase';
 import { randomId } from '@/game/rng';
 import { KEY as PROFILE_KEY, useProfile, type Profile } from './profile';
@@ -86,6 +88,7 @@ export const PASSWORD_MIN = 8;
 
 function friendly(message: string | undefined): string {
   const m = (message ?? '').toLowerCase();
+  if (m.includes('banned')) return 'This account has been banned. If you think this is a mistake, contact support.';
   if (m.includes('invalid login')) return 'That email and password don’t match.';
   if (m.includes('already registered') || m.includes('already exists')) return 'There’s already an account with this email. Log in instead.';
   if (m.includes('email not confirmed')) return 'Confirm your email first (check your inbox), then log in.';
@@ -111,6 +114,21 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   // a brand-new account, this phone's profile is uploaded). Until then nothing is saved.
   const [synced, setSynced] = useState(false);
   const pendingPull = useRef(false);
+  /** True while this phone logs itself out (vs. the account being banned or deleted). */
+  const selfLogout = useRef(false);
+  const pathname = usePathname();
+  const pathRef = useRef(pathname);
+  pathRef.current = pathname;
+  const resetRef = useRef(resetProfile);
+  resetRef.current = resetProfile;
+
+  /** The account was banned or deleted elsewhere: back to a guest, on the log in screen. */
+  const kickOut = useCallback((reason: 'banned' | 'loggedout') => {
+    resetRef.current();
+    launch.authDone = false;
+    // Never pull anyone out of a game in progress; they land on log in afterwards.
+    if (pathRef.current !== '/room') router.replace({ pathname: '/login', params: { reason } });
+  }, []);
 
   // ----- Restore the session on app start -----
   useEffect(() => {
@@ -129,7 +147,11 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
           if (su) setUser({ id: su.id, email: su.email ?? '' });
           // Only an actual log-out (or deleted account) logs the player out, never a
           // failed refresh while offline.
-          else if (event === 'SIGNED_OUT') setUser(null);
+          else if (event === 'SIGNED_OUT') {
+            setUser(null);
+            if (!selfLogout.current) kickOut('loggedout');
+            selfLogout.current = false;
+          }
         });
       } else {
         const email = await AsyncStorage.getItem(LOCAL_SESSION);
@@ -205,6 +227,15 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     if (mode !== 'cloud' || !user || claiming.current) return;
     claiming.current = true;
     try {
+      // Banned since last time? Log out on this phone straight away.
+      const st = await getSupabase()!.rpc('my_status');
+      if (!st.error && Array.isArray(st.data) && st.data[0]?.banned) {
+        selfLogout.current = true;
+        await getSupabase()!.auth.signOut({ scope: 'local' }).catch(() => {});
+        setUser(null);
+        kickOut('banned');
+        return;
+      }
       const { data, error } = await getSupabase()!.rpc('claim_my_gifts');
       if (error || !Array.isArray(data) || data.length === 0) return;
       const rows = data as { premium: boolean | null; coins: number }[];
@@ -212,13 +243,13 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       const lastPremium = [...rows].reverse().find((r) => r.premium !== null)?.premium ?? undefined;
       if (coins) addTokens(coins);
       if (lastPremium !== undefined) update({ premium: lastPremium });
-      if (coins > 0 || lastPremium !== undefined) setGift({ coins, premium: lastPremium });
+      if (coins !== 0 || lastPremium !== undefined) setGift({ coins, premium: lastPremium });
     } catch {
       // Try again next time the app opens.
     } finally {
       claiming.current = false;
     }
-  }, [mode, user, addTokens, update]);
+  }, [mode, user, addTokens, update, kickOut]);
 
   // Collect on open / log-in (once this phone's profile and the account are in step),
   // and whenever the app comes back to the foreground.
@@ -302,6 +333,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
 
   const logOut = useCallback(async () => {
     if (user) await save(user, profile).catch(() => {});
+    selfLogout.current = true;
     if (mode === 'cloud') await getSupabase()!.auth.signOut().catch(() => {});
     else await AsyncStorage.removeItem(LOCAL_SESSION);
     setUser(null);
@@ -315,6 +347,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       // Server function (0002_accounts.sql) that deletes the login and its profile.
       const { error } = await getSupabase()!.rpc('delete_my_account');
       if (error) return { ok: false, error: friendly(error.message) };
+      selfLogout.current = true;
       await getSupabase()!.auth.signOut().catch(() => {});
     } else {
       const all = await readLocal();

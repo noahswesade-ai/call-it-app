@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
@@ -37,6 +37,7 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
   const [note, setNote] = useState<string>();
+  const { reason } = useLocalSearchParams<{ reason?: string }>();
 
   const done = () => {
     launch.authDone = true;
@@ -94,6 +95,12 @@ export default function Login() {
           ))}
         </View>
       )}
+
+      {reason === 'banned' ? (
+        <Text style={styles.error}>This account has been banned. If you think this is a mistake, contact support.</Text>
+      ) : reason === 'loggedout' ? (
+        <Text style={styles.note}>You were logged out. Log in again to keep your progress.</Text>
+      ) : null}
 
       <View style={{ gap: 10 }}>
         <TextInput

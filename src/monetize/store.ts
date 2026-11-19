@@ -38,9 +38,13 @@ export const STARTER_PACK = {
 export const AD_REWARD = 25;
 export const AD_DAILY_CAP = 6;
 
+/** Shown when someone tries to buy before the stores are connected. */
+export const STORE_NOT_LIVE = 'Payments aren’t switched on yet, so nothing can be bought right now.';
+
 export async function purchasePremium(): Promise<boolean> {
   // TODO(RevenueCat): Purchases.purchasePackage(offerings.current.lifetime)
-  return true;
+  // Until then nothing is sold: Premium is only given by the owner (gifts).
+  return !STORE_IS_PLACEHOLDER;
 }
 
 export async function restorePurchases(): Promise<boolean> {
@@ -50,7 +54,7 @@ export async function restorePurchases(): Promise<boolean> {
 
 export async function purchaseTokenPack(_id: string): Promise<boolean> {
   // TODO(RevenueCat): consumable product purchase, then credit tokens server-side
-  return true;
+  return !STORE_IS_PLACEHOLDER;
 }
 
 export async function showRewardedAd(): Promise<boolean> {

@@ -47,6 +47,8 @@ export interface Profile {
   birthYear?: number;
   /** The last games already counted in the stats (so a game is never counted twice). */
   recordedGames?: string[];
+  /** Set once the play-test Premium switch's free Premium was cleared (19 Nov 2026). */
+  premiumResetV1?: boolean;
 }
 
 /** The most questions kept in "My questions". */
@@ -67,12 +69,10 @@ function storageKey(): string {
 export const KEY = storageKey();
 
 /**
- * Play-test builds (EXPO_PUBLIC_PLAYTEST=1): everyone starts with Premium and a stack
- * of coins, and the home screen has a "TEST: Premium" switch to compare the free and
- * Premium versions. Never set this for a store release (remove the switch too).
+ * Play-test builds (EXPO_PUBLIC_PLAYTEST=1). Everyone starts as a normal free player:
+ * Premium and extra coins are only given by the owner (gifts, supabase/SETUP.md).
  */
 export const PLAYTEST = process.env.EXPO_PUBLIC_PLAYTEST === '1';
-const PLAYTEST_COINS = 5000;
 
 function newProfile(): Profile {
   const avatar = randomStarterAvatar();
@@ -83,9 +83,10 @@ function newProfile(): Profile {
     name: `${animal} ${10 + Math.floor(Math.random() * 90)}`,
     namedByUser: false,
     avatar,
-    tokens: PLAYTEST ? PLAYTEST_COINS : 50, // a small welcome gift — coins should feel rare
+    tokens: 50, // a small welcome gift — coins should feel rare
     owned: [...FREE_ITEMS],
-    premium: PLAYTEST,
+    premium: false,
+    premiumResetV1: true,
     partyTrialUsed: false,
     ageConfirmed: false,
     seenIntro: false,
@@ -107,6 +108,12 @@ export function normalizeProfile(saved: Partial<Profile>): Profile {
   // Older versions had different animals, colors and accessory slots.
   merged.avatar = sanitizeLoadout(merged.avatar as never);
   merged.owned = Array.from(new Set([...FREE_ITEMS, ...(merged.owned ?? []).filter((k) => !k.startsWith('color:'))]));
+  // Premium used to come free from a play-test switch and test-mode "purchases"; no real
+  // payment has ever been taken. Clear it once: from now on only the owner gives Premium.
+  if (!merged.premiumResetV1) {
+    merged.premium = false;
+    merged.premiumResetV1 = true;
+  }
   return merged;
 }
 
@@ -210,7 +217,8 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
     [profile.owned, profile.tokens],
   );
 
-  const addTokens = useCallback((n: number) => setProfile((p) => ({ ...p, tokens: p.tokens + n })), []);
+  // Never below 0 (the owner can take coins away).
+  const addTokens = useCallback((n: number) => setProfile((p) => ({ ...p, tokens: Math.max(0, p.tokens + n) })), []);
 
   const recordGame = useCallback((result: GameResult) => setProfile((p) => applyGameResult(p, result)), []);
 

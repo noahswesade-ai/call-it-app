@@ -34,19 +34,27 @@ What's saved where:
 Note: connecting Supabase also switches multiplayer from the free test servers to
 Supabase Realtime (Launch Plan, Phase 2), so test a full game after connecting.
 
-## Giving a player Premium or coins
+## Owner commands (Premium, coins, bans)
 
-One-time setup: SQL Editor → New query → paste all of `supabase/migrations/0003_gifts.sql` → Run.
+One-time setup: SQL Editor → New → Snippet → paste all of `supabase/migrations/0003_gifts.sql` → Run.
+Then the same with `supabase/migrations/0004_admin.sql`.
 
-Then, any time (SQL Editor → New query → type one line → Run):
+Then, any time (SQL Editor → Snippet → one line → Run). The full list with explanations is
+in the "Commands" tab of the Underdog Google Doc.
 
 ```sql
 select give_premium('friend@example.com');
-select give_coins('friend@example.com', 1000);
 select remove_premium('friend@example.com');
+select give_coins('friend@example.com', 1000);
+select take_coins('friend@example.com', 500);
+select set_coins('friend@example.com', 2000);
+select ban_player('friend@example.com', 'reason');
+select unban_player('friend@example.com');
+select delete_player('friend@example.com');
+select * from list_players();
+select * from find_players('sam');
 select * from gifts order by created_at desc;
+select * from bans order by banned_at desc;
 ```
 
-The player needs an account (guests can't receive gifts). The gift arrives the next time
-they open the app while logged in, with a "You got a gift!" message. In the last query,
-`claimed_at` shows when it arrived (empty = still waiting).
+Gifts and coin changes arrive the next time the player opens the app while logged in.

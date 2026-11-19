@@ -10,7 +10,7 @@ import { CategoryIcon } from '@/content/CategoryIcon';
 import { ALL_QUESTIONS } from '@/content/questions';
 import type { Category } from '@/game/types';
 import type { PremiumReason } from '@/monetize/openPremium';
-import { PREMIUM_PRICE, STORE_IS_PLACEHOLDER, purchasePremium, restorePurchases } from '@/monetize/store';
+import { PREMIUM_PRICE, STORE_IS_PLACEHOLDER, STORE_NOT_LIVE, purchasePremium, restorePurchases } from '@/monetize/store';
 import { useProfile } from '@/state/profile';
 import { Background } from '@/ui/Background';
 import { Icon, type IconName } from '@/ui/Icon';
@@ -235,14 +235,13 @@ export default function Paywall() {
               if (ok) {
                 update({ premium: true });
                 close();
-              }
+              } else if (STORE_IS_PLACEHOLDER) setNote(STORE_NOT_LIVE);
             }}
           />
           <Pressable onPress={close} accessibilityRole="button" style={{ alignSelf: 'center', padding: 6 }}>
             <Text style={styles.notNow}>Not now</Text>
           </Pressable>
           {note ? <Text style={styles.small}>{note}</Text> : null}
-          {STORE_IS_PLACEHOLDER && <Text style={styles.small}>Test mode: no real payment is taken until the store is connected.</Text>}
         </View>
       </SafeAreaView>
     </View>

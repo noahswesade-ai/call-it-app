@@ -13,8 +13,9 @@ export function GiftNotice() {
   const lines: string[] = [];
   if (gift.premium === true) lines.push('Premium is now unlocked on your account.');
   if (gift.coins > 0) lines.push(`${gift.coins.toLocaleString()} coins were added.`);
+  if (gift.coins < 0) lines.push(`${Math.abs(gift.coins).toLocaleString()} coins were removed from your account.`);
   if (gift.premium === false) lines.push('Premium has been switched off on this account.');
-  const title = gift.premium === false && gift.coins <= 0 ? 'Account updated' : 'You got a gift!';
+  const title = gift.premium === true || gift.coins > 0 ? 'You got a gift!' : 'Account updated';
   return (
     <Modal visible transparent animationType="fade" onRequestClose={dismissGift}>
       <View style={styles.bg}>
@@ -29,7 +30,7 @@ export function GiftNotice() {
                 {l}
               </Text>
             ))}
-            <Button label="Nice!" onPress={dismissGift} />
+            <Button label={title === 'You got a gift!' ? 'Nice!' : 'OK'} onPress={dismissGift} />
           </View>
         </PopIn>
       </View>

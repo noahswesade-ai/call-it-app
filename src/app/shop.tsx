@@ -45,7 +45,7 @@ export default function Shop() {
       <UpgradeSpace />
       {STORE_IS_PLACEHOLDER && (
         <Card style={{ backgroundColor: 'rgba(80,50,10,0.6)' }}>
-          <Dim>Test mode: purchases and ads aren't connected yet, so these buttons just add coins.</Dim>
+          <Dim>Test mode: coin packs can't be bought until payments are switched on. Free coins from videos work (test videos).</Dim>
         </Card>
       )}
 

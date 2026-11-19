@@ -8,9 +8,9 @@ import { useRoom } from '@/net/RoomProvider';
 import { AgeGate } from '@/room/Lobby';
 import { DEV_UNLOCK_PARTY } from '@/state/access';
 import { shouldShowIntro } from '@/state/intro';
-import { PLAYTEST, useProfile } from '@/state/profile';
+import { useProfile } from '@/state/profile';
 import { CoinCounter } from '@/ui/Coin';
-import { Button, Dim, Screen, Toggle } from '@/ui/kit';
+import { Button, Dim, Screen } from '@/ui/kit';
 import { PopIn, SlideIn } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
 import { Icon } from '@/ui/Icon';
@@ -122,19 +122,6 @@ export default function Home() {
         <Dim style={{ textDecorationLine: 'underline' }}>No friends nearby? Practice with bots</Dim>
       </Pressable>
 
-      {PLAYTEST && (
-        // TEST LINK ONLY: compare the free and Premium versions. Remove before release.
-        <View style={styles.testBox}>
-          <Toggle
-            icon="test"
-            label="TEST: Premium account"
-            hint="Only on the play-test link. Switch off to see the free version."
-            value={profile.premium}
-            onChange={(v) => update({ premium: v })}
-          />
-        </View>
-      )}
-
       <AgeGate
         visible={ageGate}
         onConfirm={() => {
@@ -173,7 +160,6 @@ const styles = StyleSheet.create({
     maxWidth: 170,
   },
   meName: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 14, flexShrink: 1 },
-  testBox: { borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.cyan, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 4 },
   helpText: { color: colors.white, fontFamily: fonts.display, fontSize: 18 },
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   tagline: { color: colors.white, fontFamily: fonts.displaySemi, fontSize: 19, lineHeight: 25, textAlign: 'center', letterSpacing: -0.2, marginTop: 4 },
