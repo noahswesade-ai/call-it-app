@@ -42,7 +42,7 @@ export function PlayerBadge({
   if (!player) return null;
   const avatar = (
     <Sway deg={size > 80 ? 4 : 6}>
-      <AnimalAvatar avatar={player.avatar} size={size} mood={mood} />
+      <AnimalAvatar avatar={player.avatar} size={size} mood={mood} premium={player.premium} />
     </Sway>
   );
   return (

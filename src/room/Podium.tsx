@@ -168,7 +168,7 @@ function PodiumReveal({ state }: { state: GameState }) {
                   <Text style={{ fontSize: 30, textAlign: 'center' }}>{MEDALS[Math.min(2, r.rank - 1)]}</Text>
                   <Bob amount={r.rank === 1 ? 8 : 4} duration={r.rank === 1 ? 450 : 800}>
                     <Sway deg={r.rank === 1 ? 5 : 4}>
-                      <AnimalAvatar avatar={r.player.avatar} size={r.rank === 1 ? 92 : 68} mood={r.rank === 1 ? 'happy' : 'neutral'} />
+                      <AnimalAvatar avatar={r.player.avatar} size={r.rank === 1 ? 92 : 68} mood={r.rank === 1 ? 'happy' : 'neutral'} premium={r.player.premium} />
                     </Sway>
                   </Bob>
                   <Text style={styles.podiumName} numberOfLines={1}>

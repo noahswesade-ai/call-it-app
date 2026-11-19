@@ -112,7 +112,7 @@ function Fighter({ state, id, side, size = 120, mood }: { state: GameState; id: 
       <Bob amount={5} duration={700} delay={side === 'A' ? 0 : 200}>
         {p && (
           <Sway deg={4}>
-            <AnimalAvatar avatar={p.avatar} size={size} mood={mood} />
+            <AnimalAvatar avatar={p.avatar} size={size} mood={mood} premium={p.premium} />
           </Sway>
         )}
       </Bob>

@@ -180,7 +180,7 @@ function YouCard() {
       <View style={styles.you}>
         <Pressable onPress={() => router.push('/avatar')} accessibilityRole="button" accessibilityLabel="Customize your avatar">
           <Bob amount={5} duration={900}>
-            <AnimalAvatar avatar={profile.avatar} size={96} mood="happy" />
+            <AnimalAvatar avatar={profile.avatar} size={96} mood="happy" premium={profile.premium} />
           </Bob>
           <View style={styles.editBadge}>
             <Icon name="palette" size={14} color={colors.ink} />

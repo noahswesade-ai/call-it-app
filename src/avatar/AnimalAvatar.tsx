@@ -1,3 +1,5 @@
+import { Icon } from '@/ui/Icon';
+import { colors } from '@/ui/theme';
 import React from 'react';
 import { Image, View } from 'react-native';
 import type { AvatarLoadout } from '@/game/types';
@@ -32,6 +34,34 @@ interface Props {
   mood?: Mood;
   /** Hide accessories (e.g. shop thumbnails). */
   bare?: boolean;
+  /** Premium account: a small gold crown badge in the upper-left corner. */
+  premium?: boolean;
+}
+
+/** Gold circle with a crown, top-left of a Premium player's avatar. Hidden on tiny avatars. */
+function PremiumBadge({ size }: { size: number }) {
+  if (size < 30) return null;
+  const d = Math.round(Math.max(16, size * 0.3));
+  return (
+    <View
+      accessibilityLabel="Premium"
+      style={{
+        position: 'absolute',
+        left: -d * 0.12,
+        top: -d * 0.12,
+        width: d,
+        height: d,
+        borderRadius: d / 2,
+        backgroundColor: colors.gold,
+        borderWidth: Math.max(1.5, d * 0.08),
+        borderColor: colors.ink,
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <Icon name="crown" size={Math.round(d * 0.58)} color={colors.ink} strokeWidth={2.6} />
+    </View>
+  );
 }
 
 // Front-of-face drawing order (later = on top).
@@ -43,7 +73,7 @@ function moodKey(mood: Mood): 'neutral' | 'happy' | 'sad' {
   return 'neutral';
 }
 
-export function AnimalAvatar({ avatar, size = 64, mood = 'neutral', bare }: Props) {
+export function AnimalAvatar({ avatar, size = 64, mood = 'neutral', bare, premium }: Props) {
   const m = moodKey(mood);
   const src = AVATAR_IMAGES[`${avatar.animal}-${m}`] ?? AVATAR_IMAGES[`dog-${m}`];
   const fits = FITS[avatar.animal] ?? FITS.dog;
@@ -69,6 +99,7 @@ export function AnimalAvatar({ avatar, size = 64, mood = 'neutral', bare }: Prop
       {front.map((l) => (
         <Layer key={l.key} id={l.id} rect={l.rect} size={size} />
       ))}
+      {premium && <PremiumBadge size={size} />}
     </View>
   );
 }

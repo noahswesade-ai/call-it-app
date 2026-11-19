@@ -80,7 +80,7 @@ export default function Login() {
       <FadeIn>
         <View style={{ alignItems: 'center', gap: 6 }}>
           <Logo width={120} />
-          <AnimalAvatar avatar={profile.avatar} size={64} mood="happy" />
+          <AnimalAvatar avatar={profile.avatar} size={64} mood="happy" premium={profile.premium} />
           <Text style={styles.title}>{tab === 'signup' ? 'Create your free account' : 'Log in to Underdog'}</Text>
         </View>
       </FadeIn>

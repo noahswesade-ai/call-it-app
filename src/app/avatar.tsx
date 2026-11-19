@@ -136,7 +136,7 @@ export default function AvatarEditor() {
       <View style={{ alignItems: 'center', gap: 4 }}>
         <PopIn key={JSON.stringify(previewAvatar)} from={0.7} style={{ marginTop: 26 }}>
           <Bob amount={6} duration={900}>
-            <AnimalAvatar avatar={previewAvatar} size={140} mood={mood} />
+            <AnimalAvatar avatar={previewAvatar} size={140} mood={mood} premium={profile.premium} />
           </Bob>
         </PopIn>
         {tryOn ? (

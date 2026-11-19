@@ -33,7 +33,7 @@ export default function Account() {
       <View style={{ alignItems: 'center', gap: 6 }}>
         <Pressable onPress={() => router.push('/avatar')} accessibilityLabel="Customize your avatar">
           <Bob amount={5} duration={900}>
-            <AnimalAvatar avatar={profile.avatar} size={110} mood="happy" />
+            <AnimalAvatar avatar={profile.avatar} size={110} mood="happy" premium={profile.premium} />
           </Bob>
         </Pressable>
         <Text style={styles.name}>{profile.name}</Text>
