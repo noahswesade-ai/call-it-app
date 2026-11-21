@@ -45,9 +45,14 @@ interface Cell {
 }
 
 export default function AvatarEditor() {
-  const { profile, update, owns, buy } = useProfile();
+  const { profile, loaded, update, owns, buy } = useProfile();
   const [tab, setTab] = useState<Tab>('animal');
   const [name, setName] = useState(profile.name);
+  // Opened straight onto this screen (app reopened here): show the saved name once it has
+  // loaded, not the placeholder starter name, so tapping out of the box can't save the wrong one.
+  useEffect(() => {
+    if (loaded) setName(profile.name);
+  }, [loaded, profile.name]);
   // The preview is always neutral, except a ~1.5s happy flash whenever something is put on.
   const [mood, setMood] = useState<'neutral' | 'happy'>('neutral');
   const moodTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -122,7 +127,7 @@ export default function AvatarEditor() {
   };
 
   const save = () => {
-    if (name.trim()) update({ name: name.trim(), namedByUser: true });
+    if (loaded && name.trim() && name.trim() !== profile.name) update({ name: name.trim(), namedByUser: true });
   };
 
   return (
