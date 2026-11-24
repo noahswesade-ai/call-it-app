@@ -1,4 +1,5 @@
 import type { Category, Difficulty, Mode } from '@/game/types';
+import { t, type StringKey } from '@/i18n/core';
 
 export interface CategoryInfo {
   id: Category;
@@ -15,27 +16,50 @@ export interface CategoryInfo {
   comingSoon?: boolean;
 }
 
-export const CATEGORIES: CategoryInfo[] = [
-  { id: 'geography', label: 'Geography', emoji: '🌍', color: '#3BA7FF', description: 'Maps, capitals & far-off places' },
-  { id: 'history', label: 'History', emoji: '🏛️', color: '#C98B4A', description: 'Dates, legends & big moments' },
-  { id: 'basic', label: 'Basic Knowledge', emoji: '🧠', color: '#8B6CFF', description: 'Everyday facts & quick brain teasers' },
-  { id: 'popculture', label: 'Pop Culture', emoji: '🎬', color: '#FF5FA2', description: 'Movies, music, TV & celebs' },
-  { id: 'sports', label: 'Sports', emoji: '🏀', color: '#FF8A3D', description: 'Teams, legends & record-breakers' },
-  { id: 'physical', label: 'Physical', emoji: '💪', color: '#2ED18B', description: 'Get up! A test of body & nerve' },
-  { id: 'minigame', label: 'Mini-Games', emoji: '🎮', color: '#00C2C7', description: 'A phone battle: fastest thumbs win', comingSoon: true },
-  { id: 'kyf', label: 'Know Your Friends', emoji: '👯', color: '#FFC83D', description: 'How well do they know a friend?' },
-  { id: 'party', label: 'Party', emoji: '🍻', color: '#FF4D4D', description: 'A drinking challenge 🍻', partyOnly: true },
-  { id: 'spicy', label: 'Spicy', emoji: '🌶️', color: '#E0245E', description: 'Cheeky, flirty & a little risky 🌶️', partyOnly: true, spicyOnly: true },
+type Raw = Omit<CategoryInfo, 'label' | 'description'>;
+
+const RAW: Raw[] = [
+  { id: 'geography', emoji: '🌍', color: '#3BA7FF' },
+  { id: 'history', emoji: '🏛️', color: '#C98B4A' },
+  { id: 'basic', emoji: '🧠', color: '#8B6CFF' },
+  { id: 'popculture', emoji: '🎬', color: '#FF5FA2' },
+  { id: 'sports', emoji: '🏀', color: '#FF8A3D' },
+  { id: 'physical', emoji: '💪', color: '#2ED18B' },
+  { id: 'minigame', emoji: '🎮', color: '#00C2C7', comingSoon: true },
+  { id: 'kyf', emoji: '👯', color: '#FFC83D' },
+  { id: 'party', emoji: '🍻', color: '#FF4D4D', partyOnly: true },
+  { id: 'spicy', emoji: '🌶️', color: '#E0245E', partyOnly: true, spicyOnly: true },
 ];
 
-export const RANDOM_DESCRIPTION = 'Anything goes. Could be anything!';
+/** Label and description follow the phone's language (read each time they're shown). */
+export const CATEGORIES: CategoryInfo[] = RAW.map((c) => ({
+  ...c,
+  get label() {
+    return t(`cat.${c.id}` as StringKey);
+  },
+  get description() {
+    return t(`cat.${c.id}.desc` as StringKey);
+  },
+}));
+
+export const randomDescription = () => t('cat.random.desc');
 
 export const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((c) => [c.id, c])) as Record<
   Category,
   CategoryInfo
 >;
 
-export const DIFFICULTY_LABEL: Record<Difficulty, string> = { E: 'Easy', M: 'Medium', H: 'Hard' };
+export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
+  get E() {
+    return t('diff.E');
+  },
+  get M() {
+    return t('diff.M');
+  },
+  get H() {
+    return t('diff.H');
+  },
+};
 
 /** Categories that may appear on the wheel for these settings (before any host toggles). */
 export function availableCategories(mode: Mode, spicy: boolean): Category[] {

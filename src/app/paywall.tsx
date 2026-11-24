@@ -1,4 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { i18nNow, t, type StringKey } from '@/i18n';
+import { localizeQuestion } from '@/content/translations';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
@@ -31,33 +33,29 @@ import { colors, fonts } from '@/ui/theme';
  */
 
 const HEADLINES: Record<PremiumReason, { title: string; icon: IconName | 'chili' }> = {
-  party: { title: 'Unlock Party Mode for the whole room', icon: 'beer' },
-  spicy: { title: 'Unlock Spicy for the whole room', icon: 'chili' },
-  players: { title: 'Play with everyone: unlimited players', icon: 'users' },
-  custom: { title: 'Write your own questions', icon: 'write' },
-  avatar: { title: 'Unlock Premium-only avatar items', icon: 'crown' },
-  categories: { title: 'Pick your categories and rounds', icon: 'settings' },
-  rounds: { title: 'Play as many rounds as you like', icon: 'settings' },
-  regen: { title: 'Swap questions as often as you like', icon: 'refresh' },
-  ads: { title: 'Skip the ads, forever', icon: 'ban' },
-  launch: { title: 'Make every game night bigger', icon: 'party' },
-  general: { title: 'Make every game night bigger', icon: 'party' },
+  get party() { return { title: t('pay.h.party'), icon: 'beer' as IconName | 'chili' }; },
+  get spicy() { return { title: t('pay.h.spicy'), icon: 'chili' as IconName | 'chili' }; },
+  get players() { return { title: t('pay.h.players'), icon: 'users' as IconName | 'chili' }; },
+  get custom() { return { title: t('pay.h.custom'), icon: 'write' as IconName | 'chili' }; },
+  get avatar() { return { title: t('pay.h.avatar'), icon: 'crown' as IconName | 'chili' }; },
+  get categories() { return { title: t('pay.h.categories'), icon: 'settings' as IconName | 'chili' }; },
+  get rounds() { return { title: t('pay.h.rounds'), icon: 'settings' as IconName | 'chili' }; },
+  get regen() { return { title: t('pay.h.regen'), icon: 'refresh' as IconName | 'chili' }; },
+  get ads() { return { title: t('pay.h.ads'), icon: 'ban' as IconName | 'chili' }; },
+  get launch() { return { title: t('pay.h.launch'), icon: 'party' as IconName | 'chili' }; },
+  get general() { return { title: t('pay.h.general'), icon: 'party' as IconName | 'chili' }; },
 };
 
 // Room benefits first (everyone in the host's room gets them), then personal ones.
-const PERKS: [IconName | 'chili', string][] = [
-  ['beer', 'Party & Spicy modes for everyone in your room'],
-  ['users', 'Unlimited players (free rooms: 10)'],
-  ['ban', 'No ads interrupting the game'],
-  ['write', 'Write your own questions, pick categories and rounds'],
-  ['crown', '2× coins and Premium-only avatar items'],
+const PERKS: [IconName | 'chili', StringKey][] = [
+  ['beer', 'pay.perk1'],
+  ['users', 'pay.perk2'],
+  ['ban', 'pay.perk3'],
+  ['write', 'pay.perk4'],
+  ['crown', 'pay.perk5'],
 ];
 
-const CUSTOM_EXAMPLES = [
-  'Who can do a better impression of our boss?',
-  'Name everyone who has ever crashed on our couch.',
-  'Who in this room cried hardest at the end of Toy Story 3?',
-];
+const CUSTOM_EXAMPLES = ['lx.ex1', 'lx.ex3', 'lx.ex4'] as const;
 
 function PerkIcon({ name, color = colors.gold }: { name: IconName | 'chili'; color?: string }) {
   if (name === 'chili') return <Text style={{ fontSize: 20 }}>🌶️</Text>;
@@ -68,12 +66,13 @@ function PerkIcon({ name, color = colors.gold }: { name: IconName | 'chili'; col
 function Preview({ reason }: { reason: PremiumReason }) {
   const { profile } = useProfile();
   const cards = useMemo(() => {
-    if (reason === 'custom') return CUSTOM_EXAMPLES.map((prompt) => ({ prompt, category: 'kyf' as Category, label: 'YOUR CREW’S' }));
+    if (reason === 'custom') return CUSTOM_EXAMPLES.map((k) => ({ prompt: t(k), category: 'kyf' as Category, label: t('ph.yourCrews').replace('✍️ ', '') }));
     const cat: Category = reason === 'spicy' && profile.ageConfirmed ? 'spicy' : reason === 'regen' ? 'kyf' : 'party';
-    return ALL_QUESTIONS.filter((q) => q.category === cat && q.prompt.length < 90)
+    return ALL_QUESTIONS.map((q) => localizeQuestion(q, i18nNow.lang))
+      .filter((q) => q.category === cat && q.prompt.length < 90)
       .map((q) => ({ ...q, prompt: q.prompt.replace(/\{S\}/g, 'Sam') }))
       .slice(0, 12)
-      .map((q) => ({ prompt: q.prompt, category: cat, label: reason === 'regen' ? 'NEW QUESTION' : cat === 'spicy' ? 'SPICY' : 'PARTY' }));
+      .map((q) => ({ prompt: q.prompt, category: cat, label: reason === 'regen' ? t('ph.newQ').toUpperCase() : cat === 'spicy' ? 'SPICY' : 'PARTY' }));
   }, [reason, profile.ageConfirmed]);
   const [i, setI] = useState(0);
   const flip = useSharedValue(1);
@@ -122,7 +121,7 @@ function Preview({ reason }: { reason: PremiumReason }) {
     return (
       <View style={styles.rounds}>
         <View style={styles.adBox}>
-          <Text style={styles.adText}>AD</Text>
+          <Text style={styles.adText}>{t('ad.tag')}</Text>
         </View>
         <Icon name="next" size={26} color={colors.gold} />
         <Icon name="trophy" size={44} color={colors.gold} />
@@ -161,8 +160,8 @@ export default function Paywall() {
     tap();
     if (await restorePurchases()) {
       update({ premium: true });
-      setNote('Premium restored');
-    } else setNote('No previous purchase found on this account');
+      setNote(t('pay.restored'));
+    } else setNote(t('pay.noPurchase'));
   };
 
   if (profile.premium) {
@@ -171,9 +170,9 @@ export default function Paywall() {
         <Background tint="party" />
         <SafeAreaView style={styles.done}>
           <Logo width={150} />
-          <Text style={styles.title}>You're Premium</Text>
-          <Text style={styles.sub}>Everything is unlocked. Host a game and your whole room gets Premium.</Text>
-          <Button label="Back" onPress={close} style={{ alignSelf: 'stretch' }} />
+          <Text style={styles.title}>{t('pay.youreP')}</Text>
+          <Text style={styles.sub}>{t('pay.unlockedAll')}</Text>
+          <Button label={t('join.back')} onPress={close} style={{ alignSelf: 'stretch' }} />
         </SafeAreaView>
       </View>
     );
@@ -185,11 +184,11 @@ export default function Paywall() {
       <Background tint="party" />
       <SafeAreaView style={{ flex: 1 }}>
         <View style={styles.header}>
-          <Pressable onPress={close} accessibilityRole="button" accessibilityLabel="Close" hitSlop={10} style={styles.x}>
+          <Pressable onPress={close} accessibilityRole="button" accessibilityLabel={t('common.close')} hitSlop={10} style={styles.x}>
             <Icon name="close" size={20} color={colors.white} />
           </Pressable>
           <Pressable onPress={restore} accessibilityRole="button" hitSlop={10}>
-            <Text style={styles.restore}>Restore purchases</Text>
+            <Text style={styles.restore}>{t('pay.restore')}</Text>
           </Pressable>
         </View>
         {/* Everything fits on one screen: on short phones the content scales down a little. */}
@@ -200,7 +199,7 @@ export default function Paywall() {
           </FadeIn>
           <View style={{ gap: 4 }}>
             <Text style={styles.title}>{head.title}</Text>
-            <Text style={styles.sub}>You pay once. Everyone in your room plays Premium, free.</Text>
+            <Text style={styles.sub}>{t('pay.payOnce')}</Text>
           </View>
           <View style={styles.perks}>
             {PERKS.map(([icon, text], i) => (
@@ -209,24 +208,24 @@ export default function Paywall() {
                   <View style={styles.perkIcon}>
                     <PerkIcon name={icon} />
                   </View>
-                  <Text style={styles.perkText}>{text}</Text>
+                  <Text style={styles.perkText}>{t(text)}</Text>
                   <Icon name="check" size={18} color={colors.green} strokeWidth={3} />
                 </View>
               </FadeIn>
             ))}
           </View>
-          <Text style={styles.small}>About the price of one drink: less than $1 per friend at your next game night.</Text>
+          <Text style={styles.small}>{t('pay.oneDrink')}</Text>
         </AutoFit>
         <View style={styles.footer}>
           {/* The full price is always on screen, next to the button. */}
           <View style={styles.priceRow}>
             <Text style={styles.price}>{PREMIUM_PRICE}</Text>
-            <Text style={styles.deal}>One-time · no subscription{'\n'}yours forever</Text>
+            <Text style={styles.deal}>{t('pay.oneTime')}</Text>
           </View>
           <Button
             big
             icon="unlock"
-            label="Unlock for everyone"
+            label={t('pay.unlockAll')}
             loading={busy}
             onPress={async () => {
               setBusy(true);
@@ -239,7 +238,7 @@ export default function Paywall() {
             }}
           />
           <Pressable onPress={close} accessibilityRole="button" style={{ alignSelf: 'center', padding: 6 }}>
-            <Text style={styles.notNow}>Not now</Text>
+            <Text style={styles.notNow}>{t('nudge.notNow')}</Text>
           </Pressable>
           {note ? <Text style={styles.small}>{note}</Text> : null}
         </View>

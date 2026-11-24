@@ -1,3 +1,4 @@
+import { gameDe } from './game/de';
 import type { Strings } from './en';
 
 /** German (informal "du", as is usual for party games). Mode names Party/Spicy stay as brand names. */
@@ -131,4 +132,7 @@ export const de: Strings = {
   'gift.fromFriend': '{name} hat dir {coins} Münzen geschickt!',
   'gift.nice': 'Super!',
   'gift.ok': 'OK',
+
+  'game.yourFriend': 'dein Freund',
+  ...gameDe,
 };

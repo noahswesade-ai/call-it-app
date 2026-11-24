@@ -1,4 +1,5 @@
 import type { AvatarLoadout } from '@/game/types';
+import { t, type StringKey } from '@/i18n/core';
 
 /**
  * Avatar catalog: every animal and accessory, its rarity tier and its price in
@@ -11,13 +12,9 @@ import type { AvatarLoadout } from '@/game/types';
 
 export type Tier = 'free' | 'common' | 'rare' | 'epic' | 'legendary';
 
-export const TIER_LABEL: Record<Tier, string> = {
-  free: 'Free',
-  common: 'Common',
-  rare: 'Rare',
-  epic: 'Epic',
-  legendary: 'Legendary',
-};
+export const TIER_LABEL = Object.defineProperties({} as Record<Tier, string>, Object.fromEntries(
+  (['free', 'common', 'rare', 'epic', 'legendary'] as const).map((k) => [k, { get: () => t(`tier.${k}` as StringKey), enumerable: true }]),
+));
 
 export const TIER_COLOR: Record<Tier, string> = {
   free: '#B9AEDB',
@@ -72,13 +69,9 @@ export const ANIMALS: AnimalDef[] = [
 /** Where an accessory sits on the face. */
 export type AccessorySlot = 'head' | 'eyes' | 'mouth' | 'neck' | 'ears';
 
-export const SLOT_LABEL: Record<AccessorySlot, string> = {
-  head: 'Head',
-  eyes: 'Eyes',
-  mouth: 'Face',
-  neck: 'Neck',
-  ears: 'Ears',
-};
+export const SLOT_LABEL = Object.defineProperties({} as Record<AccessorySlot, string>, Object.fromEntries(
+  (['head', 'eyes', 'mouth', 'neck', 'ears'] as const).map((k) => [k, { get: () => t(`slot.${k}` as StringKey), enumerable: true }]),
+));
 
 export interface AccessoryDef {
   id: string;

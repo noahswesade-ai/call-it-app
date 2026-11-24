@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { t } from '@/i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
@@ -26,12 +27,8 @@ import { openPremium } from '@/monetize/openPremium';
 type Tab = 'animal' | AccessorySlot;
 
 const TABS: { value: Tab; label: string }[] = [
-  { value: 'animal', label: 'Avatars' },
-  { value: 'head', label: SLOT_LABEL.head },
-  { value: 'eyes', label: SLOT_LABEL.eyes },
-  { value: 'mouth', label: SLOT_LABEL.mouth },
-  { value: 'neck', label: SLOT_LABEL.neck },
-  { value: 'ears', label: SLOT_LABEL.ears },
+  { value: 'animal', get label() { return t('av.avatars'); } },
+  ...(['head', 'eyes', 'mouth', 'neck', 'ears'] as const).map((value) => ({ value, get label() { return SLOT_LABEL[value]; } })),
 ];
 
 interface Cell {
@@ -133,7 +130,7 @@ export default function AvatarEditor() {
   return (
     <Screen>
       <Row style={{ justifyContent: 'space-between' }}>
-        <Text style={styles.title}>Your avatar</Text>
+        <Text style={styles.title}>{t('av.title')}</Text>
         <CoinCounter coins={profile.tokens} onPress={() => router.push('/shop')} />
       </Row>
       <UpgradeSpace />
@@ -156,10 +153,10 @@ export default function AvatarEditor() {
               <Button
                 small
                 icon={tryOn.premiumOnly ? 'crown' : undefined}
-                label={tryOn.premiumOnly ? 'Get Premium' : `Unlock · ${tryOn.price.toLocaleString()}`}
+                label={tryOn.premiumOnly ? t('av.getPremium') : t('av.unlockPrice', { n: tryOn.price.toLocaleString() })}
                 onPress={() => unlock(tryOn)}
               />
-              <Pressable onPress={() => setTryOn(undefined)} style={styles.buyClose} accessibilityLabel="Stop trying on">
+              <Pressable onPress={() => setTryOn(undefined)} style={styles.buyClose} accessibilityLabel={t('av.stopTry')}>
                 <Icon name="close" size={16} color={colors.white} />
               </Pressable>
             </View>
@@ -194,7 +191,7 @@ export default function AvatarEditor() {
                 onPress={() => onCell(c)}
                 style={[styles.cell, { borderColor: equipped ? colors.white : TIER_COLOR[c.tier] }, equipped && styles.cellOn]}
                 accessibilityRole="button"
-                accessibilityLabel={`${c.name}, ${TIER_LABEL[c.tier]}${owned ? '' : `, ${c.price} coins`}`}
+                accessibilityLabel={`${c.name}, ${TIER_LABEL[c.tier]}${owned ? '' : ', ' + t('shop.coinsN', { n: c.price })}`}
               >
                 <View style={{ opacity: owned ? 1 : 0.6 }}>
                   {tab === 'animal' ? (
@@ -209,9 +206,9 @@ export default function AvatarEditor() {
                 </Text>
                 <Text style={[styles.tier, { color: TIER_COLOR[c.tier] }]}>{TIER_LABEL[c.tier].toUpperCase()}</Text>
                 {equipped ? (
-                  <IconLabel icon="check" gap={3} textStyle={styles.status}>ON</IconLabel>
+                  <IconLabel icon="check" gap={3} textStyle={styles.status}>{t('av.on')}</IconLabel>
                 ) : owned ? (
-                  <Text style={styles.statusDim}>{tab === 'animal' ? 'Owned' : 'Tap to wear'}</Text>
+                  <Text style={styles.statusDim}>{tab === 'animal' ? t('av.owned') : t('av.tapWear')}</Text>
                 ) : c.premiumOnly ? (
                   <IconLabel icon="crown" gap={3} textStyle={styles.premiumOnly}>PREMIUM</IconLabel>
                 ) : (
@@ -225,9 +222,9 @@ export default function AvatarEditor() {
           );
         })}
       </ScrollView>
-      <Dim style={{ textAlign: 'center', fontSize: 13 }}>Win games, earn awards and watch videos for gold coins.</Dim>
+      <Dim style={{ textAlign: 'center', fontSize: 13 }}>{t('av.earnHint')}</Dim>
       <Button
-        label="Done"
+        label={t('common.done')}
         onPress={() => {
           save();
           router.back();
@@ -241,23 +238,23 @@ export default function AvatarEditor() {
                 <AnimalAvatar avatar={{ ...profile.avatar, [slotOf(confirming)]: confirming.id }} size={96} mood="happy" />
                 {profile.tokens >= confirming.price ? (
                   <>
-                    <Text style={styles.sheetTitle}>Unlock {confirming.name}?</Text>
+                    <Text style={styles.sheetTitle}>{t('av.unlockQ', { name: confirming.name })}</Text>
                     <Row style={{ gap: 6, justifyContent: 'center' }}>
                       <Coin size={20} />
                       <Text style={styles.sheetPrice}>{confirming.price.toLocaleString()}</Text>
-                      <Dim style={{ fontSize: 13 }}>· you have {profile.tokens.toLocaleString()}</Dim>
+                      <Dim style={{ fontSize: 13 }}>· {t('av.youHave', { n: profile.tokens.toLocaleString() })}</Dim>
                     </Row>
-                    <Button label="Unlock" icon="unlock" onPress={confirmUnlock} style={{ alignSelf: 'stretch' }} />
-                    <Button small variant="ghost" label="Not now" onPress={() => setConfirming(undefined)} />
+                    <Button label={t('av.unlock')} icon="unlock" onPress={confirmUnlock} style={{ alignSelf: 'stretch' }} />
+                    <Button small variant="ghost" label={t('nudge.notNow')} onPress={() => setConfirming(undefined)} />
                   </>
                 ) : (
                   <>
-                    <Text style={styles.sheetTitle}>Not enough coins yet</Text>
+                    <Text style={styles.sheetTitle}>{t('av.notEnough')}</Text>
                     <Dim style={{ textAlign: 'center' }}>
-                      {confirming.name} costs {confirming.price.toLocaleString()} coins and you have {profile.tokens.toLocaleString()}. Win games, earn awards or watch a video in the Shop.
+                      {t('av.notEnoughBody', { name: confirming.name, n: confirming.price.toLocaleString(), have: profile.tokens.toLocaleString() })}
                     </Dim>
                     <Button
-                      label="Get coins"
+                      label={t('av.getCoins')}
                       icon="coins"
                       onPress={() => {
                         setConfirming(undefined);
@@ -265,7 +262,7 @@ export default function AvatarEditor() {
                       }}
                       style={{ alignSelf: 'stretch' }}
                     />
-                    <Button small variant="ghost" label="Not now" onPress={() => setConfirming(undefined)} />
+                    <Button small variant="ghost" label={t('nudge.notNow')} onPress={() => setConfirming(undefined)} />
                   </>
                 )}
               </View>

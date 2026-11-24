@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { t } from '@/i18n';
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -44,7 +45,7 @@ export function HomeButton({ state }: { state: GameState }) {
         }}
         style={[styles.btn, { top: insets.top + 8 }]}
         accessibilityRole="button"
-        accessibilityLabel="Leave the game"
+        accessibilityLabel={t('home.leaveA11y')}
         hitSlop={8}
       >
         <Icon name="home" size={20} color={colors.white} strokeWidth={2.3} />
@@ -53,20 +54,20 @@ export function HomeButton({ state }: { state: GameState }) {
         <View style={styles.bg}>
           <PopIn>
             <View style={styles.card}>
-              <Text style={styles.title}>Are you sure you want to leave?</Text>
+              <Text style={styles.title}>{t('home.leaveSure')}</Text>
               {isHost && (
                 <Text style={styles.body}>
-                  {next ? `${next} will take over as host.` : 'You are the only player here.'}
-                  {inGame ? ' Or end this game and take everyone back to the lobby.' : ''}
+                  {next ? t('home.takeOver', { name: next }) : t('home.onlyPlayer')}
+                  {inGame ? ' ' + t('home.orEnd') : ''}
                 </Text>
               )}
-              <Button variant="green" label="Stay" onPress={() => setOpen(false)} />
+              <Button variant="green" label={t('home.stay')} onPress={() => setOpen(false)} />
               {isHost && inGame && (
                 <Button
                   variant="secondary"
                   icon="users"
-                  label="Back to the lobby with everyone"
-                  subtitle="Ends this game for the whole room"
+                  label={t('home.backToLobby')}
+                  subtitle={t('home.backToLobbySub')}
                   onPress={() => {
                     tap('heavy');
                     setOpen(false);
@@ -74,7 +75,7 @@ export function HomeButton({ state }: { state: GameState }) {
                   }}
                 />
               )}
-              <Button variant="danger" label={isHost && next ? 'Leave (hand over hosting)' : 'Leave'} onPress={leave} />
+              <Button variant="danger" label={isHost && next ? t('home.leaveHandOver') : t('pod.leave')} onPress={leave} />
             </View>
           </PopIn>
         </View>

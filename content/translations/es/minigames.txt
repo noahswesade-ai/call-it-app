@@ -1,0 +1,7 @@
+# Minijuegos
+minigame-reaction|Toque de reflejos: toca en cuanto la pantalla se ponga verde. ¡Si tocas antes, pierdes!|
+minigame-tapFrenzy|Toques a lo loco: gana quien más toques haga en 10 segundos.|
+minigame-stopClock|Para el reloj: para el cronómetro oculto lo más cerca posible de 5,00 segundos.|
+minigame-colorClash|Choque de colores: toca el color de la TINTA, no la palabra. Gana quien más acierte en 20 segundos.|
+minigame-quickMath|Mates rápidas: gana quien resuelva más sumas en 20 segundos.|
+minigame-memory|Secuencia de memoria: repite el patrón de colores que va creciendo. Gana la secuencia más larga.|

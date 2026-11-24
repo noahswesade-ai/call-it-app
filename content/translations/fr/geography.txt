@@ -1,0 +1,101 @@
+# Géographie. Miles et °F convertis en km et °C.
+geography-0m669em|Quelle est la capitale de l’Australie ?|Canberra
+geography-10j3qmg|Quel est le plus petit pays du monde ?|Le Vatican
+geography-0m6svdh|Quel est le point le plus profond de l’océan ?|La fosse des Mariannes (Challenger Deep)
+geography-0m1h046|Quel est le pays le plus peuplé d’Amérique du Sud ?|Le Brésil
+geography-0h35cug|Quelle est la capitale du Canada ?|Ottawa
+geography-0efih1y|Quel pourcentage de la surface de la Terre est couvert d’eau ?|Environ 71 %
+geography-02qzso0|Quel pays a la forme d’une botte ?|L’Italie
+geography-0qfl5ra|Quel est le plus grand océan de la Terre ?|L’océan Pacifique
+geography-05i9wzc|Sur quel continent se trouve le désert du Sahara ?|L’Afrique
+geography-0sy47lp|Quel est le plus grand pays d’Amérique du Sud en superficie ?|Le Brésil
+geography-0jasmo2|Cite des États américains.|
+geography-0l7exkf|Quelle est la capitale de l’Espagne ?|Madrid
+geography-0ydy9ya|Quel pays a une feuille d’érable sur son drapeau ?|Le Canada
+geography-02c22xo|Dans quel pays se trouve la Grande Barrière de corail ?|L’Australie
+geography-14z3kdu|Quel est le plus grand État américain en superficie ?|L’Alaska
+geography-08svdgd|Quel océan se trouve entre l’Afrique et l’Australie ?|L’océan Indien
+geography-1eunkuo|Quel pays est célèbre pour ses tulipes, ses moulins et ses sabots ?|Les Pays-Bas
+geography-0ti436w|Quelle est la capitale du Japon ?|Tokyo
+geography-1igs9j5|Quelle est la capitale de l’Égypte ?|Le Caire
+geography-0zeepvg|Cite des pays d’Amérique du Sud.|
+geography-11h1h68|Quel est le plus long fleuve du monde ?|Le Nil (l’Amazone est aussi acceptée : c’est débattu)
+geography-16rtg0e|Combien d’habitants compte l’Inde ?|Environ 1,45 milliard
+geography-1ipicwd|Quelle est la hauteur de l’Everest, en mètres ?|8 849 m
+geography-0semhiw|Combien y a-t-il de pays en Afrique ?|54
+geography-0nf8len|Quel État américain a le plus long littoral ?|L’Alaska
+geography-1kz9y47|Cite des pays d’Europe.|
+geography-1hfh3f7|Combien de pays sont membres des Nations unies ?|193
+geography-0ho9wjv|Quelle est la hauteur de la tour Eiffel, en mètres ?|Environ 330 m
+geography-0kdkxqr|Sur combien de fuseaux horaires s’étend la Russie ?|11
+geography-0osuavl|Combien d’États américains commencent par la lettre M ?|8
+geography-1l3q3x5|Quelle est la capitale de la Turquie ? (Attention…)|Ankara, pas Istanbul !
+geography-0uwdw5a|Cite des capitales d’États américains.|
+geography-0sdqzqh|Quelle est la capitale de la Nouvelle-Zélande ?|Wellington (pas Auckland !)
+geography-1efravg|Quelle est la capitale du Brésil ?|Brasília
+geography-0i5grej|Quelle est la capitale de la Suisse ?|Berne
+geography-0shohvq|Quel pays compte le plus de pyramides au monde ?|Le Soudan (plus que l’Égypte !)
+geography-0skjwz1|Quel pays compte le plus de volcans ?|L’Indonésie (les États-Unis aussi acceptés, en nombre total)
+geography-1olt1va|Quel est le plus long fleuve d’Europe ?|La Volga
+geography-1ipof4i|Dans quel pays se trouve la cité antique de Pétra ?|La Jordanie
+geography-1gg4ycg|Quel État américain est surnommé le « Sunshine State » ?|La Floride
+geography-11zv9qu|Quel pays est le plus peuplé d’Afrique ?|Le Nigeria
+geography-1jv3fvk|Quelle est la plus haute chute d’eau du monde ?|Le Salto Ángel (Venezuela)
+geography-15t9x62|Dans quel pays se trouve le Kilimandjaro ?|La Tanzanie
+geography-1achvga|Quelle est la plus grande île du monde ?|Le Groenland
+geography-0fwp5e6|Combien y a-t-il de pays en Europe ?|44 (environ)
+geography-09lsuq3|Combien d’États américains bordent l’océan Pacifique ?|5 (Californie, Oregon, Washington, Alaska, Hawaï)
+geography-01qy7m1|Combien d’habitants compte l’Australie ?|Environ 27 millions
+geography-11brhiw|Combien de pays l’équateur traverse-t-il ?|13
+geography-0ffrwfs|Quelle est la hauteur du Burj Khalifa, en mètres ?|828 m
+geography-1qwests|Combien de fuseaux horaires compte le territoire continental des États-Unis (les 48 États contigus) ?|4
+geography-1k364wo|Quel pourcentage de la population mondiale vit en Chine ou en Inde ?|Environ 35 %
+geography-1sksii7|Cite des pays d’Afrique.|
+geography-0i9axt3|Cite des pays d’Asie.|
+geography-17ac995|Cite des pays qui commencent par la lettre S.|
+geography-05ry3eh|Qui a le plus d’habitants : le Canada ou l’État de Californie ?|Le Canada (environ 41 millions contre environ 39 millions)
+geography-1j72huc|Quel État américain est le plus proche de l’Afrique ?|Le Maine (pas la Floride !)
+geography-0jtm02v|Reykjavik est la capitale de quel pays ?|L’Islande
+geography-0t8f5j8|Quelle chaîne de montagnes marque la frontière traditionnelle entre l’Europe et l’Asie ?|L’Oural
+geography-0eva5dc|Quel fleuve traverse Paris ?|La Seine
+geography-1ebs5l3|Combien de pays compte l’Union européenne ?|27
+geography-0aeemgf|Quel pays a le plus de fuseaux horaires (territoires d’outre-mer compris) ?|La France (12)
+geography-0a8nlet|Quel est le plus grand désert de la Terre ?|L’Antarctique (le Sahara est le plus grand désert chaud)
+geography-1kbima7|Combien d’États américains ont une frontière avec le Canada ?|13
+geography-0vomf6y|Quelle distance sépare New York de Los Angeles à vol d’oiseau, en kilomètres ?|Environ 3 940 km
+geography-1f5gc27|Cite les pays frontaliers de l’Allemagne.|Danemark, Pologne, Tchéquie, Autriche, Suisse, France, Luxembourg, Belgique, Pays-Bas
+geography-1ga2vxd|Quelle est la longueur de la Grande Muraille de Chine, en kilomètres (toutes branches comprises) ?|Environ 21 200 km
+geography-0az9cv6|De combien d’îles environ l’Indonésie est-elle composée ?|Environ 17 000
+geography-1sft9p3|Avec combien de pays la Chine partage-t-elle une frontière terrestre ?|14
+geography-0366k04|Quel pays africain a TROIS capitales ?|L’Afrique du Sud (Pretoria, Le Cap, Bloemfontein)
+geography-1e005fq|Quelle est la température la plus élevée jamais enregistrée sur Terre, en °C ?|56,7 °C (Vallée de la Mort, 1913)
+geography-194zr40|Quelle ville est la plus au nord : Rome ou New York ?|Rome (de justesse !)
+geography-0waeg9k|Quelle est la longueur de l’Amazone, en kilomètres ?|Environ 6 400 km
+geography-0eej4l0|Quel pays compte le plus de lacs naturels ?|Le Canada
+geography-0nja6ls|Quelle est la capitale du Kazakhstan ?|Astana
+geography-1k7j8zp|Quelle est la capitale du Nigeria ?|Abuja (pas Lagos)
+geography-1waxdoc|Quel est le seul pays au monde dont le drapeau n’est pas rectangulaire ?|Le Népal
+geography-1ut5k17|Quels deux pays partagent la plus longue frontière internationale ?|Le Canada et les États-Unis
+geography-1kcpjox|Dans quel pays se trouve la légendaire ville de Tombouctou ?|Le Mali
+geography-0k25axf|Quel est le plus petit État américain en superficie ?|Le Rhode Island
+geography-1az3c7c|Quel fleuve traverse Bagdad ?|Le Tigre
+geography-1qqu6xo|Quel pays a le plus long littoral du monde ?|Le Canada
+geography-0h98mdi|Istanbul s’étend sur deux continents. Lesquels ?|L’Europe et l’Asie
+geography-18jm2od|Combien y a-t-il de pays en Amérique du Sud ?|12
+geography-07emp7v|Quelle est la profondeur de la fosse des Mariannes, en mètres ?|Environ 10 935 m
+geography-139wr6p|Quelle est la superficie de la Russie, en kilomètres carrés ?|Environ 17,1 millions
+geography-0x9rwxh|Combien d’habitants compte l’agglomération de Tokyo ?|Environ 37 millions
+geography-1bzdtim|Quelle est la longueur du Nil, en kilomètres ?|Environ 6 650 km
+geography-1lyafze|De combien d’îles les Philippines sont-elles composées ?|Environ 7 600
+geography-1kg8407|Quelle est la longueur du canal de Panama, en kilomètres ?|Environ 82 km
+geography-12hxu03|Avec combien de pays le Brésil a-t-il une frontière ?|10
+geography-16aghvi|Quelle est la hauteur de la plus haute montagne d’Afrique, en mètres ?|5 895 m (Kilimandjaro)
+geography-0ahq2m6|Quelle est la température la plus basse jamais enregistrée sur Terre, en °C ?|−89,2 °C (Antarctique, 1983)
+geography-1qfaq0j|Quelle distance sépare Londres de New York, en kilomètres ?|Environ 5 570 km
+geography-1d6ab3e|Combien de lacs compte la Finlande ?|Environ 188 000
+geography-0nibvd4|Cite des capitales européennes.|
+geography-0ephs1y|Cite des îles.|
+geography-0nun6l1|Quel pays compte le plus d’îles au monde ?|La Suède (environ 267 000)
+geography-0e3ivf9|Quelle est la capitale de la province canadienne de Colombie-Britannique ?|Victoria (pas Vancouver !)
+geography-0qqkckz|Combien de pays sont entièrement entourés par un seul autre pays ?|3 (Lesotho, Vatican, Saint-Marin)
+geography-0hrj9me|Quel est le seul pays avec une côte à la fois sur l’Atlantique et sur l’océan Indien ?|L’Afrique du Sud

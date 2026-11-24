@@ -1,0 +1,101 @@
+# Geografía. Millas y °F pasados a km y °C.
+geography-0m669em|¿Cuál es la capital de Australia?|Canberra
+geography-10j3qmg|¿Cuál es el país más pequeño del mundo?|Ciudad del Vaticano
+geography-0m6svdh|¿Cuál es el punto más profundo del océano?|La fosa de las Marianas (abismo Challenger)
+geography-0m1h046|¿Cuál es el país más poblado de Sudamérica?|Brasil
+geography-0h35cug|¿Cuál es la capital de Canadá?|Ottawa
+geography-0efih1y|¿Qué porcentaje de la superficie de la Tierra está cubierto de agua?|Alrededor del 71 %
+geography-02qzso0|¿Qué país tiene forma de bota?|Italia
+geography-0qfl5ra|¿Cuál es el océano más grande de la Tierra?|El océano Pacífico
+geography-05i9wzc|¿En qué continente está el desierto del Sahara?|África
+geography-0sy47lp|¿Cuál es el país más grande de Sudamérica por superficie?|Brasil
+geography-0jasmo2|Nombra estados de EE. UU.|
+geography-0l7exkf|¿Cuál es la capital de España?|Madrid
+geography-0ydy9ya|¿Qué país tiene una hoja de arce en su bandera?|Canadá
+geography-02c22xo|¿En qué país está la Gran Barrera de Coral?|Australia
+geography-14z3kdu|¿Cuál es el estado más grande de EE. UU. por superficie?|Alaska
+geography-08svdgd|¿Qué océano está entre África y Australia?|El océano Índico
+geography-1eunkuo|¿Qué país es famoso por los tulipanes, los molinos y los zuecos?|Países Bajos
+geography-0ti436w|¿Cuál es la capital de Japón?|Tokio
+geography-1igs9j5|¿Cuál es la capital de Egipto?|El Cairo
+geography-0zeepvg|Nombra países de Sudamérica.|
+geography-11h1h68|¿Cuál es el río más largo del mundo?|El Nilo (también vale el Amazonas: está en disputa)
+geography-16rtg0e|¿Cuántos habitantes tiene la India?|Unos 1.450 millones
+geography-1ipicwd|¿Cuánto mide el monte Everest, en metros?|8.849 m
+geography-0semhiw|¿Cuántos países hay en África?|54
+geography-0nf8len|¿Qué estado de EE. UU. tiene la costa más larga?|Alaska
+geography-1kz9y47|Nombra países de Europa.|
+geography-1hfh3f7|¿Cuántos países son miembros de las Naciones Unidas?|193
+geography-0ho9wjv|¿Cuánto mide la Torre Eiffel, en metros?|Unos 330 m
+geography-0kdkxqr|¿Cuántos husos horarios abarca Rusia?|11
+geography-0osuavl|¿Cuántos estados de EE. UU. empiezan por la letra M?|8
+geography-1l3q3x5|¿Cuál es la capital de Turquía? (Cuidado…)|Ankara, ¡no Estambul!
+geography-0uwdw5a|Nombra capitales de estados de EE. UU.|
+geography-0sdqzqh|¿Cuál es la capital de Nueva Zelanda?|Wellington (¡no Auckland!)
+geography-1efravg|¿Cuál es la capital de Brasil?|Brasilia
+geography-0i5grej|¿Cuál es la capital de Suiza?|Berna
+geography-0shohvq|¿Qué país tiene más pirámides del mundo?|Sudán (¡más que Egipto!)
+geography-0skjwz1|¿Qué país tiene más volcanes?|Indonesia (también vale EE. UU. por el total contado)
+geography-1olt1va|¿Cuál es el río más largo de Europa?|El Volga
+geography-1ipof4i|¿En qué país está la antigua ciudad de Petra?|Jordania
+geography-1gg4ycg|¿Qué estado de EE. UU. es conocido como el «Estado del Sol»?|Florida
+geography-11zv9qu|¿Qué país tiene la mayor población de África?|Nigeria
+geography-1jv3fvk|¿Cuál es la cascada más alta del mundo?|El Salto Ángel (Venezuela)
+geography-15t9x62|¿En qué país está el Kilimanjaro?|Tanzania
+geography-1achvga|¿Cuál es la isla más grande del mundo?|Groenlandia
+geography-0fwp5e6|¿Cuántos países hay en Europa?|44 (aprox.)
+geography-09lsuq3|¿Cuántos estados de EE. UU. tocan el océano Pacífico?|5 (California, Oregón, Washington, Alaska, Hawái)
+geography-01qy7m1|¿Cuántos habitantes tiene Australia?|Unos 27 millones
+geography-11brhiw|¿Por cuántos países pasa el ecuador?|13
+geography-0ffrwfs|¿Cuánto mide el Burj Khalifa, en metros?|828 m
+geography-1qwests|¿Cuántos husos horarios tiene EE. UU. continental (los 48 estados contiguos)?|4
+geography-1k364wo|¿Qué porcentaje de la población mundial vive en China o en la India?|Alrededor del 35 %
+geography-1sksii7|Nombra países de África.|
+geography-0i9axt3|Nombra países de Asia.|
+geography-17ac995|Nombra países que empiecen por la letra S.|
+geography-05ry3eh|¿Qué tiene más habitantes: Canadá o el estado de California?|Canadá (unos 41 millones frente a unos 39 millones)
+geography-1j72huc|¿Qué estado de EE. UU. está más cerca de África?|Maine (¡no Florida!)
+geography-0jtm02v|¿De qué país es capital Reikiavik?|Islandia
+geography-0t8f5j8|¿Qué cordillera es la frontera tradicional entre Europa y Asia?|Los montes Urales
+geography-0eva5dc|¿Qué río pasa por París?|El Sena
+geography-1ebs5l3|¿Cuántos países hay en la Unión Europea?|27
+geography-0aeemgf|¿Qué país tiene más husos horarios (contando territorios de ultramar)?|Francia (12)
+geography-0a8nlet|¿Cuál es el desierto más grande de la Tierra?|La Antártida (el Sahara es el desierto cálido más grande)
+geography-1kbima7|¿Cuántos estados de EE. UU. hacen frontera con Canadá?|13
+geography-0vomf6y|¿Qué distancia hay en línea recta entre Nueva York y Los Ángeles, en kilómetros?|Unos 3.940 km
+geography-1f5gc27|Nombra los países que hacen frontera con Alemania.|Dinamarca, Polonia, Chequia, Austria, Suiza, Francia, Luxemburgo, Bélgica, Países Bajos
+geography-1ga2vxd|¿Cuánto mide la Gran Muralla China, en kilómetros (con todos sus ramales)?|Unos 21.200 km
+geography-0az9cv6|¿Cuántas islas forman Indonesia, más o menos?|Unas 17.000
+geography-1sft9p3|¿Con cuántos países comparte frontera terrestre China?|14
+geography-0366k04|¿Qué país africano tiene TRES capitales?|Sudáfrica (Pretoria, Ciudad del Cabo, Bloemfontein)
+geography-1e005fq|¿Cuál es la temperatura más alta jamás registrada en la Tierra, en °C?|56,7 °C (Valle de la Muerte, 1913)
+geography-194zr40|¿Qué ciudad está más al norte: Roma o Nueva York?|Roma (¡por muy poco!)
+geography-0waeg9k|¿Cuánto mide el río Amazonas, en kilómetros?|Unos 6.400 km
+geography-0eej4l0|¿Qué país tiene más lagos naturales?|Canadá
+geography-0nja6ls|¿Cuál es la capital de Kazajistán?|Astaná
+geography-1k7j8zp|¿Cuál es la capital de Nigeria?|Abuya (no Lagos)
+geography-1waxdoc|¿Cuál es el único país del mundo con una bandera que no es rectangular?|Nepal
+geography-1ut5k17|¿Qué dos países comparten la frontera internacional más larga?|Canadá y EE. UU.
+geography-1kcpjox|¿En qué país está la legendaria ciudad de Tombuctú?|Malí
+geography-0k25axf|¿Cuál es el estado más pequeño de EE. UU. por superficie?|Rhode Island
+geography-1az3c7c|¿Qué río pasa por Bagdad?|El Tigris
+geography-1qqu6xo|¿Qué país tiene la costa más larga del mundo?|Canadá
+geography-0h98mdi|Estambul está en dos continentes. ¿Cuáles?|Europa y Asia
+geography-18jm2od|¿Cuántos países hay en Sudamérica?|12
+geography-07emp7v|¿Qué profundidad tiene la fosa de las Marianas, en metros?|Unos 10.935 m
+geography-139wr6p|¿Cuántos kilómetros cuadrados mide Rusia?|Unos 17,1 millones
+geography-0x9rwxh|¿Cuántos habitantes tiene el área metropolitana de Tokio?|Unos 37 millones
+geography-1bzdtim|¿Cuánto mide el río Nilo, en kilómetros?|Unos 6.650 km
+geography-1lyafze|¿Cuántas islas forman Filipinas?|Unas 7.600
+geography-1kg8407|¿Cuánto mide el canal de Panamá, en kilómetros?|Unos 82 km
+geography-12hxu03|¿Con cuántos países hace frontera Brasil?|10
+geography-16aghvi|¿Cuánto mide la montaña más alta de África, en metros?|5.895 m (Kilimanjaro)
+geography-0ahq2m6|¿Cuál es la temperatura más baja jamás registrada en la Tierra, en °C?|−89,2 °C (Antártida, 1983)
+geography-1qfaq0j|¿Qué distancia hay entre Londres y Nueva York, en kilómetros?|Unos 5.570 km
+geography-1d6ab3e|¿Cuántos lagos tiene Finlandia?|Unos 188.000
+geography-0nibvd4|Nombra capitales europeas.|
+geography-0ephs1y|Nombra islas.|
+geography-0nun6l1|¿Qué país tiene más islas del mundo?|Suecia (unas 267.000)
+geography-0e3ivf9|¿Cuál es la capital de la provincia canadiense de Columbia Británica?|Victoria (¡no Vancouver!)
+geography-0qqkckz|¿Cuántos países están completamente rodeados por un solo país?|3 (Lesoto, Ciudad del Vaticano, San Marino)
+geography-0hrj9me|¿Cuál es el único país con costa en el Atlántico y en el océano Índico?|Sudáfrica

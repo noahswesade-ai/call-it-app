@@ -1,4 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
+import { t } from '@/i18n';
 import { useEffect, useState } from 'react';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -52,8 +53,8 @@ export function ModeTiles({
         interactive={interactive}
         emoji=""
         icon="beer"
-        title="Party Mode"
-        sub="Drinking challenges, bet in sips"
+        title={t('home.party')}
+        sub={t('lx.partySub')}
         colorsOn={['#B03A8C', '#5B2A9E']}
         onPress={() => (locked ? onLocked?.() : onParty?.(!party))}
       />
@@ -64,7 +65,7 @@ export function ModeTiles({
         interactive={interactive}
         emoji="🌶️"
         title="Spicy"
-        sub="Flirty & dirty questions · 18+"
+        sub={t('lx.spicySub')}
         colorsOn={['#D8434F', '#8E1F4A']}
         onPress={() => (locked ? onLocked?.() : onSpicy?.(!(party && spicy)))}
       />
@@ -109,7 +110,7 @@ function Tile({
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.tileTitle}>{title}</Text>
-        <Text style={styles.tileSub}>{locked ? 'Unlock with Premium' : sub}</Text>
+        <Text style={styles.tileSub}>{locked ? t('lx.unlock') : sub}</Text>
       </View>
       <ModeSwitch on={on} locked={locked} />
       {premiumLock && (
@@ -163,10 +164,10 @@ function ModeSwitch({ on, locked }: { on: boolean; locked: boolean }) {
 }
 
 const KINDS: { value: QuestionType; label: string; hint: string }[] = [
-  { value: 'SPOKEN_EXACT', label: 'Answer', hint: 'One right answer (shout it / countdown)' },
-  { value: 'SPOKEN_CLOSEST', label: 'Number', hint: 'Closest number wins' },
-  { value: 'TURN_BASED', label: 'Turns', hint: 'Take turns naming things' },
-  { value: 'HOST_JUDGED', label: 'Challenge', hint: 'A dare or task; the host picks the winner' },
+  { value: 'SPOKEN_EXACT', get label() { return t('lx.kAnswer'); }, get hint() { return t('lx.kAnswerHint'); } },
+  { value: 'SPOKEN_CLOSEST', get label() { return t('lx.kNumber'); }, get hint() { return t('lx.kNumberHint'); } },
+  { value: 'TURN_BASED', get label() { return t('lx.kTurns'); }, get hint() { return t('lx.kTurnsHint'); } },
+  { value: 'HOST_JUDGED', get label() { return t('lx.kChallenge'); }, get hint() { return t('lx.kChallengeHint'); } },
 ];
 
 /**
@@ -188,7 +189,7 @@ export function AddQuestionButton({ state }: { state: GameState }) {
           else openPremium('custom');
         }}
         accessibilityRole="button"
-        accessibilityLabel={premium ? 'Add your own questions' : 'Add your own questions (Premium)'}
+        accessibilityLabel={premium ? t('lx.addOwn') : t('lx.addOwnPremium')}
       >
         <Animated.View style={scaleStyle}>
           <LiftRing style={ringStyle} radius={20} />
@@ -201,13 +202,7 @@ export function AddQuestionButton({ state }: { state: GameState }) {
 }
 
 /** Examples that rotate inside the button: shows what "your own questions" feel like. */
-const EXAMPLES = [
-  'Who can do a better impression of our boss?',
-  'What did Sam order at our first dinner together?',
-  'Name everyone who has ever crashed on our couch.',
-  'Who in this room cried hardest at the end of Toy Story 3?',
-  'Who can recite our group chat name history fastest?',
-];
+const EXAMPLES = ['lx.ex1', 'lx.ex2', 'lx.ex3', 'lx.ex4', 'lx.ex5'] as const;
 
 function AddCard({ locked, count }: { locked: boolean; count: number }) {
   const [i, setI] = useState(0);
@@ -233,21 +228,21 @@ function AddCard({ locked, count }: { locked: boolean; count: number }) {
             <Icon name="write" size={22} color={colors.gold} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.addTitle}>Add your own questions</Text>
+            <Text style={styles.addTitle}>{t('lx.addOwn')}</Text>
             <Text style={styles.addSub}>
-              {count ? `${count} in this lobby · they come up first` : 'Your crew, your inside jokes. They come up first.'}
+              {count ? t('lx.countInLobby', { n: count }) : t('lx.crewJokes')}
             </Text>
           </View>
           {!locked && <Text style={styles.addPlus}>＋</Text>}
         </View>
         <Animated.View style={[styles.addExample, fadeStyle]}>
           <Text style={styles.addExampleText} numberOfLines={2}>
-            “{EXAMPLES[i]}”
+            “{t(EXAMPLES[i])}”
           </Text>
         </Animated.View>
         {locked && (
           <View style={styles.addPremium}>
-            <IconLabel icon="crown" textStyle={styles.addPremiumText}>Unlock with Premium</IconLabel>
+            <IconLabel icon="crown" textStyle={styles.addPremiumText}>{t('lx.unlock')}</IconLabel>
           </View>
         )}
       </View>
@@ -336,12 +331,12 @@ function AddQuestionSheet({ state, visible, onClose }: { state: GameState; visib
       <View style={styles.sheetBg}>
         <View style={styles.sheet}>
           <ScrollView contentContainerStyle={{ gap: 10 }} keyboardShouldPersistTaps="handled">
-            <IconLabel icon="write" size={22} gap={8} textStyle={styles.sheetTitle}>Your own questions</IconLabel>
+            <IconLabel icon="write" size={22} gap={8} textStyle={styles.sheetTitle}>{t('lx.ownQuestions')}</IconLabel>
             <Segmented<'write' | 'mine' | 'lobby'>
               options={[
-                { value: 'write', label: 'Write', icon: 'write' },
-                { value: 'mine', label: `Mine (${mine.length})`, icon: 'book' },
-                { value: 'lobby', label: `Lobby (${state.custom?.length ?? 0})`, icon: 'users' },
+                { value: 'write', label: t('lx.write'), icon: 'write' },
+                { value: 'mine', label: t('lx.mine', { n: mine.length }), icon: 'book' },
+                { value: 'lobby', label: t('lx.lobby', { n: state.custom?.length ?? 0 }), icon: 'users' },
               ]}
               value={tab}
               onChange={setTab}
@@ -354,11 +349,11 @@ function AddQuestionSheet({ state, visible, onClose }: { state: GameState; visib
                 </View>
               ))}
             </View>
-            <Text style={styles.hint}>In this lobby, by category. Your questions come up far more often than ours.</Text>
+            <Text style={styles.hint}>{t('lx.byCategory')}</Text>
 
             {tab === 'write' ? (
               <>
-                <Text style={styles.label}>Category</Text>
+                <Text style={styles.label}>{t('lx.category')}</Text>
                 <View style={styles.cats}>
                   {cats.map((c) => (
                     <Pressable
@@ -375,15 +370,15 @@ function AddQuestionSheet({ state, visible, onClose }: { state: GameState; visib
                     </Pressable>
                   ))}
                 </View>
-                <Text style={styles.label}>Type</Text>
+                <Text style={styles.label}>{t('lx.type')}</Text>
                 <Segmented<QuestionType> options={KINDS.map((k) => ({ value: k.value, label: k.label }))} value={kind} onChange={setKind} />
                 <Text style={styles.hint}>{KINDS.find((k) => k.value === kind)?.hint}</Text>
-                <Text style={styles.label}>Difficulty</Text>
+                <Text style={styles.label}>{t('lob.difficulty')}</Text>
                 <Segmented<Difficulty>
                   options={[
-                    { value: 'E', label: 'Easy' },
-                    { value: 'M', label: 'Medium' },
-                    { value: 'H', label: 'Hard' },
+                    { value: 'E', label: t('diff.E') },
+                    { value: 'M', label: t('diff.M') },
+                    { value: 'H', label: t('diff.H') },
                   ]}
                   value={difficulty}
                   onChange={setDifficulty}
@@ -391,7 +386,7 @@ function AddQuestionSheet({ state, visible, onClose }: { state: GameState; visib
                 <TextInput
                   value={prompt}
                   onChangeText={setPrompt}
-                  placeholder={kind === 'HOST_JUDGED' ? 'e.g. Who can do the best moonwalk?' : kind === 'TURN_BASED' ? 'e.g. Name songs by Drake.' : 'e.g. Where did we go on our first group trip?'}
+                  placeholder={kind === 'HOST_JUDGED' ? t('lx.phChallenge') : kind === 'TURN_BASED' ? t('lx.phTurns') : t('lx.phQuestion')}
                   placeholderTextColor="#8A84A6"
                   multiline
                   maxLength={240}
@@ -401,30 +396,30 @@ function AddQuestionSheet({ state, visible, onClose }: { state: GameState; visib
                   <TextInput
                     value={answer}
                     onChangeText={setAnswer}
-                    placeholder={kind === 'SPOKEN_CLOSEST' ? 'The real number, e.g. 42' : 'The answer (only the host sees it)'}
+                    placeholder={kind === 'SPOKEN_CLOSEST' ? t('lx.phNumber') : t('lx.phAnswer')}
                     placeholderTextColor="#8A84A6"
                     keyboardType={kind === 'SPOKEN_CLOSEST' ? 'numeric' : 'default'}
                     style={styles.input}
                   />
                 )}
                 <Text style={styles.hint}>
-                  Keep it fun for everyone: no questions that bully someone or sexually target a real person.
+                  {t('lx.keepFun')}
                 </Text>
-                {blocked && <Text style={styles.blocked}>That question contains words we don't allow. Please reword it.</Text>}
+                {blocked && <Text style={styles.blocked}>{t('lx.blocked')}</Text>}
                 {added > 0 && (
                   <PopIn key={added}>
-                    <Text style={styles.added}>✅ Added to this lobby and saved to My questions</Text>
+                    <Text style={styles.added}>{t('lx.added')}</Text>
                   </PopIn>
                 )}
-                <Button label="Add question" variant="green" disabled={!valid} onPress={submit} />
+                <Button label={t('lx.addQuestion')} variant="green" disabled={!valid} onPress={submit} />
               </>
             ) : tab === 'lobby' ? (
               <>
                 <Text style={styles.hint}>
-                  {isHost ? 'Everything the room has added. Tap 🗑️ to remove a question.' : 'Everything the room has added. You can remove the ones you added; the host can remove any.'}
+                  {isHost ? t('lx.lobbyHintHost') : t('lx.lobbyHint')}
                 </Text>
                 {(state.custom ?? []).length === 0 ? (
-                  <Text style={styles.hint}>No questions yet. Be the first!</Text>
+                  <Text style={styles.hint}>{t('lx.noneYet')}</Text>
                 ) : (
                   (state.custom ?? []).map((q) => (
                     <View key={q.id} style={styles.lobbyRow}>
@@ -433,7 +428,7 @@ function AddQuestionSheet({ state, visible, onClose }: { state: GameState; visib
                       {(isHost || q.addedBy === myId) && (
                         <Pressable
                           accessibilityRole="button"
-                          accessibilityLabel="Remove this question from the lobby"
+                          accessibilityLabel={t('lx.removeA11y')}
                           onPress={() => {
                             tap('medium');
                             dispatch({ type: 'removeCustom', id: q.id, by: myId, now: Date.now() });
@@ -450,13 +445,13 @@ function AddQuestionSheet({ state, visible, onClose }: { state: GameState; visib
               <>
                 {mine.length === 0 ? (
                   <Text style={styles.hint}>
-                    Nothing here yet. Every question you write in any lobby is saved here, so you can bring it to your next game in one tap.
+                    {t('lx.mineEmpty')}
                   </Text>
                 ) : (
                   <>
                     <View style={styles.selectRow}>
                       <Text style={[styles.hint, { flex: 1 }]}>
-                        {mine.length - notYet.length} of {mine.length} in this lobby. Tap a question to add or remove it.
+                        {t('lx.mineCount', { n: mine.length - notYet.length, total: mine.length })}
                       </Text>
                       <Pressable
                         accessibilityRole="button"
@@ -466,16 +461,16 @@ function AddQuestionSheet({ state, visible, onClose }: { state: GameState; visib
                           setInLobby(mine, !allIn);
                         }}
                       >
-                        <Text style={styles.selectAllText}>{allIn ? 'Unselect all' : 'Select all'}</Text>
+                        <Text style={styles.selectAllText}>{allIn ? t('lx.unselectAll') : t('lx.selectAll')}</Text>
                       </Pressable>
                     </View>
                     <MyQuestionsList questions={mine} isSelected={(q) => inLobby.has(norm(q.prompt))} onToggle={(q, on) => setInLobby([q], on)} />
                   </>
                 )}
-                {hiddenCount > 0 && <Text style={styles.hint}>{hiddenCount} more of yours are for Party/Spicy and don't fit this lobby's mode.</Text>}
+                {hiddenCount > 0 && <Text style={styles.hint}>{t('lx.hidden', { n: hiddenCount })}</Text>}
               </>
             )}
-            <Button label="Done" variant="ghost" onPress={onClose} />
+            <Button label={t('common.done')} variant="ghost" onPress={onClose} />
           </ScrollView>
         </View>
       </View>

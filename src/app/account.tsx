@@ -93,16 +93,16 @@ export default function Account() {
 
       <Card>
         <Row style={{ justifyContent: 'space-between' }}>
-          <IconLabel icon="book" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>My questions</IconLabel>
+          <IconLabel icon="book" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('acc.myQuestions')}</IconLabel>
           <Text style={styles.count}>{mine.length}</Text>
         </Row>
         <Dim style={{ fontSize: 13 }}>
-          Every question you write is saved here. Add them to any Premium lobby from "Mine" in Add your own questions.
+          {t('acc.myQuestionsBody')}
         </Dim>
         {used.length > 0 && (
           <View style={styles.filters}>
             <Pressable accessibilityRole="button" onPress={() => setFilter('all')} style={[styles.filter, filter === 'all' && styles.filterOn]}>
-              <Text style={[styles.filterText, filter === 'all' && { color: colors.ink }]}>All</Text>
+              <Text style={[styles.filterText, filter === 'all' && { color: colors.ink }]}>{t('acc.all')}</Text>
             </Pressable>
             {used.map((c) => {
               const n = mine.filter((q) => q.category === c.id).length;
@@ -117,7 +117,7 @@ export default function Account() {
           </View>
         )}
         {mine.length === 0 ? (
-          <Dim style={{ textAlign: 'center', paddingVertical: 10 }}>No questions yet. Write some in your next lobby! ✍️</Dim>
+          <Dim style={{ textAlign: 'center', paddingVertical: 10 }}>{t('acc.noQuestions')}</Dim>
         ) : (
           <MyQuestionsList questions={shown} />
         )}

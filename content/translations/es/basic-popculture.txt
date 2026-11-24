@@ -1,0 +1,201 @@
+# Cultura general y cultura pop
+basic-1bh86g0|¿Cuál es el animal terrestre más rápido?|El guepardo
+basic-14jnq5g|¿A qué temperatura hierve el agua, en °C?|100 °C
+basic-0djs4ae|¿Cuál es el planeta más grande del sistema solar?|Júpiter
+basic-19hv3ib|¿Cuál es la sustancia natural más dura?|El diamante
+basic-1yx3wy4|¿Qué gas toman las plantas del aire?|Dióxido de carbono (CO₂)
+basic-10a3sc1|Nombra animales que empiecen por «B».|
+basic-1ljyozp|¿Cuántas patas tiene una araña?|8
+basic-0sn7cqz|¿Cuál es el órgano más grande del cuerpo humano?|La piel
+basic-1vgazfx|¿Qué color sale al mezclar azul y amarillo?|Verde
+basic-16dutn2|¿Cuántos continentes hay?|7
+basic-14v5j8d|Nombra frutas.|
+basic-0ig6q8t|Nombra cosas que hay en una cocina.|
+basic-097gn1t|¿Cuántos días tiene un año bisiesto?|366
+basic-0zcqwoo|¿En qué se convierten las orugas?|En mariposas o polillas
+basic-1efn01w|¿Cuál es el animal más alto del mundo?|La jirafa
+basic-1rrxf76|¿Qué planeta está más cerca del Sol?|Mercurio
+basic-1tidygc|¿Cuál es el animal más grande de la Tierra?|La ballena azul
+basic-1o5bnac|¿A qué temperatura se congela el agua, en °C?|0 °C
+basic-0h0cy4w|Nombra cosas que sean amarillas.|
+basic-16ok83g|Nombra comidas de desayuno.|
+basic-04vn0nd|Nombra capitales.|
+basic-1myb74v|¿Cuántos huesos tiene el cuerpo humano adulto?|206
+basic-1qwmw0u|¿Cuál es el símbolo químico del oro?|Au
+basic-1u1keub|¿Cuántos corazones tiene un pulpo?|3
+basic-06rq6ko|¿Cuántos minutos tiene una semana?|10.080
+basic-0ykkwtt|¿Cuántas teclas tiene un piano estándar?|88
+basic-17g7bqs|¿Cuántas cucharaditas caben en una cucharada?|3
+basic-1u4mht8|¿Cuántos minutos tarda la luz del Sol en llegar a la Tierra?|Unos 8 minutos y 20 segundos
+basic-0v5sl1h|¿Cuántos litros de sangre tiene un adulto?|Unos 5 litros
+basic-0zz1hzp|¿Cuál es la velocidad máxima de un guepardo, en km/h?|Unos 112 km/h
+basic-1kzd5dq|¿Cuántas horas al día duerme un koala?|Unas 20 horas
+basic-0hg1y6o|¿Qué porcentaje del cuerpo humano es agua?|Alrededor del 60 %
+basic-1bv2n39|¿Cuántos elementos tiene la tabla periódica?|118
+basic-0y3cfax|¿Cuántos segundos tiene un día?|86.400
+basic-0baht18|¿Cuál es el único mamífero que puede volar de verdad?|El murciélago
+basic-187v6xm|¿Cuál es el símbolo químico del hierro?|Fe
+basic-0u370ku|¿Qué planeta se conoce como el planeta rojo?|Marte
+basic-1s0ws21|¿Cuál es el planeta más caliente del sistema solar?|Venus (¡no Mercurio!)
+basic-06xfqco|¿Qué mamífero vive más años?|La ballena de Groenlandia (más de 200 años)
+basic-1fwqz06|¿Qué recogen las abejas para hacer miel?|Néctar
+basic-1q0m0g6|¿Cómo se llama la cría del canguro en inglés?|Joey
+basic-1r12p6x|¿Qué grupo sanguíneo es el donante universal?|O negativo
+basic-0tmmf9w|¿Cómo se llama el dióxido de carbono congelado?|Hielo seco
+basic-1wxskb5|¿Qué vitamina obtienes de la luz del sol?|La vitamina D
+basic-1jgdu4d|¿Cuántos lados tiene un hexágono?|6
+basic-055hz40|¿Cuál es la raíz cuadrada de 144?|12
+basic-1uioggw|¿Cuántos dientes tiene un ser humano adulto?|32
+basic-0t6dysf|¿Cuántas patas tiene una langosta?|10
+basic-0j6p6a6|¿Cuál es la temperatura normal del cuerpo humano, en °C?|37 °C
+basic-1bw0e2u|¿Cuántas horas tarda la Tierra en dar una vuelta sobre sí misma?|Unas 24 (23 h 56 min)
+basic-0ai6f78|¿Cuántos puntos hay en total en un par de dados normales?|42
+basic-19d4yrc|¿Cuántos estómagos tiene una vaca?|4 compartimentos
+basic-0x6b5nw|¿Cuántos grados suman los ángulos de un triángulo?|180
+basic-0c1m9pq|Nombra animales que vivan en el mar.|
+basic-1qgwdhv|Nombra elementos químicos.|
+basic-1adusrs|¿De qué color es la piel del oso polar bajo el pelo?|Negra
+basic-0yxp9iy|¿Qué planeta gira al revés que casi todos, de modo que el Sol sale por el oeste?|Venus
+basic-0bpi9g1|¿Cuántos huesos tiene un tiburón?|0 (su esqueleto es de cartílago)
+basic-0fe3unt|¿Cuántas patas tiene una mariposa?|6
+basic-1umz2py|¿Cuál es el órgano interno más grande del cuerpo humano?|El hígado
+basic-1imp4uv|Botánicamente, ¿cuál es una baya: la fresa o el plátano?|El plátano
+basic-0v8adi4|¿Cuántos minutos tiene un día?|1.440
+basic-0sb3tk1|¿Cuánto pesa el corazón de una ballena azul, en kg?|Unos 180 kg
+basic-0sab4nd|¿Cuál es la velocidad de la luz, en km por segundo?|Unos 300.000 km/s (299.792)
+basic-1bqq0ni|¿Cuántos pelos tiene de media una cabeza humana?|Unos 100.000
+basic-1y9l24q|¿A qué distancia está la Luna de la Tierra, en kilómetros?|Unos 384.400 km
+basic-0jeubzw|¿Cuántas veces late tu corazón en un día?|Unas 100.000
+basic-03mh8pa|¿Cuántos músculos tiene el cuerpo humano?|Unos 600
+basic-06ru6g9|¿Con cuántos huesos nace un bebé?|Unos 300
+basic-1ig57mi|¿Cuántos meses dura el embarazo de una elefanta?|Unos 22 meses
+basic-1gpfyxh|¿Qué letra no aparece en el nombre (en inglés) de ningún estado de EE. UU.?|La Q
+basic-1uwvx2l|¿Qué planeta tiene más lunas?|Saturno
+basic-08jxxih|¿Cuál es el símbolo químico del potasio?|K
+basic-10mzf84|¿Qué planeta gira tumbado de lado?|Urano
+basic-0bywep9|¿Cuál es el gas más abundante en el aire de la Tierra?|El nitrógeno (alrededor del 78 %)
+basic-1a24pz8|¿Cuál es el único alimento que nunca se estropea?|La miel
+basic-0cys9hk|En inglés, ¿cómo se llama un grupo de cuervos?|A murder (literalmente, «un asesinato»)
+basic-1t1uf6z|¿Cuál es el hueso más largo del cuerpo humano?|El fémur (hueso del muslo)
+basic-03i4b81|¿Cuál es el hueso más pequeño del cuerpo humano?|El estribo (en el oído)
+basic-0cecfib|¿Qué animal tiene huellas dactilares casi idénticas a las humanas?|El koala
+basic-05353cp|¿Cuál es el único número primo par?|2
+basic-1uc4wai|En inglés, ¿cómo se llama un grupo de flamencos?|A flamboyance (literalmente, «una extravagancia»)
+basic-092qf1v|¿Cuántas papilas gustativas tiene la lengua humana?|Unas 10.000
+basic-0b9me87|¿Cuántos huevos pone una gallina al año, de media?|Unos 250–300
+basic-0siwesm|¿Cuántas veces por segundo puede batir las alas un colibrí?|Unas 50–80
+basic-09zli7y|¿Cuántos kilómetros mide la Tierra alrededor del ecuador?|Unos 40.075 km
+basic-0atv0wx|¿Qué edad tiene el universo, en miles de millones de años?|Unos 13.800 millones de años
+basic-05tknw2|¿Qué edad tiene la Tierra, en miles de millones de años?|Unos 4.500 millones
+basic-1tkfqsv|¿Cuántas palabras tiene el diccionario de inglés (entradas del Oxford English Dictionary)?|Unas 500.000
+basic-14st9od|¿Cuántas veces parpadea una persona media en un día?|Unas 15.000–20.000
+basic-10nmepk|¿A qué velocidad sale un estornudo, en km/h?|Unos 160 km/h (las estimaciones varían)
+basic-1gjj0yg|¿Cuánto mide la lengua de una jirafa, en centímetros?|Unos 45–50 cm
+basic-11smzbm|¿Cuántos huesos tiene una mano humana?|27
+basic-0iysv6m|¿Cuántos litros de saliva produce una persona al día?|Entre 1 y 1,5 litros
+basic-0j4sg9z|¿Cuántas especies de aves hay en el mundo?|Unas 11.000
+basic-1j3sdi4|Nombra huesos del cuerpo humano.|
+basic-0p1qmha|¿Cuál es el elemento más abundante del universo?|El hidrógeno
+basic-0g9rcfx|¿Cuántos billones de células tiene el cuerpo humano, más o menos?|Unos 30 billones
+basic-10wfhob|En inglés, ¿cómo se llama un grupo de búhos?|A parliament (literalmente, «un parlamento»)
+basic-0hct99p|¿Cuál es el símbolo químico del sodio?|Na
+popculture-0rde23h|¿En qué serie aparece «el Otro Lado» (the Upside Down)?|Stranger Things
+popculture-1wzemti|¿Cuántos libros principales de Harry Potter hay?|7
+popculture-0igfidt|¿Qué artista sacó el álbum «1989»?|Taylor Swift
+popculture-1qp3gnj|¿Quién interpretó a Jack en Titanic?|Leonardo DiCaprio
+popculture-00t4ru4|¿En qué grupo estaba Harry Styles?|One Direction
+popculture-0aqtz7j|¿Cómo se llama la mujer de Shrek?|Fiona
+popculture-0zphddt|¿Qué plataforma estrenó El juego del calamar?|Netflix
+popculture-1ju5vs4|Nombra superhéroes de Marvel.|
+popculture-1l8lhkx|¿Cómo se llama la nación africana oculta de Black Panther?|Wakanda
+popculture-1y65d9e|¿Cómo se llama la empresa de papel de The Office (EE. UU.)?|Dunder Mifflin
+popculture-1njejzd|Nombra princesas Disney.|
+popculture-1ymr91n|¿Cómo se llama la lechuza de Harry Potter?|Hedwig
+popculture-00cixwx|¿Quién es el mejor amigo de Bob Esponja?|Patricio Estrella
+popculture-0n1l2yj|¿Qué superhéroe es conocido como el Hombre de Acero?|Superman
+popculture-0jj73dk|Nombra personajes de Harry Potter.|
+popculture-0abmhv2|¿Qué mago tiene una cicatriz en forma de rayo?|Harry Potter
+popculture-1ocy1jw|¿Cómo se llama el muñeco de nieve de «Frozen»?|Olaf
+popculture-0tosjuw|¿Qué superhéroe es en secreto Peter Parker?|Spider-Man
+popculture-0932y1t|¿Los fans de qué cantante se llaman «Swifties»?|Taylor Swift
+popculture-09mvonf|¿De qué color son los Minions?|Amarillos
+popculture-1lrbfh5|¿Cómo se llama el vaquero de «Toy Story»?|Woody
+popculture-052ix4r|Nombra películas de Disney.|
+popculture-1vyvzou|¿Cuál es la película más taquillera de la historia (sin ajustar por inflación)?|Avatar (2009)
+popculture-11485r8|¿Cuántas temporadas tuvo Friends?|10
+popculture-1yj2vv7|¿En qué año salió el primer iPhone?|2007
+popculture-0h2ee92|¿Cómo se llama la cafetería de Friends?|Central Perk
+popculture-1wujszr|¿Qué saga de videojuegos protagoniza el Jefe Maestro (Master Chief)?|Halo
+popculture-128m2r5|¿En qué año se lanzó YouTube?|2005
+popculture-13rsed5|Nombra películas de Pixar.|
+popculture-0e64w9t|¿En qué año salió el primer Toy Story?|1995
+popculture-02fvl3o|¿Cuántos Pokémon había en los juegos originales Rojo y Azul?|151
+popculture-0x3gs4s|¿Cuál es el videojuego más vendido de la historia?|Minecraft
+popculture-1glhq34|¿En qué año se lanzó Facebook?|2004
+popculture-19rx7je|Nombra canciones de Taylor Swift.|
+popculture-0cgujhr|¿Qué grupo cantaba «Mr. Brightside»?|The Killers
+popculture-1vuntpv|En «Breaking Bad», ¿cuál es el alias de Walter White?|Heisenberg
+popculture-1518w9a|¿Qué rapero se llama en realidad Marshall Mathers?|Eminem
+popculture-1mtj6qc|¿Quién dirigió «Jurassic Park»?|Steven Spielberg
+popculture-1pn0ogf|¿Cómo se llama el pueblo ficticio de «Stranger Things»?|Hawkins, Indiana
+popculture-1qytaex|¿Qué cantante es conocida como la «Reina del Pop»?|Madonna
+popculture-0weun9y|En «El rey león», ¿cómo se llama el padre de Simba?|Mufasa
+popculture-0ghpq4f|¿En qué serie aparece el Trono de Hierro?|Juego de tronos
+popculture-1exzwls|¿Quién cantó «Rolling in the Deep»?|Adele
+popculture-18k8l12|En «Friends», ¿cuál es el apellido de Chandler?|Bing
+popculture-0350ai9|¿Qué personaje de videojuego es un erizo azul?|Sonic
+popculture-15guodu|¿Quién cantó «Shape of You»?|Ed Sheeran
+popculture-05zrhr2|¿Cómo se llama el colegio de magia de Harry Potter?|Hogwarts
+popculture-0o0ts27|¿Qué familia de la tele vive en el 742 de Evergreen Terrace (Avenida Siempreviva)?|Los Simpson
+popculture-02qogmq|¿Cuántas temporadas tiene «The Office» (EE. UU.)?|9
+popculture-1axmwin|¿En qué año se publicó el primer libro de Harry Potter?|1997
+popculture-1229mp6|¿En qué año sacó Michael Jackson «Thriller»?|1982
+popculture-1o8ayi8|¿En qué año se lanzó Instagram?|2010
+popculture-1apgpk7|¿Cuántas películas de Toy Story hay?|4 (viene una 5.ª)
+popculture-0x6zb3v|¿En qué año se lanzó TikTok en todo el mundo?|2018 (Douyin en 2016)
+popculture-1gpcyyz|¿Cuántas integrantes tenían las Spice Girls originales?|5
+popculture-063mhip|¿Cuántas películas de Piratas del Caribe hay?|5
+popculture-0iken47|¿Cuántos enanitos hay en Blancanieves?|7
+popculture-16fyzdz|Nombra villanos de Disney o Pixar.|
+popculture-0uyxe18|Nombra comedias de televisión (sitcoms).|
+popculture-1vl2yl9|Nombra raperos.|
+popculture-1kllk33|¿Qué grupo de K-pop tuvo el éxito «Dynamite»?|BTS
+popculture-0pq6hwx|¿Qué juego infantil es el primer juego mortal de «El juego del calamar»?|Luz roja, luz verde
+popculture-0d62z10|¿Qué película hizo famosa la frase «I'll be back» («Volveré»)?|Terminator
+popculture-06paw1t|¿En qué año salió «Vengadores: Endgame»?|2019
+popculture-0gm58m6|¿Qué rapero sacó el álbum «DAMN.»?|Kendrick Lamar
+popculture-05isqm8|¿Qué serie sigue a la familia Roy peleando por un imperio mediático?|Succession
+popculture-14ce7vg|¿Cuántas temporadas tiene «Juego de tronos»?|8
+popculture-0o7ifng|Nombra series originales de Netflix.|
+popculture-0q8oq1x|¿Cuántos Óscar ganó Titanic?|11
+popculture-130pc1l|¿Cuántos episodios de Friends se hicieron?|236
+popculture-18zq5iu|¿Cuántos Óscar ganó El Señor de los Anillos: El retorno del Rey?|11
+popculture-1ueh4r4|¿Cuántos Grammy ha ganado Beyoncé?|35 (hasta 2025)
+popculture-04pejfl|¿Cuál es el nombre de pila real de Lady Gaga?|Stefani
+popculture-1pnppht|¿En qué año empezó Netflix a emitir películas en streaming?|2007
+popculture-1azk1mw|¿Cuánto dura «Bohemian Rhapsody» de Queen, en segundos?|Unos 354 segundos (5:54)
+popculture-0pvnbne|¿Cuántos álbumes de estudio sacaron los Beatles en Reino Unido?|12
+popculture-0frm58s|¿Cuál fue el primer largometraje de animación de Disney?|Blancanieves y los siete enanitos (1937)
+popculture-15yx0uk|¿Cómo se llama el reino de «Frozen»?|Arendelle
+popculture-087rlhd|¿Qué actor interpretó al Joker Y ganó un Óscar por ello? Nombra uno.|Heath Ledger o Joaquin Phoenix
+popculture-0wrr2em|¿Cuál era el nombre real de Freddie Mercury?|Farrokh
+popculture-1dwb09c|¿Cuál es el álbum más vendido de la historia?|«Thriller», de Michael Jackson
+popculture-0uw4h3a|¿Qué película tiene la frase «Here's looking at you, kid» («Brindo por ti, pequeña»)?|Casablanca
+popculture-17blgry|¿Cómo se llamaba el perro de «El mago de Oz»?|Toto
+popculture-0v0l81n|¿Quién interpretó a Hermione Granger en las películas de Harry Potter?|Emma Watson
+popculture-1j0jd3n|¿Cuántas películas de Star Wars forman la «saga Skywalker» principal?|9
+popculture-1ctmsxz|¿Cuántas películas de Marvel forman la «saga del Infinito» (de Iron Man a Lejos de casa)?|23
+popculture-1w48niv|¿Cuántos Óscar ganó Walt Disney personalmente?|22 (más 4 honoríficos)
+popculture-1njlmqo|¿Cuántos episodios de «Los Simpson» hay, más o menos?|Más de 790 (y subiendo)
+popculture-10fi8uk|¿En qué año salió el primer juego de Super Mario Bros.?|1985
+popculture-1qxux0i|¿Cuántos seguidores tiene Cristiano Ronaldo en Instagram (en millones)?|Unos 650 millones (¡no para de crecer!)
+popculture-0lmsss9|¿Cuánto dura la película «Titanic», en minutos?|194 minutos
+popculture-0zm49pp|¿En qué año se lanzó MTV?|1981
+popculture-1ax0ocs|¿Cuántas semanas pasó «Old Town Road» en el n.º 1 del Billboard Hot 100?|19 semanas
+popculture-0gv0yc9|¿En qué año salió «Matrix»?|1999
+popculture-08s9rs4|¿Cuántos juegos principales de Grand Theft Auto se han lanzado (los numerados, GTA I–V)?|5 juegos numerados (I–V)
+popculture-0ngn8rc|Nombra ganadoras del Óscar a la mejor película.|
+popculture-1l4y8i7|¿Cómo se llama el personaje de Lady Gaga en «Ha nacido una estrella» (2018)?|Ally
+popculture-0iuqncf|¿Cuántas semanas pasó «Blinding Lights» de The Weeknd en el top 10 del Billboard Hot 100?|57 semanas (un récord)
+popculture-19kgj1g|¿Cómo se llama la empresa de la serie «Separación» (Severance)?|Lumon Industries
+popculture-1yq6bzh|¿Cuál fue la primera película en un idioma que no era el inglés en ganar el Óscar a la mejor película?|Parásitos (2020)

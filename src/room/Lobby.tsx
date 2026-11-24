@@ -26,7 +26,7 @@ import { playSfx } from '@/ui/sound';
 import { Icon, IconLabel } from '@/ui/Icon';
 import { Logo } from '@/ui/Logo';
 import { openPremium } from '@/monetize/openPremium';
-import { useT } from '@/i18n';
+import { t, useT } from '@/i18n';
 import { InviteFriendsSheet } from './InviteFriends';
 
 /**
@@ -35,9 +35,9 @@ import { InviteFriendsSheet } from './InviteFriends';
  */
 /** Difficulty chips in More settings (same look as the category chips). */
 const DIFFS: { id: Difficulty; label: string; color: string }[] = [
-  { id: 'E', label: 'Easy', color: colors.green },
-  { id: 'M', label: 'Medium', color: colors.gold },
-  { id: 'H', label: 'Hard', color: colors.red },
+  { id: 'E', get label() { return t('diff.E'); }, color: colors.green },
+  { id: 'M', get label() { return t('diff.M'); }, color: colors.gold },
+  { id: 'H', get label() { return t('diff.H'); }, color: colors.red },
 ];
 
 export function inviteLink(code: string): string {
@@ -55,7 +55,7 @@ function RelayStatus() {
   return (
     <Row style={{ justifyContent: 'center' }}>
       <View style={[styles.statusPill, { borderColor: online ? colors.green : colors.red }]}>
-        <IconLabel icon="dot" size={14} color={online ? colors.green : colors.red} textStyle={styles.statusText}>{online ? 'Online — friends can join' : 'Connecting to the game server…'}</IconLabel>
+        <IconLabel icon="dot" size={14} color={online ? colors.green : colors.red} textStyle={styles.statusText}>{online ? t('lob.online') : t('lob.connecting')}</IconLabel>
       </View>
     </Row>
   );
@@ -84,29 +84,29 @@ export function AgeGate({ visible, onConfirm, onCancel }: { visible: boolean; on
             <Text style={{ fontSize: 54, textAlign: 'center' }}>🍻</Text>
             {tooYoung ? (
               <>
-                <Text style={styles.gateTitle}>Party mode is for adults</Text>
-                <Text style={styles.gateBody}>Classic mode is all yours: trivia, challenges and bragging rights.</Text>
-                <Button label="Back" onPress={onCancel} />
+                <Text style={styles.gateTitle}>{t('lob.adults')}</Text>
+                <Text style={styles.gateBody}>{t('lob.classicYours')}</Text>
+                <Button label={t('join.back')} onPress={onCancel} />
               </>
             ) : (
               <>
-                <Text style={styles.gateTitle}>Party mode is {ADULT_AGE}+</Text>
-                <Text style={styles.gateBody}>What year were you born?</Text>
+                <Text style={styles.gateTitle}>{t('lob.partyAge', { n: ADULT_AGE })}</Text>
+                <Text style={styles.gateBody}>{t('lob.birthYear')}</Text>
                 <TextInput
                   value={year}
-                  onChangeText={(t) => setYear(t.replace(/[^0-9]/g, '').slice(0, 4))}
-                  placeholder="YYYY"
+                  onChangeText={(v) => setYear(v.replace(/[^0-9]/g, '').slice(0, 4))}
+                  placeholder={t('lob.yyyy')}
                   placeholderTextColor="#8A84A6"
                   keyboardType="number-pad"
                   maxLength={4}
                   style={styles.yearInput}
-                  accessibilityLabel="Birth year"
+                  accessibilityLabel={t('lob.birthYearA11y')}
                 />
                 <Text style={styles.gateSmall}>
-                  Only drink alcohol if you're of legal drinking age where you live. Any drink counts, non-alcoholic too. Know your limits.
+                  {t('lob.drinkResponsibly')}
                 </Text>
                 <Button
-                  label="Continue"
+                  label={t('lob.continue')}
                   disabled={!valid}
                   onPress={() => {
                     const adult = thisYear - y >= ADULT_AGE;
@@ -115,7 +115,7 @@ export function AgeGate({ visible, onConfirm, onCancel }: { visible: boolean; on
                     if (adult) onConfirm();
                   }}
                 />
-                <Button label="Cancel" variant="ghost" onPress={onCancel} />
+                <Button label={t('common.cancel')} variant="ghost" onPress={onCancel} />
               </>
             )}
           </View>
@@ -143,7 +143,7 @@ function RoomCode({ code, practice }: { code: string; practice: boolean }) {
   return (
     <View style={{ alignItems: 'center' }}>
       <Logo width={84} style={{ marginBottom: 2 }} />
-      <Text style={styles.codeLabel}>{practice ? 'PRACTICE GAME' : 'ROOM CODE'}</Text>
+      <Text style={styles.codeLabel}>{practice ? t('lob.practiceGame') : t('lob.roomCode')}</Text>
       <Row style={{ gap: 6 }}>
         {code.split('').map((ch, i) => (
           <PopIn key={i} delay={i * 90}>
@@ -180,7 +180,7 @@ function YouCard() {
   return (
     <SlideIn from="bottom">
       <View style={styles.you}>
-        <Pressable onPress={() => router.push('/avatar')} accessibilityRole="button" accessibilityLabel="Customize your avatar">
+        <Pressable onPress={() => router.push('/avatar')} accessibilityRole="button" accessibilityLabel={t('lob.customizeA11y')}>
           <Bob amount={5} duration={900}>
             <AnimalAvatar avatar={profile.avatar} size={96} mood="happy" premium={profile.premium} />
           </Bob>
@@ -189,7 +189,7 @@ function YouCard() {
           </View>
         </Pressable>
         <View style={{ flex: 1, gap: 8 }}>
-          <Text style={styles.youLabel}>THAT'S YOU!</Text>
+          <Text style={styles.youLabel}>{t('lob.thatsYou')}</Text>
           <View>
             <Animated.View style={[styles.nameRing, ringStyle]} pointerEvents="none" />
             {editing ? (
@@ -201,7 +201,7 @@ function YouCard() {
                 maxLength={16}
                 autoFocus={profile.namedByUser}
                 selectTextOnFocus
-                placeholder="Your name"
+                placeholder={t('lob.yourName')}
                 placeholderTextColor="#8A84A6"
                 style={styles.nameInput}
               />
@@ -214,7 +214,7 @@ function YouCard() {
               </Pressable>
             )}
           </View>
-          <Button small variant="secondary" icon="palette" label="Customize avatar" onPress={() => router.push('/avatar')} />
+          <Button small variant="secondary" icon="palette" label={t('account.customize')} onPress={() => router.push('/avatar')} />
         </View>
       </View>
     </SlideIn>
@@ -239,19 +239,19 @@ function HandOver({
   if (others.length === 0) return null;
   return (
     <View style={{ gap: 6 }}>
-      <IconLabel icon="crown" textStyle={{ color: colors.white, fontSize: 16, fontFamily: fonts.bodySemi }}>Make someone else the host</IconLabel>
+      <IconLabel icon="crown" textStyle={{ color: colors.white, fontSize: 16, fontFamily: fonts.bodySemi }}>{t('lob.makeHostTitle')}</IconLabel>
       {target ? (
         <View style={styles.handConfirm}>
-          <Text style={styles.gateBody}>Make {target.name} the host? You'll stay in the game as a player.</Text>
+          <Text style={styles.gateBody}>{t('lob.makeHostConfirm', { name: target.name })}</Text>
           <Row>
-            <Button style={{ flex: 1 }} small variant="ghost" label="Cancel" onPress={() => onPick(undefined)} />
-            <Button style={{ flex: 1 }} small variant="green" label={`Yes, ${target.name}`} onPress={onConfirm} />
+            <Button style={{ flex: 1 }} small variant="ghost" label={t('common.cancel')} onPress={() => onPick(undefined)} />
+            <Button style={{ flex: 1 }} small variant="green" label={t('lob.yesName', { name: target.name })} onPress={onConfirm} />
           </Row>
         </View>
       ) : (
         <View style={styles.cats}>
           {others.map((p) => (
-            <Pressable key={p.id} onPress={() => onPick({ id: p.id, name: p.name })} style={styles.handChip} accessibilityRole="button" accessibilityLabel={`Make ${p.name} the host`}>
+            <Pressable key={p.id} onPress={() => onPick({ id: p.id, name: p.name })} style={styles.handChip} accessibilityRole="button" accessibilityLabel={t('lob.makeHostA11y', { name: p.name })}>
               <AnimalAvatar avatar={p.avatar} size={26} mood="happy" />
               <Text style={styles.catText}>{p.name}</Text>
             </Pressable>
@@ -268,7 +268,7 @@ export function Lobby({ state }: { state: GameState }) {
   const [inviteMsg, setInviteMsg] = useState<string>();
   const [showQr, setShowQr] = useState(false);
   const [showFriends, setShowFriends] = useState(false);
-  const t = useT();
+  useT(); // re-render when the language changes
   const { profile, update } = useProfile();
   const [ageGateFor, setAgeGateFor] = useState<'party' | null>(null);
   const [showSettings, setShowSettings] = useState(false);
@@ -353,12 +353,12 @@ export function Lobby({ state }: { state: GameState }) {
             icon={inviteMsg ? 'check' : 'share'}
             label={inviteMsg ?? t('invite.shareLink')}
             onPress={async () => {
-              const r = await shareOrCopy(`Join my Underdog game! Code ${state.code}. No download needed:`, link);
-              setInviteMsg(r === 'copied' ? 'Link copied!' : r === 'shared' ? 'Invite sent' : undefined);
+              const r = await shareOrCopy(t('lob.shareInvite', { code: state.code }), link);
+              setInviteMsg(r === 'copied' ? t('lob.linkCopied') : r === 'shared' ? t('lob.inviteSent') : undefined);
               setTimeout(() => setInviteMsg(undefined), 2500);
             }}
           />
-          <Button small variant="secondary" icon="qr" label="QR code" onPress={() => setShowQr(true)} />
+          <Button small variant="secondary" icon="qr" label={t('lob.qr')} onPress={() => setShowQr(true)} />
         </Row>
       )}
       {connection !== 'practice' && (
@@ -371,29 +371,29 @@ export function Lobby({ state }: { state: GameState }) {
         inLobby={state.players.map((p) => p.accountId).filter((x): x is string => !!x)}
       />
       <Modal visible={showQr} transparent animationType="fade" onRequestClose={() => setShowQr(false)}>
-        <Pressable style={styles.modalBg} onPress={() => setShowQr(false)} accessibilityLabel="Close QR code">
+        <Pressable style={styles.modalBg} onPress={() => setShowQr(false)} accessibilityLabel={t('lob.closeQr')}>
           <PopIn>
             <View style={styles.qrCard}>
-              <Text style={styles.gateTitle}>Scan to join</Text>
+              <Text style={styles.gateTitle}>{t('lob.scan')}</Text>
               <View style={styles.qrWhite}>
                 <QRCode value={link} size={220} />
               </View>
-              <Text style={styles.gateBody}>Point a phone camera here. Friends play in the browser, no download needed.</Text>
-              <Text style={styles.gateSmall}>Tap anywhere to close</Text>
+              <Text style={styles.gateBody}>{t('lob.scanBody')}</Text>
+              <Text style={styles.gateSmall}>{t('lob.tapClose')}</Text>
             </View>
           </PopIn>
         </Pressable>
       </Modal>
       {connection === 'relay' && <RelayStatus />}
       {connection === 'broadcast' && (
-        <Dim style={{ textAlign: 'center', fontSize: 13 }}>Test mode: open another browser tab and join with this code.</Dim>
+        <Dim style={{ textAlign: 'center', fontSize: 13 }}>{t('lob.testMode')}</Dim>
       )}
 
       <YouCard />
 
       <Card>
         <Row style={{ justifyContent: 'space-between' }}>
-          <H2>Players</H2>
+          <H2>{t('lob.players')}</H2>
           <Text style={styles.count}>
             {state.players.length}
             {hostPremium ? '' : ` / ${FREE_MAX_PLAYERS}`}
@@ -404,21 +404,21 @@ export function Lobby({ state }: { state: GameState }) {
             <PopIn key={p.id} delay={Math.min(i, 6) * 60}>
               <Pressable
                 disabled={!isHost || p.id === myId}
-                accessibilityLabel={isHost && p.id !== myId ? `Remove ${p.name}` : undefined}
+                accessibilityLabel={isHost && p.id !== myId ? t('lob.removeA11y', { name: p.name }) : undefined}
                 onPress={() => {
                   tap('light');
                   setKickTarget({ id: p.id, name: p.name });
                 }}
               >
-                <PlayerBadge player={p} size={58} bob label={p.isHost ? (p.playing ? '⭐ Host' : '⭐ Judging') : undefined} />
+                <PlayerBadge player={p} size={58} bob label={p.isHost ? (p.playing ? t('lob.hostBadge') : t('lob.judgingBadge')) : undefined} />
               </Pressable>
             </PopIn>
           ))}
         </View>
-        {isHost && state.players.length > 1 && <Dim style={{ fontSize: 12, textAlign: 'center' }}>Tap a player to remove them</Dim>}
+        {isHost && state.players.length > 1 && <Dim style={{ fontSize: 12, textAlign: 'center' }}>{t('lob.tapRemove')}</Dim>}
         {!canJoin(state) && isHost && (
           <Pressable onPress={() => openPremium('players')}>
-            <Dim style={{ color: colors.gold }}>Room full. Premium hosts can have unlimited players →</Dim>
+            <Dim style={{ color: colors.gold }}>{t('lob.roomFull')}</Dim>
           </Pressable>
         )}
       </Card>
@@ -426,7 +426,7 @@ export function Lobby({ state }: { state: GameState }) {
       {isHost ? (
         <SlideIn from="bottom" delay={150}>
           <Card style={s.mode === 'party' ? { borderColor: colors.neon, backgroundColor: 'rgba(42,10,74,0.75)' } : undefined}>
-            <H2>Game settings</H2>
+            <H2>{t('lob.settings')}</H2>
             <ModeTiles
               party={s.mode === 'party'}
               spicy={s.spicy}
@@ -439,24 +439,24 @@ export function Lobby({ state }: { state: GameState }) {
             />
             {s.mode === 'party' && (
               <View style={styles.sipRules}>
-                <Text style={styles.sipRulesText}>🍺 Wrong call or losing the face-off = 1 sip</Text>
-                <Text style={styles.sipRulesText}>🐶 Underdog wins = 3 sips · 🔥 Final round = ×2</Text>
+                <Text style={styles.sipRulesText}>{t('lob.sipRule1')}</Text>
+                <Text style={styles.sipRulesText}>{t('lob.sipRule2')}</Text>
               </View>
             )}
             <Row style={{ justifyContent: 'space-between' }}>
               <Dim style={{ flex: 1 }}>
-                {s.rounds} rounds · {s.categories.length} categories{s.mode === 'party' && s.spicy ? ' · 🌶️ Spicy' : ''}
-                {!hostPlayer?.playing ? ' · you only judge' : ''}
+                {t('lob.summary', { r: s.rounds, c: s.categories.length })}{s.mode === 'party' && s.spicy ? ' · 🌶️ Spicy' : ''}
+                {!hostPlayer?.playing ? ' · ' + t('lob.onlyJudge') : ''}
               </Dim>
-              <Button small variant="secondary" icon="settings" label="More settings" onPress={() => setShowSettings(true)} />
+              <Button small variant="secondary" icon="settings" label={t('lob.moreSettings')} onPress={() => setShowSettings(true)} />
             </Row>
           </Card>
         </SlideIn>
       ) : (
         <Card style={{ alignItems: 'center' }}>
           <ModeTiles party={s.mode === 'party'} spicy={s.spicy} locked={s.mode !== 'party' && !profile.premium} interactive={false} onLocked={() => openPremium('party')} />
-          <Dim>{s.rounds} rounds{s.mode !== 'party' && !profile.premium ? ' · Tap a lock to see Premium' : ''}</Dim>
-          <WaitingDots text={`Waiting for ${hostPlayer?.name ?? 'the host'} to start`} />
+          <Dim>{t('lob.roundsN', { n: s.rounds })}{s.mode !== 'party' && !profile.premium ? ' · ' + t('lob.tapLock') : ''}</Dim>
+          <WaitingDots text={t('lob.waitingHost', { name: hostPlayer?.name ?? t('ph.theHost') })} />
         </Card>
       )}
 
@@ -467,7 +467,7 @@ export function Lobby({ state }: { state: GameState }) {
           <Button
             big
             variant="green"
-            label={ready ? "▶ Let's Play!" : 'Waiting for players…'}
+            label={ready ? t('lob.letsPlay') : t('lob.waitingPlayers')}
             disabled={!ready}
             onPress={() => {
               if (s.mode === 'party' && !hostPremium) update({ partyTrialUsed: true });
@@ -480,13 +480,13 @@ export function Lobby({ state }: { state: GameState }) {
         <View style={styles.modalBg}>
           <PopIn>
             <View style={styles.gate}>
-              <Text style={styles.gateTitle}>Remove {kickTarget?.name} from the lobby?</Text>
+              <Text style={styles.gateTitle}>{t('lob.kickConfirm', { name: kickTarget?.name ?? '' })}</Text>
               <Row>
-                <Button style={{ flex: 1 }} variant="green" label="Keep them" onPress={() => setKickTarget(undefined)} />
+                <Button style={{ flex: 1 }} variant="green" label={t('lob.keepThem')} onPress={() => setKickTarget(undefined)} />
                 <Button
                   style={{ flex: 1 }}
                   variant="danger"
-                  label="Remove"
+                  label={t('lob.remove')}
                   onPress={() => {
                     if (kickTarget) dispatch({ type: 'kick', playerId: kickTarget.id });
                     setKickTarget(undefined);
@@ -502,29 +502,29 @@ export function Lobby({ state }: { state: GameState }) {
         <View style={styles.sheetBg}>
           <View style={styles.sheet}>
            <ScrollView contentContainerStyle={{ gap: 10 }}>
-            <IconLabel icon="settings" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>Game settings</IconLabel>
+            <IconLabel icon="settings" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('lob.settings')}</IconLabel>
             <Toggle
               icon="write"
-              label="Only our questions"
-              hint={`Play with only the lobby's own questions. Needs at least ${CUSTOM_ONLY_MIN} in every selected category.`}
+              label={t('lob.onlyOurs')}
+              hint={t('lob.onlyOursHint', { n: CUSTOM_ONLY_MIN })}
               locked={!hostPremium}
               value={!!s.onlyCustom}
               onChange={setOnlyCustom}
             />
             <Toggle
-              label="I'm playing"
-              hint="Off = you only host and judge"
+              label={t('lob.imPlaying')}
+              hint={t('lob.imPlayingHint')}
               value={!!hostPlayer?.playing}
               onChange={(v) => dispatch({ type: 'setHostPlaying', playing: v })}
             />
-            <Body>Betting time</Body>
+            <Body>{t('lob.bettingTime')}</Body>
             <Segmented<number>
               options={[30, 45, 60].map((n) => ({ value: n, label: `${n}s` }))}
               value={s.betSeconds ?? 30}
               onChange={(n) => set({ betSeconds: n })}
             />
-            <Dim style={{ fontSize: 12, marginTop: -4 }}>Longer gives everyone time to think (betting ends early once everyone has called it).</Dim>
-            <Body>Rounds</Body>
+            <Dim style={{ fontSize: 12, marginTop: -4 }}>{t('lob.bettingHint')}</Dim>
+            <Body>{t('lob.rounds')}</Body>
             <Segmented<number>
               locked={!hostPremium}
               options={[5, 10, 15, 20].map((n) => ({ value: n, label: String(n) }))}
@@ -533,11 +533,11 @@ export function Lobby({ state }: { state: GameState }) {
             />
             {notEveryoneWillPlay(pool.length, s.rounds) && (
               <Dim>
-                Not everyone will get a turn with {s.rounds} rounds and {pool.length} players.
+                {t('lob.notEveryone', { r: s.rounds, p: pool.length })}
               </Dim>
             )}
             <Row style={{ gap: 6 }}>
-              <Body>Categories</Body>
+              <Body>{t('lob.categories')}</Body>
               {hostPremium ? null : <Icon name="lock" size={15} color={colors.gold} />}
             </Row>
             <View style={styles.cats}>
@@ -563,7 +563,7 @@ export function Lobby({ state }: { state: GameState }) {
               })}
             </View>
             <Row style={{ gap: 6 }}>
-              <Body>Difficulty</Body>
+              <Body>{t('lob.difficulty')}</Body>
               {hostPremium ? null : <Icon name="lock" size={15} color={colors.gold} />}
             </Row>
             <View style={styles.cats}>
@@ -575,7 +575,7 @@ export function Lobby({ state }: { state: GameState }) {
                     key={d.id}
                     accessibilityRole="switch"
                     accessibilityState={{ checked: on }}
-                    accessibilityLabel={`${d.label} questions`}
+                    accessibilityLabel={t('lob.diffA11y', { d: d.label })}
                     onPress={() => {
                       tap();
                       if (!hostPremium) return openPremium('categories');
@@ -590,30 +590,30 @@ export function Lobby({ state }: { state: GameState }) {
                 );
               })}
             </View>
-            <Dim style={{ fontSize: 12 }}>Turn off Easy, or play only one difficulty. Know Your Friends questions aren't affected.</Dim>
+            <Dim style={{ fontSize: 12 }}>{t('lob.diffHint')}</Dim>
             <HandOver state={state} myId={myId} target={handTo} onPick={setHandTo} onConfirm={() => {
               if (handTo) dispatch({ type: 'transferHost', to: handTo.id });
               setHandTo(undefined);
               setShowSettings(false);
             }} />
-            <Button label="Done" onPress={() => setShowSettings(false)} />
+            <Button label={t('common.done')} onPress={() => setShowSettings(false)} />
            </ScrollView>
             {onlyWarn && (
               <View style={styles.warnWrap}>
                 <PopIn>
                   <View style={styles.gate}>
                     <Text style={{ fontSize: 44, textAlign: 'center' }}>✍️</Text>
-                    <Text style={[styles.gateTitle, { fontSize: 24 }]}>Not enough of your own questions yet</Text>
+                    <Text style={[styles.gateTitle, { fontSize: 24 }]}>{t('lob.notEnoughTitle')}</Text>
                     <Text style={styles.gateBody}>
-                      "Only our questions" needs at least {CUSTOM_ONLY_MIN} of the lobby's own questions in every selected category, so it can't be turned on yet.
+                      {t('lob.notEnoughBody', { n: CUSTOM_ONLY_MIN })}
                     </Text>
                     {onlyWarn.map((x) => (
                       <Text key={x.category} style={styles.gateSmall}>
                         {CATEGORY_BY_ID[x.category]?.emoji} {CATEGORY_BY_ID[x.category]?.label}: {x.count} / {CUSTOM_ONLY_MIN}
                       </Text>
                     ))}
-                    <Text style={styles.gateSmall}>Add more questions (or bring yours from "My questions"), or turn off the categories that are short.</Text>
-                    <Button label="Got it" onPress={() => setOnlyWarn(undefined)} />
+                    <Text style={styles.gateSmall}>{t('lob.notEnoughHint')}</Text>
+                    <Button label={t('lob.gotIt')} onPress={() => setOnlyWarn(undefined)} />
                   </View>
                 </PopIn>
               </View>

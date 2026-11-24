@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { t } from '@/i18n';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
@@ -108,7 +109,7 @@ export function CoinCounter({ coins, onPress, size = 'md' }: { coins: number; on
   const big = size === 'lg';
 
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${coins} coins`}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={t('shop.coinsN', { n: coins })}>
       <Animated.View style={[styles.pill, big && styles.pillLg, pill]}>
         <SpinningCoin size={big ? 34 : 26} />
         <Text style={[styles.count, big && { fontSize: 26 }]}>{shown.toLocaleString()}</Text>

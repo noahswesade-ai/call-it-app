@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { t } from '@/i18n';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { colors, fonts } from '@/ui/theme';
@@ -26,7 +27,7 @@ export function StreakFlame({ n, size = 15 }: { n: number; size?: number }) {
   if (n < STREAK_MIN) return null;
   const hot = n >= 5;
   return (
-    <View style={styles.wrap} accessibilityLabel={`${n} wins in a row`}>
+    <View style={styles.wrap} accessibilityLabel={t('streak.a11y', { n })}>
       <Animated.View style={[styles.halo, { backgroundColor: hot ? 'rgba(255,80,40,0.55)' : 'rgba(255,170,40,0.5)' }, halo]} />
       <Animated.Text style={[{ fontSize: size + 3 }, flame]}>🔥</Animated.Text>
       <Text style={[styles.count, { fontSize: size, color: hot ? '#FFB199' : colors.gold }]}>{n}</Text>

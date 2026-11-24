@@ -59,13 +59,13 @@ export default function Home() {
     <Screen scroll style={{ flexGrow: 1, justifyContent: 'space-between' }}>
       <View style={styles.topBar}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <Pressable onPress={() => router.push('/account')} style={styles.me} accessibilityRole="button" accessibilityLabel="Your profile and My questions">
+          <Pressable onPress={() => router.push('/account')} style={styles.me} accessibilityRole="button" accessibilityLabel={t('acc.profileA11y')}>
             <AnimalAvatar avatar={profile.avatar} size={34} mood="happy" premium={profile.premium} />
             <Text style={styles.meName} numberOfLines={1}>
               {profile.name}
             </Text>
           </Pressable>
-          <Pressable onPress={() => router.push('/welcome')} style={styles.help} accessibilityRole="button" accessibilityLabel="How to play">
+          <Pressable onPress={() => router.push('/welcome')} style={styles.help} accessibilityRole="button" accessibilityLabel={t('wel.title')}>
             <Text style={styles.helpText}>?</Text>
           </Pressable>
           {/* Friends (accounts): add friends, invite them, send gifts. */}

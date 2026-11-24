@@ -1,0 +1,101 @@
+# Sport. Fuß, Zoll, Meilen und Unzen in metrische Einheiten umgerechnet.
+sports-049fyb9|Wie viele Spieler hat eine Fußballmannschaft auf dem Platz?|11
+sports-0g2d7xx|Wie viele Ringe sind auf der Olympiaflagge?|5
+sports-10j10v6|Welche berühmte Trikotnummer trug Michael Jordan?|23
+sports-1meeo6n|Bei welcher Sportart benutzt man einen Federball?|Badminton
+sports-0ggk1ue|Wie viele Punkte zählt ein Touchdown im American Football?|6
+sports-1s4409k|Wie viele Löcher hat eine normale Golfrunde?|18
+sports-1swr6dy|Wie viele Spieler hat eine Baseballmannschaft auf dem Feld?|9
+sports-04kxuuf|Wie hoch hängt ein Basketballkorb, in Metern?|3,05 m
+sports-0vho310|Wie viele Spieler pro Team stehen beim Eishockey auf dem Eis (mit Torwart)?|6
+sports-1vkxbty|Nenne olympische Sportarten.|
+sports-1umc0qm|Nenne berühmte Fußballspieler.|
+sports-0vhttnf|Bei welcher Sportart macht man einen Slam Dunk?|Basketball
+sports-1eb0wyr|Bei welcher Sportart benutzt man einen Puck?|Eishockey
+sports-02mkz86|Nenne Ballsportarten.|
+sports-01jim10|Wie viele Spieler hat eine Basketballmannschaft auf dem Feld?|5
+sports-0wdiuwk|Welche Sportart spielt Lionel Messi?|Fußball
+sports-0vtq3zo|Bei welcher Sportart erzielt man einen „Versuch“ (Try)?|Rugby
+sports-0axayja|Die Meister welcher Sportart gewinnen den Stanley Cup?|Eishockey
+sports-1xffwmr|Wie viele Bases gibt es auf einem Baseballfeld, mit der Home Plate?|4
+sports-1e6ibyj|Durch welche Sportart wurde Simone Biles berühmt?|Turnen
+sports-003ebfl|Durch welche Sportart wurde Serena Williams berühmt?|Tennis
+sports-18b1bp0|Welches Land hat die meisten Fußball-Weltmeisterschaften der Männer gewonnen?|Brasilien (5)
+sports-0k6i1v8|Wie lang ist ein Marathon, in Kilometern?|42,195 km
+sports-0juth0s|Welche Stadt war 2016 Gastgeber der Olympischen Sommerspiele?|Rio de Janeiro
+sports-0899dh2|Was ist beim Bowling die perfekte Punktzahl?|300
+sports-023nt2r|Wie viele Minuten dauert ein NBA-Spiel ohne Verlängerung?|48
+sports-05xwgzr|Nenne NBA-Teams.|
+sports-0x1zi6k|Nenne Vereine der Premier League.|
+sports-1ezx550|Wie lang ist ein olympisches Schwimmbecken, in Metern?|50 m
+sports-1vyla3u|Wie viele olympische GOLDmedaillen gewann Michael Phelps?|23
+sports-15hlujm|Wie viele Spieler hat eine Rugby-Union-Mannschaft auf dem Feld?|15
+sports-0x9remu|In welchem Jahr fanden die ersten Olympischen Spiele der Neuzeit statt?|1896 (Athen)
+sports-1e5ah6x|Wie viele Super Bowls haben die New England Patriots gewonnen?|6
+sports-0vgkgrz|Wie viele Bälle werden beim Cricket in einem Over geworfen?|6
+sports-11vyzso|Welches Land hat Judo erfunden?|Japan
+sports-09nlf8j|Welches Tennisturnier wird auf Rasen gespielt?|Wimbledon
+sports-0vc1wcp|Welche Farbe hat das Trikot des Führenden der Tour de France?|Gelb
+sports-0t2swbl|Welches NFL-Team hat die meisten Super Bowls gewonnen (geteilt)?|New England Patriots und Pittsburgh Steelers (je 6)
+sports-020iijz|Welcher Fußballer hat den Spitznamen „CR7“?|Cristiano Ronaldo
+sports-1dh1ivk|Welche Sportart wird im Augusta National gespielt?|Golf (das Masters)
+sports-0qkfkba|Wie heißt es beim Bowling, wenn man mit dem ersten Wurf alle zehn Pins umwirft?|Ein Strike
+sports-1e4c6ry|In welcher Sportart gibt es einen „Home Run“?|Baseball
+sports-05j8jka|Welches Land richtet den Grand Prix in Monte Carlo aus?|Monaco
+sports-01coqic|Welcher NBA-Spieler hat den Spitznamen „King James“?|LeBron James
+sports-0to2mqm|Wie nennt man drei Tore eines Spielers in einem Spiel?|Einen Hattrick
+sports-16ursbj|Welches Land hat die meisten Cricket-Weltmeisterschaften gewonnen?|Australien
+sports-1umqf2x|Wie viele Spieler hat eine Volleyballmannschaft auf dem Feld?|6
+sports-03wustq|Wie lang ist ein Tennisplatz, in Metern?|23,77 m
+sports-1itw6vu|Wie viele Minuten dauert ein normales Fußballspiel?|90
+sports-0a6wvk8|Wie viele NBA-Meisterschaften gewann Michael Jordan?|6
+sports-000t6or|Wie viele Runden hat ein Boxkampf um die Weltmeisterschaft?|12
+sports-0fvbzgu|Wie viele Weltmeisterschaften hat Deutschland (Männer) gewonnen?|4
+sports-1m7ru0d|Wie viele Teams gibt es in der NFL?|32
+sports-1ufqpu4|Mit wie vielen Pins spielt man Bowling?|10
+sports-0o3g36a|Nenne NFL-Teams.|
+sports-1r36q4z|Nenne Tennisspieler.|
+sports-0uik89y|Nenne berühmte Basketballspieler.|
+sports-1fvcjzk|Welches Land wurde 2022 Fußballweltmeister der Männer?|Argentinien
+sports-1lcymm5|Wie viele Spieler hat eine Cricketmannschaft auf dem Feld?|11
+sports-1pzm523|Wie nennt man beim Golf einen Schlag unter Par an einem Loch?|Ein Birdie
+sports-0ogm28h|In welchem Land wurde Basketball erfunden?|In den USA (Springfield, Massachusetts)
+sports-1mi0qle|Wie viele Sekunden hat die Angriffsuhr (Shot Clock) in der NBA?|24
+sports-0zz82li|In welcher Sportart wird der Ryder Cup ausgetragen?|Golf
+sports-1nq9pc3|Welches Grand-Slam-Turnier wird auf Sand gespielt?|Die French Open (Roland Garros)
+sports-0rrw1ny|Nenne Städte, in denen schon Olympische Spiele stattfanden.|
+sports-0wjkc8a|Wie lautet Usain Bolts Weltrekord über 100 m, in Sekunden?|9,58 s
+sports-0phbdq8|Wie viele Grand-Slam-Titel im Einzel hat Novak Djokovic gewonnen?|24
+sports-1epgzwf|Wie viele Dellen (Dimples) hat ein normaler Golfball?|Etwa 336 (meist 300–500)
+sports-1ouqs9y|Wie groß ist der Durchmesser eines Basketballrings, in Zentimetern?|45,7 cm
+sports-1h7colf|Welches Land richtete die allererste Fußball-WM aus?|Uruguay (1930)
+sports-05f2q51|Was ist der schnellste je gemessene Tennisaufschlag, in km/h?|Etwa 263 km/h (Sam Groth, 2012)
+sports-1s3y5c8|Wie breit ist ein Fußballtor, in Metern?|7,32 m
+sports-1yfr3ir|Welches Land gewann 1987 die allererste Rugby-WM?|Neuseeland
+sports-1gewxsd|Welcher Boxer war als „The Greatest“ bekannt?|Muhammad Ali
+sports-185jg9p|Welches ist das einzige Land, das bei jeder Fußball-WM der Männer dabei war?|Brasilien
+sports-15f2jee|In welcher Stadt fanden die Olympischen Sommerspiele 2012 statt?|London
+sports-0g2hhw5|Welches Land hat insgesamt die meisten olympischen Goldmedaillen gewonnen?|Die USA
+sports-1qwfhnt|Welcher Schwimmer hat den Spitznamen „Thorpedo“?|Ian Thorpe
+sports-1ojm0u7|Welcher F1-Fahrer hat die meisten WM-Titel (geteilt)?|Lewis Hamilton und Michael Schumacher (je 7)
+sports-1skalnm|Was ist Kanadas Nationalsport im Sommer?|Lacrosse
+sports-1pzvo1s|Welcher Verein hat die meisten Champions-League-Titel gewonnen?|Real Madrid
+sports-0g2hohi|Was ist das höchstmögliche Break beim Snooker?|147
+sports-0v6k0ck|Wie nennt man beim Golf drei Schläge unter Par an einem Loch?|Einen Albatros (oder Double Eagle)
+sports-13qwktl|Wie schwer ist die olympische Kugel beim Kugelstoßen der Männer, in kg?|7,26 kg
+sports-0cqagti|Wie lautet der Marathon-Weltrekord der Männer, in Minuten?|Etwa 121 Minuten (2:00:35, Kelvin Kiptum, 2023)
+sports-1wvxz3n|Wie viele Punkte hat LeBron James in seiner NBA-Karriere ungefähr erzielt?|Über 40.000 (und es werden mehr!)
+sports-0x255l6|Wie schnell war Usain Bolt in der Spitze, in km/h?|Etwa 44,7 km/h
+sports-0d4yo4e|Wie lang ist ein American-Football-Feld mit Endzonen, in Yards?|120 Yards (etwa 110 m)
+sports-1yr13i8|Wie viele Wimbledon-Titel im Einzel hat Roger Federer gewonnen?|8
+sports-1wh88ys|Wie schwer ist ein offizieller NBA-Basketball, in Gramm?|Etwa 620 g
+sports-035gs31|Wie lautet der Weltrekord im Hochsprung der Männer, in Metern?|2,45 m (Javier Sotomayor)
+sports-0j8w3xm|Wie viele Teams spielen in der Premier League?|20
+sports-0olmjdu|Wie viele Stunden dauerte das längste Tennismatch aller Zeiten?|11 Stunden 5 Minuten (Isner gegen Mahut, 2010)
+sports-0xc7tej|In welchem Jahr gewann Tiger Woods sein erstes Masters?|1997
+sports-012n1ig|Wie weit ist der Wurfhügel von der Home Plate entfernt, in Metern?|18,44 m
+sports-1x9g5fy|Nenne Formel-1-Fahrer.|
+sports-0k2rj54|Wie viele Nähte (Stiche) hat ein offizieller MLB-Baseball?|108
+sports-04x7jcs|Wie lang ist ein Cricket-Pitch, in Metern?|20,12 m
+sports-1tr69zf|Welches NBA-Team draftete Kobe Bryant, bevor er zu den Lakers getauscht wurde?|Die Charlotte Hornets
+sports-1fbjgae|Wie schwer ist ein offizieller Fußball, in Gramm?|410–450 g

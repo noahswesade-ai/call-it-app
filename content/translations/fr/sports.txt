@@ -1,0 +1,101 @@
+# Sport. Pieds, pouces, miles et onces convertis en unités métriques.
+sports-049fyb9|Combien de joueurs une équipe de foot a-t-elle sur le terrain ?|11
+sports-0g2d7xx|Combien d’anneaux y a-t-il sur le drapeau olympique ?|5
+sports-10j10v6|Quel était le célèbre numéro de maillot de Michael Jordan ?|23
+sports-1meeo6n|Quel sport se joue avec un volant ?|Le badminton
+sports-0ggk1ue|Au football américain, combien de points vaut un touchdown ?|6
+sports-1s4409k|Combien de trous compte un parcours de golf classique ?|18
+sports-1swr6dy|Combien de joueurs une équipe de baseball a-t-elle sur le terrain ?|9
+sports-04kxuuf|À quelle hauteur se trouve un panier de basket, en mètres ?|3,05 m
+sports-0vho310|Combien de joueurs par équipe sont sur la glace au hockey (gardien compris) ?|6
+sports-1vkxbty|Cite des sports olympiques.|
+sports-1umc0qm|Cite des footballeurs célèbres.|
+sports-0vhttnf|Dans quel sport fait-on un dunk ?|Le basket
+sports-1eb0wyr|Dans quel sport utilise-t-on un palet ?|Le hockey sur glace
+sports-02mkz86|Cite des sports qui se jouent avec un ballon ou une balle.|
+sports-01jim10|Combien de joueurs une équipe de basket a-t-elle sur le terrain ?|5
+sports-0wdiuwk|À quel sport joue Lionel Messi ?|Le football
+sports-0vtq3zo|Dans quel sport marque-t-on un « essai » ?|Le rugby
+sports-0axayja|Les champions de quel sport remportent la coupe Stanley ?|Le hockey sur glace
+sports-1xffwmr|Combien de bases y a-t-il sur un terrain de baseball, marbre compris ?|4
+sports-1e6ibyj|Quel sport a rendu Simone Biles célèbre ?|La gymnastique
+sports-003ebfl|Quel sport a rendu Serena Williams célèbre ?|Le tennis
+sports-18b1bp0|Quel pays a remporté le plus de Coupes du monde de football masculines ?|Le Brésil (5)
+sports-0k6i1v8|Quelle est la distance d’un marathon, en kilomètres ?|42,195 km
+sports-0juth0s|Quelle ville a accueilli les Jeux olympiques d’été de 2016 ?|Rio de Janeiro
+sports-0899dh2|Quel est le score parfait au bowling ?|300
+sports-023nt2r|Combien de minutes dure un match de NBA, sans prolongation ?|48
+sports-05xwgzr|Cite des équipes de NBA.|
+sports-0x1zi6k|Cite des clubs de Premier League.|
+sports-1ezx550|Quelle est la longueur d’une piscine olympique, en mètres ?|50 m
+sports-1vyla3u|Combien de médailles d’OR olympiques Michael Phelps a-t-il remportées ?|23
+sports-15hlujm|Combien de joueurs une équipe de rugby à XV a-t-elle sur le terrain ?|15
+sports-0x9remu|En quelle année ont eu lieu les premiers Jeux olympiques modernes ?|1896 (Athènes)
+sports-1e5ah6x|Combien de Super Bowls les New England Patriots ont-ils gagnés ?|6
+sports-0vgkgrz|Au cricket, combien de balles sont lancées dans un over ?|6
+sports-11vyzso|Quel pays a inventé le judo ?|Le Japon
+sports-09nlf8j|Quel tournoi de tennis se joue sur gazon ?|Wimbledon
+sports-0vc1wcp|De quelle couleur est le maillot du leader du Tour de France ?|Jaune
+sports-0t2swbl|Quelle équipe de NFL a remporté le plus de Super Bowls (à égalité) ?|Les New England Patriots et les Pittsburgh Steelers (6 chacun)
+sports-020iijz|Quel footballeur est surnommé « CR7 » ?|Cristiano Ronaldo
+sports-1dh1ivk|Quel sport pratique-t-on à l’Augusta National ?|Le golf (le Masters)
+sports-0qkfkba|Au bowling, comment appelle-t-on le fait de renverser les dix quilles du premier coup ?|Un strike
+sports-1e4c6ry|Dans quel sport y a-t-il des « home runs » ?|Le baseball
+sports-05j8jka|Quel pays accueille le Grand Prix couru à Monte-Carlo ?|Monaco
+sports-01coqic|Quel joueur de NBA est surnommé « King James » ?|LeBron James
+sports-0to2mqm|Comment appelle-t-on trois buts marqués par un même joueur dans un match ?|Un triplé (hat-trick)
+sports-16ursbj|Quel pays a remporté le plus de Coupes du monde de cricket ?|L’Australie
+sports-1umqf2x|Combien de joueurs une équipe de volley a-t-elle sur le terrain ?|6
+sports-03wustq|Quelle est la longueur d’un court de tennis, en mètres ?|23,77 m
+sports-1itw6vu|Combien de minutes dure un match de foot normal ?|90
+sports-0a6wvk8|Combien de titres NBA Michael Jordan a-t-il remportés ?|6
+sports-000t6or|Combien de rounds compte un championnat du monde de boxe ?|12
+sports-0fvbzgu|Combien de Coupes du monde (masculines) l’Allemagne a-t-elle gagnées ?|4
+sports-1m7ru0d|Combien d’équipes compte la NFL ?|32
+sports-1ufqpu4|Combien de quilles utilise-t-on au bowling ?|10
+sports-0o3g36a|Cite des équipes de NFL.|
+sports-1r36q4z|Cite des joueurs ou joueuses de tennis.|
+sports-0uik89y|Cite des basketteurs célèbres.|
+sports-1fvcjzk|Quel pays a remporté la Coupe du monde masculine 2022 ?|L’Argentine
+sports-1lcymm5|Combien de joueurs une équipe de cricket a-t-elle sur le terrain ?|11
+sports-1pzm523|Au golf, comment appelle-t-on un coup sous le par sur un trou ?|Un birdie
+sports-0ogm28h|Dans quel pays le basket a-t-il été inventé ?|Aux États-Unis (Springfield, Massachusetts)
+sports-1mi0qle|Combien de secondes dure la possession (shot clock) en NBA ?|24
+sports-0zz82li|Dans quel sport se joue la Ryder Cup ?|Le golf
+sports-1nq9pc3|Quel tournoi du Grand Chelem se joue sur terre battue ?|Roland-Garros
+sports-0rrw1ny|Cite des villes qui ont accueilli les Jeux olympiques.|
+sports-0wjkc8a|Quel est le record du monde du 100 m d’Usain Bolt, en secondes ?|9,58 s
+sports-0phbdq8|Combien de titres du Grand Chelem en simple Novak Djokovic a-t-il remportés ?|24
+sports-1epgzwf|Combien d’alvéoles compte une balle de golf classique ?|Environ 336 (en général 300 à 500)
+sports-1ouqs9y|Quel est le diamètre d’un cercle de basket, en centimètres ?|45,7 cm
+sports-1h7colf|Quel pays a accueilli la toute première Coupe du monde de football ?|L’Uruguay (1930)
+sports-05f2q51|Quel est le service le plus rapide jamais mesuré au tennis, en km/h ?|Environ 263 km/h (Sam Groth, 2012)
+sports-1s3y5c8|Quelle est la largeur d’un but de football, en mètres ?|7,32 m
+sports-1yfr3ir|Quel pays a remporté la toute première Coupe du monde de rugby en 1987 ?|La Nouvelle-Zélande
+sports-1gewxsd|Quel boxeur était surnommé « The Greatest » ?|Mohamed Ali
+sports-185jg9p|Quel est le seul pays à avoir disputé toutes les Coupes du monde de football masculines ?|Le Brésil
+sports-15f2jee|Dans quelle ville se sont tenus les Jeux olympiques d’été de 2012 ?|Londres
+sports-0g2hhw5|Quel pays a remporté le plus de médailles d’or olympiques de l’histoire ?|Les États-Unis
+sports-1qwfhnt|Quel nageur est surnommé « Thorpedo » ?|Ian Thorpe
+sports-1ojm0u7|Quel pilote de F1 a remporté le plus de titres mondiaux (à égalité) ?|Lewis Hamilton et Michael Schumacher (7 chacun)
+sports-1skalnm|Quel est le sport national d’été du Canada ?|La crosse
+sports-1pzvo1s|Quel club a remporté le plus de Ligues des champions ?|Le Real Madrid
+sports-0g2hohi|Quel est le break maximum au snooker ?|147
+sports-0v6k0ck|Au golf, comment appelle-t-on un score de trois sous le par sur un trou ?|Un albatros (ou double eagle)
+sports-13qwktl|Combien pèse le poids olympique masculin, en kg ?|7,26 kg
+sports-0cqagti|Quel est le record du monde masculin du marathon, en minutes ?|Environ 121 minutes (2:00:35, Kelvin Kiptum, 2023)
+sports-1wvxz3n|Combien de points LeBron James a-t-il marqués environ en carrière NBA ?|Plus de 40 000 (et ça continue !)
+sports-0x255l6|Quelle était la vitesse de pointe d’Usain Bolt, en km/h ?|Environ 44,7 km/h
+sports-0d4yo4e|Quelle est la longueur d’un terrain de football américain avec les zones d’en-but, en yards ?|120 yards (environ 110 m)
+sports-1yr13i8|Combien de titres en simple à Wimbledon Roger Federer a-t-il remportés ?|8
+sports-1wh88ys|Combien pèse un ballon officiel de NBA, en grammes ?|Environ 620 g
+sports-035gs31|Quel est le record du monde masculin du saut en hauteur, en mètres ?|2,45 m (Javier Sotomayor)
+sports-0j8w3xm|Combien d’équipes compte la Premier League ?|20
+sports-0olmjdu|Combien d’heures a duré le plus long match de tennis de l’histoire ?|11 h 05 (Isner contre Mahut, 2010)
+sports-0xc7tej|En quelle année Tiger Woods a-t-il gagné son premier Masters ?|1997
+sports-012n1ig|À quelle distance le monticule du lanceur est-il du marbre, en mètres ?|18,44 m
+sports-1x9g5fy|Cite des pilotes de Formule 1.|
+sports-0k2rj54|Combien de points de couture compte une balle officielle de la MLB ?|108
+sports-04x7jcs|Quelle est la longueur d’un pitch de cricket, en mètres ?|20,12 m
+sports-1tr69zf|Quelle équipe de NBA a drafté Kobe Bryant avant de l’échanger aux Lakers ?|Les Charlotte Hornets
+sports-1fbjgae|Combien pèse un ballon de football officiel, en grammes ?|410 à 450 g

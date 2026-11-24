@@ -1,4 +1,5 @@
 import { usePathname } from 'expo-router';
+import { t } from '@/i18n';
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -58,7 +59,7 @@ export function BugReportButton() {
           setOpen(true);
         }}
         accessibilityRole="button"
-        accessibilityLabel="Report a bug"
+        accessibilityLabel={t('bug.a11y')}
         hitSlop={8}
         style={[styles.fab, { bottom: insets.bottom + 6 }]}
       >
@@ -69,29 +70,29 @@ export function BugReportButton() {
           <View style={styles.card}>
             <View style={styles.head}>
               <Icon name="warning" size={20} color={colors.gold} />
-              <Text style={styles.title}>Report bug</Text>
+              <Text style={styles.title}>{t('bug.title')}</Text>
             </View>
             {status === 'sent' || status === 'saved' ? (
               <Text style={styles.thanks}>
-                {status === 'sent' ? 'Thanks! Your report was sent.' : 'Thanks! Saved on this phone; it will be sent automatically.'}
+                {status === 'sent' ? t('bug.sent') : t('bug.saved')}
               </Text>
             ) : (
               <>
-                <Text style={styles.sub}>What went wrong? What did you expect to happen?</Text>
+                <Text style={styles.sub}>{t('bug.what')}</Text>
                 <TextInput
                   value={text}
                   onChangeText={setText}
-                  placeholder="Describe the bug…"
+                  placeholder={t('bug.placeholder')}
                   placeholderTextColor="#8A84A6"
                   multiline
                   autoFocus
                   maxLength={1000}
                   style={styles.input}
                 />
-                <Text style={styles.small}>We also send the screen you're on and your game's round, to help us find it.</Text>
-                <Button label="Send report" icon="share" disabled={!text.trim()} loading={status === 'sending'} onPress={send} />
+                <Text style={styles.small}>{t('bug.alsoSend')}</Text>
+                <Button label={t('bug.send')} icon="share" disabled={!text.trim()} loading={status === 'sending'} onPress={send} />
                 <Pressable onPress={() => setOpen(false)} accessibilityRole="button" style={{ alignSelf: 'center', padding: 6 }}>
-                  <Text style={styles.cancel}>Cancel</Text>
+                  <Text style={styles.cancel}>{t('common.cancel')}</Text>
                 </Pressable>
               </>
             )}

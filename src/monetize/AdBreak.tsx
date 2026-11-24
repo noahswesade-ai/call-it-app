@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { t } from '@/i18n';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon, type IconName } from '@/ui/Icon';
 import { Button } from '@/ui/kit';
@@ -21,8 +22,8 @@ const SKIP_AFTER = 5;
  */
 export function AdBreak({
   onDone,
-  title = '🥁 Final standings after this short ad',
-  doneLabel = 'See the winner',
+  title = t('ad.finalTitle'),
+  doneLabel = t('ad.seeWinner'),
   doneIcon = 'trophy',
 }: {
   onDone: () => void;
@@ -52,7 +53,7 @@ export function AdBreak({
   if (!STORE_IS_PLACEHOLDER) {
     return (
       <View style={styles.wrap}>
-        <Text style={styles.sub}>The results are coming up…</Text>
+        <Text style={styles.sub}>{t('ad.resultsComing')}</Text>
       </View>
     );
   }
@@ -65,21 +66,21 @@ export function AdBreak({
       <PopIn>
         <View style={styles.ad}>
           <View style={styles.tag}>
-            <Text style={styles.tagText}>AD</Text>
+            <Text style={styles.tagText}>{t('ad.tag')}</Text>
           </View>
           <Icon name="megaphone" size={44} color={colors.dim} />
-          <Text style={styles.adTitle}>Your ad here</Text>
-          <Text style={styles.sub}>Test ad. Real ads appear once the ad network is connected.</Text>
+          <Text style={styles.adTitle}>{t('ad.yourAd')}</Text>
+          <Text style={styles.sub}>{t('ad.testNote')}</Text>
         </View>
       </PopIn>
       {left > 0 ? (
-        <Text style={styles.count}>Skip in {left}…</Text>
+        <Text style={styles.count}>{t('ad.skipIn', { n: left })}</Text>
       ) : (
         <Button big icon={doneIcon} label={doneLabel} onPress={onDone} />
       )}
       <Pressable onPress={() => openPremium('ads')} accessibilityRole="button" style={styles.premium} hitSlop={8}>
         <Icon name="crown" size={16} color={colors.gold} />
-        <Text style={styles.premiumText}>Go ad-free forever with Premium</Text>
+        <Text style={styles.premiumText}>{t('ad.adFree')}</Text>
       </Pressable>
     </View>
   );
@@ -107,7 +108,7 @@ const styles = StyleSheet.create({
 export function MidGameAdBreak({ hostName, onDone }: { hostName: string; onDone: () => void }) {
   return (
     <View style={styles.overlay}>
-      <AdBreak onDone={onDone} title={`📺 Quick ad: ${hostName} is getting a new question`} doneLabel="Back to the game" doneIcon="next" />
+      <AdBreak onDone={onDone} title={t('ad.quick', { name: hostName })} doneLabel={t('ad.backToGame')} doneIcon="next" />
     </View>
   );
 }

@@ -1,3 +1,4 @@
+import { gameEn } from './game/en';
 /**
  * English: the source for every language. Add a key here first, then the same key in
  * es.ts, de.ts and fr.ts (TypeScript flags any language that's missing a key).
@@ -141,6 +142,9 @@ export const en = {
   'gift.fromFriend': '{name} sent you {coins} coins!',
   'gift.nice': 'Nice!',
   'gift.ok': 'OK',
+
+  'game.yourFriend': 'your friend',
+  ...gameEn,
 };
 
 export type Strings = Record<keyof typeof en, string>;

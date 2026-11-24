@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { t } from '@/i18n';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { currentUnderdog, isFinalRound, type GameState } from '@/game/engine';
 import { UNDERDOG_SHOW_MS } from './Underdog';
@@ -49,7 +50,7 @@ export function ContinuePrompt({ state, isHost, hostName }: { state: GameState; 
     <View style={styles.wrap} pointerEvents="none">
       <Pulse scale={1.18} duration={650}>
         <Text style={[styles.text, !isHost && styles.waiting]}>
-          {isHost ? 'Click to continue...' : `Waiting for ${hostName} to continue...`}
+          {isHost ? t('cont.tap') : t('cont.waiting', { name: hostName })}
         </Text>
       </Pulse>
     </View>
@@ -64,7 +65,7 @@ export function ContinueTapArea({ state, onContinue }: { state: GameState; onCon
     <Pressable
       style={StyleSheet.absoluteFill}
       accessibilityRole="button"
-      accessibilityLabel="Click to continue"
+      accessibilityLabel={t('cont.tapA11y')}
       onPress={() => {
         tap('medium');
         onContinue();

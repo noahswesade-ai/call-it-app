@@ -1,0 +1,101 @@
+# Mode Party
+party-0nb3bqe|Qui boit une gorgée avec la tête la plus sérieuse pendant que le groupe essaie de le faire rire ?|
+party-1ae99dp|Remplis exactement un demi-verre : le groupe juge qui est le plus proche.|
+party-1h7lffv|Porte le meilleur toast de 20 secondes : le groupe choisit le gagnant.|
+party-1vm12jn|De quel pays vient la tequila ?|Le Mexique
+party-0wp628g|Cite des choses qu’on trouve dans un bar.|
+party-1snnndw|De quel pays vient la Guinness ?|L’Irlande
+party-0jx6s8a|La meilleure imitation de la personne la plus pompette que tu connaisses : le groupe vote.|
+party-1rz2afj|Le discours « je suis totalement sobre » le plus convaincant : le groupe vote.|
+party-18gi7je|Garde ton sérieux pendant que le groupe raconte des blagues nulles : le premier qui rit a perdu.|
+party-0rjwoo8|Le meilleur toast qui rime : le groupe vote.|
+party-1yvwkqu|Qui imite le mieux un barman qui prend une commande ? Le groupe vote.|
+party-17l27hk|Le meilleur pas de danse avec un verre à la main (sans renverser !) : le groupe vote.|
+party-03a4owc|Trinque dans le plus de langues possible : chacun son tour, le premier à court d’idées a perdu.|
+party-0xtwxd1|Le meilleur refrain de karaoké sur une chanson choisie par le groupe : le groupe vote.|
+party-1tsa2o6|Le « santé » au ralenti le plus dramatique : le groupe vote.|
+party-1ksvk0y|Le meilleur clash façon bagarre de bar (en toute amitié !) en 15 secondes : le groupe vote.|
+party-0b6fxkt|Cite des chansons de soirée célèbres.|
+party-1cm0bn2|Quelle boisson ouvre-t-on traditionnellement à minuit le soir du Nouvel An ?|Le champagne (ou un vin pétillant)
+party-04p72lg|Quel fruit glisse-t-on traditionnellement dans le goulot d’une Corona ?|Un citron vert
+party-0o5bl0y|Quelle fête allemande est mondialement célèbre pour sa bière ?|L’Oktoberfest
+party-1jofe6u|Santé figé : tiens ta pose et ta tête de « santé » les plus ridicules pendant 10 secondes. Le premier qui rit a perdu.|
+party-0h8ksfs|Tiens un glaçon dans ta paume ouverte. Le premier qui le fait tomber a perdu.|
+party-0ovcn3n|Cite des choses que tu apporterais à une soirée.|
+party-03ctgzf|Qui boit une gorgée de quelque chose d’acide (jus de citron, jus de cornichons ou n’importe quelle boisson) en réagissant le moins ?|
+party-0fo2rx7|Flip cup : le premier qui retourne son gobelet à l’endroit gagne !|
+party-0p2tjxi|Qui tient le plus longtemps son verre en équilibre sur le dos de la main ?|
+party-19hz679|Qui tient le plus longtemps son verre à bout de bras ?|
+party-118k1u0|Cite des marques de bière.|
+party-1r7ekll|Cite des cocktails.|
+party-1mo44g8|Un lancer de beer-pong chacun : le plus proche de rentrer la balle gagne.|
+party-01nlqju|Quel est le degré d’alcool habituel du vin ?|Environ 12 %
+party-0p58dc7|Duel de « Je n’ai jamais » : chacun son tour, dites des phrases ; le premier qui en a fait 3 a perdu.|
+party-145rvwm|Qui empile le plus haut des gobelets ou canettes vides en 30 secondes ?|
+party-1b7nire|Qui tient le plus longtemps un sous-bock en équilibre sur le front ?|
+party-1i9k8uj|Cite des jeux à boire.|
+party-1qqb2pa|Quel est le degré d’alcool habituel de la vodka ?|Environ 40 %
+party-0upkqw4|Quel est l’ingrédient principal du saké ?|Le riz
+party-15db1mn|Dégustation à l’aveugle : yeux fermés, le groupe te tend une boisson ; le premier qui la nomme gagne.|
+party-08ozbd3|Pichenette une capsule dans un gobelet depuis l’autre bout de la table : le plus de réussites en 5 essais gagne.|
+party-1xlov2n|Raconte une histoire où chaque phrase contient le mot « santé » : le premier qui bloque a perdu.|
+party-0pwrb2w|Qui tient le plus longtemps un gobelet plein en équilibre sur la tête ?|
+party-0pmc2jg|Qui dit 5 fois vite « Un chasseur sachant chasser sait chasser sans son chien » après une gorgée ?|
+party-0nf9bgq|Pierre-feuille-ciseaux en 3 manches gagnantes : le perdant de chaque manche boit une gorgée.|
+party-1swvp8n|Qui arrive à s’asseoir et se relever 3 fois avec un verre sur la tête ?|
+party-1ai9bg6|Blind test : le groupe fredonne une chanson ; le premier qui la nomme gagne.|
+party-1frq02q|Qui devine exactement combien de gorgées il reste dans le verre de l’autre ? Le plus proche gagne.|
+party-02kgd2w|Qui raconte la meilleure histoire « une fois, à une soirée… » en 30 secondes ? Le groupe vote.|
+party-1clgoh3|Qui garde un sous-bock à plat sur sa paume tendue en faisant 3 tours sur lui-même ?|
+party-1eu3nfy|Qui tient le plus longtemps son verre avec seulement l’auriculaire et le pouce ?|
+party-0t4ecjy|Visage impassible : le groupe essaie de te faire rire pendant que tu bois lentement. Le premier qui rit a perdu.|
+party-0cp3mur|Devine la boisson : le groupe prépare un mélange mystère ; le premier qui cite 2 ingrédients gagne.|
+party-10k8vqz|Qui tient le plus longtemps une capsule sur le nez ?|
+party-07qor6n|Épellation éclair : épelle à l’envers un nom de cocktail choisi par le groupe. Le plus rapide sans faute gagne.|
+party-0wc7w3q|Qui retourne et rattrape un sous-bock le plus de fois en 20 secondes ?|
+party-0z1t8a4|Cite des cocktails avec des fruits.|
+party-19bwp7a|Cite des phrases que les gens disent quand ils sont pompettes.|
+party-1tp209u|Cite des chansons à boire ou des chants de supporters.|
+party-1a520d0|Quel alcool est l’ingrédient principal du mojito ?|Le rhum
+party-1nnlhar|Quel est l’alcool principal de la margarita ?|La tequila
+party-111rgbp|Quel pays est célèbre pour le champagne ?|La France
+party-0zpnup8|Quelle bière est brassée à St. James's Gate, à Dublin ?|La Guinness
+party-1vmrx9h|Quelle boisson obtient-on en mélangeant bière et limonade ?|Un panaché
+party-00bm1nl|Quelle boisson italienne se prépare avec de l’Aperol, du prosecco et de l’eau gazeuse ?|Un Aperol Spritz
+party-06zo9h5|Combien de verres sert-on avec une bouteille de vin ?|Environ 5 verres
+party-1wk3wzu|Combien de shots dans une bouteille standard de 75 cl ?|Environ 17
+party-0a8gli8|Quel est l’âge légal pour boire de l’alcool aux États-Unis ?|21 ans
+party-1pmr55w|Combien de millilitres contient un shot standard aux États-Unis ?|Environ 44 ml (1,5 once)
+party-047h1t8|Palet de capsule : fais glisser une capsule sur la table. La plus proche du bord sans tomber gagne.|
+party-08kkivk|Avec seulement une paille, transfère 5 petits bouts de papier d’un gobelet à l’autre. Le premier qui a fini gagne.|
+party-0pvs95m|Pitch de barman : invente un cocktail avec des choses de la pièce et vends-le à l’hôte en 20 secondes. L’hôte choisit.|
+party-0fqlivo|Décris une boisson célèbre sans dire son nom. Celui dont la boisson est devinée en premier gagne.|
+party-07z87n5|Cite des mots qui riment avec « bière ».|
+party-02w9phe|De quel pays vient le prosecco ?|L’Italie
+party-1bhj1uh|Quel est l’alcool principal du cosmopolitan ?|La vodka
+party-1lmeemt|Avec combien de gobelets chaque camp commence-t-il en général au beer-pong ?|10
+party-0ejltjg|Quel est l’âge légal pour acheter de l’alcool au Royaume-Uni ?|18 ans
+party-06sqtcz|Fais rebondir une pièce dans un gobelet : le premier qui réussit gagne !|
+party-06ol5er|Garde une gorgée en bouche pendant que le groupe essaie de te faire craquer : le premier qui rit a perdu.|
+party-16gueao|Sous-bock volant : fais sauter un sous-bock du bord de la table et rattrape-le ; la plus longue série gagne.|
+party-1aw3gqi|À partir de quelle céréale le whisky écossais est-il surtout fabriqué ?|L’orge
+party-0vs7txa|Combien de bouteilles de champagne contient une bouteille géante « Nabuchodonosor » ?|20
+party-1p4j99e|Quarters : fais rebondir une pièce dans un verre ; le premier qui en rentre 2 gagne.|
+party-1qhcwt9|Service à l’aveugle : remplis un verre jusqu’à la moitié les yeux fermés. Le plus proche gagne.|
+party-0zwxdio|Qui empile le plus de sous-bocks sur son coude et les rattrape ?|
+party-1ocm6lx|Jeu de la bouteille : fais tourner une bouteille ; celui qui la fait pointer vers le joueur choisi par le groupe gagne.|
+party-0mnfpw4|Cite des marques de whisky, vodka, gin ou rhum.|
+party-0mzrjt5|Quel est l’alcool principal du negroni (en plus du vermouth et du Campari) ?|Le gin
+party-1wvndpv|Avec quel fruit fait-on le calvados ?|Les pommes
+party-0efxcm3|À partir de quelle plante fabrique-t-on la tequila ?|L’agave bleu
+party-19l3iq1|Que signifie IPA pour une bière ?|India Pale Ale
+party-1df1akd|Quel est le degré d’alcool de la plupart des bières ?|Environ 5 %
+party-0xl3t1d|Combien de bulles y a-t-il dans une bouteille de champagne (en millions) ?|Environ 49 millions (estimation)
+party-0hateuj|Combien de kilos de raisin faut-il pour une bouteille de vin ?|Environ 1,1 à 1,4 kg
+party-01g56wx|Combien de bière un Allemand boit-il en moyenne par an ?|Environ 90 à 100 litres
+party-15bchpx|Quel âge a la plus ancienne recette de bière connue, en années ?|Plus de 3 800 ans (l’Hymne sumérien à Ninkasi)
+party-102rroe|Combien d’années le whisky écossais doit-il vieillir au minimum ?|3 ans
+party-1u0z3fu|Quel est l’alcool principal du Moscow Mule ?|La vodka
+party-1hu0380|Quelle baie donne au gin son goût principal ?|Le genièvre
+party-1djqehe|En quelle année la Prohibition a-t-elle pris fin aux États-Unis ?|1933
+party-1cys6ow|Main sûre : porte un gobelet en plastique rempli à ras bord, aller-retour dans la pièce. Le moins renversé gagne.|

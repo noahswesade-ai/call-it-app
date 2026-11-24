@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { t } from '@/i18n';
 import { useEffect, useState } from 'react';
 import { useAccount } from '@/state/account';
 import { launch } from '@/state/launch';
@@ -30,11 +31,11 @@ export default function Join() {
   return (
     <Screen style={{ justifyContent: 'center' }}>
       <Logo width={150} style={{ alignSelf: 'center' }} />
-      <H1 style={{ textAlign: 'center' }}>Join a game</H1>
-      <Body style={{ textAlign: 'center' }}>Enter the 4-letter code on the host's phone.</Body>
+      <H1 style={{ textAlign: 'center' }}>{t('join.title')}</H1>
+      <Body style={{ textAlign: 'center' }}>{t('join.body')}</Body>
       <TextInput
         value={code}
-        onChangeText={(t) => setCode(t.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 4))}
+        onChangeText={(v) => setCode(v.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 4))}
         placeholder="ABCD"
         placeholderTextColor={theme.cardHi}
         autoCapitalize="characters"
@@ -43,8 +44,8 @@ export default function Join() {
         style={styles.code}
         onSubmitEditing={go}
       />
-      <Button label="Join" disabled={!valid} onPress={go} />
-      <Button label="Back" variant="ghost" onPress={() => router.back()} />
+      <Button label={t('invite.join')} disabled={!valid} onPress={go} />
+      <Button label={t('join.back')} variant="ghost" onPress={() => router.back()} />
     </Screen>
   );
 }

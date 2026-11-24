@@ -1,4 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
+import { t } from '@/i18n';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, {
@@ -279,13 +280,13 @@ export function FinalUnderdogAlert({
       {merged && <Confetti count={90} origin="center" />}
 
       <View style={[StyleSheet.absoluteFill, styles.centerAll]}>
-        <Multi x={twoX} scale={twoS} opacity={twoO} shake={shake} labelOpacity={labels} label="🔥 FINAL ROUND" value="2×" sub={party ? 'POINTS & SIPS' : 'POINTS'} look="fire" />
-        <Multi x={threeX} scale={threeS} opacity={threeO} shake={shake} labelOpacity={labels} label="🐶 UNDERDOG" value="3×" sub={party ? 'POINTS & SIPS' : 'POINTS'} look="dog" />
+        <Multi x={twoX} scale={twoS} opacity={twoO} shake={shake} labelOpacity={labels} label={t('jp.final')} value="2×" sub={party ? t('ph.pointsSips') : t('ph.pointsCaps')} look="fire" />
+        <Multi x={threeX} scale={threeS} opacity={threeO} shake={shake} labelOpacity={labels} label="🐶 UNDERDOG" value="3×" sub={party ? t('ph.pointsSips') : t('ph.pointsCaps')} look="dog" />
 
         <Animated.View style={[styles.multiSlot, sixSt]}>
           <Animated.View style={[styles.sixHalo, haloSt]} />
           {merged && (
-            <Text style={styles.jackpotLabel} numberOfLines={1} adjustsFontSizeToFit>💎 JACKPOT ROUND 💎</Text>
+            <Text style={styles.jackpotLabel} numberOfLines={1} adjustsFontSizeToFit>{t('jp.round')}</Text>
           )}
           <View style={styles.sixBox}>
             <Text style={styles.sixShadow}>6×</Text>
@@ -297,13 +298,13 @@ export function FinalUnderdogAlert({
       {merged && (
         <View style={styles.bottom}>
           <View style={styles.smallPrint}>
-            <Text style={styles.smallPrintText}>{party ? 'All points & sips ×6' : 'All points ×6'}</Text>
+            <Text style={styles.smallPrintText}>{party ? t('jp.allSips6') : t('jp.all6')}</Text>
           </View>
           <View style={styles.dogRow}>
             <AnimalAvatar avatar={underdog.avatar} size={54} mood="sad" />
             <Text style={styles.dogText}>
-              If <Text style={{ color: colors.ink }}>{underdog.name}</Text> wins,{'\n'}
-              {party ? 'believers score ×6, doubters drink ×6' : 'believers score ×6'}
+              {t('jp.ifWins', { name: underdog.name })}{'\n'}
+              {party ? t('jp.believersSips6') : t('jp.believers6')}
             </Text>
           </View>
         </View>

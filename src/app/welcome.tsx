@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { t } from '@/i18n';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { CategoryIcon } from '@/content/CategoryIcon';
@@ -49,14 +50,14 @@ export default function Welcome() {
         <View style={{ width: 44 }} />
         <PopIn style={{ alignItems: 'center' }}>
           <Logo width={92} />
-          <Text style={styles.title}>How to play</Text>
+          <Text style={styles.title}>{t('wel.title')}</Text>
         </PopIn>
-        <Pressable onPress={close} style={styles.x} accessibilityRole="button" accessibilityLabel="Close">
+        <Pressable onPress={close} style={styles.x} accessibilityRole="button" accessibilityLabel={t('common.close')}>
           <Icon name="close" size={20} color={colors.white} />
         </Pressable>
       </View>
 
-      <Step n={1} delay={100} caption="Two players face off">
+      <Step n={1} delay={100} caption={t('wel.s1')}>
         <Bob amount={4} duration={500}>
           <Mini animal="cat" mood="neutral" />
         </Bob>
@@ -66,7 +67,7 @@ export default function Welcome() {
         </Bob>
       </Step>
 
-      <Step n={2} delay={250} caption="The wheel picks a challenge">
+      <Step n={2} delay={250} caption={t('wel.s2')}>
         <Wobble deg={25} duration={500}>
           <Text style={styles.big}>🎡</Text>
         </Wobble>
@@ -77,14 +78,14 @@ export default function Welcome() {
         </View>
       </Step>
 
-      <Step n={3} delay={400} caption="Everyone else calls the winner">
+      <Step n={3} delay={400} caption={t('wel.s3')}>
         <Text style={styles.big}>👆</Text>
         <Bob amount={3} duration={450}>
           <View style={[styles.chip, { backgroundColor: A_COLOR }]}>
             <Mini animal="cat" color="orange" mood="happy" />
           </View>
         </Bob>
-        <Text style={styles.small}>or</Text>
+        <Text style={styles.small}>{t('wel.or')}</Text>
         <Bob amount={3} duration={450} delay={200}>
           <View style={[styles.chip, { backgroundColor: B_COLOR }]}>
             <Mini animal="frog" color="green" mood="happy" />
@@ -92,7 +93,7 @@ export default function Welcome() {
         </Bob>
       </Step>
 
-      <Step n={4} delay={550} caption="Back the long shot. If they win: ×3!" highlight>
+      <Step n={4} delay={550} caption={t('wel.s4')} highlight>
         <Pulse scale={1.12} duration={350}>
           <Text style={styles.big}>🐶</Text>
         </Pulse>
@@ -103,7 +104,7 @@ export default function Welcome() {
         </Pulse>
       </Step>
 
-      <Step n={5} delay={700} caption="Most points wins. Party mode: wrong call = drink!">
+      <Step n={5} delay={700} caption={t('wel.s5')}>
         <Text style={styles.big}>🏆</Text>
         <Text style={styles.small}>+</Text>
         <Wobble deg={12} duration={400}>
@@ -112,7 +113,7 @@ export default function Welcome() {
       </Step>
 
       <PopIn delay={950}>
-        <Button big label="Let's go!" onPress={close} />
+        <Button big label={t('wel.go')} onPress={close} />
       </PopIn>
     </Screen>
   );

@@ -1,4 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
+import { t } from '@/i18n';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, {
@@ -148,7 +149,7 @@ export function UnderdogAlert({
         {/* 2. Small print right under the headers so nobody misses it */}
         <PopIn delay={800} from={0.5}>
           <View style={styles.smallPrint}>
-            <Text style={styles.smallPrintText}>{party ? 'All points & sips ×3' : 'All points ×3'}</Text>
+            <Text style={styles.smallPrintText}>{party ? t('dog.allSips3') : t('dog.all3')}</Text>
           </View>
         </PopIn>
 
@@ -163,9 +164,9 @@ export function UnderdogAlert({
             <View style={styles.dogTag}>
               <Text style={styles.dogTagText}>{underdog.name}</Text>
             </View>
-            <Text style={styles.onlyPct}>Only {pct}% believe in them</Text>
+            <Text style={styles.onlyPct}>{t('dog.onlyPct', { n: pct })}</Text>
             <Text style={styles.ifWins}>
-              If they win: {party ? 'they and their believers score ×3, doubters drink ×3' : 'they and their believers score ×3'}
+              {party ? t('dog.ifWinSips') : t('dog.ifWin')}
             </Text>
           </View>
         </SlideIn>
@@ -173,7 +174,7 @@ export function UnderdogAlert({
         {backers.length > 0 && (
           <SlideIn from="bottom" delay={1800}>
             <View style={styles.backers}>
-              <Text style={styles.backersLabel}>BRAVE CALLERS</Text>
+              <Text style={styles.backersLabel}>{t('dog.brave')}</Text>
               <View style={{ flexDirection: 'row', gap: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
                 {backers.map((p, i) => (
                   <PopIn key={p.id} delay={1900 + i * 120} from={0}>
@@ -204,7 +205,7 @@ export function UnderdogTag({ mode, final = false }: { mode: Mode; final?: boole
     <Pulse scale={1.1} duration={380}>
       <View style={[styles.tag, final && styles.tagJackpot]}>
         <Text style={styles.tagText}>{final ? '💎 JACKPOT' : '🐶 UNDERDOG'} ×{x}</Text>
-        <Text style={styles.tagSub}>{mode === 'party' ? `points & sips ×${x}` : `points ×${x}`}</Text>
+        <Text style={styles.tagSub}>{mode === 'party' ? t('dog.tagSips', { x }) : t('dog.tag', { x })}</Text>
       </View>
     </Pulse>
   );
@@ -221,12 +222,12 @@ export function UnderdogVictory({ name, mode, final = false }: { name: string; m
     <PopIn from={0.6}>
       <Pulse scale={1.02} duration={1400}>
         <LinearGradient colors={[colors.gold, '#FFB23C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.victory}>
-          <Text style={styles.victoryTop}>{final ? '💎 JACKPOT! THE UNDERDOG WON!' : '🐶 THE UNDERDOG WON!'}</Text>
+          <Text style={styles.victoryTop}>{final ? t('dog.jackpotWon') : t('dog.won')}</Text>
           <Text style={styles.victoryName}>{name}</Text>
           <View style={styles.victoryChip}>
             <Text style={styles.victoryX3}>×{x}</Text>
             <Text style={styles.victoryRule}>
-              {final ? (mode === 'party' ? 'Points & sips ×6' : 'Points ×6 💎') : mode === 'party' ? 'Points & sips tripled' : 'Points tripled 🎯'}
+              {final ? (mode === 'party' ? t('dog.v6sips') : t('dog.v6')) : mode === 'party' ? t('dog.v3sips') : t('dog.v3')}
             </Text>
           </View>
         </LinearGradient>

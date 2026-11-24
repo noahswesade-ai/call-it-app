@@ -1,3 +1,4 @@
+import { gameFr } from './game/fr';
 import type { Strings } from './en';
 
 /** French (informal "tu", as is usual for party games). Mode names Party/Spicy stay as brand names. */
@@ -131,4 +132,7 @@ export const fr: Strings = {
   'gift.fromFriend': '{name} t’a envoyé {coins} pièces !',
   'gift.nice': 'Super !',
   'gift.ok': 'OK',
+
+  'game.yourFriend': 'ton ami',
+  ...gameFr,
 };

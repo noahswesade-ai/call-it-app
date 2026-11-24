@@ -1,4 +1,5 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { t } from '@/i18n';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
@@ -12,7 +13,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Circle, G, Image as SvgImage, Path, Polygon, Text as SvgText } from 'react-native-svg';
 import { CATEGORY_ICONS, CategoryIcon } from '@/content/CategoryIcon';
-import { CATEGORY_BY_ID, DIFFICULTY_LABEL, RANDOM_DESCRIPTION } from '@/content/categories';
+import { CATEGORY_BY_ID, DIFFICULTY_LABEL, randomDescription } from '@/content/categories';
 import type { Category, Difficulty, WheelSlice } from '@/game/types';
 import { Confetti } from '@/ui/Confetti';
 import { Pill, tap } from '@/ui/kit';
@@ -41,8 +42,8 @@ const BULBS = 20;
 const AFTER_LANDING_MS = 3000;
 
 function sliceInfo(s: WheelSlice | 'locked') {
-  if (s === 'random') return { label: 'Random', emoji: '🎲', color: '#FFFFFF', description: RANDOM_DESCRIPTION };
-  if (s === 'locked') return { label: 'Party', emoji: '🔒', color: '#3A1F5C', description: '' };
+  if (s === 'random') return { label: t('cat.random'), emoji: '🎲', color: '#FFFFFF', description: randomDescription() };
+  if (s === 'locked') return { label: t('cat.party'), emoji: '🔒', color: '#3A1F5C', description: '' };
   const c = CATEGORY_BY_ID[s];
   return { label: c.label, emoji: c.emoji, color: c.color, description: c.description };
 }
@@ -275,7 +276,7 @@ export function Wheel({ slices, landOn, randomResult, difficulty, lockedSlice, d
         {showBox && (
           <PopIn from={0.4}>
             <View style={[styles.box, { borderColor: result.color }]}>
-              {landOn === 'random' && <Text style={styles.randomNote}>Random picked…</Text>}
+              {landOn === 'random' && <Text style={styles.randomNote}>{t('wheel.randomPicked')}</Text>}
               <Bob amount={4} duration={700}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                   <CategoryIcon category={landOn === 'random' ? randomResult : landOn} size={52} />

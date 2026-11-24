@@ -1,0 +1,201 @@
+# Culture générale et culture pop
+basic-1bh86g0|Quel est l’animal terrestre le plus rapide ?|Le guépard
+basic-14jnq5g|À quelle température l’eau bout-elle, en °C ?|100 °C
+basic-0djs4ae|Quelle est la plus grande planète du système solaire ?|Jupiter
+basic-19hv3ib|Quelle est la substance naturelle la plus dure ?|Le diamant
+basic-1yx3wy4|Quel gaz les plantes absorbent-elles dans l’air ?|Le dioxyde de carbone (CO₂)
+basic-10a3sc1|Cite des animaux qui commencent par « B ».|
+basic-1ljyozp|Combien de pattes a une araignée ?|8
+basic-0sn7cqz|Quel est le plus grand organe du corps humain ?|La peau
+basic-1vgazfx|Quelle couleur obtient-on en mélangeant du bleu et du jaune ?|Du vert
+basic-16dutn2|Combien y a-t-il de continents ?|7
+basic-14v5j8d|Cite des fruits.|
+basic-0ig6q8t|Cite des choses qu’on trouve dans une cuisine.|
+basic-097gn1t|Combien de jours compte une année bissextile ?|366
+basic-0zcqwoo|En quoi se transforment les chenilles ?|En papillons (de jour ou de nuit)
+basic-1efn01w|Quel est l’animal le plus grand (le plus haut) du monde ?|La girafe
+basic-1rrxf76|Quelle planète est la plus proche du Soleil ?|Mercure
+basic-1tidygc|Quel est le plus gros animal de la Terre ?|La baleine bleue
+basic-1o5bnac|À quelle température l’eau gèle-t-elle, en °C ?|0 °C
+basic-0h0cy4w|Cite des choses jaunes.|
+basic-16ok83g|Cite des aliments du petit-déjeuner.|
+basic-04vn0nd|Cite des capitales.|
+basic-1myb74v|Combien d’os compte le corps humain adulte ?|206
+basic-1qwmw0u|Quel est le symbole chimique de l’or ?|Au
+basic-1u1keub|Combien de cœurs a une pieuvre ?|3
+basic-06rq6ko|Combien de minutes y a-t-il dans une semaine ?|10 080
+basic-0ykkwtt|Combien de touches a un piano standard ?|88
+basic-17g7bqs|Combien de cuillères à café dans une cuillère à soupe ?|3
+basic-1u4mht8|Combien de minutes la lumière du Soleil met-elle pour atteindre la Terre ?|Environ 8 minutes et 20 secondes
+basic-0v5sl1h|Combien de litres de sang a un adulte ?|Environ 5 litres
+basic-0zz1hzp|Quelle est la vitesse maximale d’un guépard, en km/h ?|Environ 112 km/h
+basic-1kzd5dq|Combien d’heures par jour dort un koala ?|Environ 20 heures
+basic-0hg1y6o|Quel pourcentage du corps humain est constitué d’eau ?|Environ 60 %
+basic-1bv2n39|Combien d’éléments compte le tableau périodique ?|118
+basic-0y3cfax|Combien de secondes y a-t-il dans une journée ?|86 400
+basic-0baht18|Quel est le seul mammifère capable de vraiment voler ?|La chauve-souris
+basic-187v6xm|Quel est le symbole chimique du fer ?|Fe
+basic-0u370ku|Quelle planète surnomme-t-on la planète rouge ?|Mars
+basic-1s0ws21|Quelle est la planète la plus chaude du système solaire ?|Vénus (pas Mercure !)
+basic-06xfqco|Quel mammifère vit le plus longtemps ?|La baleine boréale (plus de 200 ans)
+basic-1fwqz06|Que récoltent les abeilles pour faire du miel ?|Du nectar
+basic-1q0m0g6|Comment appelle-t-on un bébé kangourou en anglais ?|Joey
+basic-1r12p6x|Quel groupe sanguin est le donneur universel ?|O négatif
+basic-0tmmf9w|Comment appelle-t-on le dioxyde de carbone gelé ?|La glace carbonique (carboglace)
+basic-1wxskb5|Quelle vitamine obtient-on grâce au soleil ?|La vitamine D
+basic-1jgdu4d|Combien de côtés a un hexagone ?|6
+basic-055hz40|Quelle est la racine carrée de 144 ?|12
+basic-1uioggw|Combien de dents a un adulte ?|32
+basic-0t6dysf|Combien de pattes a un homard ?|10
+basic-0j6p6a6|Quelle est la température normale du corps humain, en °C ?|37 °C
+basic-1bw0e2u|Combien d’heures faut-il à la Terre pour tourner une fois sur elle-même ?|Environ 24 (23 h 56 min)
+basic-0ai6f78|Combien de points y a-t-il au total sur une paire de dés classiques ?|42
+basic-19d4yrc|Combien d’estomacs a une vache ?|4 compartiments
+basic-0x6b5nw|Combien de degrés font les angles d’un triangle ?|180
+basic-0c1m9pq|Cite des animaux qui vivent dans la mer.|
+basic-1qgwdhv|Cite des éléments chimiques.|
+basic-1adusrs|De quelle couleur est la peau d’un ours polaire sous sa fourrure ?|Noire
+basic-0yxp9iy|Quelle planète tourne dans l’autre sens que presque toutes les autres, si bien que le Soleil s’y lève à l’ouest ?|Vénus
+basic-0bpi9g1|Combien d’os a un requin ?|0 (son squelette est en cartilage)
+basic-0fe3unt|Combien de pattes a un papillon ?|6
+basic-1umz2py|Quel est le plus grand organe interne du corps humain ?|Le foie
+basic-1imp4uv|Botaniquement, lequel est une baie : la fraise ou la banane ?|La banane
+basic-0v8adi4|Combien de minutes y a-t-il dans une journée ?|1 440
+basic-0sb3tk1|Combien pèse le cœur d’une baleine bleue, en kg ?|Environ 180 kg
+basic-0sab4nd|Quelle est la vitesse de la lumière, en km par seconde ?|Environ 300 000 km/s (299 792)
+basic-1bqq0ni|Combien de cheveux a en moyenne une tête humaine ?|Environ 100 000
+basic-1y9l24q|À quelle distance la Lune est-elle de la Terre, en kilomètres ?|Environ 384 400 km
+basic-0jeubzw|Combien de fois ton cœur bat-il en une journée ?|Environ 100 000 fois
+basic-03mh8pa|Combien de muscles compte le corps humain ?|Environ 600
+basic-06ru6g9|Avec combien d’os un bébé naît-il ?|Environ 300
+basic-1ig57mi|Combien de mois dure la gestation d’une éléphante ?|Environ 22 mois
+basic-1gpfyxh|Quelle lettre n’apparaît dans aucun nom (anglais) d’État américain ?|Le Q
+basic-1uwvx2l|Quelle planète a le plus de lunes ?|Saturne
+basic-08jxxih|Quel est le symbole chimique du potassium ?|K
+basic-10mzf84|Quelle planète tourne couchée sur le côté ?|Uranus
+basic-0bywep9|Quel est le gaz le plus présent dans l’air terrestre ?|L’azote (environ 78 %)
+basic-1a24pz8|Quel est le seul aliment qui ne se périme jamais ?|Le miel
+basic-0cys9hk|En anglais, comment appelle-t-on un groupe de corbeaux ?|A murder (littéralement « un meurtre »)
+basic-1t1uf6z|Quel est l’os le plus long du corps humain ?|Le fémur (os de la cuisse)
+basic-03i4b81|Quel est le plus petit os du corps humain ?|L’étrier (dans l’oreille)
+basic-0cecfib|Quel animal a des empreintes digitales presque identiques à celles des humains ?|Le koala
+basic-05353cp|Quel est le seul nombre premier pair ?|2
+basic-1uc4wai|En anglais, comment appelle-t-on un groupe de flamants roses ?|A flamboyance (littéralement « une flamboyance »)
+basic-092qf1v|Combien de papilles gustatives compte la langue humaine ?|Environ 10 000
+basic-0b9me87|Combien d’œufs une poule pond-elle par an, en moyenne ?|Environ 250 à 300
+basic-0siwesm|Combien de fois par seconde un colibri peut-il battre des ailes ?|Environ 50 à 80 fois
+basic-09zli7y|Combien de kilomètres mesure la Terre à l’équateur ?|Environ 40 075 km
+basic-0atv0wx|Quel âge a l’univers, en milliards d’années ?|Environ 13,8 milliards d’années
+basic-05tknw2|Quel âge a la Terre, en milliards d’années ?|Environ 4,5 milliards
+basic-1tkfqsv|Combien de mots compte le dictionnaire anglais (entrées de l’Oxford English Dictionary) ?|Environ 500 000
+basic-14st9od|Combien de fois une personne cligne-t-elle des yeux par jour, en moyenne ?|Environ 15 000 à 20 000 fois
+basic-10nmepk|À quelle vitesse va un éternuement, en km/h ?|Environ 160 km/h (les estimations varient)
+basic-1gjj0yg|Quelle est la longueur de la langue d’une girafe, en centimètres ?|Environ 45 à 50 cm
+basic-11smzbm|Combien d’os compte une main humaine ?|27
+basic-0iysv6m|Combien de litres de salive une personne produit-elle par jour ?|Environ 1 à 1,5 litre
+basic-0j4sg9z|Combien d’espèces d’oiseaux existe-t-il dans le monde ?|Environ 11 000
+basic-1j3sdi4|Cite des os du corps humain.|
+basic-0p1qmha|Quel est l’élément le plus abondant de l’univers ?|L’hydrogène
+basic-0g9rcfx|Combien de milliers de milliards de cellules compte le corps humain, environ ?|Environ 30 000 milliards
+basic-10wfhob|En anglais, comment appelle-t-on un groupe de hiboux ?|A parliament (littéralement « un parlement »)
+basic-0hct99p|Quel est le symbole chimique du sodium ?|Na
+popculture-0rde23h|Dans quelle série trouve-t-on « le Monde à l’envers » (the Upside Down) ?|Stranger Things
+popculture-1wzemti|Combien y a-t-il de tomes principaux dans Harry Potter ?|7
+popculture-0igfidt|Quelle artiste a sorti l’album « 1989 » ?|Taylor Swift
+popculture-1qp3gnj|Qui jouait Jack dans Titanic ?|Leonardo DiCaprio
+popculture-00t4ru4|Dans quel groupe était Harry Styles ?|One Direction
+popculture-0aqtz7j|Comment s’appelle la femme de Shrek ?|Fiona
+popculture-0zphddt|Quelle plateforme a sorti Squid Game ?|Netflix
+popculture-1ju5vs4|Cite des super-héros Marvel.|
+popculture-1l8lhkx|Comment s’appelle le pays africain caché de Black Panther ?|Le Wakanda
+popculture-1y65d9e|Comment s’appelle l’entreprise de papier de The Office (version américaine) ?|Dunder Mifflin
+popculture-1njejzd|Cite des princesses Disney.|
+popculture-1ymr91n|Comment s’appelle la chouette de Harry Potter ?|Hedwige
+popculture-00cixwx|Qui est le meilleur ami de Bob l’éponge ?|Patrick Étoile
+popculture-0n1l2yj|Quel super-héros est aussi surnommé l’Homme d’acier ?|Superman
+popculture-0jj73dk|Cite des personnages de Harry Potter.|
+popculture-0abmhv2|Quel sorcier a une cicatrice en forme d’éclair ?|Harry Potter
+popculture-1ocy1jw|Comment s’appelle le bonhomme de neige de « La Reine des neiges » ?|Olaf
+popculture-0tosjuw|Quel super-héros est en secret Peter Parker ?|Spider-Man
+popculture-0932y1t|Les fans de quelle chanteuse s’appellent les « Swifties » ?|Taylor Swift
+popculture-09mvonf|De quelle couleur sont les Minions ?|Jaunes
+popculture-1lrbfh5|Comment s’appelle le cow-boy de « Toy Story » ?|Woody
+popculture-052ix4r|Cite des films Disney.|
+popculture-1vyvzou|Quel est le film le plus rentable de tous les temps (sans tenir compte de l’inflation) ?|Avatar (2009)
+popculture-11485r8|Combien de saisons compte Friends ?|10
+popculture-1yj2vv7|En quelle année est sorti le premier iPhone ?|2007
+popculture-0h2ee92|Comment s’appelle le café dans Friends ?|Central Perk
+popculture-1wujszr|Quelle série de jeux vidéo a pour héros le Master Chief ?|Halo
+popculture-128m2r5|En quelle année YouTube a-t-il été lancé ?|2005
+popculture-13rsed5|Cite des films Pixar.|
+popculture-0e64w9t|En quelle année est sorti le premier Toy Story ?|1995
+popculture-02fvl3o|Combien de Pokémon y avait-il dans les jeux originaux Rouge et Bleu ?|151
+popculture-0x3gs4s|Quel est le jeu vidéo le plus vendu de tous les temps ?|Minecraft
+popculture-1glhq34|En quelle année Facebook a-t-il été lancé ?|2004
+popculture-19rx7je|Cite des chansons de Taylor Swift.|
+popculture-0cgujhr|Quel groupe chantait « Mr. Brightside » ?|The Killers
+popculture-1vuntpv|Dans « Breaking Bad », quel est le surnom de Walter White ?|Heisenberg
+popculture-1518w9a|Quel rappeur s’appelle en réalité Marshall Mathers ?|Eminem
+popculture-1mtj6qc|Qui a réalisé « Jurassic Park » ?|Steven Spielberg
+popculture-1pn0ogf|Comment s’appelle la ville fictive de « Stranger Things » ?|Hawkins, Indiana
+popculture-1qytaex|Quelle chanteuse est surnommée la « reine de la pop » ?|Madonna
+popculture-0weun9y|Dans « Le Roi lion », comment s’appelle le père de Simba ?|Mufasa
+popculture-0ghpq4f|Dans quelle série trouve-t-on le Trône de fer ?|Game of Thrones
+popculture-1exzwls|Qui chantait « Rolling in the Deep » ?|Adele
+popculture-18k8l12|Dans « Friends », quel est le nom de famille de Chandler ?|Bing
+popculture-0350ai9|Quel personnage de jeu vidéo est un hérisson bleu ?|Sonic
+popculture-15guodu|Qui chantait « Shape of You » ?|Ed Sheeran
+popculture-05zrhr2|Comment s’appelle l’école de sorcellerie de Harry Potter ?|Poudlard
+popculture-0o0ts27|Quelle famille de télé habite au 742 Evergreen Terrace ?|Les Simpson
+popculture-02qogmq|Combien de saisons compte « The Office » (version américaine) ?|9
+popculture-1axmwin|En quelle année le premier livre de Harry Potter a-t-il été publié ?|1997
+popculture-1229mp6|En quelle année Michael Jackson a-t-il sorti « Thriller » ?|1982
+popculture-1o8ayi8|En quelle année Instagram a-t-il été lancé ?|2010
+popculture-1apgpk7|Combien y a-t-il de films Toy Story ?|4 (un 5e arrive)
+popculture-0x6zb3v|En quelle année TikTok a-t-il été lancé dans le monde entier ?|2018 (Douyin en 2016)
+popculture-1gpcyyz|Combien de membres comptaient les Spice Girls à l’origine ?|5
+popculture-063mhip|Combien y a-t-il de films Pirates des Caraïbes ?|5
+popculture-0iken47|Combien y a-t-il de nains dans Blanche-Neige ?|7
+popculture-16fyzdz|Cite des méchants de Disney ou Pixar.|
+popculture-0uyxe18|Cite des sitcoms.|
+popculture-1vl2yl9|Cite des rappeurs.|
+popculture-1kllk33|Quel groupe de K-pop a eu le tube « Dynamite » ?|BTS
+popculture-0pq6hwx|Quel jeu d’enfants est la première épreuve mortelle de « Squid Game » ?|Feu rouge, feu vert (« 1, 2, 3, soleil »)
+popculture-0d62z10|Quel film a rendu célèbre la réplique « I'll be back » ?|Terminator
+popculture-06paw1t|En quelle année est sorti « Avengers : Endgame » ?|2019
+popculture-0gm58m6|Quel rappeur a sorti l’album « DAMN. » ?|Kendrick Lamar
+popculture-05isqm8|Quelle série suit la famille Roy qui se déchire pour un empire médiatique ?|Succession
+popculture-14ce7vg|Combien de saisons compte « Game of Thrones » ?|8
+popculture-0o7ifng|Cite des séries originales Netflix.|
+popculture-0q8oq1x|Combien d’Oscars Titanic a-t-il remportés ?|11
+popculture-130pc1l|Combien d’épisodes de Friends ont été tournés ?|236
+popculture-18zq5iu|Combien d’Oscars « Le Seigneur des anneaux : Le Retour du roi » a-t-il remportés ?|11
+popculture-1ueh4r4|Combien de Grammy Awards Beyoncé a-t-elle remportés ?|35 (en 2025)
+popculture-04pejfl|Quel est le vrai prénom de Lady Gaga ?|Stefani
+popculture-1pnppht|En quelle année Netflix a-t-il commencé à diffuser des films en streaming ?|2007
+popculture-1azk1mw|Combien de secondes dure « Bohemian Rhapsody » de Queen ?|Environ 354 secondes (5:54)
+popculture-0pvnbne|Combien d’albums studio les Beatles ont-ils sortis au Royaume-Uni ?|12
+popculture-0frm58s|Quel a été le premier long métrage d’animation de Disney ?|Blanche-Neige et les Sept Nains (1937)
+popculture-15yx0uk|Comment s’appelle le royaume de « La Reine des neiges » ?|Arendelle
+popculture-087rlhd|Quel acteur a joué le Joker ET a gagné un Oscar pour ce rôle ? Cites-en un.|Heath Ledger ou Joaquin Phoenix
+popculture-0wrr2em|Quel était le vrai prénom de Freddie Mercury ?|Farrokh
+popculture-1dwb09c|Quel est l’album le plus vendu de tous les temps ?|« Thriller » de Michael Jackson
+popculture-0uw4h3a|Dans quel film entend-on « Here's looking at you, kid » (« À la tienne, mon petit ») ?|Casablanca
+popculture-17blgry|Comment s’appelait le chien dans « Le Magicien d’Oz » ?|Toto
+popculture-0v0l81n|Qui jouait Hermione Granger dans les films Harry Potter ?|Emma Watson
+popculture-1j0jd3n|Combien de films Star Wars forment la « saga Skywalker » principale ?|9
+popculture-1ctmsxz|Combien de films Marvel forment la « saga de l’Infinité » (d’Iron Man à Far From Home) ?|23
+popculture-1w48niv|Combien d’Oscars Walt Disney a-t-il remportés personnellement ?|22 (plus 4 Oscars d’honneur)
+popculture-1njlmqo|Combien y a-t-il d’épisodes des « Simpson », environ ?|Plus de 790 (et ça continue)
+popculture-10fi8uk|En quelle année est sorti le premier jeu Super Mario Bros. ?|1985
+popculture-1qxux0i|Combien d’abonnés Cristiano Ronaldo a-t-il sur Instagram (en millions) ?|Environ 650 millions (et ça grimpe !)
+popculture-0lmsss9|Combien de minutes dure le film « Titanic » ?|194 minutes
+popculture-0zm49pp|En quelle année MTV a-t-elle été lancée ?|1981
+popculture-1ax0ocs|Combien de semaines « Old Town Road » est-il resté n° 1 du Billboard Hot 100 ?|19 semaines
+popculture-0gv0yc9|En quelle année est sorti « Matrix » ?|1999
+popculture-08s9rs4|Combien de jeux GTA principaux numérotés sont sortis (GTA I à V) ?|5 jeux numérotés (I à V)
+popculture-0ngn8rc|Cite des films qui ont gagné l’Oscar du meilleur film.|
+popculture-1l4y8i7|Comment s’appelle le personnage de Lady Gaga dans « A Star Is Born » (2018) ?|Ally
+popculture-0iuqncf|Combien de semaines « Blinding Lights » de The Weeknd est-il resté dans le top 10 du Billboard Hot 100 ?|57 semaines (un record)
+popculture-19kgj1g|Comment s’appelle l’entreprise de la série « Severance » ?|Lumon Industries
+popculture-1yq6bzh|Quel a été le premier film non anglophone à remporter l’Oscar du meilleur film ?|Parasite (2020)

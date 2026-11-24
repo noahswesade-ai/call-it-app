@@ -1,0 +1,101 @@
+# Geografie. Meilen und °F in km und °C umgerechnet.
+geography-0m669em|Was ist die Hauptstadt von Australien?|Canberra
+geography-10j3qmg|Was ist das kleinste Land der Welt?|Vatikanstadt
+geography-0m6svdh|Was ist der tiefste Punkt im Ozean?|Der Marianengraben (Challengertief)
+geography-0m1h046|Welches Land in Südamerika hat die meisten Einwohner?|Brasilien
+geography-0h35cug|Was ist die Hauptstadt von Kanada?|Ottawa
+geography-0efih1y|Wie viel Prozent der Erdoberfläche sind mit Wasser bedeckt?|Etwa 71 %
+geography-02qzso0|Welches Land hat die Form eines Stiefels?|Italien
+geography-0qfl5ra|Was ist der größte Ozean der Erde?|Der Pazifik
+geography-05i9wzc|Auf welchem Kontinent liegt die Sahara?|Afrika
+geography-0sy47lp|Welches Land in Südamerika ist flächenmäßig das größte?|Brasilien
+geography-0jasmo2|Nenne US-Bundesstaaten.|
+geography-0l7exkf|Was ist die Hauptstadt von Spanien?|Madrid
+geography-0ydy9ya|Welches Land hat ein Ahornblatt auf der Flagge?|Kanada
+geography-02c22xo|In welchem Land liegt das Great Barrier Reef?|Australien
+geography-14z3kdu|Welcher US-Bundesstaat ist flächenmäßig der größte?|Alaska
+geography-08svdgd|Welcher Ozean liegt zwischen Afrika und Australien?|Der Indische Ozean
+geography-1eunkuo|Welches Land ist berühmt für Tulpen, Windmühlen und Holzschuhe?|Die Niederlande
+geography-0ti436w|Was ist die Hauptstadt von Japan?|Tokio
+geography-1igs9j5|Was ist die Hauptstadt von Ägypten?|Kairo
+geography-0zeepvg|Nenne Länder in Südamerika.|
+geography-11h1h68|Welcher Fluss ist der längste der Welt?|Der Nil (der Amazonas zählt auch – das ist umstritten)
+geography-16rtg0e|Wie viele Einwohner hat Indien?|Etwa 1,45 Milliarden
+geography-1ipicwd|Wie hoch ist der Mount Everest, in Metern?|8.849 m
+geography-0semhiw|Wie viele Länder gibt es in Afrika?|54
+geography-0nf8len|Welcher US-Bundesstaat hat die längste Küste?|Alaska
+geography-1kz9y47|Nenne Länder in Europa.|
+geography-1hfh3f7|Wie viele Länder sind Mitglied der Vereinten Nationen?|193
+geography-0ho9wjv|Wie hoch ist der Eiffelturm, in Metern?|Etwa 330 m
+geography-0kdkxqr|Über wie viele Zeitzonen erstreckt sich Russland?|11
+geography-0osuavl|Wie viele US-Bundesstaaten beginnen mit dem Buchstaben M?|8
+geography-1l3q3x5|Was ist die Hauptstadt der Türkei? (Vorsicht …)|Ankara – nicht Istanbul!
+geography-0uwdw5a|Nenne Hauptstädte von US-Bundesstaaten.|
+geography-0sdqzqh|Was ist die Hauptstadt von Neuseeland?|Wellington (nicht Auckland!)
+geography-1efravg|Was ist die Hauptstadt von Brasilien?|Brasília
+geography-0i5grej|Was ist die Hauptstadt der Schweiz?|Bern
+geography-0shohvq|Welches Land hat die meisten Pyramiden der Welt?|Der Sudan (mehr als Ägypten!)
+geography-0skjwz1|In welchem Land gibt es die meisten Vulkane?|Indonesien (die USA zählen auch, nach Gesamtzahl)
+geography-1olt1va|Was ist der längste Fluss Europas?|Die Wolga
+geography-1ipof4i|In welchem Land liegt die antike Stadt Petra?|Jordanien
+geography-1gg4ycg|Welcher US-Bundesstaat wird „Sunshine State“ genannt?|Florida
+geography-11zv9qu|Welches Land hat die meisten Einwohner Afrikas?|Nigeria
+geography-1jv3fvk|Was ist der höchste Wasserfall der Welt?|Der Salto Ángel (Venezuela)
+geography-15t9x62|In welchem Land liegt der Kilimandscharo?|Tansania
+geography-1achvga|Was ist die größte Insel der Welt?|Grönland
+geography-0fwp5e6|Wie viele Länder gibt es in Europa?|44 (ungefähr)
+geography-09lsuq3|Wie viele US-Bundesstaaten grenzen an den Pazifik?|5 (Kalifornien, Oregon, Washington, Alaska, Hawaii)
+geography-01qy7m1|Wie viele Einwohner hat Australien?|Etwa 27 Millionen
+geography-11brhiw|Durch wie viele Länder verläuft der Äquator?|13
+geography-0ffrwfs|Wie hoch ist der Burj Khalifa, in Metern?|828 m
+geography-1qwests|Wie viele Zeitzonen hat das US-Festland (die 48 zusammenhängenden Staaten)?|4
+geography-1k364wo|Wie viel Prozent der Weltbevölkerung leben in China oder Indien?|Etwa 35 %
+geography-1sksii7|Nenne Länder in Afrika.|
+geography-0i9axt3|Nenne Länder in Asien.|
+geography-17ac995|Nenne Länder, die mit dem Buchstaben S beginnen.|
+geography-05ry3eh|Wer hat mehr Einwohner: Kanada oder der Bundesstaat Kalifornien?|Kanada (etwa 41 Millionen gegen etwa 39 Millionen)
+geography-1j72huc|Welcher US-Bundesstaat liegt Afrika am nächsten?|Maine (nicht Florida!)
+geography-0jtm02v|Reykjavík ist die Hauptstadt welches Landes?|Island
+geography-0t8f5j8|Welches Gebirge ist die traditionelle Grenze zwischen Europa und Asien?|Der Ural
+geography-0eva5dc|Welcher Fluss fließt durch Paris?|Die Seine
+geography-1ebs5l3|Wie viele Länder gehören zur Europäischen Union?|27
+geography-0aeemgf|Welches Land hat die meisten Zeitzonen (mit Überseegebieten)?|Frankreich (12)
+geography-0a8nlet|Was ist die größte Wüste der Erde?|Die Antarktis (die Sahara ist die größte heiße Wüste)
+geography-1kbima7|Wie viele US-Bundesstaaten grenzen an Kanada?|13
+geography-0vomf6y|Wie weit ist New York in Luftlinie von Los Angeles entfernt, in Kilometern?|Etwa 3.940 km
+geography-1f5gc27|Nenne die Nachbarländer Deutschlands.|Dänemark, Polen, Tschechien, Österreich, Schweiz, Frankreich, Luxemburg, Belgien, Niederlande
+geography-1ga2vxd|Wie lang ist die Chinesische Mauer, in Kilometern (mit allen Abzweigungen)?|Etwa 21.200 km
+geography-0az9cv6|Aus wie vielen Inseln besteht Indonesien ungefähr?|Etwa 17.000
+geography-1sft9p3|Mit wie vielen Ländern hat China eine Landgrenze?|14
+geography-0366k04|Welches afrikanische Land hat DREI Hauptstädte?|Südafrika (Pretoria, Kapstadt, Bloemfontein)
+geography-1e005fq|Was ist die höchste je gemessene Temperatur auf der Erde, in °C?|56,7 °C (Death Valley, 1913)
+geography-194zr40|Welche Stadt liegt weiter nördlich: Rom oder New York?|Rom (ganz knapp!)
+geography-0waeg9k|Wie lang ist der Amazonas, in Kilometern?|Etwa 6.400 km
+geography-0eej4l0|Welches Land hat die meisten natürlichen Seen?|Kanada
+geography-0nja6ls|Was ist die Hauptstadt von Kasachstan?|Astana
+geography-1k7j8zp|Was ist die Hauptstadt von Nigeria?|Abuja (nicht Lagos)
+geography-1waxdoc|Welches ist das einzige Land der Welt mit einer nicht rechteckigen Flagge?|Nepal
+geography-1ut5k17|Welche zwei Länder teilen sich die längste Staatsgrenze?|Kanada und die USA
+geography-1kcpjox|In welchem Land liegt die legendäre Stadt Timbuktu?|Mali
+geography-0k25axf|Welcher US-Bundesstaat ist flächenmäßig der kleinste?|Rhode Island
+geography-1az3c7c|Welcher Fluss fließt durch Bagdad?|Der Tigris
+geography-1qqu6xo|Welches Land hat die längste Küste der Welt?|Kanada
+geography-0h98mdi|Istanbul liegt auf zwei Kontinenten. Auf welchen?|Europa und Asien
+geography-18jm2od|Wie viele Länder gibt es in Südamerika?|12
+geography-07emp7v|Wie tief ist der Marianengraben, in Metern?|Etwa 10.935 m
+geography-139wr6p|Wie viele Quadratkilometer ist Russland groß?|Etwa 17,1 Millionen
+geography-0x9rwxh|Wie viele Einwohner hat der Großraum Tokio?|Etwa 37 Millionen
+geography-1bzdtim|Wie lang ist der Nil, in Kilometern?|Etwa 6.650 km
+geography-1lyafze|Aus wie vielen Inseln bestehen die Philippinen?|Etwa 7.600
+geography-1kg8407|Wie lang ist der Panamakanal, in Kilometern?|Etwa 82 km
+geography-12hxu03|An wie viele Länder grenzt Brasilien?|10
+geography-16aghvi|Wie hoch ist der höchste Berg Afrikas, in Metern?|5.895 m (Kilimandscharo)
+geography-0ahq2m6|Was ist die tiefste je gemessene Temperatur auf der Erde, in °C?|−89,2 °C (Antarktis, 1983)
+geography-1qfaq0j|Wie weit ist London von New York entfernt, in Kilometern?|Etwa 5.570 km
+geography-1d6ab3e|Wie viele Seen hat Finnland?|Etwa 188.000
+geography-0nibvd4|Nenne Hauptstädte in Europa.|
+geography-0ephs1y|Nenne Inseln.|
+geography-0nun6l1|Welches Land hat die meisten Inseln der Welt?|Schweden (etwa 267.000)
+geography-0e3ivf9|Was ist die Hauptstadt der kanadischen Provinz British Columbia?|Victoria (nicht Vancouver!)
+geography-0qqkckz|Wie viele Länder sind komplett von nur einem anderen Land umgeben?|3 (Lesotho, Vatikanstadt, San Marino)
+geography-0hrj9me|Welches ist das einzige Land mit Küste am Atlantik und am Indischen Ozean?|Südafrika

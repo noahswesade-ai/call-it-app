@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { t } from '@/i18n';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CATEGORY_BY_ID, DIFFICULTY_LABEL } from '@/content/categories';
 import { CategoryIcon } from '@/content/CategoryIcon';
@@ -45,18 +46,18 @@ export function MyQuestionsList({
                 <Text style={styles.meta}>
                   {cat?.label}
                   {q.category !== 'kyf' ? ` · ${DIFFICULTY_LABEL[q.difficulty]}` : ''}
-                  {selectable ? (on ? ' · in this lobby' : ' · not in this lobby') : ''}
+                  {selectable ? ' · ' + (on ? t('mq.inLobby') : t('mq.notInLobby')) : ''}
                 </Text>
               </View>
               <Text style={[styles.prompt, selectable && !on && { color: colors.dim }]}>{q.prompt}</Text>
-              {q.answer ? <Text style={styles.answer}>Answer: {q.answer}</Text> : null}
+              {q.answer ? <Text style={styles.answer}>{t('mq.answer', { answer: q.answer })}</Text> : null}
 
               {confirm === q.id ? (
                 <View style={styles.confirm}>
-                  <Text style={styles.confirmText}>Delete from My questions for good? This can't be undone.</Text>
+                  <Text style={styles.confirmText}>{t('mq.deleteConfirm')}</Text>
                   <View style={styles.actions}>
                     <Pressable accessibilityRole="button" style={styles.action} onPress={() => setConfirm(undefined)}>
-                      <Text style={styles.actionText}>Keep it</Text>
+                      <Text style={styles.actionText}>{t('mq.keep')}</Text>
                     </Pressable>
                     <Pressable
                       accessibilityRole="button"
@@ -69,7 +70,7 @@ export function MyQuestionsList({
                         setConfirm(undefined);
                       }}
                     >
-                      <Text style={[styles.actionText, { color: colors.white }]}>Delete forever</Text>
+                      <Text style={[styles.actionText, { color: colors.white }]}>{t('mq.deleteForever')}</Text>
                     </Pressable>
                   </View>
                 </View>
@@ -84,16 +85,16 @@ export function MyQuestionsList({
                         onToggle!(q, !on);
                       }}
                     >
-                      <Text style={styles.actionText}>{on ? 'Remove from lobby' : 'Add to lobby'}</Text>
+                      <Text style={styles.actionText}>{on ? t('mq.removeFromLobby') : t('mq.addToLobby')}</Text>
                     </Pressable>
                   )}
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel="Delete forever from My questions"
+                    accessibilityLabel={t('mq.deleteA11y')}
                     style={styles.action}
                     onPress={() => setConfirm(q.id)}
                   >
-                    <Text style={[styles.actionText, { color: colors.red }]}>Delete forever</Text>
+                    <Text style={[styles.actionText, { color: colors.red }]}>{t('mq.deleteForever')}</Text>
                   </Pressable>
                 </View>
               )}
@@ -105,7 +106,7 @@ export function MyQuestionsList({
             key={q.id}
             accessibilityRole="checkbox"
             accessibilityState={{ checked: on }}
-            accessibilityLabel={`${q.prompt}. ${on ? 'In this lobby' : 'Not in this lobby'}`}
+            accessibilityLabel={`${q.prompt}. ${on ? t('mq.inLobby') : t('mq.notInLobby')}`}
             onPress={() => {
               tap('light');
               onToggle!(q, !on);

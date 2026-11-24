@@ -1,5 +1,5 @@
 import { usePathname } from 'expo-router';
-import { useT } from '@/i18n';
+import { t, useT, type StringKey } from '@/i18n';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -39,11 +39,16 @@ const POPUP_MAX = 4;
 const REOPEN_AFTER_MS = 30 * 60_000;
 
 const TEASERS: { reason: PremiumReason; icon: IconName; title: string; body: string }[] = [
-  { reason: 'party', icon: 'beer', title: 'Turn it into a Party', body: 'Party Mode and Spicy for your whole room. One payment, everyone plays.' },
-  { reason: 'players', icon: 'users', title: 'Bring everyone', body: 'Free rooms stop at 10 players. Premium rooms have no limit.' },
-  { reason: 'custom', icon: 'write', title: 'Your crew’s inside jokes', body: 'Write your own questions. They come up first in your games.' },
-  { reason: 'ads', icon: 'ban', title: 'No more ads', body: 'Premium never shows ads. Pay once, keep it forever.' },
-  { reason: 'avatar', icon: 'crown', title: 'Stand out', body: 'Premium-only avatar items and 2× coins on every game.' },
+  ...(['party', 'players', 'custom', 'ads', 'avatar'] as const).map((reason) => ({
+    reason,
+    icon: ({ party: 'beer', players: 'users', custom: 'write', ads: 'ban', avatar: 'crown' } as const)[reason] as IconName,
+    get title() {
+      return t(`nudge.${reason}` as StringKey);
+    },
+    get body() {
+      return t(`nudge.${reason}.body` as StringKey);
+    },
+  })),
 ];
 
 let popupsShown = 0;
@@ -167,10 +172,10 @@ export function PremiumNudges() {
   const close = () => setTeaser(undefined);
   return (
     <Modal visible transparent animationType="fade" onRequestClose={close}>
-      <Pressable style={styles.bg} onPress={close} accessibilityLabel="Close">
+      <Pressable style={styles.bg} onPress={close} accessibilityLabel={t('common.close')}>
         <PopIn>
           <Pressable style={styles.card} onPress={() => {}}>
-            <Pressable onPress={close} style={styles.x} accessibilityRole="button" accessibilityLabel="Close" hitSlop={10}>
+            <Pressable onPress={close} style={styles.x} accessibilityRole="button" accessibilityLabel={t('common.close')} hitSlop={10}>
               <Icon name="close" size={18} color={colors.white} />
             </Pressable>
             <View style={styles.crown}>
@@ -180,14 +185,14 @@ export function PremiumNudges() {
             <Text style={styles.body}>{teaser.body}</Text>
             <Button
               icon="crown"
-              label="See Premium"
+              label={t('pod.seePremium')}
               onPress={() => {
                 close();
                 openPremium(teaser.reason);
               }}
             />
             <Pressable onPress={close} accessibilityRole="button" style={{ padding: 6, alignSelf: 'center' }}>
-              <Text style={styles.notNow}>Not now</Text>
+              <Text style={styles.notNow}>{t('nudge.notNow')}</Text>
             </Pressable>
           </Pressable>
         </PopIn>

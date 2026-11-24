@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { t, type StringKey } from '@/i18n';
 import * as StoreReview from 'expo-store-review';
 import { shareOrCopy } from '@/ui/share';
 import { inviteLink } from './Lobby';
@@ -145,12 +146,12 @@ function PodiumReveal({ state }: { state: GameState }) {
     const upset = state.history.find((h) => h.score && h.score.multiplier > 1 && h.outcome && h.outcome !== 'DRAW');
     const upsetName = upset ? state.players.find((p) => p.id === upset.challengers[upset.outcome === 'A' ? 0 : 1])?.name : undefined;
     const msg =
-      `🏆 ${top?.player.name ?? 'Someone'} won our Underdog game night with ${top?.totals.points ?? 0} pts!` +
-      (upsetName ? ` 🐶 Biggest upset: ${upsetName} won as the Underdog.` : '') +
-      ` Play free, no download needed for friends:`;
+      t('pod.shareWon', { name: top?.player.name ?? t('pod.someone'), n: top?.totals.points ?? 0 }) +
+      (upsetName ? ' ' + t('pod.shareUpset', { name: upsetName }) : '') +
+      ' ' + t('pod.sharePlay');
     const r = await shareOrCopy(msg, inviteLink(state.code).replace(/\/join\?code=.*/, '/'));
-    if (r === 'copied') setShared('Copied! Paste it in your group chat');
-    if (r === 'shared') setShared('Shared!');
+    if (r === 'copied') setShared(t('pod.copied'));
+    if (r === 'shared') setShared(t('pod.shared'));
   };
 
   // Visual order on the podium: 2nd, 1st, 3rd.
@@ -162,12 +163,12 @@ function PodiumReveal({ state }: { state: GameState }) {
       <View style={{ alignItems: 'center', minHeight: 70, justifyContent: 'center' }}>
         {stage === 0 ? (
           <Pulse scale={1.08} duration={300}>
-            <Text style={styles.drumroll}>🥁 And the winner is…</Text>
+            <Text style={styles.drumroll}>{t('pod.drumroll')}</Text>
           </Pulse>
         ) : (
           <View style={{ alignItems: 'center' }}>
             <Logo width={120} style={{ marginBottom: 2 }} />
-            <Slam text="🏆 WINNER! 🏆" size={46} color={colors.gold} />
+            <Slam text={t('pod.winner')} size={46} color={colors.gold} />
           </View>
         )}
       </View>
@@ -190,7 +191,7 @@ function PodiumReveal({ state }: { state: GameState }) {
                   <Text style={styles.podiumName} numberOfLines={1}>
                     {r.player.name}
                   </Text>
-                  <Text style={styles.podiumPts}>{r.totals.points} pts</Text>
+                  <Text style={styles.podiumPts}>{t('ph.pts', { n: r.totals.points })}</Text>
                 </PopIn>
               </Step>
             );
@@ -204,31 +205,31 @@ function PodiumReveal({ state }: { state: GameState }) {
             <PopIn>
               <View style={styles.rewardCard}>
                 <Text style={styles.rewardTitle}>
-                  You finished #{mine.rank}
-                  {party ? ` · 🍺 ${mine.totals.sips} sips` : ''}
+                  {t('pod.youFinished', { n: mine.rank })}
+                  {party ? ' · ' + t('pod.sips', { n: mine.totals.sips }) : ''}
                 </Text>
                 {earned !== undefined && <CoinReward amount={earned} />}
                 {awards.some((a) => a.playerId === mine.player.id) && (
                   <Text style={styles.rewardSmall}>
-                    Includes 🎖️ +{AWARD_BONUS * awards.filter((a) => a.playerId === mine.player.id).length} award bonus
+                    {t('pod.awardBonus', { n: AWARD_BONUS * awards.filter((a) => a.playerId === mine.player.id).length })}
                   </Text>
                 )}
-                {profile.premium && <Text style={styles.rewardSmall}>👑 Premium 2× coins</Text>}
+                {profile.premium && <Text style={styles.rewardSmall}>{t('pod.premium2x')}</Text>}
               </View>
             </PopIn>
           )}
 
           {awards.length > 0 && (
             <View style={styles.panel}>
-              <Text style={styles.panelTitle}>🎖️ Awards</Text>
-              <Text style={styles.awardIntro}>Each award earns its winner +{AWARD_BONUS} gold coins</Text>
+              <Text style={styles.panelTitle}>{t('pod.awards')}</Text>
+              <Text style={styles.awardIntro}>{t('pod.awardIntro', { n: AWARD_BONUS })}</Text>
               {awards.map((a, i) => (
                 <SlideIn key={a.id} from={i % 2 ? 'right' : 'left'} delay={i * 150} distance={100}>
                   <Row style={styles.awardRow}>
                     <Text style={{ fontSize: 30 }}>{a.emoji}</Text>
                     <View style={{ flex: 1 }}>
-                      <Text style={styles.awardTitle}>{a.title}</Text>
-                      <Text style={styles.awardDesc}>{a.description}</Text>
+                      <Text style={styles.awardTitle}>{t(`award.${a.id}` as StringKey)}</Text>
+                      <Text style={styles.awardDesc}>{t(`award.${a.id}.desc` as StringKey)}</Text>
                     </View>
                     <View style={{ alignItems: 'flex-end', gap: 2 }}>
                       <Text style={styles.awardName}>{playerById(state, a.playerId)?.name}</Text>
@@ -247,7 +248,7 @@ function PodiumReveal({ state }: { state: GameState }) {
 
           {ranks.length > 3 && (
             <View style={styles.panel}>
-              <Text style={styles.panelTitle}>📊 Everyone else</Text>
+              <Text style={styles.panelTitle}>{t('pod.everyoneElse')}</Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
                 {ranks.slice(3).map((r, i) => (
                   <SlideIn key={r.player.id} from="bottom" delay={200 + i * 80} distance={30}>
@@ -273,38 +274,38 @@ function PodiumReveal({ state }: { state: GameState }) {
           {party && !hostPremium && !profile.premium && (
             <PopIn delay={400}>
               <View style={styles.upsell}>
-                <Text style={styles.upsellTitle}>Your crew loved Party Mode? 🍻</Text>
-                <Dim>That was your free game. Unlock it forever for $4.99.</Dim>
-                <Button icon="unlock" label="Unlock Party Mode" onPress={() => openPremium('party')} />
+                <Text style={styles.upsellTitle}>{t('pod.lovedParty')}</Text>
+                <Dim>{t('pod.freeGameUsed', { price: '$4.99' })}</Dim>
+                <Button icon="unlock" label={t('pod.unlockParty')} onPress={() => openPremium('party')} />
               </View>
             </PopIn>
           )}
           {party && hostPremium && !profile.premium && !isHost && (
             <PopIn delay={400}>
               <View style={styles.upsell}>
-                <Text style={styles.upsellTitle}>Want to host Party Mode yourself?</Text>
-                <Button variant="secondary" icon="crown" label="See Premium" onPress={() => openPremium('general')} />
+                <Text style={styles.upsellTitle}>{t('pod.hostPartyYourself')}</Text>
+                <Button variant="secondary" icon="crown" label={t('pod.seePremium')} onPress={() => openPremium('general')} />
               </View>
             </PopIn>
           )}
 
           {isHost && (
             <Pulse scale={1.03} duration={700}>
-              <Button big variant="green" icon="repeat" label="Rematch!" onPress={() => dispatch({ type: 'rematch' })} />
+              <Button big variant="green" icon="repeat" label={t('pod.rematch')} onPress={() => dispatch({ type: 'rematch' })} />
             </Pulse>
           )}
           <Button variant="secondary" icon="share"
-            label={shared ?? 'Share the results'} onPress={() => void shareResult()} />
+            label={shared ?? t('pod.share')} onPress={() => void shareResult()} />
           <Button
             small
             variant="ghost"
-            label="Leave"
+            label={t('pod.leave')}
             onPress={() => {
               leaveRoom();
               router.replace('/');
             }}
           />
-          {state.players.some((p) => isBotId(p.id)) && <Dim style={{ textAlign: 'center' }}>Practice games earn coins but don’t count in your games and wins.</Dim>}
+          {state.players.some((p) => isBotId(p.id)) && <Dim style={{ textAlign: 'center' }}>{t('pod.practiceNote')}</Dim>}
         </>
       )}
     </View>

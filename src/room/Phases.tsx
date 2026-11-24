@@ -1,4 +1,6 @@
 import { openPremium } from '@/monetize/openPremium';
+import { t, useI18n } from '@/i18n';
+import { localizeQuestion } from '@/content/translations';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -31,10 +33,10 @@ function RoundHeader({ state }: { state: GameState }) {
     <View style={{ gap: 6 }}>
       {/* Left margin leaves room for the 🏠 button in the corner. */}
       <Row style={{ justifyContent: 'space-between', marginLeft: 46 }}>
-        <Pill label={`ROUND ${r.number} / ${state.settings.rounds}`} color="rgba(20,4,40,0.55)" />
+        <Pill label={t('ph.roundOf', { n: r.number, total: state.settings.rounds })} color="rgba(20,4,40,0.55)" />
         {isFinalRound(state) ? (
           <Pulse scale={1.08} duration={450}>
-            <Pill label="🔥 FINAL ROUND · ×2" color={colors.red} />
+            <Pill label={t('ph.finalPill')} color={colors.red} />
           </Pulse>
         ) : (
           <HostPill state={state} />
@@ -42,8 +44,8 @@ function RoundHeader({ state }: { state: GameState }) {
       </Row>
       {/* The room code is always visible in the game, so anyone who drops out can rejoin. */}
       <Row style={{ justifyContent: 'space-between', marginLeft: 46 }}>
-        <View style={styles.codePill} accessibilityLabel={`Room code ${state.code.split('').join(' ')}`}>
-          <Text style={styles.codeLabel}>CODE</Text>
+        <View style={styles.codePill} accessibilityLabel={t('ph.roomCodeA11y', { code: state.code.split('').join(' ') })}>
+          <Text style={styles.codeLabel}>{t('ph.code')}</Text>
           <Text style={styles.codeText}>{state.code}</Text>
         </View>
         {isFinalRound(state) && <HostPill state={state} />}
@@ -59,13 +61,13 @@ function RoundHeader({ state }: { state: GameState }) {
 export function HostPill({ state }: { state: GameState }) {
   const { myId } = useRoom();
   const acting = actingHostId(state);
-  const name = playerById(state, acting)?.name ?? 'Host';
+  const name = playerById(state, acting)?.name ?? t('ph.hostWord');
   const standIn = acting !== state.hostId;
   if (acting === myId) {
     return (
       <Pulse scale={1.05} duration={700}>
         <View style={[styles.hostPill, styles.hostPillMe]}>
-          <Text style={[styles.hostPillText, { color: colors.ink }]}>🎙️ {standIn ? 'You’re hosting this round!' : 'You’re the host'}</Text>
+          <Text style={[styles.hostPillText, { color: colors.ink }]}>🎙️ {standIn ? t('ph.youHostRound') : t('ph.youHost')}</Text>
         </View>
       </Pulse>
     );
@@ -73,7 +75,7 @@ export function HostPill({ state }: { state: GameState }) {
   return (
     <View style={styles.hostPill}>
       <Text style={styles.hostPillText} numberOfLines={1}>
-        🎙️ {standIn ? `${name} hosts this round` : `Host: ${name}`}
+        🎙️ {standIn ? t('ph.hostsRound', { name }) : t('ph.hostIs', { name })}
       </Text>
     </View>
   );
@@ -96,7 +98,7 @@ function CategoryLine({ state }: { state: GameState }) {
       {r.question.custom && (
         // Written by someone in this lobby: make sure the room notices.
         <PopIn delay={240}>
-          <Pill label="✍️ YOUR CREW'S" color={colors.gold} textColor={colors.ink} />
+          <Pill label={t('ph.yourCrews')} color={colors.gold} textColor={colors.ink} />
         </PopIn>
       )}
     </Row>
@@ -166,9 +168,9 @@ export function Matchup({ state }: { state: GameState }) {
     <View style={styles.stage}>
       <View style={{ alignItems: 'center', justifyContent: 'center', height: 150 }}>
         <Sunburst size={420} color="rgba(255,255,255,0.07)" />
-        <Slam text={`ROUND ${r.number}`} size={64} color={colors.white} />
+        <Slam text={t('ph.round', { n: r.number })} size={64} color={colors.white} />
         <SlideIn from="bottom" delay={500}>
-          <Text style={styles.subHead}>of {state.settings.rounds}</Text>
+          <Text style={styles.subHead}>{t('ph.ofTotal', { total: state.settings.rounds })}</Text>
         </SlideIn>
       </View>
       <FaceOff state={state} moodFor={() => 'neutral'} />
@@ -176,7 +178,7 @@ export function Matchup({ state }: { state: GameState }) {
       {mine && (
         <PopIn delay={900}>
           <Pulse scale={1.1} duration={400}>
-            <Text style={styles.youreUp}>⚡ YOU'RE UP! ⚡</Text>
+            <Text style={styles.youreUp}>{t('ph.youreUp')}</Text>
           </Pulse>
         </PopIn>
       )}
@@ -189,15 +191,15 @@ function StandInNote({ state }: { state: GameState }) {
   const { myId } = useRoom();
   const acting = actingHostId(state);
   if (acting === state.hostId) return <Row style={{ justifyContent: 'center' }}><HostPill state={state} /></Row>;
-  const orig = playerById(state, state.hostId)?.name ?? 'The host';
-  const name = playerById(state, acting)?.name ?? 'someone';
+  const orig = playerById(state, state.hostId)?.name ?? t('ph.theHostCap');
+  const name = playerById(state, acting)?.name ?? t('ph.someone');
   return (
     <SlideIn from="bottom" delay={1100}>
       <View style={[styles.standIn, acting === myId && styles.standInMe]}>
         <Text style={[styles.standInText, acting === myId && { color: colors.ink }]}>
           {acting === myId
-            ? `🎙️ ${orig} is playing, so YOU host this round: read it out, reveal the answer and pick the winner.`
-            : `🎙️ ${orig} is playing this round, so ${name} is the host.`}
+            ? t('ph.standInMe', { orig })
+            : t('ph.standInOther', { orig, name })}
         </Text>
       </View>
     </SlideIn>
@@ -220,25 +222,25 @@ function FinalRoundIntro({ state, mine }: { state: GameState; mine: boolean }) {
       <View style={{ alignItems: 'center', justifyContent: 'center', minHeight: 250 }}>
         <Sunburst size={460} color="rgba(255,190,60,0.2)" />
         <Shake trigger={1} strength={10}>
-          <Slam text="🔥 FINAL ROUND 🔥" size={44} color={colors.white} />
+          <Slam text={t('ph.finalRound')} size={44} color={colors.white} />
         </Shake>
         <PopIn delay={1300} from={4}>
           <Pulse scale={1.08} duration={300}>
             <View style={styles.doubleWrap}>
               <Text style={styles.double}>2×</Text>
-              <Text style={styles.doubleLabel}>{party ? 'POINTS & SIPS' : 'POINTS'}</Text>
+              <Text style={styles.doubleLabel}>{party ? t('ph.pointsSips') : t('ph.pointsCaps')}</Text>
             </View>
           </Pulse>
         </PopIn>
         <SlideIn from="bottom" delay={2100}>
-          <Text style={styles.finalSub}>Every point counts double. Anyone can still win!</Text>
+          <Text style={styles.finalSub}>{t('ph.finalSub')}</Text>
         </SlideIn>
         {leader && leader.totals.points > 0 && (
           <SlideIn from="bottom" delay={2500}>
             <View style={styles.leaderPill}>
               <AnimalAvatar avatar={leader.player.avatar} size={30} mood="happy" />
               <Text style={styles.leaderText}>
-                👑 {leader.player.name} leads by {gap} pt{gap === 1 ? '' : 's'}
+                👑 {t(gap === 1 ? 'ph.leadsBy1' : 'ph.leadsBy', { name: leader.player.name, n: gap })}
               </Text>
             </View>
           </SlideIn>
@@ -251,7 +253,7 @@ function FinalRoundIntro({ state, mine }: { state: GameState; mine: boolean }) {
       {mine && (
         <PopIn delay={3600}>
           <Pulse scale={1.1} duration={400}>
-            <Text style={styles.youreUp}>⚡ YOU'RE UP! ⚡</Text>
+            <Text style={styles.youreUp}>{t('ph.youreUp')}</Text>
           </Pulse>
         </PopIn>
       )}
@@ -283,7 +285,7 @@ export function Spin({ state }: { state: GameState }) {
     <View style={styles.stage}>
       <RoundHeader state={state} />
       <SlideIn from="top" distance={30}>
-        <Text style={styles.spinTitle}>Spinning for a challenge…</Text>
+        <Text style={styles.spinTitle}>{t('ph.spinning')}</Text>
       </SlideIn>
       <Wheel
         slices={wheelSlices(state.settings.categories)}
@@ -334,7 +336,7 @@ function PickCard({ state, id, side, onPick, chosen, disabled }: { state: GameSt
       }}
       onPress={onPick}
       accessibilityRole="button"
-      accessibilityLabel={`Call ${p?.name}`}
+      accessibilityLabel={t('ph.callA11y', { name: p?.name ?? '' })}
     >
       <Animated.View style={scaleStyle}>
       <LiftRing style={ringStyle} radius={26} />
@@ -353,7 +355,7 @@ function PickCard({ state, id, side, onPick, chosen, disabled }: { state: GameSt
           {chosen && (
             <View style={StyleSheet.absoluteFill}>
               <PopIn from={2.2} style={styles.stampWrap}>
-                <Text style={styles.stamp}>CALLED IT!</Text>
+                <Text style={styles.stamp}>{t('ph.calledItStamp')}</Text>
               </PopIn>
             </View>
           )}
@@ -400,13 +402,13 @@ export function Betting({ state }: { state: GameState }) {
           <CountdownRing msLeft={left} total={bettingMs(state)} danger={pressure} size={pressure ? 130 : 116} />
         </Shake>
       </View>
-      <Text style={styles.dogHint}>🐶 33% of the vote or less = UNDERDOG ×3</Text>
+      <Text style={styles.dogHint}>{t('ph.dogHint')}</Text>
 
       {canBet ? (
         <>
           <SlideIn from="bottom" distance={20}>
-            <Text style={styles.callIt}>{myBet ? (myBet === 'NONE' ? 'Sitting this one out…' : 'Called it! ✅') : 'WHO WINS? CALL IT!'}</Text>
-            {myBet ? <Text style={styles.changeHint}>Changed your mind? Tap the other side until betting closes.</Text> : null}
+            <Text style={styles.callIt}>{myBet ? (myBet === 'NONE' ? t('ph.sittingOut') : t('ph.calledIt')) : t('ph.whoWins')}</Text>
+            {myBet ? <Text style={styles.changeHint}>{t('ph.changeHint')}</Text> : null}
           </SlideIn>
           <Row style={{ gap: 12, alignItems: 'stretch' }}>
             <SlideIn from="left" distance={160} style={{ flex: 1 }}>
@@ -418,7 +420,7 @@ export function Betting({ state }: { state: GameState }) {
           </Row>
           {!myBet && (
             <SlideIn from="bottom" delay={250}>
-              <Button small variant="ghost" label={state.settings.mode === 'party' ? 'No Vote (costs 1 sip)' : 'No Vote'} onPress={() => bet('NONE')} />
+              <Button small variant="ghost" label={state.settings.mode === 'party' ? t('ph.noVoteSip') : t('ph.noVote')} onPress={() => bet('NONE')} />
             </SlideIn>
           )}
         </>
@@ -426,14 +428,14 @@ export function Betting({ state }: { state: GameState }) {
         <>
           <FaceOff state={state} size={92} moodFor={() => 'neutral'} />
           <Pulse scale={1.05} duration={700}>
-            <Text style={styles.callIt}>{isChallenger ? '😬 The room is betting on you…' : 'Bets are coming in…'}</Text>
+            <Text style={styles.callIt}>{isChallenger ? t('ph.bettingOnYou') : t('ph.betsComing')}</Text>
           </Pulse>
         </>
       )}
 
       <View style={{ alignItems: 'center', gap: 6 }}>
         <Text style={styles.votedLabel}>
-          {voted.length} / {r.bettors.length} CALLED IT
+          {t('ph.votedCount', { n: voted.length, total: r.bettors.length })}
         </Text>
         <Row style={{ flexWrap: 'wrap', justifyContent: 'center', gap: 2 }}>
           {voted.map((id) => {
@@ -541,7 +543,7 @@ export function BetsReveal({ state }: { state: GameState }) {
   return (
     <View style={styles.stage}>
       <RoundHeader state={state} />
-      <Slam text="THE ROOM HAS SPOKEN" size={34} />
+      <Slam text={t('ph.roomSpoken')} size={34} />
       <Row style={{ alignItems: 'flex-start', gap: 10 }}>
         {(['A', 'B'] as const).map((p, i) => {
           const color = p === 'A' ? A_COLOR : B_COLOR;
@@ -560,13 +562,13 @@ export function BetsReveal({ state }: { state: GameState }) {
               <GrowBar pct={pct(backers.length)} color={color} delay={PCT_AT} />
               {dog === p && (
                 <PopIn delay={CALLOUT_AT + 200} from={2}>
-                  <Text style={styles.under33} numberOfLines={1}>⬆ 33% or less</Text>
+                  <Text style={styles.under33} numberOfLines={1}>{t('ph.under33')}</Text>
                 </PopIn>
               )}
               <View style={styles.stack}>
                 {backers.length === 0 && (
                   <PopIn delay={PCT_AT}>
-                    <Text style={styles.noBackers}>Nobody! 😱</Text>
+                    <Text style={styles.noBackers}>{t('ph.nobody')}</Text>
                   </PopIn>
                 )}
                 {backers.map((pl, j) => (
@@ -586,7 +588,7 @@ export function BetsReveal({ state }: { state: GameState }) {
       </Row>
       {none.length > 0 && (
         <SlideIn from="bottom" delay={800}>
-          <Dim style={{ textAlign: 'center' }}>🙈 No Vote: {none.map((p) => p.name).join(', ')}</Dim>
+          <Dim style={{ textAlign: 'center' }}>{t('ph.noVoteList', { names: none.map((p) => p.name).join(', ') })}</Dim>
         </SlideIn>
       )}
     </View>
@@ -618,7 +620,7 @@ function AnswerReveal({ answer }: { answer: string }) {
   const st = useAnimatedStyle(() => ({ transform: [{ perspective: 800 }, { rotateY: `${flip.value}deg` }] }));
   return (
     <Animated.View style={[styles.answerCard, st]}>
-      <Text style={styles.answerLabel}>ANSWER</Text>
+      <Text style={styles.answerLabel}>{t('ph.answer')}</Text>
       <Text style={styles.answer}>{answer}</Text>
     </Animated.View>
   );
@@ -631,24 +633,24 @@ export function howToWin(state: GameState, actingName: string): { icon: string; 
   const subject = playerById(state, r.subjectId);
   switch (q.type) {
     case 'SPOKEN_CLOSEST':
-      return { icon: '🔢', text: 'Count down 3-2-1, then both say a number at the same time. Closest answer wins.' };
+      return { icon: '🔢', text: t('ph.rule.closest') };
     case 'SPOKEN_EXACT':
       return q.difficulty === 'H'
-        ? { icon: '⏱️', text: 'Count down 3-2-1, then both shout your answer at the same time. Right answer wins.' }
-        : { icon: '🗣️', text: 'First to shout the right answer wins. Wrong answer = the other person gets a go.' };
+        ? { icon: '⏱️', text: t('ph.rule.exactHard') }
+        : { icon: '🗣️', text: t('ph.rule.exact') };
     case 'TURN_BASED':
-      return { icon: '🔁', text: 'Take turns answering. Repeat one, stall for 5 seconds or get one wrong and you lose.' };
+      return { icon: '🔁', text: t('ph.rule.turns') };
     case 'SUBJECT_JUDGED':
-      return { icon: '🤫', text: `${subject?.name ?? 'They'} secretly locks in the real answer. ${q.closest ? 'Closest' : 'Best'} guess wins.` };
+      return { icon: '🤫', text: t(q.closest ? 'ph.rule.subjectClosest' : 'ph.rule.subjectBest', { name: subject?.name ?? t('ph.they') }) };
     default:
-      return { icon: '🎙️', text: `${actingName} reads out the challenge and picks the winner.` };
+      return { icon: '🎙️', text: t('ph.rule.host', { name: actingName }) };
   }
 }
 
 /** Puts the subject's name into a Know Your Friends prompt. With no name (never expected),
  * it still reads as English: "What is your friend’s middle name?". */
 export function fillSubject(prompt: string, name: string | undefined): string {
-  return prompt.replace(/\{S\}/g, name ?? 'your friend');
+  return prompt.replace(/\{S\}/g, name ?? t('game.yourFriend'));
 }
 
 const isChallengeType = (state: GameState) => state.round!.question.type === 'HOST_JUDGED';
@@ -656,7 +658,9 @@ const isChallengeType = (state: GameState) => state.round!.question.type === 'HO
 export function Challenge({ state }: { state: GameState }) {
   const { myId, dispatch } = useRoom();
   const r = state.round!;
-  const q = r.question;
+  const { lang } = useI18n();
+  // Each phone shows the question in its own language (custom questions stay as written).
+  const q = localizeQuestion(r.question, lang);
   const [revealed, setRevealed] = useState(false);
   const [hintOpen, setHintOpen] = useState(true);
   const [subjectDraft, setSubjectDraft] = useState('');
@@ -668,7 +672,7 @@ export function Challenge({ state }: { state: GameState }) {
   }, [q.id]);
   const subject = playerById(state, r.subjectId);
   const acting = actingHostId(state);
-  const actingName = playerById(state, acting)?.name ?? 'the host';
+  const actingName = playerById(state, acting)?.name ?? t('ph.theHost');
   // Only the host running this round (or the stand-in) sees the answer and judges.
   const canJudge = acting === myId;
   const isChallenger = r.challengers.includes(myId);
@@ -677,7 +681,7 @@ export function Challenge({ state }: { state: GameState }) {
   const answer = q.type === 'SUBJECT_JUDGED' ? r.subjectAnswer : q.answer;
   const dog = currentUnderdog(state);
   const rule = howToWin(state, actingName);
-  const word = isChallengeType(state) ? 'challenge' : 'question';
+  const challengeType = isChallengeType(state);
   const regenOk = canRegen(state);
   const freeLeft = Math.max(0, FREE_REGENS - (state.regens ?? 0));
   const hostPremium = !!host(state)?.premium;
@@ -706,11 +710,11 @@ export function Challenge({ state }: { state: GameState }) {
       {/* The host's tip comes first: it's about reading out what follows. */}
       {canJudge && hintOpen && (
         <PopIn delay={150}>
-          <Pressable onPress={() => setHintOpen(false)} accessibilityRole="button" accessibilityLabel="Dismiss tip">
+          <Pressable onPress={() => setHintOpen(false)} accessibilityRole="button" accessibilityLabel={t('ph.dismissTip')}>
             <Pulse scale={1.03} duration={900}>
               <View style={styles.hint}>
                 <Text style={styles.hintText}>
-                  💡 {isChallenger ? 'You’re playing AND hosting this round. ' : ''}Read the instructions and the {word} out loud to the room{q.type === 'TURN_BASED' || q.type === 'HOST_JUDGED' ? '' : ' — but keep the answer secret!'}
+                  💡 {isChallenger ? t('ph.tipPlaying') + ' ' : ''}{t(challengeType ? 'ph.tipReadChallenge' : 'ph.tipReadQuestion')}{q.type === 'TURN_BASED' || q.type === 'HOST_JUDGED' ? '' : t('ph.tipSecret')}
                 </Text>
                 <Icon name="close" size={16} color={colors.dim} />
               </View>
@@ -721,7 +725,7 @@ export function Challenge({ state }: { state: GameState }) {
 
       <SlideIn from="top" distance={20}>
         <View style={[styles.rule, isChallenger && styles.ruleBig]}>
-          <Text style={styles.ruleLabel}>HOW TO WIN</Text>
+          <Text style={styles.ruleLabel}>{t('ph.howToWin')}</Text>
           <Text style={[styles.ruleText, isChallenger && styles.ruleTextBig]}>
             {rule.icon} {rule.text}
           </Text>
@@ -737,10 +741,10 @@ export function Challenge({ state }: { state: GameState }) {
               <Text style={styles.listenEmoji}>👂</Text>
             </Pulse>
             <Pulse scale={1.06} duration={700}>
-              <Text style={styles.listenText}>Ears open!</Text>
+              <Text style={styles.listenText}>{t('ph.earsOpen')}</Text>
             </Pulse>
             <Text style={styles.listenSub}>
-              {actingName} is about to read the {word} out loud. Get ready…
+              {t(challengeType ? 'ph.aboutToReadChallenge' : 'ph.aboutToReadQuestion', { name: actingName })}
             </Text>
           </View>
         </PopIn>
@@ -751,16 +755,16 @@ export function Challenge({ state }: { state: GameState }) {
       {isSubject && (
         <SlideIn from="bottom" delay={300}>
           <View style={styles.panel}>
-            <Text style={styles.panelTitle}>🤫 It's about you!</Text>
+            <Text style={styles.panelTitle}>{t('ph.aboutYou')}</Text>
             {r.subjectAnswer ? (
-              <Text style={styles.panelBody}>Your secret answer: {r.subjectAnswer}</Text>
+              <Text style={styles.panelBody}>{t('ph.yourSecret', { answer: r.subjectAnswer })}</Text>
             ) : (
               <>
-                <Text style={styles.panelBody}>Type the real answer secretly before they guess.</Text>
-                <TextInput value={subjectDraft} onChangeText={setSubjectDraft} placeholder="Your real answer" placeholderTextColor="#8A84A6" style={styles.input} />
+                <Text style={styles.panelBody}>{t('ph.typeSecret')}</Text>
+                <TextInput value={subjectDraft} onChangeText={setSubjectDraft} placeholder={t('ph.realAnswer')} placeholderTextColor="#8A84A6" style={styles.input} />
                 <Button
                   icon="lock"
-                  label="Lock it in"
+                  label={t('ph.lockIn')}
                   disabled={!subjectDraft.trim()}
                   onPress={() => dispatch({ type: 'subjectAnswer', playerId: myId, answer: subjectDraft.trim() })}
                 />
@@ -776,7 +780,7 @@ export function Challenge({ state }: { state: GameState }) {
       {canJudge ? (
         <SlideIn from="bottom" delay={350}>
           <View style={styles.panel}>
-            <Text style={styles.panelTitle}>⚖️ You’re the judge</Text>
+            <Text style={styles.panelTitle}>{t('ph.youJudge')}</Text>
             {(answer !== undefined || q.answer) &&
               (revealed ? (
                 <AnswerReveal answer={answer ?? '—'} />
@@ -785,8 +789,8 @@ export function Challenge({ state }: { state: GameState }) {
                   <Button
                     variant="secondary"
                     icon="eye"
-                    label="Reveal answer"
-                    subtitle="Shows on everyone's phone except the challengers"
+                    label={t('ph.reveal')}
+                    subtitle={t('ph.revealSub')}
                     disabled={q.type === 'SUBJECT_JUDGED' && !r.subjectAnswer}
                     onPress={() => {
                       setRevealed(true);
@@ -795,27 +799,27 @@ export function Challenge({ state }: { state: GameState }) {
                   />
                 </Pulse>
               ))}
-            {q.type === 'SUBJECT_JUDGED' && !r.subjectAnswer && <Dim>Waiting for {subject?.name} to lock in their answer…</Dim>}
+            {q.type === 'SUBJECT_JUDGED' && !r.subjectAnswer && <Dim>{t('ph.waitingSubject', { name: subject?.name ?? '' })}</Dim>}
             {q.type === 'TURN_BASED' && (
               <Button
                 small
                 variant="ghost"
                 icon="timer"
-                label={stallStart !== undefined && stallLeft > 0 ? `${Math.ceil(stallLeft / 1000)}…` : 'Start 5s stall timer'}
+                label={stallStart !== undefined && stallLeft > 0 ? `${Math.ceil(stallLeft / 1000)}…` : t('ph.stallTimer')}
                 onPress={() => setStallStart(Date.now())}
               />
             )}
-            <Text style={styles.whoWon}>WHO WON?</Text>
+            <Text style={styles.whoWon}>{t('ph.whoWon')}</Text>
             <Row>
               <Button style={{ flex: 1 }} variant="a" label={playerById(state, a)?.name ?? 'A'} onPress={() => judge('A')} />
               <Button style={{ flex: 1 }} variant="b" label={playerById(state, b)?.name ?? 'B'} onPress={() => judge('B')} />
             </Row>
-            <Button small variant="ghost" icon="handshake" label="Draw" onPress={() => judge('DRAW')} />
+            <Button small variant="ghost" icon="handshake" label={t('ph.draw')} onPress={() => judge('DRAW')} />
           </View>
         </SlideIn>
       ) : (
         <Pulse scale={1.04} duration={800}>
-          <Text style={styles.waitText}>⚖️ {actingName} is judging…</Text>
+          <Text style={styles.waitText}>{t('ph.judging', { name: actingName })}</Text>
         </Pulse>
       )}
 
@@ -826,7 +830,7 @@ export function Challenge({ state }: { state: GameState }) {
               small
               variant="ghost"
               icon="refresh"
-              label={hostPremium ? 'New question' : `New question (${freeLeft} left)`}
+              label={hostPremium ? t('ph.newQ') : t('ph.newQLeft', { n: freeLeft })}
               onPress={() => {
                 tap('light');
                 dispatch({ type: 'regenQuestion', now: Date.now() });
@@ -840,7 +844,7 @@ export function Challenge({ state }: { state: GameState }) {
                 small
                 variant="ghost"
                 icon="refresh"
-                label="New question (watch an ad)"
+                label={t('ph.newQAd')}
                 onPress={() => {
                   tap('light');
                   dispatch({ type: 'regenQuestion', now: Date.now(), viaAd: true });
@@ -850,7 +854,7 @@ export function Challenge({ state }: { state: GameState }) {
                 small
                 variant="ghost"
                 icon="crown"
-                label="No ads with Premium"
+                label={t('ph.noAdsPremium')}
                 onPress={() => {
                   tap('light');
                   openPremium('regen');
@@ -863,16 +867,16 @@ export function Challenge({ state }: { state: GameState }) {
               small
               variant="ghost"
               icon="flag"
-              label="Remove this question"
+              label={t('ph.removeQ')}
               onPress={() => {
                 tap('medium');
                 dispatch({ type: 'removeCustom', id: q.id, by: myId, now: Date.now() });
               }}
             />
           )}
-          <Button small variant="ghost" label="Skip round" onPress={() => dispatch({ type: 'skipRound', now: Date.now() })} />
-          <Button small variant="ghost" label={`Swap ${playerById(state, a)?.name}`} onPress={() => dispatch({ type: 'swapChallenger', out: a, now: Date.now() })} />
-          <Button small variant="ghost" label={`Swap ${playerById(state, b)?.name}`} onPress={() => dispatch({ type: 'swapChallenger', out: b, now: Date.now() })} />
+          <Button small variant="ghost" label={t('ph.skipRound')} onPress={() => dispatch({ type: 'skipRound', now: Date.now() })} />
+          <Button small variant="ghost" label={t('ph.swap', { name: playerById(state, a)?.name ?? '' })} onPress={() => dispatch({ type: 'swapChallenger', out: a, now: Date.now() })} />
+          <Button small variant="ghost" label={t('ph.swap', { name: playerById(state, b)?.name ?? '' })} onPress={() => dispatch({ type: 'swapChallenger', out: b, now: Date.now() })} />
         </Row>
       )}
     </View>
@@ -912,7 +916,7 @@ function Standings({ state, delay = 500 }: { state: GameState; delay?: number })
   const lastRound = state.round?.score?.perPlayer ?? {};
   return (
     <View style={styles.panel}>
-      <Text style={styles.panelTitle}>📊 Standings</Text>
+      <Text style={styles.panelTitle}>{t('ph.standings')}</Text>
       {rows.map((r, i) => {
         // The leader's whole row turns gold: the spot everyone wants.
         const lead = r.rank === 1 && r.totals.points > 0;
@@ -932,7 +936,7 @@ function Standings({ state, delay = 500 }: { state: GameState; delay?: number })
                   <StreakFlame n={r.totals.streak ?? 0} />
                 </Row>
                 <Text style={[styles.rowVal, ink ? { color: ink } : null]}>
-                  {r.totals.points} pts
+                  {t('ph.pts', { n: r.totals.points })}
                   {lastRound[r.player.id]?.points ? <Text style={{ color: lead ? '#0E6B3E' : colors.green }}>  +{lastRound[r.player.id].points}</Text> : null}
                 </Text>
               </Row>
@@ -964,11 +968,11 @@ export function Result({ state }: { state: GameState }) {
 
   useEffect(() => {
     if (r.outcome !== 'DRAW') playSfx('fanfare');
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       if (!mine) return;
       playSfx(mine.points > 0 ? 'coin' : mine.result === 'draw' ? 'pop' : 'lose');
     }, 1100);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [r.number]);
 
@@ -981,33 +985,33 @@ export function Result({ state }: { state: GameState }) {
   let sub = '';
   let kind: 'win' | 'drink' | 'loss' | 'neutral' = 'neutral';
   if (!mine) {
-    headline = r.outcome === 'DRAW' ? "IT'S A DRAW!" : `${playerById(state, winnerId)?.name} WINS!`;
+    headline = r.outcome === 'DRAW' ? t('ph.itsDraw') : t('ph.wins', { name: playerById(state, winnerId)?.name ?? '' });
   } else if (mine.points > 0) {
     kind = 'win';
     headline = `+${mine.points}`;
     sub =
       score.multiplier > 1
         ? mine.result === 'challengerWin'
-          ? `🐶 You won as the Underdog: ×${score.multiplier}!`
+          ? t('ph.wonAsDog', { x: score.multiplier })
           : mine.result === 'betWin'
-            ? `🐶 Underdog bonus ×${score.multiplier}!`
+            ? t('ph.dogBonus', { x: score.multiplier })
             : ''
         : '';
   } else if (party && (mine.sips > 0 || mine.shot)) {
     kind = 'drink';
-    headline = mine.shot ? 'SHOT!' : `DRINK ${mine.sips}`;
+    headline = mine.shot ? t('ph.shotHead') : t('ph.drinkHead', { n: mine.sips });
     sub =
       mine.result === 'noVote'
-        ? 'That’s the No Vote tax 🍺'
+        ? t('ph.noVoteTax')
         : mine.result === 'draw'
-          ? 'Draws mean both challengers drink'
+          ? t('ph.drawsDrink')
           : mine.result === 'betLoss' && score.multiplier > 1
-            ? `🐶 The Underdog won · sips ×${score.multiplier}! 😱`
-            : 'Bottoms up!';
+            ? t('ph.dogSips', { x: score.multiplier })
+            : t('ph.bottomsUp');
   } else {
     kind = 'loss';
-    headline = mine.result === 'noVote' ? 'NO VOTE' : mine.result === 'draw' ? 'DRAW' : 'MISSED IT';
-    sub = mine.result === 'draw' ? 'Nobody scores on a draw' : 'Better luck next round!';
+    headline = mine.result === 'noVote' ? t('ph.noVoteCaps') : mine.result === 'draw' ? t('ph.drawCaps') : t('ph.missed');
+    sub = mine.result === 'draw' ? t('ph.nobodyScores') : t('ph.betterLuck');
     if (mine.result === 'draw') kind = 'neutral';
   }
 
@@ -1039,7 +1043,7 @@ export function Result({ state }: { state: GameState }) {
                 </Sway>
               </Bob>
             </PopIn>
-            <Slam text={`${winner.name} WINS!`} size={38} color={colors.gold} delay={200} />
+            <Slam text={t('ph.wins', { name: winner.name })} size={38} color={colors.gold} delay={200} />
           </>
         ) : (
           <>
@@ -1050,7 +1054,7 @@ export function Result({ state }: { state: GameState }) {
                 </PopIn>
               ))}
             </Row>
-            <Slam text="🤝 IT'S A DRAW!" size={44} delay={200} />
+            <Slam text={'🤝 ' + t('ph.itsDraw')} size={44} delay={200} />
           </>
         )}
       </View>
@@ -1069,30 +1073,30 @@ export function Result({ state }: { state: GameState }) {
                 <Text style={styles.youLabel}>
                   {kind === 'win'
                     ? mine.result === 'challengerWin'
-                      ? '✅ YOU WON THE FACE-OFF'
-                      : '✅ CORRECT CALL'
+                      ? t('ph.wonFaceoff')
+                      : t('ph.correctCall')
                     : mine.result === 'noVote'
-                      ? '🙈 NO VOTE'
+                      ? '🙈 ' + t('ph.noVoteCaps')
                       : mine.result === 'draw'
-                        ? '🤝 DRAW'
+                        ? '🤝 ' + t('ph.drawCaps')
                         : mine.result === 'challengerLoss'
-                          ? '❌ YOU LOST THE FACE-OFF'
-                          : '❌ WRONG CALL'}
+                          ? t('ph.lostFaceoff')
+                          : t('ph.wrongCall')}
                 </Text>
                 <Text style={styles.youBig}>
                   {kind === 'win'
-                    ? `+${mine.points} POINT${mine.points === 1 ? '' : 'S'}`
+                    ? t(mine.points === 1 ? 'ph.plusPoint' : 'ph.plusPoints', { n: mine.points })
                     : party && mine.shot
-                      ? '🥃 TAKE A SHOT'
+                      ? t('ph.takeShot')
                       : party && mine.sips > 0
-                        ? `🍺 DRINK ${mine.sips} SIP${mine.sips === 1 ? '' : 'S'}`
-                        : '0 POINTS'}
+                        ? t(mine.sips === 1 ? 'ph.drinkSip' : 'ph.drinkSips', { n: mine.sips })
+                        : t('ph.zeroPoints')}
                 </Text>
                 {sub ? <Text style={styles.youSub}>{sub}</Text> : null}
                 {(state.totals[myId]?.streak ?? 0) >= 3 && kind === 'win' && (
                   <Row style={{ justifyContent: 'center', gap: 4 }}>
                     <StreakFlame n={state.totals[myId].streak} size={18} />
-                    <Text style={styles.youSub}>in a row. You're on fire!</Text>
+                    <Text style={styles.youSub}>{t('ph.onFire')}</Text>
                   </Row>
                 )}
               </View>
@@ -1107,9 +1111,9 @@ export function Result({ state }: { state: GameState }) {
       {winner && (
         <SlideIn from="bottom" delay={SUP_START - 250}>
           <View style={styles.panel}>
-            <Text style={styles.panelTitle}>🎯 Called it!</Text>
+            <Text style={styles.panelTitle}>{t('ph.calledItPanel')}</Text>
             {supporters.length === 0 ? (
-              <Dim>Nobody saw that coming. 😱</Dim>
+              <Dim>{t('ph.nobodySaw')}</Dim>
             ) : (
               <View style={styles.supGrid}>
                 {supporters.map((p, i) => (
@@ -1119,7 +1123,7 @@ export function Result({ state }: { state: GameState }) {
                         <AnimalAvatar avatar={p.avatar} size={34} mood="happy" />
                       </Sway>
                       <Text style={styles.supporterName} numberOfLines={1}>
-                        {p.id === myId ? 'You' : p.name}
+                        {p.id === myId ? t('ph.you') : p.name}
                       </Text>
                       <PlusPoints points={score.perPlayer[p.id].points} delay={plusAt + i * 160} />
                     </View>
@@ -1134,7 +1138,7 @@ export function Result({ state }: { state: GameState }) {
       {party && (
         <SlideIn from="bottom" delay={winner ? youAt + 300 : 600}>
           <View style={styles.panel}>
-            <Text style={styles.panelTitle}>🍺 Drink up</Text>
+            <Text style={styles.panelTitle}>{t('ph.drinkUp')}</Text>
             <Row style={{ flexWrap: 'wrap', gap: 8 }}>
               {state.players
                 .filter((p) => (score.perPlayer[p.id]?.sips ?? 0) > 0 || score.perPlayer[p.id]?.shot)
@@ -1143,7 +1147,7 @@ export function Result({ state }: { state: GameState }) {
                     <View style={styles.drinkChip}>
                       <AnimalAvatar avatar={p.avatar} size={28} mood="drink" />
                       <Text style={styles.drinkText}>
-                        {p.name} {score.perPlayer[p.id].shot ? '🥃 shot' : `×${score.perPlayer[p.id].sips}`}
+                        {p.name} {score.perPlayer[p.id].shot ? t('ph.shotSmall') : `×${score.perPlayer[p.id].sips}`}
                       </Text>
                     </View>
                   </PopIn>
@@ -1159,11 +1163,11 @@ export function Result({ state }: { state: GameState }) {
         <Button
           variant="green"
           icon={isFinalRound(state) ? 'trophy' : undefined}
-          label={isFinalRound(state) ? 'Final results' : `Next round ▶ (${Math.ceil(left / 1000)})`}
+          label={isFinalRound(state) ? t('ph.finalResults') : t('ph.nextRoundBtn', { n: Math.ceil(left / 1000) })}
           onPress={() => dispatch({ type: 'next', now: Date.now() })}
         />
       ) : (
-        <Dim style={{ textAlign: 'center' }}>Next round in {Math.ceil(left / 1000)}…</Dim>
+        <Dim style={{ textAlign: 'center' }}>{t('ph.nextRoundIn', { n: Math.ceil(left / 1000) })}</Dim>
       )}
     </View>
   );

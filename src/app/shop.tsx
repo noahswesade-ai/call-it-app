@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { t } from '@/i18n';
 import { useEffect } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { ACCESSORY_BY_ID, itemKey } from '@/avatar/catalog';
@@ -39,13 +40,13 @@ export default function Shop() {
   return (
     <Screen scroll>
       <Row style={{ justifyContent: 'space-between' }}>
-        <H1>Shop</H1>
+        <H1>{t('shop.title')}</H1>
         <CoinCounter coins={profile.tokens} size="lg" />
       </Row>
       <UpgradeSpace />
       {STORE_IS_PLACEHOLDER && (
         <Card style={{ backgroundColor: 'rgba(80,50,10,0.6)' }}>
-          <Dim>Test mode: coin packs can't be bought until payments are switched on. Free coins from videos work (test videos).</Dim>
+          <Dim>{t('shop.testMode')}</Dim>
         </Card>
       )}
 
@@ -53,18 +54,18 @@ export default function Shop() {
         <PopIn>
           <Pulse scale={1.02} duration={900}>
             <View style={styles.starter}>
-              <IconLabel icon="gift" textStyle={styles.starterTag}>STARTER PACK · BEST VALUE FOR NEW PLAYERS</IconLabel>
+              <IconLabel icon="gift" textStyle={styles.starterTag}>{t('shop.starterTag')}</IconLabel>
               <Row style={{ gap: 12 }}>
                 <SpinningCoin size={54} every={1500} />
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.starterBig}>{STARTER_PACK.tokens.toLocaleString()} coins</Text>
-                  <Text style={styles.starterSub}>+ {starterItem?.name} (Rare)</Text>
+                  <Text style={styles.starterBig}>{t('shop.coinsN', { n: STARTER_PACK.tokens.toLocaleString() })}</Text>
+                  <Text style={styles.starterSub}>+ {starterItem?.name} ({t('tier.rare')})</Text>
                 </View>
                 <Image source={ACCESSORY_IMAGES[STARTER_PACK.accessory]} style={{ width: 56, height: 56 }} resizeMode="contain" />
               </Row>
-              <Text style={styles.starterValue}>4× the coins of a normal $0.99 pack</Text>
+              <Text style={styles.starterValue}>{t('shop.starterValue', { price: '$0.99' })}</Text>
               <Button
-                label={`Get it · ${STARTER_PACK.price}`}
+                label={t('shop.getIt', { price: STARTER_PACK.price })}
                 onPress={async () => {
                   if (await purchaseTokenPack(STARTER_PACK.id)) {
                     addTokens(STARTER_PACK.tokens);
@@ -81,12 +82,12 @@ export default function Shop() {
       )}
 
       <Card>
-        <H2>Free coins</H2>
+        <H2>{t('shop.free')}</H2>
         <Body>
-          Watch a short video for {AD_REWARD} gold coins. {adsLeft} of {AD_DAILY_CAP} left today.
+          {t('shop.watchFor', { n: AD_REWARD, left: adsLeft, cap: AD_DAILY_CAP })}
         </Body>
         <Button
-          label={adsLeft > 0 ? `▶ Watch video · +${AD_REWARD}` : 'Come back tomorrow'}
+          label={adsLeft > 0 ? t('shop.watch', { n: AD_REWARD }) : t('shop.tomorrow')}
           variant="secondary"
           disabled={adsLeft === 0}
           onPress={async () => {
@@ -98,16 +99,16 @@ export default function Shop() {
         />
       </Card>
 
-      <H2>Coin packs</H2>
+      <H2>{t('shop.packs')}</H2>
       {TOKEN_PACKS.map((pack, i) => (
         <PopIn key={pack.id} delay={i * 80}>
           <View style={[styles.pack, pack.tag === 'MOST POPULAR' && styles.popular, pack.tag === 'BEST VALUE' && styles.best]}>
-            {pack.tag && <Text style={[styles.tag, pack.tag === 'BEST VALUE' && { backgroundColor: colors.green }]}>{pack.tag}</Text>}
+            {pack.tag && <Text style={[styles.tag, pack.tag === 'BEST VALUE' && { backgroundColor: colors.green }]}>{pack.tag === 'BEST VALUE' ? t('shop.bestValue') : t('shop.popular')}</Text>}
             <Row style={{ flex: 1 }}>
               <SpinningCoin size={32 + i * 5} every={2400 + i * 400} />
               <View>
                 <Text style={styles.packAmount}>{pack.tokens.toLocaleString()}</Text>
-                {pack.bonus > 0 && <Text style={styles.bonus}>+{pack.bonus}% bonus</Text>}
+                {pack.bonus > 0 && <Text style={styles.bonus}>{t('shop.bonus', { n: pack.bonus })}</Text>}
               </View>
             </Row>
             <Button
@@ -120,8 +121,8 @@ export default function Shop() {
           </View>
         </PopIn>
       ))}
-      <Button icon="palette" label="Customize your avatar" variant="secondary" onPress={() => router.push('/avatar')} />
-      <Button label="Back" variant="ghost" onPress={() => router.back()} />
+      <Button icon="palette" label={t('lob.customizeA11y')} variant="secondary" onPress={() => router.push('/avatar')} />
+      <Button label={t('join.back')} variant="ghost" onPress={() => router.back()} />
     </Screen>
   );
 }

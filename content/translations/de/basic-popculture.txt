@@ -1,0 +1,201 @@
+# Allgemeinwissen und Popkultur
+basic-1bh86g0|Was ist das schnellste Landtier?|Der Gepard
+basic-14jnq5g|Bei wie viel °C kocht Wasser?|100 °C
+basic-0djs4ae|Was ist der größte Planet unseres Sonnensystems?|Jupiter
+basic-19hv3ib|Was ist der härteste natürliche Stoff?|Diamant
+basic-1yx3wy4|Welches Gas nehmen Pflanzen aus der Luft auf?|Kohlendioxid (CO₂)
+basic-10a3sc1|Nenne Tiere, die mit „B“ beginnen.|
+basic-1ljyozp|Wie viele Beine hat eine Spinne?|8
+basic-0sn7cqz|Was ist das größte Organ des menschlichen Körpers?|Die Haut
+basic-1vgazfx|Welche Farbe entsteht, wenn man Blau und Gelb mischt?|Grün
+basic-16dutn2|Wie viele Kontinente gibt es?|7
+basic-14v5j8d|Nenne Obstsorten.|
+basic-0ig6q8t|Nenne Dinge, die man in einer Küche findet.|
+basic-097gn1t|Wie viele Tage hat ein Schaltjahr?|366
+basic-0zcqwoo|Was wird aus Raupen?|Schmetterlinge oder Motten
+basic-1efn01w|Was ist das größte (höchste) Tier der Welt?|Die Giraffe
+basic-1rrxf76|Welcher Planet ist der Sonne am nächsten?|Merkur
+basic-1tidygc|Was ist das größte Tier der Erde?|Der Blauwal
+basic-1o5bnac|Bei welcher Temperatur gefriert Wasser, in °C?|0 °C
+basic-0h0cy4w|Nenne Dinge, die gelb sind.|
+basic-16ok83g|Nenne Frühstücksessen.|
+basic-04vn0nd|Nenne Hauptstädte.|
+basic-1myb74v|Wie viele Knochen hat ein erwachsener Mensch?|206
+basic-1qwmw0u|Was ist das chemische Symbol für Gold?|Au
+basic-1u1keub|Wie viele Herzen hat ein Oktopus?|3
+basic-06rq6ko|Wie viele Minuten hat eine Woche?|10.080
+basic-0ykkwtt|Wie viele Tasten hat ein normales Klavier?|88
+basic-17g7bqs|Wie viele Teelöffel ergeben einen Esslöffel?|3
+basic-1u4mht8|Wie viele Minuten braucht Sonnenlicht bis zur Erde?|Etwa 8 Minuten und 20 Sekunden
+basic-0v5sl1h|Wie viele Liter Blut hat ein Erwachsener?|Etwa 5 Liter
+basic-0zz1hzp|Wie schnell kann ein Gepard höchstens laufen, in km/h?|Etwa 112 km/h
+basic-1kzd5dq|Wie viele Stunden am Tag schläft ein Koala?|Etwa 20 Stunden
+basic-0hg1y6o|Wie viel Prozent des menschlichen Körpers sind Wasser?|Etwa 60 %
+basic-1bv2n39|Wie viele Elemente hat das Periodensystem?|118
+basic-0y3cfax|Wie viele Sekunden hat ein Tag?|86.400
+basic-0baht18|Welches ist das einzige Säugetier, das richtig fliegen kann?|Die Fledermaus
+basic-187v6xm|Was ist das chemische Symbol für Eisen?|Fe
+basic-0u370ku|Welcher Planet wird der Rote Planet genannt?|Der Mars
+basic-1s0ws21|Was ist der heißeste Planet unseres Sonnensystems?|Die Venus (nicht Merkur!)
+basic-06xfqco|Welches Säugetier hat die längste Lebensdauer?|Der Grönlandwal (über 200 Jahre)
+basic-1fwqz06|Was sammeln Bienen, um Honig zu machen?|Nektar
+basic-1q0m0g6|Wie heißt ein Känguru-Baby auf Englisch?|Joey
+basic-1r12p6x|Welche Blutgruppe ist der Universalspender?|0 negativ
+basic-0tmmf9w|Wie nennt man gefrorenes Kohlendioxid?|Trockeneis
+basic-1wxskb5|Welches Vitamin bekommst du durch Sonnenlicht?|Vitamin D
+basic-1jgdu4d|Wie viele Seiten hat ein Sechseck?|6
+basic-055hz40|Was ist die Quadratwurzel aus 144?|12
+basic-1uioggw|Wie viele Zähne hat ein erwachsener Mensch?|32
+basic-0t6dysf|Wie viele Beine hat ein Hummer?|10
+basic-0j6p6a6|Was ist die normale Körpertemperatur des Menschen, in °C?|37 °C
+basic-1bw0e2u|Wie viele Stunden braucht die Erde für eine Drehung um sich selbst?|Etwa 24 (23 h 56 min)
+basic-0ai6f78|Wie viele Augen hat ein normales Würfelpaar zusammen?|42
+basic-19d4yrc|Wie viele Mägen hat eine Kuh?|4 Kammern
+basic-0x6b5nw|Wie viele Grad hat die Winkelsumme eines Dreiecks?|180
+basic-0c1m9pq|Nenne Tiere, die im Meer leben.|
+basic-1qgwdhv|Nenne chemische Elemente.|
+basic-1adusrs|Welche Farbe hat die Haut eines Eisbären unter dem Fell?|Schwarz
+basic-0yxp9iy|Welcher Planet dreht sich andersherum als fast alle anderen, sodass die Sonne im Westen aufgeht?|Die Venus
+basic-0bpi9g1|Wie viele Knochen hat ein Hai?|0 (sein Skelett ist aus Knorpel)
+basic-0fe3unt|Wie viele Beine hat ein Schmetterling?|6
+basic-1umz2py|Was ist das größte innere Organ des Menschen?|Die Leber
+basic-1imp4uv|Botanisch gesehen: Was ist eine Beere – die Erdbeere oder die Banane?|Die Banane
+basic-0v8adi4|Wie viele Minuten hat ein Tag?|1.440
+basic-0sb3tk1|Wie viel wiegt das Herz eines Blauwals, in kg?|Etwa 180 kg
+basic-0sab4nd|Wie schnell ist das Licht, in Kilometern pro Sekunde?|Etwa 300.000 km/s (299.792)
+basic-1bqq0ni|Wie viele Haare hat ein Mensch durchschnittlich auf dem Kopf?|Etwa 100.000
+basic-1y9l24q|Wie weit ist der Mond von der Erde entfernt, in Kilometern?|Etwa 384.400 km
+basic-0jeubzw|Wie oft schlägt dein Herz an einem Tag?|Etwa 100.000-mal
+basic-03mh8pa|Wie viele Muskeln hat der menschliche Körper?|Etwa 600
+basic-06ru6g9|Mit wie vielen Knochen kommt ein Baby zur Welt?|Etwa 300
+basic-1ig57mi|Wie viele Monate ist ein Elefant trächtig?|Etwa 22 Monate
+basic-1gpfyxh|Welcher Buchstabe kommt in keinem (englischen) Namen eines US-Bundesstaats vor?|Q
+basic-1uwvx2l|Welcher Planet hat die meisten Monde?|Saturn
+basic-08jxxih|Was ist das chemische Symbol für Kalium?|K
+basic-10mzf84|Welcher Planet dreht sich auf der Seite liegend?|Uranus
+basic-0bywep9|Welches Gas kommt in der Erdluft am häufigsten vor?|Stickstoff (etwa 78 %)
+basic-1a24pz8|Welches ist das einzige Lebensmittel, das nie verdirbt?|Honig
+basic-0cys9hk|Wie nennt man auf Englisch eine Gruppe von Krähen?|A murder (wörtlich „ein Mord“)
+basic-1t1uf6z|Welcher Knochen ist der längste im menschlichen Körper?|Der Oberschenkelknochen (Femur)
+basic-03i4b81|Welcher Knochen ist der kleinste im menschlichen Körper?|Der Steigbügel (im Ohr)
+basic-0cecfib|Die Fingerabdrücke welches Tieres sind denen des Menschen fast gleich?|Die des Koalas
+basic-05353cp|Welche ist die einzige gerade Primzahl?|2
+basic-1uc4wai|Wie nennt man auf Englisch eine Gruppe von Flamingos?|A flamboyance (wörtlich etwa „eine Extravaganz“)
+basic-092qf1v|Wie viele Geschmacksknospen hat die menschliche Zunge?|Etwa 10.000
+basic-0b9me87|Wie viele Eier legt ein Huhn durchschnittlich pro Jahr?|Etwa 250–300
+basic-0siwesm|Wie oft pro Sekunde kann ein Kolibri mit den Flügeln schlagen?|Etwa 50–80-mal
+basic-09zli7y|Wie viele Kilometer misst die Erde am Äquator entlang?|Etwa 40.075 km
+basic-0atv0wx|Wie alt ist das Universum, in Milliarden Jahren?|Etwa 13,8 Milliarden Jahre
+basic-05tknw2|Wie alt ist die Erde, in Milliarden Jahren?|Etwa 4,5 Milliarden
+basic-1tkfqsv|Wie viele Wörter hat das englische Wörterbuch (Einträge im Oxford English Dictionary)?|Etwa 500.000
+basic-14st9od|Wie oft blinzelt ein Mensch durchschnittlich am Tag?|Etwa 15.000–20.000-mal
+basic-10nmepk|Wie schnell ist ein Nieser, in km/h?|Etwa 160 km/h (Schätzungen schwanken)
+basic-1gjj0yg|Wie lang ist die Zunge einer Giraffe, in Zentimetern?|Etwa 45–50 cm
+basic-11smzbm|Wie viele Knochen hat eine menschliche Hand?|27
+basic-0iysv6m|Wie viele Liter Speichel produziert ein Mensch am Tag?|Etwa 1–1,5 Liter
+basic-0j4sg9z|Wie viele Vogelarten gibt es auf der Welt?|Etwa 11.000
+basic-1j3sdi4|Nenne Knochen des menschlichen Körpers.|
+basic-0p1qmha|Was ist das häufigste Element im Universum?|Wasserstoff
+basic-0g9rcfx|Wie viele Billionen Zellen hat der menschliche Körper ungefähr?|Etwa 30 Billionen
+basic-10wfhob|Wie nennt man auf Englisch eine Gruppe von Eulen?|A parliament (wörtlich „ein Parlament“)
+basic-0hct99p|Was ist das chemische Symbol für Natrium?|Na
+popculture-0rde23h|In welcher Serie gibt es „die andere Seite“ (the Upside Down)?|Stranger Things
+popculture-1wzemti|Wie viele Harry-Potter-Hauptbände gibt es?|7
+popculture-0igfidt|Welche Künstlerin brachte das Album „1989“ heraus?|Taylor Swift
+popculture-1qp3gnj|Wer spielte Jack in Titanic?|Leonardo DiCaprio
+popculture-00t4ru4|In welcher Band war Harry Styles?|One Direction
+popculture-0aqtz7j|Wie heißt Shreks Frau?|Fiona
+popculture-0zphddt|Welcher Streamingdienst brachte Squid Game heraus?|Netflix
+popculture-1ju5vs4|Nenne Marvel-Superhelden.|
+popculture-1l8lhkx|Wie heißt das versteckte afrikanische Land in Black Panther?|Wakanda
+popculture-1y65d9e|Wie heißt die Papierfirma in The Office (US)?|Dunder Mifflin
+popculture-1njejzd|Nenne Disney-Prinzessinnen.|
+popculture-1ymr91n|Wie heißt Harry Potters Eule?|Hedwig
+popculture-00cixwx|Wer ist SpongeBobs bester Freund?|Patrick Star
+popculture-0n1l2yj|Welcher Superheld wird auch „Mann aus Stahl“ genannt?|Superman
+popculture-0jj73dk|Nenne Harry-Potter-Figuren.|
+popculture-0abmhv2|Welcher Zauberer hat eine blitzförmige Narbe?|Harry Potter
+popculture-1ocy1jw|Wie heißt der Schneemann in „Die Eiskönigin“?|Olaf
+popculture-0tosjuw|Welcher Superheld ist heimlich Peter Parker?|Spider-Man
+popculture-0932y1t|Die Fans welcher Sängerin nennen sich „Swifties“?|Taylor Swift
+popculture-09mvonf|Welche Farbe haben die Minions?|Gelb
+popculture-1lrbfh5|Wie heißt der Cowboy in „Toy Story“?|Woody
+popculture-052ix4r|Nenne Disney-Filme.|
+popculture-1vyvzou|Welcher Film hat weltweit am meisten eingespielt (nicht inflationsbereinigt)?|Avatar (2009)
+popculture-11485r8|Wie viele Staffeln hatte Friends?|10
+popculture-1yj2vv7|In welchem Jahr kam das erste iPhone heraus?|2007
+popculture-0h2ee92|Wie heißt das Café in Friends?|Central Perk
+popculture-1wujszr|In welcher Videospielreihe ist der Master Chief die Hauptfigur?|Halo
+popculture-128m2r5|In welchem Jahr ging YouTube an den Start?|2005
+popculture-13rsed5|Nenne Pixar-Filme.|
+popculture-0e64w9t|In welchem Jahr kam der erste Toy-Story-Film heraus?|1995
+popculture-02fvl3o|Wie viele Pokémon gab es in den Original-Editionen Rot und Blau?|151
+popculture-0x3gs4s|Was ist das meistverkaufte Videospiel aller Zeiten?|Minecraft
+popculture-1glhq34|In welchem Jahr ging Facebook an den Start?|2004
+popculture-19rx7je|Nenne Songs von Taylor Swift.|
+popculture-0cgujhr|Welche Band sang „Mr. Brightside“?|The Killers
+popculture-1vuntpv|Wie lautet Walter Whites Deckname in „Breaking Bad“?|Heisenberg
+popculture-1518w9a|Welcher Rapper heißt mit bürgerlichem Namen Marshall Mathers?|Eminem
+popculture-1mtj6qc|Wer führte bei „Jurassic Park“ Regie?|Steven Spielberg
+popculture-1pn0ogf|Wie heißt die fiktive Stadt in „Stranger Things“?|Hawkins, Indiana
+popculture-1qytaex|Welche Sängerin wird „Queen of Pop“ genannt?|Madonna
+popculture-0weun9y|Wie heißt Simbas Vater in „Der König der Löwen“?|Mufasa
+popculture-0ghpq4f|In welcher Serie gibt es den Eisernen Thron?|Game of Thrones
+popculture-1exzwls|Wer sang „Rolling in the Deep“?|Adele
+popculture-18k8l12|Wie lautet Chandlers Nachname in „Friends“?|Bing
+popculture-0350ai9|Welche Videospielfigur ist ein blauer Igel?|Sonic
+popculture-15guodu|Wer sang „Shape of You“?|Ed Sheeran
+popculture-05zrhr2|Wie heißt die Zauberschule in Harry Potter?|Hogwarts
+popculture-0o0ts27|Welche Fernsehfamilie wohnt in der Evergreen Terrace 742?|Die Simpsons
+popculture-02qogmq|Wie viele Staffeln hat „The Office“ (US)?|9
+popculture-1axmwin|In welchem Jahr erschien das erste Harry-Potter-Buch?|1997
+popculture-1229mp6|In welchem Jahr veröffentlichte Michael Jackson „Thriller“?|1982
+popculture-1o8ayi8|In welchem Jahr ging Instagram an den Start?|2010
+popculture-1apgpk7|Wie viele Toy-Story-Filme gibt es?|4 (ein 5. kommt noch)
+popculture-0x6zb3v|In welchem Jahr startete TikTok weltweit?|2018 (Douyin 2016)
+popculture-1gpcyyz|Wie viele Mitglieder hatten die ursprünglichen Spice Girls?|5
+popculture-063mhip|Wie viele „Fluch der Karibik“-Filme gibt es?|5
+popculture-0iken47|Wie viele Zwerge gibt es bei Schneewittchen?|7
+popculture-16fyzdz|Nenne Disney- oder Pixar-Bösewichte.|
+popculture-0uyxe18|Nenne Sitcoms.|
+popculture-1vl2yl9|Nenne Rapper.|
+popculture-1kllk33|Welche K-Pop-Gruppe hatte den Hit „Dynamite“?|BTS
+popculture-0pq6hwx|Welches Kinderspiel ist das erste tödliche Spiel in „Squid Game“?|Rotes Licht, grünes Licht (wie „Ochs am Berg“)
+popculture-0d62z10|Welcher Film machte den Satz „I'll be back“ berühmt?|Terminator
+popculture-06paw1t|In welchem Jahr kam „Avengers: Endgame“ heraus?|2019
+popculture-0gm58m6|Welcher Rapper brachte das Album „DAMN.“ heraus?|Kendrick Lamar
+popculture-05isqm8|In welcher Serie streitet die Familie Roy um ein Medienimperium?|Succession
+popculture-14ce7vg|Wie viele Staffeln hat „Game of Thrones“?|8
+popculture-0o7ifng|Nenne Netflix-Eigenproduktionen (Serien).|
+popculture-0q8oq1x|Wie viele Oscars gewann Titanic?|11
+popculture-130pc1l|Wie viele Folgen von Friends wurden gedreht?|236
+popculture-18zq5iu|Wie viele Oscars gewann „Der Herr der Ringe: Die Rückkehr des Königs“?|11
+popculture-1ueh4r4|Wie viele Grammys hat Beyoncé gewonnen?|35 (Stand 2025)
+popculture-04pejfl|Wie lautet Lady Gagas echter Vorname?|Stefani
+popculture-1pnppht|In welchem Jahr begann Netflix, Filme online zu streamen?|2007
+popculture-1azk1mw|Wie lang ist „Bohemian Rhapsody“ von Queen, in Sekunden?|Etwa 354 Sekunden (5:54)
+popculture-0pvnbne|Wie viele Studioalben veröffentlichten die Beatles in Großbritannien?|12
+popculture-0frm58s|Was war Disneys erster abendfüllender Zeichentrickfilm?|Schneewittchen und die sieben Zwerge (1937)
+popculture-15yx0uk|Wie heißt das Königreich in „Die Eiskönigin“?|Arendelle
+popculture-087rlhd|Welcher Schauspieler spielte den Joker UND gewann dafür einen Oscar? Nenne einen.|Heath Ledger oder Joaquin Phoenix
+popculture-0wrr2em|Wie lautete Freddie Mercurys echter Vorname?|Farrokh
+popculture-1dwb09c|Welches ist das meistverkaufte Album aller Zeiten?|„Thriller“ von Michael Jackson
+popculture-0uw4h3a|In welchem Film fällt der Satz „Here's looking at you, kid“ („Ich seh dir in die Augen, Kleines“)?|Casablanca
+popculture-17blgry|Wie hieß der Hund in „Der Zauberer von Oz“?|Toto
+popculture-0v0l81n|Wer spielte Hermine Granger in den Harry-Potter-Filmen?|Emma Watson
+popculture-1j0jd3n|Wie viele Star-Wars-Filme gehören zur Haupt-„Skywalker-Saga“?|9
+popculture-1ctmsxz|Wie viele Marvel-Filme gehören zur „Infinity-Saga“ (von Iron Man bis Far From Home)?|23
+popculture-1w48niv|Wie viele Oscars gewann Walt Disney persönlich?|22 (plus 4 Ehren-Oscars)
+popculture-1njlmqo|Wie viele Folgen „Die Simpsons“ gibt es ungefähr?|Über 790 (Tendenz steigend)
+popculture-10fi8uk|In welchem Jahr erschien das erste Super Mario Bros.?|1985
+popculture-1qxux0i|Wie viele Follower hat Cristiano Ronaldo auf Instagram (in Millionen)?|Etwa 650 Millionen (Tendenz steigend!)
+popculture-0lmsss9|Wie lang ist der Film „Titanic“, in Minuten?|194 Minuten
+popculture-0zm49pp|In welchem Jahr ging MTV auf Sendung?|1981
+popculture-1ax0ocs|Wie viele Wochen stand „Old Town Road“ auf Platz 1 der Billboard Hot 100?|19 Wochen
+popculture-0gv0yc9|In welchem Jahr kam „Matrix“ heraus?|1999
+popculture-08s9rs4|Wie viele nummerierte GTA-Hauptspiele gibt es (GTA I–V)?|5 nummerierte Spiele (I–V)
+popculture-0ngn8rc|Nenne Oscar-Gewinner als bester Film.|
+popculture-1l4y8i7|Wie heißt Lady Gagas Figur in „A Star Is Born“ (2018)?|Ally
+popculture-0iuqncf|Wie viele Wochen war „Blinding Lights“ von The Weeknd in den Top 10 der Billboard Hot 100?|57 Wochen (ein Rekord)
+popculture-19kgj1g|Wie heißt die Firma in der Serie „Severance“?|Lumon Industries
+popculture-1yq6bzh|Welcher Film war der erste nicht englischsprachige Gewinner des Oscars als bester Film?|Parasite (2020)

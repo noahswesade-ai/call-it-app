@@ -1,0 +1,101 @@
+# Deportes. Pies, pulgadas, millas y onzas pasados a unidades métricas.
+sports-049fyb9|¿Cuántos jugadores tiene un equipo de fútbol en el campo?|11
+sports-0g2d7xx|¿Cuántos aros hay en la bandera olímpica?|5
+sports-10j10v6|¿Qué dorsal famoso llevaba Michael Jordan?|23
+sports-1meeo6n|¿Qué deporte se juega con un volante (pluma)?|Bádminton
+sports-0ggk1ue|En fútbol americano, ¿cuántos puntos vale un touchdown?|6
+sports-1s4409k|¿Cuántos hoyos tiene una vuelta normal de golf?|18
+sports-1swr6dy|¿Cuántos jugadores tiene un equipo de béisbol en el campo?|9
+sports-04kxuuf|¿A qué altura está una canasta de baloncesto, en metros?|3,05 m
+sports-0vho310|¿Cuántos jugadores por equipo hay en la pista en hockey sobre hielo (con el portero)?|6
+sports-1vkxbty|Nombra deportes olímpicos.|
+sports-1umc0qm|Nombra futbolistas famosos.|
+sports-0vhttnf|¿En qué deporte se hace un mate (slam dunk)?|Baloncesto
+sports-1eb0wyr|¿En qué deporte se usa un disco (puck)?|Hockey sobre hielo
+sports-02mkz86|Nombra deportes que se jueguen con pelota.|
+sports-01jim10|¿Cuántos jugadores tiene un equipo de baloncesto en la pista?|5
+sports-0wdiuwk|¿A qué deporte juega Lionel Messi?|Fútbol
+sports-0vtq3zo|¿En qué deporte se marca un «ensayo»?|Rugby
+sports-0axayja|¿Los campeones de qué deporte ganan la Copa Stanley?|Hockey sobre hielo
+sports-1xffwmr|¿Cuántas bases hay en un campo de béisbol, contando el home?|4
+sports-1e6ibyj|¿Qué deporte hizo famosa a Simone Biles?|Gimnasia
+sports-003ebfl|¿Qué deporte hizo famosa a Serena Williams?|Tenis
+sports-18b1bp0|¿Qué país ha ganado más Mundiales de fútbol masculinos?|Brasil (5)
+sports-0k6i1v8|¿Cuánto mide un maratón, en kilómetros?|42,195 km
+sports-0juth0s|¿Qué ciudad organizó los Juegos Olímpicos de verano de 2016?|Río de Janeiro
+sports-0899dh2|¿Cuál es la puntuación perfecta en bolos?|300
+sports-023nt2r|¿Cuántos minutos dura un partido de la NBA, sin prórroga?|48
+sports-05xwgzr|Nombra equipos de la NBA.|
+sports-0x1zi6k|Nombra clubes de la Premier League.|
+sports-1ezx550|¿Cuánto mide una piscina olímpica, en metros?|50 m
+sports-1vyla3u|¿Cuántas medallas de ORO olímpicas ganó Michael Phelps?|23
+sports-15hlujm|¿Cuántos jugadores tiene un equipo de rugby XV en el campo?|15
+sports-0x9remu|¿En qué año se celebraron los primeros Juegos Olímpicos modernos?|1896 (Atenas)
+sports-1e5ah6x|¿Cuántas Super Bowls han ganado los New England Patriots?|6
+sports-0vgkgrz|En críquet, ¿cuántas bolas se lanzan en un over?|6
+sports-11vyzso|¿Qué país inventó el judo?|Japón
+sports-09nlf8j|¿Qué torneo de tenis se juega sobre hierba?|Wimbledon
+sports-0vc1wcp|¿De qué color es el maillot del líder del Tour de Francia?|Amarillo
+sports-0t2swbl|¿Qué equipo de la NFL tiene más Super Bowls (empatado)?|New England Patriots y Pittsburgh Steelers (6 cada uno)
+sports-020iijz|¿Qué futbolista tiene el apodo «CR7»?|Cristiano Ronaldo
+sports-1dh1ivk|¿Qué deporte se juega en el Augusta National?|Golf (el Masters)
+sports-0qkfkba|En los bolos, ¿cómo se llama tirar los diez bolos con la primera bola?|Un strike (pleno)
+sports-1e4c6ry|¿En qué deporte hay «home runs»?|Béisbol
+sports-05j8jka|¿Qué país acoge el Gran Premio que se corre en Montecarlo?|Mónaco
+sports-01coqic|¿Qué jugador de la NBA tiene el apodo «King James»?|LeBron James
+sports-0to2mqm|¿Cómo se llama marcar tres goles un mismo jugador en un partido?|Un hat-trick (triplete)
+sports-16ursbj|¿Qué país ha ganado más Mundiales de críquet?|Australia
+sports-1umqf2x|¿Cuántos jugadores tiene un equipo de voleibol en la pista?|6
+sports-03wustq|¿Cuánto mide de largo una pista de tenis, en metros?|23,77 m
+sports-1itw6vu|¿Cuántos minutos dura un partido normal de fútbol?|90
+sports-0a6wvk8|¿Cuántos anillos de la NBA ganó Michael Jordan?|6
+sports-000t6or|¿Cuántos asaltos tiene un combate de boxeo por el título?|12
+sports-0fvbzgu|¿Cuántos Mundiales (masculinos) ha ganado Alemania?|4
+sports-1m7ru0d|¿Cuántos equipos hay en la NFL?|32
+sports-1ufqpu4|¿Cuántos bolos se usan en los bolos americanos?|10
+sports-0o3g36a|Nombra equipos de la NFL.|
+sports-1r36q4z|Nombra tenistas.|
+sports-0uik89y|Nombra jugadores de baloncesto famosos.|
+sports-1fvcjzk|¿Qué país ganó el Mundial de fútbol masculino de 2022?|Argentina
+sports-1lcymm5|¿Cuántos jugadores tiene un equipo de críquet en el campo?|11
+sports-1pzm523|En golf, ¿cómo se llama hacer un golpe bajo par en un hoyo?|Un birdie
+sports-0ogm28h|¿En qué país se inventó el baloncesto?|Estados Unidos (Springfield, Massachusetts)
+sports-1mi0qle|¿Cuántos segundos dura la posesión en la NBA?|24
+sports-0zz82li|¿En qué deporte se juega la Ryder Cup?|Golf
+sports-1nq9pc3|¿Qué Grand Slam de tenis se juega en tierra batida?|Roland Garros
+sports-0rrw1ny|Nombra ciudades que hayan organizado unos Juegos Olímpicos.|
+sports-0wjkc8a|¿Cuál es el récord mundial de Usain Bolt en 100 m, en segundos?|9,58 s
+sports-0phbdq8|¿Cuántos Grand Slams individuales ha ganado Novak Djokovic?|24
+sports-1epgzwf|¿Cuántos hoyuelos tiene una pelota de golf normal?|Unos 336 (normalmente entre 300 y 500)
+sports-1ouqs9y|¿Cuánto mide de diámetro un aro de baloncesto, en centímetros?|45,7 cm
+sports-1h7colf|¿Qué país organizó el primer Mundial de fútbol?|Uruguay (1930)
+sports-05f2q51|¿Cuál es el saque de tenis más rápido jamás registrado, en km/h?|Unos 263 km/h (Sam Groth, 2012)
+sports-1s3y5c8|¿Cuánto mide de ancho una portería de fútbol, en metros?|7,32 m
+sports-1yfr3ir|¿Qué país ganó el primer Mundial de rugby, en 1987?|Nueva Zelanda
+sports-1gewxsd|¿Qué boxeador era conocido como «El más grande»?|Muhammad Ali
+sports-185jg9p|¿Cuál es el único país que ha jugado todos los Mundiales de fútbol masculinos?|Brasil
+sports-15f2jee|¿En qué ciudad se celebraron los Juegos Olímpicos de verano de 2012?|Londres
+sports-0g2hhw5|¿Qué país ha ganado más medallas de oro olímpicas de la historia?|Estados Unidos
+sports-1qwfhnt|¿Qué nadador tiene el apodo «Thorpedo»?|Ian Thorpe
+sports-1ojm0u7|¿Qué piloto de F1 tiene más campeonatos del mundo (empatado)?|Lewis Hamilton y Michael Schumacher (7 cada uno)
+sports-1skalnm|¿Cuál es el deporte nacional de verano de Canadá?|El lacrosse
+sports-1pzvo1s|¿Qué club ha ganado más Champions League?|El Real Madrid
+sports-0g2hohi|¿Cuál es la tacada máxima en snooker?|147
+sports-0v6k0ck|En golf, ¿cómo se llama hacer tres bajo par en un hoyo?|Un albatros (o doble eagle)
+sports-13qwktl|¿Cuánto pesa el peso olímpico masculino, en kg?|7,26 kg
+sports-0cqagti|¿Cuál es el récord mundial masculino de maratón, en minutos?|Unos 121 minutos (2:00:35, Kelvin Kiptum, 2023)
+sports-1wvxz3n|¿Cuántos puntos ha anotado LeBron James en su carrera en la NBA, más o menos?|Más de 40.000 (¡y sumando!)
+sports-0x255l6|¿Cuál fue la velocidad máxima de Usain Bolt, en km/h?|Unos 44,7 km/h
+sports-0d4yo4e|¿Cuánto mide un campo de fútbol americano con las zonas de anotación, en yardas?|120 yardas (unos 110 m)
+sports-1yr13i8|¿Cuántos títulos individuales de Wimbledon ha ganado Roger Federer?|8
+sports-1wh88ys|¿Cuánto pesa un balón reglamentario de la NBA, en gramos?|Unos 620 g
+sports-035gs31|¿Cuál es el récord mundial masculino de salto de altura, en metros?|2,45 m (Javier Sotomayor)
+sports-0j8w3xm|¿Cuántos equipos hay en la Premier League?|20
+sports-0olmjdu|¿Cuántas horas duró el partido de tenis más largo de la historia?|11 horas y 5 minutos (Isner contra Mahut, 2010)
+sports-0xc7tej|¿En qué año ganó Tiger Woods su primer Masters?|1997
+sports-012n1ig|¿A qué distancia está el montículo del lanzador del home, en metros?|18,44 m
+sports-1x9g5fy|Nombra pilotos de Fórmula 1.|
+sports-0k2rj54|¿Cuántas costuras (puntadas) tiene una pelota oficial de béisbol de la MLB?|108
+sports-04x7jcs|¿Cuánto mide un pitch de críquet, en metros?|20,12 m
+sports-1tr69zf|¿Qué equipo de la NBA eligió a Kobe Bryant en el draft antes de traspasarlo a los Lakers?|Los Charlotte Hornets
+sports-1fbjgae|¿Cuánto pesa un balón de fútbol oficial, en gramos?|410–450 g

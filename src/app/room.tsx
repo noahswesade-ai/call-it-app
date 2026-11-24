@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { t } from '@/i18n';
 import { useEffect, useRef, useState } from 'react';
 import Animated, { ZoomIn, SlideInRight, FadeIn } from 'react-native-reanimated';
 import { useRoom } from '@/net/RoomProvider';
@@ -13,7 +14,7 @@ import { preloadSounds } from '@/ui/sound';
 import { HomeButton } from '@/room/HomeButton';
 import { MidGameAdBreak } from '@/monetize/AdBreak';
 
-const playerName = (s: { players: { id: string; name: string }[] }, id: string) => s.players.find((p) => p.id === id)?.name ?? 'the host';
+const playerName = (s: { players: { id: string; name: string }[] }, id: string) => s.players.find((p) => p.id === id)?.name ?? t('ph.theHost');
 import { View, Text } from 'react-native';
 import { Pulse } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
@@ -76,10 +77,10 @@ export default function Room() {
     return (
       <Screen style={{ justifyContent: 'center', alignItems: 'center' }}>
         <Bob amount={10} duration={500}>
-          <H1>Joining…</H1>
+          <H1>{t('room.joining')}</H1>
         </Bob>
-        {waitedLong && <Dim style={{ textAlign: 'center' }}>Can't find that room. Check the code and that the host has the lobby open.</Dim>}
-        <Button label="Back" variant="ghost" onPress={back} />
+        {waitedLong && <Dim style={{ textAlign: 'center' }}>{t('room.notFound')}</Dim>}
+        <Button label={t('join.back')} variant="ghost" onPress={back} />
       </Screen>
     );
   }
@@ -87,9 +88,9 @@ export default function Room() {
   if (state.kicked?.includes(myId)) {
     return (
       <Screen style={{ justifyContent: 'center' }}>
-        <H1 style={{ textAlign: 'center' }}>You were removed</H1>
-        <Body style={{ textAlign: 'center' }}>The host removed you from this lobby.</Body>
-        <Button label="Back to home" onPress={back} />
+        <H1 style={{ textAlign: 'center' }}>{t('room.removed')}</H1>
+        <Body style={{ textAlign: 'center' }}>{t('room.removedBody')}</Body>
+        <Button label={t('room.backHome')} onPress={back} />
       </Screen>
     );
   }
@@ -98,9 +99,9 @@ export default function Room() {
   if (!inRoom && state.phase === 'lobby' && waitedLong && !canJoin(state)) {
     return (
       <Screen style={{ justifyContent: 'center' }}>
-        <H1 style={{ textAlign: 'center' }}>Room is full</H1>
-        <Body style={{ textAlign: 'center' }}>Free rooms hold up to 10 players. Ask the host about Premium for unlimited players.</Body>
-        <Button label="Back" onPress={back} />
+        <H1 style={{ textAlign: 'center' }}>{t('room.full')}</H1>
+        <Body style={{ textAlign: 'center' }}>{t('room.fullBody')}</Body>
+        <Button label={t('join.back')} onPress={back} />
       </Screen>
     );
   }
@@ -148,9 +149,9 @@ export default function Room() {
         <>
           {state.phase === 'betsReveal' && <UnderdogOverlay key={state.round?.number} state={state} />}
           {actingHostId(state) === myId && waitsForHost(state) && <ContinueTapArea state={state} onContinue={() => dispatch({ type: 'next', now: Date.now() })} />}
-          {hostAway && <HostAway name={hostOf(state)?.name ?? 'the host'} />}
+          {hostAway && <HostAway name={hostOf(state)?.name ?? t('ph.theHost')} />}
           {inRoom && <HomeButton state={state} />}
-          {adOpen && <MidGameAdBreak hostName={hostOf(state)?.name ?? 'The host'} onDone={() => setAdOpen(false)} />}
+          {adOpen && <MidGameAdBreak hostName={hostOf(state)?.name ?? t('ph.theHostCap')} onDone={() => setAdOpen(false)} />}
         </>
       }
       footer={
@@ -192,12 +193,12 @@ function HostAway({ name }: { name: string }) {
       <Pulse scale={1.1} duration={700}>
         <Text style={{ fontSize: 56 }}>⏸️</Text>
       </Pulse>
-      <Text style={{ color: colors.white, fontFamily: fonts.display, fontSize: 30, textAlign: 'center' }}>Game paused</Text>
+      <Text style={{ color: colors.white, fontFamily: fonts.display, fontSize: 30, textAlign: 'center' }}>{t('room.paused')}</Text>
       <Text style={{ color: colors.dim, fontFamily: fonts.bodySemi, fontSize: 17, textAlign: 'center' }}>
-        Waiting for {name} to come back to the game…
+        {t('room.waitingFor', { name })}
       </Text>
       <Text style={{ color: colors.dim, fontFamily: fonts.body, fontSize: 14, textAlign: 'center', marginTop: 6 }}>
-        If they don't come back soon, another player takes over as host automatically.
+        {t('room.takeOver')}
       </Text>
     </View>
   );
@@ -211,10 +212,10 @@ export function ErrorBoundary({ retry }: { error: Error; retry: () => Promise<vo
   return (
     <Screen style={{ justifyContent: 'center', alignItems: 'center' }}>
       <Logo width={140} />
-      <H1 style={{ textAlign: 'center' }}>Oops, this screen tripped</H1>
-      <Body style={{ textAlign: 'center' }}>You're still in the game. Tap below to jump back in.</Body>
-      <Button icon="refresh" label="Back to the game" onPress={() => void retry()} />
-      <Button label="Leave to home" variant="ghost" onPress={() => router.replace('/')} />
+      <H1 style={{ textAlign: 'center' }}>{t('room.oops')}</H1>
+      <Body style={{ textAlign: 'center' }}>{t('room.stillIn')}</Body>
+      <Button icon="refresh" label={t('ad.backToGame')} onPress={() => void retry()} />
+      <Button label={t('room.leaveHome')} variant="ghost" onPress={() => router.replace('/')} />
     </Screen>
   );
 }

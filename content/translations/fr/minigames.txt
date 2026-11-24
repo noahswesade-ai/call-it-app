@@ -1,0 +1,7 @@
+# Mini-jeux
+minigame-reaction|Réflexe : touche l’écran dès qu’il devient vert. Trop tôt, et tu perds !|
+minigame-tapFrenzy|Frénésie de tapes : le plus de tapes en 10 secondes gagne.|
+minigame-stopClock|Stoppe le chrono : arrête le chrono caché le plus près possible de 5,00 secondes.|
+minigame-colorClash|Choc des couleurs : touche la couleur de l’ENCRE, pas le mot. Le plus de bonnes réponses en 20 secondes gagne.|
+minigame-quickMath|Calcul éclair : le plus de calculs résolus en 20 secondes gagne.|
+minigame-memory|Suite de mémoire : répète la séquence de couleurs qui s’allonge. La plus longue gagne.|

@@ -1,3 +1,4 @@
+import { gameEs } from './game/es';
 import type { Strings } from './en';
 
 /** Spanish (neutral, for Spain and Latin America). Mode names Party/Spicy stay as brand names. */
@@ -131,4 +132,7 @@ export const es: Strings = {
   'gift.fromFriend': '¡{name} te envió {coins} monedas!',
   'gift.nice': '¡Genial!',
   'gift.ok': 'OK',
+
+  'game.yourFriend': 'tu amigo',
+  ...gameEs,
 };

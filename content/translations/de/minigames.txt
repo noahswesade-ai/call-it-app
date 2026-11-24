@@ -1,0 +1,7 @@
+# Minispiele
+minigame-reaction|Reaktionstest: Tippe sofort, wenn der Bildschirm grün wird. Wer zu früh tippt, verliert!|
+minigame-tapFrenzy|Tipp-Rausch: Wer in 10 Sekunden am öftesten tippt, gewinnt.|
+minigame-stopClock|Stopp die Uhr: Stoppe die versteckte Uhr so nah wie möglich an 5,00 Sekunden.|
+minigame-colorClash|Farbchaos: Tippe auf die Farbe der SCHRIFT, nicht auf das Wort. Die meisten richtigen in 20 Sekunden gewinnen.|
+minigame-quickMath|Schnell rechnen: Wer in 20 Sekunden die meisten Aufgaben löst, gewinnt.|
+minigame-memory|Gedächtnis-Folge: Wiederhole das wachsende Farbmuster. Die längste Folge gewinnt.|
