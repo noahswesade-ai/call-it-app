@@ -941,7 +941,14 @@ export function Result({ state }: { state: GameState }) {
   } else if (mine.points > 0) {
     kind = 'win';
     headline = `+${mine.points}`;
-    sub = mine.result === 'betWin' && score.multiplier > 1 ? `🐶 Underdog bonus ×${score.multiplier}!` : '';
+    sub =
+      score.multiplier > 1
+        ? mine.result === 'challengerWin'
+          ? `🐶 You won as the Underdog: ×${score.multiplier}!`
+          : mine.result === 'betWin'
+            ? `🐶 Underdog bonus ×${score.multiplier}!`
+            : ''
+        : '';
   } else if (party && (mine.sips > 0 || mine.shot)) {
     kind = 'drink';
     headline = mine.shot ? 'SHOT!' : `DRINK ${mine.sips}`;

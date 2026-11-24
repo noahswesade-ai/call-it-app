@@ -83,6 +83,23 @@ describe('Classic mode — Underdog ×3 on points', () => {
     expect(s.perPlayer.b1.points).toBe(0);
   });
 
+  it('the Underdog who wins scores ×3 too', () => {
+    const s = run('ABBB', { mode: 'classic' });
+    expect(s.perPlayer.ca.points).toBe(3);
+    expect(s.perPlayer.cb.points).toBe(0);
+  });
+
+  it('an Underdog with zero votes who wins scores ×3', () => {
+    const s = run('BBBB', { mode: 'classic' });
+    expect(s.underdog).toBe('A');
+    expect(s.perPlayer.ca.points).toBe(3);
+  });
+
+  it('the favourite who wins (or a win with no Underdog) scores 1', () => {
+    expect(run('ABBB', { mode: 'classic', outcome: 'B' }).perPlayer.cb.points).toBe(1);
+    expect(run('AABB', { mode: 'classic' }).perPlayer.ca.points).toBe(1);
+  });
+
   it('Underdog loses: no multiplier', () => {
     const s = run('ABBB', { mode: 'classic', outcome: 'B' });
     expect(s.underdog).toBe('A');
@@ -97,7 +114,8 @@ describe('Classic mode — Underdog ×3 on points', () => {
 
   it('final round doubles everything, including the Underdog bonus', () => {
     const s = run('ABBB', { mode: 'classic', isFinalRound: true });
-    expect(s.perPlayer.ca.points).toBe(2);
+    // The winning Underdog: 1 × 3 (Underdog) × 2 (final round).
+    expect(s.perPlayer.ca.points).toBe(6);
     expect(s.perPlayer.b0.points).toBe(6);
   });
 });

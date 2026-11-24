@@ -8,6 +8,7 @@ import type { Mode, Outcome, Pick } from './types';
  *   (UNDERDOG_THRESHOLD) of the bettors who picked a side, that challenger
  *   is the Underdog. If the Underdog then wins, the round is worth ×3. There is
  *   no other multiplier for any other split:
+ *     - the Underdog themself scores 3 points for the win instead of 1,
  *     - everyone who backed the Underdog scores 3 points instead of 1, and
  *     - in Party mode everyone who bet against them drinks 3 sips instead of 1.
  *
@@ -114,7 +115,8 @@ export function scoreRound(input: RoundScoreInput): RoundScore {
   } else {
     const winner = outcome === 'A' ? a : b;
     const loser = outcome === 'A' ? b : a;
-    perPlayer[winner] = { result: 'challengerWin', points: 1 * final, sips: 0, shot: false };
+    // The winner scores ×3 too when they were the Underdog.
+    perPlayer[winner] = { result: 'challengerWin', points: pointMult * final, sips: 0, shot: false };
     perPlayer[loser] = { result: 'challengerLoss', points: 0, sips: party ? sipMult * final : 0, shot: false };
   }
 

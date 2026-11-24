@@ -165,7 +165,7 @@ export function UnderdogAlert({
             </View>
             <Text style={styles.onlyPct}>Only {pct}% believe in them</Text>
             <Text style={styles.ifWins}>
-              If they win: {party ? 'believers score ×3, doubters drink ×3' : 'believers score ×3'}
+              If they win: {party ? 'they and their believers score ×3, doubters drink ×3' : 'they and their believers score ×3'}
             </Text>
           </View>
         </SlideIn>
