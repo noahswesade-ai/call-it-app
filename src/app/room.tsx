@@ -11,6 +11,7 @@ import { ContinuePrompt, ContinueTapArea, waitsForHost } from '@/room/Continue';
 import { actingHostId, host as hostOf } from '@/game/engine';
 import { preloadSounds } from '@/ui/sound';
 import { HomeButton } from '@/room/HomeButton';
+import { MidGameAdBreak } from '@/monetize/AdBreak';
 
 const playerName = (s: { players: { id: string; name: string }[] }, id: string) => s.players.find((p) => p.id === id)?.name ?? 'the host';
 import { View, Text } from 'react-native';
@@ -32,7 +33,23 @@ export default function Room() {
   const params = useLocalSearchParams<{ code?: string }>();
   const code = (params.code ?? '').toUpperCase();
   const autoJoined = useRef(false);
-  const { loaded } = useProfile();
+  const { loaded, profile } = useProfile();
+  // Ad breaks the host started for an extra question swap: one per bump, on this phone
+  // only if this player isn't Premium. Breaks from before this phone joined don't count.
+  const [adOpen, setAdOpen] = useState(false);
+  const lastAdBreak = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    if (!state) return;
+    const n = state.adBreak ?? 0;
+    if (lastAdBreak.current === undefined) {
+      lastAdBreak.current = n;
+      return;
+    }
+    if (n > lastAdBreak.current) {
+      lastAdBreak.current = n;
+      if (!profile.premium) setAdOpen(true);
+    }
+  }, [state?.adBreak, !!state, profile.premium]);
   useEffect(() => {
     // Wait for this phone's saved profile so we join as ourselves, not a temporary id.
     if (loaded && !state && /^[A-Z]{4}$/.test(code) && !autoJoined.current) {
@@ -133,6 +150,7 @@ export default function Room() {
           {actingHostId(state) === myId && waitsForHost(state) && <ContinueTapArea state={state} onContinue={() => dispatch({ type: 'next', now: Date.now() })} />}
           {hostAway && <HostAway name={hostOf(state)?.name ?? 'the host'} />}
           {inRoom && <HomeButton state={state} />}
+          {adOpen && <MidGameAdBreak hostName={hostOf(state)?.name ?? 'The host'} onDone={() => setAdOpen(false)} />}
         </>
       }
       footer={

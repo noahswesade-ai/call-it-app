@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Icon } from '@/ui/Icon';
+import { Icon, type IconName } from '@/ui/Icon';
 import { Button } from '@/ui/kit';
 import { PopIn, Pulse } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
@@ -19,7 +19,17 @@ const SKIP_AFTER = 5;
  * (web preview and play-tests) it shows a stand-in "ad" with the same timing, so the
  * flow can be tested end to end.
  */
-export function AdBreak({ onDone }: { onDone: () => void }) {
+export function AdBreak({
+  onDone,
+  title = '🥁 Final standings after this short ad',
+  doneLabel = 'See the winner',
+  doneIcon = 'trophy',
+}: {
+  onDone: () => void;
+  title?: string;
+  doneLabel?: string;
+  doneIcon?: IconName;
+}) {
   const [left, setLeft] = useState(SKIP_AFTER);
 
   useEffect(() => {
@@ -50,7 +60,7 @@ export function AdBreak({ onDone }: { onDone: () => void }) {
   return (
     <View style={styles.wrap}>
       <Pulse scale={1.06} duration={600}>
-        <Text style={styles.drum}>🥁 Final standings after this short ad</Text>
+        <Text style={styles.drum}>{title}</Text>
       </Pulse>
       <PopIn>
         <View style={styles.ad}>
@@ -65,7 +75,7 @@ export function AdBreak({ onDone }: { onDone: () => void }) {
       {left > 0 ? (
         <Text style={styles.count}>Skip in {left}…</Text>
       ) : (
-        <Button big icon="trophy" label="See the winner" onPress={onDone} />
+        <Button big icon={doneIcon} label={doneLabel} onPress={onDone} />
       )}
       <Pressable onPress={() => openPremium('ads')} accessibilityRole="button" style={styles.premium} hitSlop={8}>
         <Icon name="crown" size={16} color={colors.gold} />
@@ -76,6 +86,7 @@ export function AdBreak({ onDone }: { onDone: () => void }) {
 }
 
 const styles = StyleSheet.create({
+  overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: colors.bgBottom, paddingHorizontal: 20, paddingTop: 40, zIndex: 50 },
   wrap: { flexGrow: 1, gap: 18, alignItems: 'stretch', justifyContent: 'center', paddingVertical: 30 },
   drum: { color: colors.white, fontFamily: fonts.display, fontSize: 22, textAlign: 'center' },
   ad: { backgroundColor: 'rgba(255,255,255,0.08)', borderColor: colors.cardBorder, borderWidth: 1, borderRadius: 20, minHeight: 280, alignItems: 'center', justifyContent: 'center', gap: 10, padding: 20 },
@@ -87,3 +98,16 @@ const styles = StyleSheet.create({
   premium: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   premiumText: { color: colors.gold, fontFamily: fonts.bodyBold, fontSize: 14, textDecorationLine: 'underline' },
 });
+
+/**
+ * Mid-game ad break, on every free player's phone in the room, when a free host buys an
+ * extra question swap with an ad (after their one free swap). Each player skips their own
+ * after 5 seconds; Premium players never see it. It sits over the game until skipped.
+ */
+export function MidGameAdBreak({ hostName, onDone }: { hostName: string; onDone: () => void }) {
+  return (
+    <View style={styles.overlay}>
+      <AdBreak onDone={onDone} title={`📺 Quick ad: ${hostName} is getting a new question`} doneLabel="Back to the game" doneIcon="next" />
+    </View>
+  );
+}

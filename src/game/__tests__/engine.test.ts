@@ -245,8 +245,8 @@ describe('pause, kick and category odds', () => {
     expect(g.players.map((p) => p.id)).toContain('h');
   });
 
-  it('classic: fun categories share ~75% of the first spin (Know Your Friends most); trivia categories are equally likely', () => {
-    const { spin, FUN_CATEGORIES } = jest.requireActual('@/content/picker');
+  it('classic first spin: Know Your Friends most, Physical next, each trivia category equal and least', () => {
+    const { spin } = jest.requireActual('@/content/picker');
     const cats = availableCategories('classic', false);
     const counts: Record<string, number> = {};
     const rng = seededRng(7);
@@ -255,27 +255,32 @@ describe('pause, kick and category odds', () => {
       const r = spin(ALL_QUESTIONS, cats, [], new Set(), rng, { canUseKyf: true, mode: 'classic' });
       counts[r.category] = (counts[r.category] ?? 0) + 1;
     }
-    const fun = cats.filter((c: string) => FUN_CATEGORIES.includes(c));
-    const trivia = cats.filter((c: string) => !FUN_CATEGORIES.includes(c));
-    const funShare = fun.reduce((a: number, c: string) => a + (counts[c] ?? 0), 0) / N;
-    expect(funShare).toBeGreaterThan(0.68);
-    expect(funShare).toBeLessThan(0.82);
-    for (const c of trivia) expect(counts[c] / N).toBeCloseTo((1 - funShare) / trivia.length, 1);
+    const share = (c: string) => (counts[c] ?? 0) / N;
+    const trivia = cats.filter((c: string) => !['kyf', 'physical'].includes(c));
+    expect(share('kyf')).toBeGreaterThan(0.27);
+    expect(share('kyf')).toBeLessThan(0.37);
+    expect(share('kyf')).toBeGreaterThan(share('physical'));
+    for (const c of trivia) {
+      expect(share('physical')).toBeGreaterThan(share(c) * 1.8);
+      expect(share(c)).toBeCloseTo(share(trivia[0]), 1);
+    }
   });
 
-  it('party: Party/Spicy/Physical/Know Your Friends come up about 80% of the first spins', () => {
+  it('party first spin: fun categories about two-thirds, Know Your Friends the single most likely', () => {
     const { spin, FUN_CATEGORIES } = jest.requireActual('@/content/picker');
     const rng = seededRng(8);
     for (const spicy of [true, false]) {
       const cats = availableCategories('party', spicy);
-      let fun = 0;
+      const counts: Record<string, number> = {};
       const N = 10000;
       for (let i = 0; i < N; i++) {
         const r = spin(ALL_QUESTIONS, cats, [], new Set(), rng, { canUseKyf: true, mode: 'party' });
-        if (FUN_CATEGORIES.includes(r.category)) fun++;
+        counts[r.category] = (counts[r.category] ?? 0) + 1;
       }
-      expect(fun / N).toBeGreaterThan(0.76);
-      expect(fun / N).toBeLessThan(0.84);
+      const fun = FUN_CATEGORIES.reduce((a: number, c: string) => a + (counts[c] ?? 0), 0) / N;
+      expect(fun).toBeGreaterThan(0.55);
+      expect(fun).toBeLessThan(0.75);
+      for (const c of cats) if (c !== 'kyf') expect(counts.kyf).toBeGreaterThan(counts[c] ?? 0);
     }
   });
 
@@ -350,6 +355,32 @@ describe('pause, kick and category odds', () => {
       seen.add(p.round!.question.id);
     }
     expect(seen.size).toBe(5);
+  });
+
+  it('after the free swap, a free host can keep swapping by starting an ad break (unlimited)', () => {
+    const rng = seededRng(5);
+    let g = reduce(newGame(4, { categories: ['history'] }), { type: 'start', now: 0 }, rng);
+    g = reduce(g, { type: 'regenQuestion', now: 1 }, rng); // the free one
+    expect(g.adBreak ?? 0).toBe(0);
+    const seen = new Set([g.round!.question.id]);
+    for (let i = 0; i < 5; i++) {
+      g = reduce(g, { type: 'regenQuestion', now: 2 + i, viaAd: true }, rng);
+      seen.add(g.round!.question.id);
+    }
+    expect(seen.size).toBe(6);
+    expect(g.adBreak).toBe(5);
+    expect(g.regens).toBe(1);
+  });
+
+  it('a swap with a free swap left, or by a Premium host, never starts an ad break', () => {
+    const rng = seededRng(6);
+    let g = reduce(newGame(4, { categories: ['history'] }), { type: 'start', now: 0 }, rng);
+    g = reduce(g, { type: 'regenQuestion', now: 1, viaAd: true }, rng);
+    expect(g.adBreak ?? 0).toBe(0);
+    expect(g.regens).toBe(1);
+    let p = reduce(newGame(4, { categories: ['history'] }, { premium: true }), { type: 'start', now: 0 }, rng);
+    p = reduce(p, { type: 'regenQuestion', now: 1, viaAd: true }, rng);
+    expect(p.adBreak ?? 0).toBe(0);
   });
 
   it('questions seen earlier in the session are not asked again', () => {

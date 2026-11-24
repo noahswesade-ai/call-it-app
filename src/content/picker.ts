@@ -3,11 +3,14 @@ import type { Category, Mode, Question, Rng, WheelSlice } from '@/game/types';
 /**
  * Chooses what the wheel lands on and which question is asked.
  * - The wheel has one slice per enabled category plus "Random".
- * - The "fun" categories (Know Your Friends, Physical, Party, Spicy) are what make the
- *   night, so they're boosted: together about 60% of rounds in Classic and 75% in Party.
- *   Trivia keeps the mix fresh, but never more than two trivia rounds in a row.
- * - Every time the wheel lands on a category, that category's odds drop for the rest
- *   of the game, so the same few don't keep coming back.
+ * - Each category starts with a weight (CATEGORY_WEIGHT): Know Your Friends highest,
+ *   then Physical, Party and Spicy, then each trivia category. So KYF is the single most
+ *   likely category and the fun ones beat any one trivia category, while trivia still
+ *   shows up for variety.
+ * - Every time the wheel lands on a category, its weight is multiplied by REPEAT_DECAY for
+ *   the rest of the game (KYF by the steeper KYF_DECAY), so nothing dominates a game.
+ * - The same category never comes up twice in a row (with 3+ categories on), and there
+ *   are never more than two trivia rounds in a row.
  * - Questions seen this session (by anyone in the room) are avoided; repeatable room
  *   games are the exception.
  */
@@ -19,15 +22,23 @@ export interface SpinResult {
 }
 
 export const FUN_CATEGORIES: Category[] = ['party', 'spicy', 'physical', 'kyf'];
-/** Share of rounds that should land on a fun category. */
-export const CLASSIC_FUN_SHARE = 0.72;
-export const PARTY_FUN_SHARE = 0.8;
-/** Extra weight for Know Your Friends on top of the fun-category boost. */
-export const KYF_BONUS = 1.6;
+/** Starting weight of each category; trivia categories (not listed) weigh 1. */
+export const CATEGORY_WEIGHT: Partial<Record<Category, number>> = {
+  kyf: 3.4,
+  physical: 2.2,
+  party: 2.2,
+  spicy: 2.2,
+};
 /** After this many trivia rounds in a row, the next round is always a fun one. */
 export const MAX_TRIVIA_STREAK = 2;
 /** Each time a category comes up, its weight is multiplied by this for the rest of the game. */
-export const REPEAT_DECAY = 0.55;
+export const REPEAT_DECAY = 0.5;
+/** Know Your Friends falls off faster: it's the most likely to start with, so it would repeat most. */
+export const KYF_DECAY = 0.45;
+/** The category from the round before: never twice in a row with 3+ categories on; with
+ * just 2, a repeat is only much less likely (otherwise they'd strictly alternate). */
+const SAME_AS_LAST = 0;
+const SAME_AS_LAST_FEW = 0.3;
 
 export function wheelSlices(categories: Category[]): WheelSlice[] {
   return [...categories, 'random'];
@@ -65,20 +76,8 @@ export function pickQuestion(
 }
 
 /** Starting weight of each usable category (before the repeat decay). */
-export function baseWeights(usable: Category[], mode: Mode): Record<string, number> {
-  const w: Record<string, number> = Object.fromEntries(usable.map((c) => [c, 1]));
-  const share = mode === 'party' ? PARTY_FUN_SHARE : CLASSIC_FUN_SHARE;
-  const fun = usable.filter((c) => FUN_CATEGORIES.includes(c));
-  const trivia = usable.length - fun.length;
-  if (fun.length > 0 && trivia > 0) {
-    const boost = (share * trivia) / ((1 - share) * fun.length);
-    // Only ever boost: with few trivia categories selected, fun ones are already most rounds.
-    if (boost > 1) for (const c of fun) w[c] = boost;
-  }
-  // Know Your Friends is what makes the night personal: it gets extra weight on top, so it's
-  // the category that comes up most, whatever the mix of categories.
-  if ('kyf' in w) w.kyf *= KYF_BONUS;
-  return w;
+export function baseWeights(usable: Category[], _mode: Mode = 'classic'): Record<string, number> {
+  return Object.fromEntries(usable.map((c) => [c, CATEGORY_WEIGHT[c] ?? 1]));
 }
 
 export function spin(
@@ -95,13 +94,21 @@ export function spin(
   if (usable.length === 0) throw new Error('No playable categories are enabled');
 
   const weights = baseWeights(usable, opts.mode ?? 'classic');
-  for (const c of history) if (c in weights) weights[c] *= REPEAT_DECAY;
+  for (const c of history) if (c in weights) weights[c] *= c === 'kyf' ? KYF_DECAY : REPEAT_DECAY;
+  // Not the same category twice in a row (when anything else is available).
+  const prev = history[history.length - 1];
+  if (prev && prev in weights && usable.length > 1) weights[prev] *= usable.length >= 3 ? SAME_AS_LAST : SAME_AS_LAST_FEW;
   // Too much trivia in a row: this round is a fun one.
   const recent = history.slice(-MAX_TRIVIA_STREAK);
   if (recent.length === MAX_TRIVIA_STREAK && recent.every((c) => !FUN_CATEGORIES.includes(c)) && usable.some((c) => FUN_CATEGORIES.includes(c))) {
     for (const c of usable) if (!FUN_CATEGORIES.includes(c)) weights[c] = 0;
   }
-  const total = usable.reduce((s, c) => s + weights[c], 0);
+  let total = usable.reduce((s, c) => s + weights[c], 0);
+  // Safety net: if the rules above ruled everything out, fall back to the starting weights.
+  if (total <= 0) {
+    Object.assign(weights, baseWeights(usable));
+    total = usable.reduce((s, c) => s + weights[c], 0);
+  }
   let roll = rng() * total;
   let category = usable[usable.length - 1];
   for (const c of usable) {

@@ -30,6 +30,8 @@ interface Props {
   lockedSlice?: boolean;
   /** Total time of the spin phase; the spin itself takes most of it, the category box the rest. */
   durationMs: number;
+  /** Called the moment the category box pops up under the wheel. */
+  onReveal?: () => void;
 }
 
 const SIZE = 300;
@@ -163,7 +165,7 @@ function WinningSlice({ index, n, color }: { index: number; n: number; color: st
   );
 }
 
-export function Wheel({ slices, landOn, randomResult, difficulty, lockedSlice, durationMs }: Props) {
+export function Wheel({ slices, landOn, randomResult, difficulty, lockedSlice, durationMs, onReveal }: Props) {
   const sliceKey = slices.join(',') + (lockedSlice ? ',locked' : '');
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const all: (WheelSlice | 'locked')[] = useMemo(() => (lockedSlice ? [...slices, 'locked'] : slices), [sliceKey]);
@@ -184,7 +186,14 @@ export function Wheel({ slices, landOn, randomResult, difficulty, lockedSlice, d
     playSfx('land');
     tap('heavy');
     setLanded(true);
-    timers.current.push(setTimeout(() => setShowBox(true), 450));
+    timers.current.push(
+      setTimeout(() => {
+        // Players below the wheel start moving out of the way first; the box pops in as
+        // they clear its space.
+        onReveal?.();
+        timers.current.push(setTimeout(() => setShowBox(true), 220));
+      }, 450),
+    );
   };
 
   // Every slice boundary passing the pointer = a click and a pointer flick. Runs on the

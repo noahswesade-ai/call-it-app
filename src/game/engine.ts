@@ -112,6 +112,8 @@ export interface GameState {
   rev?: number;
   /** Unique per game (set at Start), so each phone counts a finished game in its stats once. */
   gameId?: string;
+  /** Counts ad breaks the host started (ad-paid question swaps); each phone shows one per bump. */
+  adBreak?: number;
 }
 
 export type Action =
@@ -136,7 +138,8 @@ export type Action =
   | { type: 'kick'; playerId: string }
   /** Questions this player has already seen this session (sent when they join). */
   | { type: 'seen'; ids: string[] }
-  | { type: 'regenQuestion'; now: number }
+  /** viaAd: a free host's extra swap paid for by an ad break on every free player's phone. */
+  | { type: 'regenQuestion'; now: number; viaAd?: boolean }
   | { type: 'addCustom'; question: Question; by?: string }
   /** Several questions at once (e.g. "add all" from a player's own question bank). */
   | { type: 'addCustomMany'; questions: Question[]; by?: string }
@@ -690,7 +693,9 @@ export function reduce(state: GameState, action: Action, rng: Rng = Math.random)
     case 'regenQuestion': {
       const r = state.round;
       if (!r || state.phase === 'lobby' || state.phase === 'podium' || state.phase === 'result') return state;
-      if (!canRegen(state)) return state;
+      // Free hosts: one free swap per game, then unlimited swaps paid for by an ad break.
+      const viaAd = !!action.viaAd && !canRegen(state);
+      if (!canRegen(state) && !viaAd) return state;
       const used = new Set([...state.usedQuestions, r.question.id]);
       const onlyCustom = { onlyCustom: !!state.settings.onlyCustom && customOnlyStatus(state).ready };
       const sameLevel = (q: Question) =>
@@ -703,7 +708,8 @@ export function reduce(state: GameState, action: Action, rng: Rng = Math.random)
       if (!q) return state;
       return {
         ...state,
-        regens: (state.regens ?? 0) + 1,
+        regens: viaAd ? state.regens : (state.regens ?? 0) + 1,
+        adBreak: viaAd ? (state.adBreak ?? 0) + 1 : state.adBreak,
         usedQuestions: [...state.usedQuestions, q.id],
         round: { ...r, question: q, subjectAnswer: undefined, answerShownToAll: false },
       };

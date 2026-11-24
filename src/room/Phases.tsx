@@ -1,7 +1,7 @@
 import { openPremium } from '@/monetize/openPremium';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Haptics } from '@/ui/prefs';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { CATEGORY_BY_ID, DIFFICULTY_LABEL } from '@/content/categories';
@@ -259,9 +259,26 @@ function FinalRoundIntro({ state, mine }: { state: GameState; mine: boolean }) {
   );
 }
 
+/** How far the players sit above their final spot while the wheel spins: centred in the
+ * empty slot the category box will fill (slot 150 + gap 16 + half the players row). */
+const SPIN_LIFT = 141;
+const SPIN_SCALE = 1.35;
+
 export function Spin({ state }: { state: GameState }) {
   const r = state.round!;
   const h = host(state);
+  // While the wheel spins the two players are big and central with calm faces; when the
+  // category pops up they glide down to make room for it and light up.
+  const [revealed, setRevealed] = useState(false);
+  const drop = useSharedValue(0);
+  const playersStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: -SPIN_LIFT * (1 - drop.value) }, { scale: SPIN_SCALE - (SPIN_SCALE - 1) * drop.value }],
+  }));
+  const onReveal = () => {
+    setRevealed(true);
+    drop.value = withTiming(1, { duration: 480, easing: Easing.out(Easing.cubic) });
+  };
+  const mood = revealed ? 'happy' : 'neutral';
   return (
     <View style={styles.stage}>
       <RoundHeader state={state} />
@@ -275,18 +292,20 @@ export function Spin({ state }: { state: GameState }) {
         difficulty={r.question.difficulty}
         lockedSlice={state.settings.mode === 'classic' && !h?.premium}
         durationMs={DURATIONS.spin}
+        onReveal={onReveal}
       />
-      {/* Who's facing off, so everyone knows whose challenge the wheel is picking. They
-          bob and sway, nervously waiting to see what they'll get. */}
-      <Row style={{ justifyContent: 'center', gap: 6 }}>
-        <SlideIn from="left" delay={250}>
-          <PlayerBadge player={playerById(state, r.challengers[0])} size={76} color={A_COLOR} bob mood="nervous" />
-        </SlideIn>
-        <VsBadge delay={450} />
-        <SlideIn from="right" delay={250}>
-          <PlayerBadge player={playerById(state, r.challengers[1])} size={76} color={B_COLOR} bob mood="nervous" />
-        </SlideIn>
-      </Row>
+      {/* Who's facing off, so everyone knows whose challenge the wheel is picking. */}
+      <Animated.View style={[{ zIndex: 1 }, playersStyle]}>
+        <Row style={{ justifyContent: 'center', gap: 6 }}>
+          <SlideIn from="left" delay={250}>
+            <PlayerBadge player={playerById(state, r.challengers[0])} size={76} color={A_COLOR} bob mood={mood} />
+          </SlideIn>
+          <VsBadge delay={450} />
+          <SlideIn from="right" delay={250}>
+            <PlayerBadge player={playerById(state, r.challengers[1])} size={76} color={B_COLOR} bob mood={mood} />
+          </SlideIn>
+        </Row>
+      </Animated.View>
     </View>
   );
 }
@@ -802,18 +821,43 @@ export function Challenge({ state }: { state: GameState }) {
 
       {canJudge && (
         <Row style={{ justifyContent: 'center', flexWrap: 'wrap', gap: 8 }}>
-          <Button
-            small
-            variant="ghost"
-            icon={regenOk ? 'refresh' : 'crown'}
-            label={regenOk ? (hostPremium ? 'New question' : `New question (${freeLeft} left)`) : 'More new questions with Premium'}
-            onPress={() => {
-              tap('light');
-              // Free swap used up: this is a Premium moment, not a dead button.
-              if (!regenOk) return openPremium('regen');
-              dispatch({ type: 'regenQuestion', now: Date.now() });
-            }}
-          />
+          {regenOk ? (
+            <Button
+              small
+              variant="ghost"
+              icon="refresh"
+              label={hostPremium ? 'New question' : `New question (${freeLeft} left)`}
+              onPress={() => {
+                tap('light');
+                dispatch({ type: 'regenQuestion', now: Date.now() });
+              }}
+            />
+          ) : (
+            <>
+              {/* Free swap used: as many more as they like, each paid for by a short ad on
+                  every free player's phone, or Premium for unlimited swaps with no ads. */}
+              <Button
+                small
+                variant="ghost"
+                icon="refresh"
+                label="New question (watch an ad)"
+                onPress={() => {
+                  tap('light');
+                  dispatch({ type: 'regenQuestion', now: Date.now(), viaAd: true });
+                }}
+              />
+              <Button
+                small
+                variant="ghost"
+                icon="crown"
+                label="No ads with Premium"
+                onPress={() => {
+                  tap('light');
+                  openPremium('regen');
+                }}
+              />
+            </>
+          )}
           {q.custom && (
             <Button
               small

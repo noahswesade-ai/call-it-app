@@ -40,30 +40,43 @@ describe('category odds over 300 simulated games', () => {
   });
 
   const run = (cats: Category[], mode: 'classic' | 'party', n: number) => {
-    const c: Record<string, number> = {}; let tot = 0; let maxTrivia = 0;
+    const c: Record<string, number> = {}; let tot = 0; let maxTrivia = 0; let backToBack = 0; let maxKyf = 0;
     for (let s = 1; s <= 300; s++) {
-      let streak = 0;
+      let streak = 0; let prev = ''; let kyf = 0;
       for (const x of play(cats, mode, n, s)) {
         c[x] = (c[x] ?? 0) + 1; tot++;
         streak = FUN.includes(x) ? 0 : streak + 1; maxTrivia = Math.max(maxTrivia, streak);
+        if (x === prev) backToBack++;
+        prev = x; if (x === 'kyf') kyf++;
       }
+      maxKyf = Math.max(maxKyf, kyf);
     }
     const share = (k: string) => (c[k] ?? 0) / tot;
-    return { share, fun: FUN.reduce((a, k) => a + share(k), 0), maxTrivia };
+    return { share, fun: FUN.reduce((a, k) => a + share(k), 0), maxTrivia, backToBack, maxKyf };
   };
-  it('Know Your Friends comes up about half the time with only 3 categories', () => {
-    expect(run(['geography', 'kyf', 'history'], 'classic', 5).share('kyf')).toBeGreaterThan(0.45);
+  it('with only 3 categories, Know Your Friends leads but never takes over', () => {
+    const r = run(['geography', 'kyf', 'history'], 'classic', 5);
+    expect(r.share('kyf')).toBeGreaterThan(0.36);
+    expect(r.share('kyf')).toBeLessThan(0.5);
   });
-  it('Classic, all categories: fun ones ~60% of rounds, KYF > 25%, never 3 trivia rounds in a row', () => {
+  it('Classic, all categories: KYF most (~1 in 4), Physical next, each trivia least; varied', () => {
     const r = run(['geography', 'history', 'basic', 'popculture', 'sports', 'physical', 'kyf'], 'classic', 6);
-    expect(r.fun).toBeGreaterThan(0.57);
-    expect(r.share('kyf')).toBeGreaterThan(0.25);
+    expect(r.share('kyf')).toBeGreaterThan(0.18);
+    expect(r.share('kyf')).toBeLessThan(0.32);
+    for (const t of ['geography', 'history', 'basic', 'popculture', 'sports']) expect(r.share('physical')).toBeGreaterThan(r.share(t) * 1.5);
     expect(r.maxTrivia).toBeLessThanOrEqual(2);
+    expect(r.backToBack).toBe(0);
+    expect(r.maxKyf).toBeLessThanOrEqual(5);
   });
-  it('Party, all categories incl. Spicy: fun ones ~75% of rounds', () => {
-    const r = run(['geography', 'history', 'basic', 'popculture', 'sports', 'physical', 'kyf', 'party', 'spicy'], 'party', 6);
-    expect(r.fun).toBeGreaterThan(0.7);
-    for (const k of FUN) expect(r.share(k)).toBeGreaterThan(0.12);
+  it('Party, all categories incl. Spicy: KYF most, then Physical/Party/Spicy, then trivia; varied', () => {
+    const cats: Category[] = ['geography', 'history', 'basic', 'popculture', 'sports', 'physical', 'kyf', 'party', 'spicy'];
+    const r = run(cats, 'party', 6);
+    expect(r.fun).toBeGreaterThan(0.55);
+    for (const k of ['physical', 'party', 'spicy']) {
+      expect(r.share('kyf')).toBeGreaterThan(r.share(k));
+      for (const t of ['geography', 'history', 'basic', 'popculture', 'sports']) expect(r.share(k)).toBeGreaterThan(r.share(t) * 1.5);
+    }
     expect(r.maxTrivia).toBeLessThanOrEqual(2);
+    expect(r.backToBack).toBe(0);
   });
 });
