@@ -13,7 +13,7 @@ import { colors } from '@/ui/theme';
 import { Logo } from '@/ui/Logo';
 import { BugReportButton } from '@/ui/BugReport';
 import { GiftNotice } from '@/ui/GiftNotice';
-import { InviteBanner } from '@/ui/InviteBanner';
+import { Notifications } from '@/ui/Notifications';
 import { I18nProvider } from '@/i18n';
 import { PremiumNudges, UpgradeButton } from '@/monetize/PremiumNudges';
 
@@ -79,7 +79,8 @@ export default function RootLayout() {
           <UpgradeButton />
           <PremiumNudges />
           <GiftNotice />
-          <InviteBanner />
+          {/* Game invites and friend requests, on top of every screen. */}
+          <Notifications />
           {/* Report-a-bug triangle, bottom-right on every screen. */}
           <BugReportButton />
         </RoomProvider>

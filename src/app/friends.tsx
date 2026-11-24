@@ -30,8 +30,8 @@ function untilText(at: number): string {
 
 /**
  * Friends: your friend code, add a friend by code, requests to answer, and your friends
- * with their stats and the daily coin gifts (200 free + 200 for watching an ad, per friend,
- * every 24 hours). Accounts only.
+ * with their stats and the daily coin gifts (100 free, then 100 more for watching an ad, per
+ * friend, every 24 hours). Accounts only.
  */
 export default function Friends() {
   const t = useT();
@@ -181,28 +181,24 @@ export default function Friends() {
                 </View>
                 <Text style={styles.chev}>›</Text>
               </Pressable>
-              <Row style={{ gap: 8 }}>
-                <Button
-                  small
-                  variant={dailyReady ? 'primary' : 'ghost'}
-                  icon="gift"
-                  label={dailyReady ? t('friends.gift', { coins: FRIEND_GIFT_COINS }) : t('friends.giftIn', { time: untilText(f.dailyReadyAt!) })}
-                  disabled={!dailyReady}
-                  loading={busy === f.id + 'd'}
-                  onPress={() => gift(f, false)}
-                  style={{ flex: 1 }}
-                />
-                <Button
-                  small
-                  variant="ghost"
-                  icon="next"
-                  label={adReady ? t('friends.giftAd', { coins: FRIEND_GIFT_COINS }) : t('friends.giftIn', { time: untilText(f.adReadyAt!) })}
-                  disabled={!adReady}
-                  loading={busy === f.id + 'ad'}
-                  onPress={() => gift(f, true)}
-                  style={{ flex: 1 }}
-                />
-              </Row>
+              {/* One gift button: the free daily gift, then (once that's sent) one more for
+                  watching an ad. The timer to the next free gift stays visible. */}
+              <Button
+                small
+                variant={dailyReady ? 'primary' : adReady ? 'secondary' : 'ghost'}
+                icon={dailyReady ? 'gift' : adReady ? 'next' : 'timer'}
+                label={
+                  dailyReady
+                    ? t('friends.gift', { coins: FRIEND_GIFT_COINS })
+                    : adReady
+                      ? t('friends.giftAd', { coins: FRIEND_GIFT_COINS })
+                      : t('friends.giftIn', { time: untilText(Math.min(f.dailyReadyAt!, f.adReadyAt ?? Infinity)) })
+                }
+                disabled={!dailyReady && !adReady}
+                loading={busy === f.id + 'd' || busy === f.id + 'ad'}
+                onPress={() => gift(f, !dailyReady)}
+              />
+              {!dailyReady && adReady ? <Dim style={styles.timer}>{t('friends.freeIn', { time: untilText(f.dailyReadyAt!) })}</Dim> : null}
             </View>
           );
         })}
@@ -231,5 +227,6 @@ const styles = StyleSheet.create({
   name: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 16 },
   friend: { gap: 8, paddingVertical: 8, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.08)' },
   friendTop: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  timer: { fontSize: 12, textAlign: 'center' },
   chev: { color: colors.dim, fontSize: 26, fontFamily: fonts.bodyBold },
 });

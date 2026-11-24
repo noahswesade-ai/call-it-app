@@ -28,6 +28,7 @@ import { Logo } from '@/ui/Logo';
 import { openPremium } from '@/monetize/openPremium';
 import { t, useT } from '@/i18n';
 import { InviteFriendsSheet } from './InviteFriends';
+import { PlayerSheet } from './PlayerProfile';
 
 /**
  * Link that opens the Join screen with the room code filled in. On the web it keeps
@@ -264,7 +265,8 @@ function HandOver({
 
 export function Lobby({ state }: { state: GameState }) {
   const { isHost, dispatch, connection, leaveRoom, myId } = useRoom();
-  const [kickTarget, setKickTarget] = useState<{ id: string; name: string }>();
+  // The player whose card is open (tap an avatar: stats, Add friend, Report; host: Remove).
+  const [profileOf, setProfileOf] = useState<string>();
   const [inviteMsg, setInviteMsg] = useState<string>();
   const [showQr, setShowQr] = useState(false);
   const [showFriends, setShowFriends] = useState(false);
@@ -403,19 +405,24 @@ export function Lobby({ state }: { state: GameState }) {
           {state.players.map((p, i) => (
             <PopIn key={p.id} delay={Math.min(i, 6) * 60}>
               <Pressable
-                disabled={!isHost || p.id === myId}
-                accessibilityLabel={isHost && p.id !== myId ? t('lob.removeA11y', { name: p.name }) : undefined}
+                accessibilityRole="button"
+                accessibilityLabel={t('lob.playerA11y', { name: p.name })}
                 onPress={() => {
                   tap('light');
-                  setKickTarget({ id: p.id, name: p.name });
+                  setProfileOf(p.id);
                 }}
               >
                 <PlayerBadge player={p} size={58} bob label={p.isHost ? (p.playing ? t('lob.hostBadge') : t('lob.judgingBadge')) : undefined} />
+                {p.accountId ? (
+                  <View style={styles.accountDot} accessibilityLabel={t('pp.account')}>
+                    <Icon name="verified" size={13} color={colors.ink} strokeWidth={2.6} />
+                  </View>
+                ) : null}
               </Pressable>
             </PopIn>
           ))}
         </View>
-        {isHost && state.players.length > 1 && <Dim style={{ fontSize: 12, textAlign: 'center' }}>{t('lob.tapRemove')}</Dim>}
+        {state.players.length > 1 && <Dim style={{ fontSize: 12, textAlign: 'center' }}>{isHost ? t('lob.tapPlayerHost') : t('lob.tapPlayer')}</Dim>}
         {!canJoin(state) && isHost && (
           <Pressable onPress={() => openPremium('players')}>
             <Dim style={{ color: colors.gold }}>{t('lob.roomFull')}</Dim>
@@ -476,27 +483,7 @@ export function Lobby({ state }: { state: GameState }) {
           />
         </Pulse>
       )}
-      <Modal visible={!!kickTarget} transparent animationType="fade" onRequestClose={() => setKickTarget(undefined)}>
-        <View style={styles.modalBg}>
-          <PopIn>
-            <View style={styles.gate}>
-              <Text style={styles.gateTitle}>{t('lob.kickConfirm', { name: kickTarget?.name ?? '' })}</Text>
-              <Row>
-                <Button style={{ flex: 1 }} variant="green" label={t('lob.keepThem')} onPress={() => setKickTarget(undefined)} />
-                <Button
-                  style={{ flex: 1 }}
-                  variant="danger"
-                  label={t('lob.remove')}
-                  onPress={() => {
-                    if (kickTarget) dispatch({ type: 'kick', playerId: kickTarget.id });
-                    setKickTarget(undefined);
-                  }}
-                />
-              </Row>
-            </View>
-          </PopIn>
-        </View>
-      </Modal>
+      <PlayerSheet player={state.players.find((p) => p.id === profileOf)} state={state} onClose={() => setProfileOf(undefined)} />
 
       <Modal visible={showSettings} transparent animationType="slide" onRequestClose={() => setShowSettings(false)}>
         <View style={styles.sheetBg}>
@@ -696,6 +683,20 @@ const styles = StyleSheet.create({
   sipRulesText: { color: colors.white, fontFamily: fonts.bodySemi, fontSize: 14 },
   count: { color: colors.gold, fontFamily: fonts.display, fontSize: 20 },
   players: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
+  // Gold tick on avatars of players with an account (guests have none).
+  accountDot: {
+    position: 'absolute',
+    top: 0,
+    right: 8,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: colors.gold,
+    borderWidth: 2,
+    borderColor: colors.bgBottom,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   cats: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   cat: { borderWidth: 2.5, borderRadius: 99, paddingHorizontal: 12, paddingVertical: 7 },
   catText: { color: colors.white, fontFamily: fonts.display, fontSize: 15 },

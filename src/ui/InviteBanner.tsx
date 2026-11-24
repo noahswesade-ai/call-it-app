@@ -1,7 +1,6 @@
 import { router, usePathname } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { useT } from '@/i18n';
 import { markInviteSeen, pendingInvites, subscribeToInvites, type Invite } from '@/net/friends';
@@ -16,11 +15,11 @@ import { colors, fonts } from './theme';
 /**
  * In-app notification when a friend invites you to their game: avatar, "Maya invited you
  * to a game" and a one-tap Join. Arrives instantly (Supabase Realtime), with a check every
- * 30 seconds and whenever the app comes back as a fallback. Shown on any screen.
+ * 30 seconds and whenever the app comes back as a fallback. Shown on any screen, in the
+ * notification stack at the top (Notifications.tsx).
  */
 export function InviteBanner() {
   const t = useT();
-  const insets = useSafeAreaInsets();
   const account = useAccount();
   const { state, joinRoom } = useRoom();
   const path = usePathname();
@@ -73,15 +72,15 @@ export function InviteBanner() {
     router.replace({ pathname: '/room', params: { code: invite.roomCode } });
   };
   return (
-    <View style={[styles.wrap, { top: insets.top + 8 }]} pointerEvents="box-none">
+    <View pointerEvents="box-none">
       <PopIn>
-        <View style={styles.card}>
+        <View style={noticeStyles.card}>
           <AnimalAvatar avatar={invite.fromAvatar} size={44} mood="happy" />
-          <Text style={styles.text} numberOfLines={2}>
+          <Text style={noticeStyles.text} numberOfLines={2}>
             {t('invite.banner', { name: invite.fromName })}
           </Text>
-          <Pressable onPress={join} style={styles.join} accessibilityRole="button" accessibilityLabel={t('invite.join')}>
-            <Text style={styles.joinText}>{t('invite.join')}</Text>
+          <Pressable onPress={join} style={noticeStyles.join} accessibilityRole="button" accessibilityLabel={t('invite.join')}>
+            <Text style={noticeStyles.joinText}>{t('invite.join')}</Text>
           </Pressable>
           <Pressable onPress={dismiss} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('common.close')}>
             <Icon name="close" size={18} color={colors.dim} />
@@ -92,9 +91,9 @@ export function InviteBanner() {
   );
 }
 
-const styles = StyleSheet.create({
-  wrap: { position: 'absolute', left: 10, right: 10, zIndex: 100 },
+export const noticeStyles = StyleSheet.create({
   card: {
+    // Shared with the friend-request card.
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,

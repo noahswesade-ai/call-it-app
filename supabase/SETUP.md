@@ -10,8 +10,16 @@ screen says so. After these steps, accounts work across phones.
    `supabase/migrations/0002_accounts.sql`.
 3. Open **Authentication → Sign In / Providers → Email**: keep it on. "Confirm email"
    on is safer (players get a link to confirm); the app handles both.
-4. Open **Authentication → URL Configuration**: set Site URL to your website (Launch
-   Plan, Phase 1). Password-reset links go there.
+4. Open **Authentication → URL Configuration** (this is what fixes the 404 after
+   clicking the link in a confirmation email):
+   1. **Site URL**: type `https://noahswesade-ai.github.io/call-it-app` (later: your own
+      website) → **Save**.
+   2. **Redirect URLs** → **Add URL** → type
+      `https://noahswesade-ai.github.io/call-it-app/confirmed` → **Save URLs**.
+      Once you have your own website, add `https://yourwebsite/confirmed` the same way.
+   The app sends confirmation and password-reset links to that `/confirmed` page: an
+   Underdog page that says "Email confirmed! You can log in", or lets the player choose a
+   new password. If the website address ever changes, set `EXPO_PUBLIC_WEB_URL` in `.env`.
 5. Get the two values the app needs. Supabase moved these in 2025; either way works:
    - **Easiest:** on your project's main page, click the **Connect** button at the top.
      It shows the **Project URL** and the key together.
@@ -37,7 +45,25 @@ Supabase Realtime (Launch Plan, Phase 2), so test a full game after connecting.
 ## Owner commands (Premium, coins, bans)
 
 One-time setup: SQL Editor → New → Snippet → paste all of `supabase/migrations/0003_gifts.sql` → Run.
-Then the same with `supabase/migrations/0004_admin.sql`.
+Then the same with `supabase/migrations/0004_admin.sql`, `0005_friends.sql` and
+`0006_players_reports_promos.sql`, in that order (each one once).
+
+0006 adds player cards, player reports, promo codes, friend-request pop-ups and 100-coin
+friend gifts. New commands (also in the Commands tab of the Google Doc):
+- `select create_promo('LAUNCH50', 500);` a code worth 500 coins (unlimited uses, no end date).
+- `select create_promo('VIPWEEK', 0, true, 100, 7);` Premium for the first 100 players, for 7 days.
+- `select end_promo('LAUNCH50');` and `select * from list_promos();`
+- `select * from open_reports();` player reports with emails; `select close_report(12, 'note');`
+
+### Player reports by email (update the Apps Script once)
+1. Open the Underdog Google Doc → Extensions → Apps Script.
+2. Select all the code, delete it, paste all of `tools/bug-report-script.gs`, press Save.
+3. Choose `testPlayerReport` in the function menu at the top → Run. Google asks for
+   permission again (it can now send email as you): Review permissions → your account →
+   Advanced → Go to (project) → Allow. You get a test email and a test entry in the
+   "Player reports" tab. Delete that entry.
+4. Deploy → Manage deployments → pencil icon → Version: "New version" → Deploy.
+   The web address stays the same, so nothing in the app changes.
 
 Then, any time (SQL Editor → Snippet → one line → Run). The full list with explanations is
 in the "Commands" tab of the Underdog Google Doc.

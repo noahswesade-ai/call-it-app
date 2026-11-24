@@ -11,7 +11,7 @@ import { TimerBar } from '@/room/TimerBar';
 import { ContinuePrompt, ContinueTapArea, waitsForHost } from '@/room/Continue';
 import { actingHostId, host as hostOf } from '@/game/engine';
 import { preloadSounds } from '@/ui/sound';
-import { HomeButton } from '@/room/HomeButton';
+import { GameMenu } from '@/room/GameMenu';
 import { MidGameAdBreak } from '@/monetize/AdBreak';
 
 const playerName = (s: { players: { id: string; name: string }[] }, id: string) => s.players.find((p) => p.id === id)?.name ?? t('ph.theHost');
@@ -150,7 +150,7 @@ export default function Room() {
           {state.phase === 'betsReveal' && <UnderdogOverlay key={state.round?.number} state={state} />}
           {actingHostId(state) === myId && waitsForHost(state) && <ContinueTapArea state={state} onContinue={() => dispatch({ type: 'next', now: Date.now() })} />}
           {hostAway && <HostAway name={hostOf(state)?.name ?? t('ph.theHost')} />}
-          {inRoom && <HomeButton state={state} />}
+          {inRoom && <GameMenu state={state} />}
           {adOpen && <MidGameAdBreak hostName={hostOf(state)?.name ?? t('ph.theHostCap')} onDone={() => setAdOpen(false)} />}
         </>
       }

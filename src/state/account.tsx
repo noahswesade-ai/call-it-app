@@ -43,6 +43,8 @@ interface AccountApi {
   /** A gift just collected (Premium and/or coins given from the dashboard), to announce. */
   gift?: Gift;
   dismissGift: () => void;
+  /** Collect waiting gifts now (after redeeming a promo code). */
+  claimGifts: () => Promise<void>;
 }
 
 /** What a collected gift changed: coins added, Premium switched on (true) or off (false). */
@@ -82,6 +84,14 @@ async function savedSessionUser(): Promise<{ id: string; email?: string } | unde
     return undefined;
   }
 }
+
+/**
+ * Where the links in confirmation and password-reset emails go: the Underdog page at
+ * <web address>/confirmed (src/app/confirmed.tsx). This address must also be in Supabase's
+ * list of allowed redirect URLs (supabase/SETUP.md).
+ */
+export const WEB_URL = String(process.env.EXPO_PUBLIC_WEB_URL || 'https://noahswesade-ai.github.io/call-it-app').replace(/\/$/, '');
+export const authLinkUrl = () => `${WEB_URL}/confirmed`;
 
 // ---------- Shared checks and friendly errors ----------
 export const normEmail = (e: string) => e.trim().toLowerCase();
@@ -272,7 +282,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       if (!validEmail(email)) return { ok: false, error: 'Enter a valid email address.' };
       if (password.length < PASSWORD_MIN) return { ok: false, error: `Passwords need at least ${PASSWORD_MIN} characters.` };
       if (mode === 'cloud') {
-        const { data, error } = await getSupabase()!.auth.signUp({ email, password, options: { data: { name: profile.name } } });
+        const { data, error } = await getSupabase()!.auth.signUp({ email, password, options: { data: { name: profile.name }, emailRedirectTo: authLinkUrl() } });
         if (error) return { ok: false, error: friendly(error.message) };
         // Supabase sends a confirmation email first when "Confirm email" is on.
         if (!data.session) return { ok: true, needsConfirm: true };
@@ -328,7 +338,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       const email = normEmail(rawEmail);
       if (!validEmail(email)) return { ok: false, error: 'Enter your email address first.' };
       if (mode === 'local') return { ok: false, error: 'Password reset works once the account server is connected.' };
-      const { error } = await getSupabase()!.auth.resetPasswordForEmail(email);
+      const { error } = await getSupabase()!.auth.resetPasswordForEmail(email, { redirectTo: authLinkUrl() });
       return error ? { ok: false, error: friendly(error.message) } : { ok: true };
     },
     [mode],
@@ -364,8 +374,8 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   }, [mode, user, resetProfile]);
 
   const api = useMemo(
-    () => ({ mode, loaded, user, signUp, logIn, resetPassword, logOut, deleteAccount, gift, dismissGift: () => setGift(undefined) }),
-    [mode, loaded, user, signUp, logIn, resetPassword, logOut, deleteAccount, gift],
+    () => ({ mode, loaded, user, signUp, logIn, resetPassword, logOut, deleteAccount, gift, dismissGift: () => setGift(undefined), claimGifts }),
+    [mode, loaded, user, signUp, logIn, resetPassword, logOut, deleteAccount, gift, claimGifts],
   );
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }

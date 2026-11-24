@@ -15,6 +15,7 @@ import {
 } from '@/monetize/store';
 import { useProfile } from '@/state/profile';
 import { UpgradeSpace } from '@/monetize/PremiumNudges';
+import { PromoCodeEntry } from '@/monetize/PromoCode';
 import { CoinCounter, SpinningCoin } from '@/ui/Coin';
 import { Body, Button, Card, Dim, H1, H2, Row, Screen } from '@/ui/kit';
 import { Pulse, PopIn } from '@/ui/motion';
@@ -121,6 +122,7 @@ export default function Shop() {
           </View>
         </PopIn>
       ))}
+      <PromoCodeEntry />
       <Button icon="palette" label={t('lob.customizeA11y')} variant="secondary" onPress={() => router.push('/avatar')} />
       <Button label={t('join.back')} variant="ghost" onPress={() => router.back()} />
     </Screen>

@@ -50,8 +50,8 @@ export interface HeadToHead {
   ties: number;
 }
 
-/** Coins per friend gift (daily, and again for watching an ad). */
-export const FRIEND_GIFT_COINS = 200;
+/** Coins per friend gift (free once a day per friend, then once more for watching an ad). */
+export const FRIEND_GIFT_COINS = 100;
 
 const sb = () => {
   const c = getSupabase();
@@ -152,6 +152,48 @@ export async function recordGameResult(r: { gameId: string; userId: string; rank
   if (error) throw new Error(error.message);
 }
 
+export type Friendship = 'self' | 'friends' | 'sent' | 'received' | 'none';
+export interface PlayerCard {
+  name: string;
+  avatar: AvatarLoadout;
+  games: number;
+  wins: number;
+  podiums: number;
+  bestPoints: number;
+  memberSince?: number;
+  friendship: Friendship;
+}
+
+/** The quick overview shown when you tap a logged-in player in a lobby or the players list. */
+export async function playerCard(accountId: string): Promise<PlayerCard | undefined> {
+  const rows = await rpc<Record<string, unknown>[]>('player_card', { player: accountId });
+  const r = rows?.[0];
+  if (!r) return undefined;
+  return {
+    name: String(r.name || 'Player'),
+    avatar: avatarOf(r.avatar),
+    games: Number(r.games ?? 0),
+    wins: Number(r.wins ?? 0),
+    podiums: Number(r.podiums ?? 0),
+    bestPoints: Number(r.best_points ?? 0),
+    memberSince: time(r.member_since),
+    friendship: (r.friendship as Friendship) ?? 'none',
+  };
+}
+
+/** Calls `onChange` the moment someone sends this account a friend request (Supabase Realtime). */
+export function subscribeToFriendRequests(userId: string, onChange: () => void): () => void {
+  const c = getSupabase();
+  if (!c) return () => {};
+  const ch = c
+    .channel(`friend-requests:${userId}`)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'friend_requests', filter: `to_id=eq.${userId}` }, () => onChange())
+    .subscribe();
+  return () => {
+    void c.removeChannel(ch);
+  };
+}
+
 /** Calls `onInvite` the moment a friend invites this account (Supabase Realtime). */
 export function subscribeToInvites(userId: string, onInvite: () => void): () => void {
   const c = getSupabase();
@@ -163,4 +205,15 @@ export function subscribeToInvites(userId: string, onInvite: () => void): () => 
   return () => {
     void c.removeChannel(ch);
   };
+}
+
+export type PromoResult = 'ok' | 'not_found' | 'expired' | 'used_up' | 'already_used' | 'too_many';
+/**
+ * Redeems a promo code made by the owner (create_promo in the Commands tab). The coins and/or
+ * Premium arrive as a gift, collected straight after with account.claimGifts().
+ */
+export async function redeemPromo(code: string): Promise<{ result: PromoResult; coins: number; premium: boolean }> {
+  const rows = await rpc<Record<string, unknown>[]>('redeem_promo', { promo: code.trim().toUpperCase() });
+  const r = rows?.[0] ?? {};
+  return { result: (r.result as PromoResult) ?? 'not_found', coins: Number(r.coins ?? 0), premium: !!r.premium };
 }

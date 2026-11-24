@@ -95,7 +95,7 @@ export const en = {
   'friends.list': 'Your friends',
   'friends.none': 'No friends yet. Share your code or add theirs.',
   'friends.gift': 'Gift {coins}',
-  'friends.giftAd': 'Watch ad: +{coins}',
+  'friends.giftAd': 'Watch ad: gift {coins} more',
   'friends.giftIn': 'Gift in {time}',
   'friends.giftSent': 'Sent {coins} coins to {name}!',
   'friends.giftWait': 'Already sent today. Try again later.',

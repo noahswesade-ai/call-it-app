@@ -60,10 +60,11 @@ Accessories cost less than animals. They're impulse buys and a collection to com
 | Finishing a game: 1st / 2nd / 3rd / everyone else | 25 / 15 / 10 / 5 |
 | Each correct call | +1 |
 | Each end-of-game award | +20 |
-| Rewarded video | +25, up to 6 per day (150/day max) |
+| Rewarded video | +50, up to 6 per day (300/day max) |
+| Friend gifts | +100 per friend per day (+100 more if they watch an ad) |
 | Premium | ×2 on game coins |
 
-A regular free player (a few games plus some videos a day) earns roughly 100–200 coins a day. That pace means:
+A regular free player (a few games plus some videos a day) earns roughly 150–350 coins a day. Videos were raised from 25 to 50 on 24 Nov 2026 so watching one feels worth it; one $0.99 pack is still worth 10 videos. That pace means:
 - **Common:** a few days.
 - **Rare:** about 2 weeks.
 - **Epic / Legendary:** months, unless they buy coins, which is where the $4.99 and $9.99 packs come in.

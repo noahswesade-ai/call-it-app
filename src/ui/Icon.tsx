@@ -6,7 +6,7 @@ import {
   FerrisWheel, Flag, FlaskConical, Flame, Gem, Gift, GlassWater, Hand, Handshake, Hash, House, Lightbulb, Lock, LockOpen,
   Medal, Megaphone, Mic, Palette, PartyPopper, Pause, Pencil, PenLine, Pointer, RefreshCw, Repeat, Scale, Settings, Share2,
   Smartphone, Sparkles, Speech, Star, Swords, Sword, Target, Timer, Tornado, Trash2, Trophy, Users, Vibrate, Volume2, Wine,
-  X, Zap, ArrowUp, Plus, QrCode, ChevronRight, TriangleAlert,
+  X, Zap, ArrowUp, Plus, QrCode, ChevronRight, TriangleAlert, Menu, UserPlus, UserCheck, MessageSquare, LogOut, Globe, ArrowLeft, BadgeCheck,
 } from 'lucide-react-native';
 import { colors } from './theme';
 
@@ -24,6 +24,7 @@ const ICONS = {
   users: Users, ban: Ban, coins: Coins, swords: Swords, sword: Sword, tap: Pointer, close: X, check: Check, yes: CircleCheck,
   no: CircleX, shot: GlassWater, wine: Wine, number: Hash, drum: Drum, sparkles: Sparkles, up: ArrowUp, test: FlaskConical,
   award: Award, hand: Hand, party: PartyPopper, share: Share2, speak: Speech, chaos: Tornado, wheel: FerrisWheel, plus: Plus, qr: QrCode, next: ChevronRight, warning: TriangleAlert,
+  menu: Menu, addFriend: UserPlus, friend: UserCheck, feedback: MessageSquare, leave: LogOut, globe: Globe, back: ArrowLeft, report: Flag, verified: BadgeCheck,
 } as const;
 
 export type IconName = keyof typeof ICONS | 'devil' | 'shush' | 'dot';

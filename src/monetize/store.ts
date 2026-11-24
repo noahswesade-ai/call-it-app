@@ -34,8 +34,12 @@ export const STARTER_PACK = {
   offerAfterGames: 3,
 } as const;
 
-/** Coins per rewarded video, and the daily cap (so ads don't replace buying). */
-export const AD_REWARD = 25;
+/**
+ * Coins per rewarded video, and the daily cap (so ads don't replace buying). 50 a video
+ * (300 a day at most) makes a common item a day of videos, while epic and legendary
+ * items still take weeks without buying coins (PRICING.md).
+ */
+export const AD_REWARD = 50;
 export const AD_DAILY_CAP = 6;
 
 /** Shown when someone tries to buy before the stores are connected. */

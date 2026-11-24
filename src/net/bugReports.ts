@@ -2,9 +2,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 
 /**
- * Bug reports from the in-app ⚠ button. They're sent to a small Google Apps Script web
- * app (tools/bug-report-script.gs) that appends each one to the "Reported bugs" tab of the
- * Underdog Google Doc. Set its address in EXPO_PUBLIC_BUG_REPORT_URL.
+ * Bug reports and feedback from the in-app button (and player reports, see playerReports.ts).
+ * They're sent to a small Google Apps Script web app (tools/bug-report-script.gs) that adds
+ * bugs and feedback to the "Reported bugs" tab of the Underdog Google Doc, and player
+ * reports to the "Player reports" tab plus an email to the owner. Set its address in EXPO_PUBLIC_BUG_REPORT_URL.
  * Reports that can't be sent (offline, or the address isn't set yet) wait on the phone and
  * are retried the next time a report is sent or the app starts.
  */
@@ -12,6 +13,8 @@ const URL = String(process.env.EXPO_PUBLIC_BUG_REPORT_URL ?? '');
 const QUEUE_KEY = 'underdog.bugQueue.v1';
 
 export interface BugReport {
+  /** Bug, feedback, or a report about a player (player reports also email the owner). */
+  kind?: 'bug' | 'feedback' | 'report';
   text: string;
   /** Where it happened: screen, room code, game phase and round. */
   context: string;

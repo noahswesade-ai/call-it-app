@@ -88,7 +88,7 @@ export const de: Strings = {
   'friends.list': 'Deine Freunde',
   'friends.none': 'Noch keine Freunde. Teile deinen Code oder füge ihren hinzu.',
   'friends.gift': '{coins} schenken',
-  'friends.giftAd': 'Werbung: +{coins}',
+  'friends.giftAd': 'Werbung: {coins} mehr schenken',
   'friends.giftIn': 'Geschenk in {time}',
   'friends.giftSent': '{coins} Münzen an {name} geschickt!',
   'friends.giftWait': 'Heute schon geschickt. Versuch es später nochmal.',
