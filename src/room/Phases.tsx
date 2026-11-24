@@ -276,6 +276,17 @@ export function Spin({ state }: { state: GameState }) {
         lockedSlice={state.settings.mode === 'classic' && !h?.premium}
         durationMs={DURATIONS.spin}
       />
+      {/* Who's facing off, so everyone knows whose challenge the wheel is picking. They
+          bob and sway, nervously waiting to see what they'll get. */}
+      <Row style={{ justifyContent: 'center', gap: 6 }}>
+        <SlideIn from="left" delay={250}>
+          <PlayerBadge player={playerById(state, r.challengers[0])} size={76} color={A_COLOR} bob mood="nervous" />
+        </SlideIn>
+        <VsBadge delay={450} />
+        <SlideIn from="right" delay={250}>
+          <PlayerBadge player={playerById(state, r.challengers[1])} size={76} color={B_COLOR} bob mood="nervous" />
+        </SlideIn>
+      </Row>
     </View>
   );
 }
