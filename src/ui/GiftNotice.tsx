@@ -1,5 +1,7 @@
 import { Modal, StyleSheet, Text, View } from 'react-native';
 import { useAccount } from '@/state/account';
+import { useT } from '@/i18n';
+import { FRIEND_GIFT_COINS } from '@/net/friends';
 import { Coin } from './Coin';
 import { Icon } from './Icon';
 import { Button } from './kit';
@@ -9,13 +11,29 @@ import { colors, fonts } from './theme';
 /** "You got a gift!" when the app collects Premium or coins given from the dashboard. */
 export function GiftNotice() {
   const { gift, dismissGift } = useAccount();
+  const t = useT();
   if (!gift) return null;
   const lines: string[] = [];
-  if (gift.premium === true) lines.push('Premium is now unlocked on your account.');
-  if (gift.coins > 0) lines.push(`${gift.coins.toLocaleString()} coins were added.`);
-  if (gift.coins < 0) lines.push(`${Math.abs(gift.coins).toLocaleString()} coins were removed from your account.`);
-  if (gift.premium === false) lines.push('Premium has been switched off on this account.');
-  const title = gift.premium === true || gift.coins > 0 ? 'You got a gift!' : 'Account updated';
+  if (gift.premium === true) lines.push(t('gift.premiumOn'));
+  if (gift.fromFriends?.length) {
+    // Friend gifts are 200 each; any other coins in the same batch are listed on their own.
+    const counts = new Map<string, number>();
+    for (const n of gift.fromFriends) counts.set(n, (counts.get(n) ?? 0) + 1);
+    let fromFriendCoins = 0;
+    for (const [name, n] of counts) {
+      lines.push(t('gift.fromFriend', { name, coins: (n * FRIEND_GIFT_COINS).toLocaleString() }));
+      fromFriendCoins += n * FRIEND_GIFT_COINS;
+    }
+    const rest = gift.coins - fromFriendCoins;
+    if (rest > 0) lines.push(t('gift.coinsAdded', { coins: rest.toLocaleString() }));
+    if (rest < 0) lines.push(t('gift.coinsRemoved', { coins: Math.abs(rest).toLocaleString() }));
+  } else {
+    if (gift.coins > 0) lines.push(t('gift.coinsAdded', { coins: gift.coins.toLocaleString() }));
+    if (gift.coins < 0) lines.push(t('gift.coinsRemoved', { coins: Math.abs(gift.coins).toLocaleString() }));
+  }
+  if (gift.premium === false) lines.push(t('gift.premiumOff'));
+  const good = gift.premium === true || gift.coins > 0;
+  const title = good ? t('gift.title') : t('gift.updated');
   return (
     <Modal visible transparent animationType="fade" onRequestClose={dismissGift}>
       <View style={styles.bg}>
@@ -30,7 +48,7 @@ export function GiftNotice() {
                 {l}
               </Text>
             ))}
-            <Button label={title === 'You got a gift!' ? 'Nice!' : 'OK'} onPress={dismissGift} />
+            <Button label={good ? t('gift.nice') : t('gift.ok')} onPress={dismissGift} />
           </View>
         </PopIn>
       </View>

@@ -10,6 +10,7 @@ import type { GameSettings, Player } from '@/game/types';
 import { useProfile } from '@/state/profile';
 import { broadcastAvailable, createBroadcastTransport } from './broadcastTransport';
 import { createSupabaseTransport, supabaseConfigured } from './supabase';
+import { useAccount } from '@/state/account';
 import { createRelayTransport, relayConfigured } from './relayTransport';
 import { publishable, type RoomTransport } from './transport';
 import { compareStates } from './ordering';
@@ -101,6 +102,7 @@ function openTransport(code: string): { transport?: RoomTransport; connection: C
 
 export function RoomProvider({ children }: { children: React.ReactNode }) {
   const { profile } = useProfile();
+  const account = useAccount();
   const [state, setState] = useState<GameState>();
   const [isHost, setIsHost] = useState(false);
   const [connection, setConnection] = useState<Connection>();
@@ -123,8 +125,9 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
       premium: profile.premium,
       joinOrder: 0,
       connected: true,
+      accountId: account.mode === 'cloud' ? account.user?.id : undefined,
     }),
-    [profile],
+    [profile, account.mode, account.user],
   );
 
   const applyLocal = useCallback((action: Action) => {
@@ -501,14 +504,15 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!stateRef.current) return;
     const mine = stateRef.current.players.find((p) => p.id === profile.id);
-    if (mine && (mine.name !== profile.name || mine.avatar !== profile.avatar || mine.premium !== profile.premium)) {
+    const accountId = account.mode === 'cloud' ? account.user?.id : undefined;
+    if (mine && (mine.name !== profile.name || mine.avatar !== profile.avatar || mine.premium !== profile.premium || mine.accountId !== accountId)) {
       dispatch({
         type: 'updatePlayer',
         playerId: profile.id,
-        patch: { name: profile.name, avatar: profile.avatar, premium: profile.premium },
+        patch: { name: profile.name, avatar: profile.avatar, premium: profile.premium, accountId },
       });
     }
-  }, [profile.name, profile.avatar, profile.premium, profile.id, dispatch]);
+  }, [profile.name, profile.avatar, profile.premium, profile.id, dispatch, account.mode, account.user]);
 
   // Host: after handing hosting to someone else, this phone goes back to being a guest.
   useEffect(() => {

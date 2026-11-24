@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useT, type StringKey } from '@/i18n';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
@@ -21,15 +22,16 @@ import { colors, fonts } from '@/ui/theme';
  * at the bottom; it stays readable and easy to tap (store reviewers must be able to find it).
  */
 
-const WHY: [IconName, string][] = [
-  ['coins', 'Keep your coins, avatar and stats on any phone'],
-  ['crown', 'Premium follows you if you change phones'],
-  ['write', 'Your own questions, saved forever'],
+const WHY: [IconName, StringKey][] = [
+  ['coins', 'login.why1'],
+  ['crown', 'login.why2'],
+  ['write', 'login.why3'],
 ];
 
 export default function Login() {
   const account = useAccount();
   const { profile } = useProfile();
+  const t = useT();
   const [tab, setTab] = useState<'signup' | 'login'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -54,7 +56,7 @@ export default function Login() {
     if (!r.ok) return setError(r.error);
     if (r.needsConfirm) {
       setTab('login');
-      setNote('Almost done: we sent you an email. Tap the link in it, then log in here.');
+      setNote(t('login.confirmEmail'));
       return;
     }
     tap('heavy');
@@ -72,7 +74,7 @@ export default function Login() {
     setError(undefined);
     const r = await account.resetPassword(email);
     if (!r.ok) setError(r.error);
-    else setNote('Check your email for a link to set a new password.');
+    else setNote(t('login.resetSent'));
   };
 
   return (
@@ -81,7 +83,7 @@ export default function Login() {
         <View style={{ alignItems: 'center', gap: 6 }}>
           <Logo width={120} />
           <AnimalAvatar avatar={profile.avatar} size={64} mood="happy" premium={profile.premium} />
-          <Text style={styles.title}>{tab === 'signup' ? 'Create your free account' : 'Log in to Underdog'}</Text>
+          <Text style={styles.title}>{tab === 'signup' ? t('login.titleSignup') : t('login.titleLogin')}</Text>
         </View>
       </FadeIn>
 
@@ -90,80 +92,80 @@ export default function Login() {
           {WHY.map(([icon, text]) => (
             <View key={text} style={styles.whyRow}>
               <Icon name={icon} size={18} color={colors.gold} />
-              <Text style={styles.whyText}>{text}</Text>
+              <Text style={styles.whyText}>{t(text)}</Text>
             </View>
           ))}
         </View>
       )}
 
       {reason === 'banned' ? (
-        <Text style={styles.error}>This account has been banned. If you think this is a mistake, contact support.</Text>
+        <Text style={styles.error}>{t('login.banned')}</Text>
       ) : reason === 'loggedout' ? (
-        <Text style={styles.note}>You were logged out. Log in again to keep your progress.</Text>
+        <Text style={styles.note}>{t('login.loggedOut')}</Text>
       ) : null}
 
       <View style={{ gap: 10 }}>
         <TextInput
           value={email}
           onChangeText={setEmail}
-          placeholder="Email"
+          placeholder={t('login.email')}
           placeholderTextColor={colors.dim}
           autoCapitalize="none"
           autoCorrect={false}
           autoComplete="email"
           keyboardType="email-address"
           textContentType={tab === 'signup' ? 'username' : 'emailAddress'}
-          accessibilityLabel="Email"
+          accessibilityLabel={t('login.email')}
           style={styles.input}
         />
         <View>
           <TextInput
             value={password}
             onChangeText={setPassword}
-            placeholder={tab === 'signup' ? `Password (${PASSWORD_MIN}+ characters)` : 'Password'}
+            placeholder={tab === 'signup' ? t('login.passwordNew', { min: PASSWORD_MIN }) : t('login.password')}
             placeholderTextColor={colors.dim}
             secureTextEntry={!show}
             autoCapitalize="none"
             autoCorrect={false}
             autoComplete={tab === 'signup' ? 'new-password' : 'current-password'}
             textContentType={tab === 'signup' ? 'newPassword' : 'password'}
-            accessibilityLabel="Password"
+            accessibilityLabel={t('login.password')}
             style={[styles.input, { paddingRight: 70 }]}
             onSubmitEditing={submit}
           />
           <Pressable onPress={() => setShow((v) => !v)} style={styles.showBtn} accessibilityRole="button" hitSlop={8}>
-            <Text style={styles.showText}>{show ? 'Hide' : 'Show'}</Text>
+            <Text style={styles.showText}>{show ? t('login.hide') : t('login.show')}</Text>
           </Pressable>
         </View>
         {error ? <Text style={styles.error}>{error}</Text> : null}
         {note ? <Text style={styles.note}>{note}</Text> : null}
-        <Button big icon={tab === 'signup' ? 'sparkles' : 'next'} label={tab === 'signup' ? 'Create free account' : 'Log in'} loading={busy} onPress={submit} />
+        <Button big icon={tab === 'signup' ? 'sparkles' : 'next'} label={tab === 'signup' ? t('login.create') : t('login.logIn')} loading={busy} onPress={submit} />
         {tab === 'login' && (
           <Pressable onPress={forgot} accessibilityRole="button" style={{ alignSelf: 'center', padding: 6 }}>
-            <Text style={styles.link}>Forgot password?</Text>
+            <Text style={styles.link}>{t('login.forgot')}</Text>
           </Pressable>
         )}
-        {tab === 'signup' && <Text style={styles.legal}>By creating an account you agree to the Terms and Privacy Policy.</Text>}
+        {tab === 'signup' && <Text style={styles.legal}>{t('login.terms')}</Text>}
         {tab === 'login' ? (
           // New players: a clear second button, much more visible than "continue as guest".
           <Pressable onPress={() => switchTo('signup')} accessibilityRole="button" style={styles.signupBtn}>
             <Text style={styles.signupText}>
-              Don't have an account? <Text style={styles.signupStrong}>Sign up now</Text>
+              {t('login.noAccount')} <Text style={styles.signupStrong}>{t('login.signUpNow')}</Text>
             </Text>
           </Pressable>
         ) : (
           <Pressable onPress={() => switchTo('login')} accessibilityRole="button" style={{ alignSelf: 'center', padding: 8 }}>
             <Text style={styles.switchText}>
-              Already have an account? <Text style={styles.link}>Log in</Text>
+              {t('login.haveAccount')} <Text style={styles.link}>{t('login.logIn')}</Text>
             </Text>
           </Pressable>
         )}
-        {account.mode === 'local' && <Text style={styles.legal}>Test mode: accounts are saved on this phone only until the account server is connected.</Text>}
+        {account.mode === 'local' && <Text style={styles.legal}>{t('login.testMode')}</Text>}
       </View>
 
       {/* Deliberately low-key, but always visible, readable and tappable. */}
-      <Pressable onPress={done} accessibilityRole="button" accessibilityLabel="Continue as guest" style={styles.guest}>
-        <Text style={styles.guestText}>continue as guest</Text>
+      <Pressable onPress={done} accessibilityRole="button" accessibilityLabel={t('login.guest')} style={styles.guest}>
+        <Text style={styles.guestText}>{t('login.guest')}</Text>
       </Pressable>
     </Screen>
   );

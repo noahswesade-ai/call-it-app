@@ -7,6 +7,7 @@ import { CategoryIcon } from '@/content/CategoryIcon';
 import type { Category } from '@/game/types';
 import { MyQuestionsList } from '@/room/MyQuestions';
 import { useProfile } from '@/state/profile';
+import { LANGUAGES, useI18n, useT } from '@/i18n';
 import { useAccount } from '@/state/account';
 import { Button, Card, Dim, H2, Row, Screen, Toggle } from '@/ui/kit';
 import { Bob } from '@/ui/motion';
@@ -17,6 +18,8 @@ import { openPremium } from '@/monetize/openPremium';
 /** "You": avatar, stats, Premium status and "My questions" (your personal question bank). */
 export default function Account() {
   const { profile, update } = useProfile();
+  const t = useT();
+  const { lang, setLang } = useI18n();
   const [filter, setFilter] = useState<Category | 'all'>('all');
   const mine = profile.myQuestions ?? [];
   const used = CATEGORIES.filter((c) => mine.some((q) => q.category === c.id));
@@ -26,41 +29,66 @@ export default function Account() {
   return (
     <Screen scroll>
       <Row style={{ justifyContent: 'space-between' }}>
-        <Button small variant="ghost" label="← Back" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
+        <Button small variant="ghost" label={t('common.back')} onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
         {profile.premium ? <IconLabel icon="crown" textStyle={styles.premium}>PREMIUM</IconLabel> : null}
       </Row>
 
       <View style={{ alignItems: 'center', gap: 6 }}>
-        <Pressable onPress={() => router.push('/avatar')} accessibilityLabel="Customize your avatar">
+        <Pressable onPress={() => router.push('/avatar')} accessibilityLabel={t('account.customize')}>
           <Bob amount={5} duration={900}>
             <AnimalAvatar avatar={profile.avatar} size={110} mood="happy" premium={profile.premium} />
           </Bob>
         </Pressable>
         <Text style={styles.name}>{profile.name}</Text>
-        <Button small variant="secondary" icon="palette" label="Customize avatar" onPress={() => router.push('/avatar')} />
+        <Button small variant="secondary" icon="palette" label={t('account.customize')} onPress={() => router.push('/avatar')} />
       </View>
 
       <Row style={{ gap: 8 }}>
-        <Stat label="Games" value={profile.gamesPlayed} />
-        <Stat label="Wins" value={profile.gamesWon} />
-        <Stat label="Win rate" value={`${winRate}%`} />
-        <Stat label="Coins" value={profile.tokens} />
+        <Stat label={t('common.games')} value={profile.gamesPlayed} />
+        <Stat label={t('common.wins')} value={profile.gamesWon} />
+        <Stat label={t('common.winRate')} value={`${winRate}%`} />
+        <Stat label={t('common.coins')} value={profile.tokens} />
       </Row>
 
       <AccountCard />
 
+      {/* Friends: add friends, invite them to games, send gifts, compare stats. */}
+      <Pressable onPress={() => router.push('/friends')} accessibilityRole="button">
+        <Card>
+          <Row style={{ justifyContent: 'space-between' }}>
+            <IconLabel icon="users" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('account.friends')}</IconLabel>
+            <Text style={styles.count}>›</Text>
+          </Row>
+          <Dim style={{ fontSize: 13 }}>{t('account.friendsSub')}</Dim>
+        </Card>
+      </Pressable>
+
       {!profile.premium && (
         <Pressable onPress={() => openPremium('general')}>
           <View style={styles.upsell}>
-            <Text style={styles.upsellText}>Premium: Party & Spicy, your own questions in every lobby, no ads</Text>
+            <Text style={styles.upsellText}>{t('account.premiumUpsell')}</Text>
           </View>
         </Pressable>
       )}
 
       <Card>
-        <IconLabel icon="settings" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>This phone</IconLabel>
-        <Toggle icon="sound" label="Sound effects" value={profile.soundOn !== false} onChange={(v) => update({ soundOn: v })} />
-        <Toggle icon="vibrate" label="Vibration" value={profile.hapticsOn !== false} onChange={(v) => update({ hapticsOn: v })} />
+        <IconLabel icon="settings" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('account.thisPhone')}</IconLabel>
+        <Toggle icon="sound" label={t('account.sound')} value={profile.soundOn !== false} onChange={(v) => update({ soundOn: v })} />
+        <Toggle icon="vibrate" label={t('account.vibration')} value={profile.hapticsOn !== false} onChange={(v) => update({ hapticsOn: v })} />
+        <Text style={styles.langLabel}>{t('account.language')}</Text>
+        <View style={styles.langs}>
+          {LANGUAGES.map((l) => (
+            <Pressable
+              key={l.id}
+              accessibilityRole="button"
+              accessibilityState={{ selected: lang === l.id }}
+              onPress={() => setLang(l.id)}
+              style={[styles.lang, lang === l.id && styles.langOn]}
+            >
+              <Text style={[styles.langText, lang === l.id && { color: colors.ink }]}>{l.label}</Text>
+            </Pressable>
+          ))}
+        </View>
       </Card>
 
       <Card>
@@ -101,33 +129,34 @@ export default function Account() {
 /** Logged in: who, log out, delete account (required by the App Store). Guest: sign up. */
 function AccountCard() {
   const account = useAccount();
+  const t = useT();
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
   if (!account.user) {
     return (
       <Card>
-        <IconLabel icon="users" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>Account</IconLabel>
-        <Dim>You're playing as a guest. Your coins, avatar and questions are only on this phone.</Dim>
-        <Button icon="sparkles" label="Create account or log in" onPress={() => router.push('/login')} />
+        <IconLabel icon="users" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('account.account')}</IconLabel>
+        <Dim>{t('account.guestNote')}</Dim>
+        <Button icon="sparkles" label={t('account.signIn')} onPress={() => router.push('/login')} />
       </Card>
     );
   }
   return (
     <Card>
-      <IconLabel icon="users" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>Account</IconLabel>
-      <Dim>Logged in as {account.user.email}. Your progress is saved to your account.</Dim>
+      <IconLabel icon="users" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('account.account')}</IconLabel>
+      <Dim>{t('account.loggedInAs', { email: account.user.email })}</Dim>
       {confirm ? (
         <View style={{ gap: 8 }}>
           <Text style={{ color: colors.white, fontFamily: fonts.bodySemi, fontSize: 14 }}>
-            Delete your account for good? Your coins, items, stats and saved questions are erased and can't be brought back.
+            {t('account.deleteConfirm')}
           </Text>
           {error ? <Text style={{ color: colors.red, fontFamily: fonts.bodyBold }}>{error}</Text> : null}
-          <Button small variant="secondary" label="Keep my account" onPress={() => setConfirm(false)} />
+          <Button small variant="secondary" label={t('account.keep')} onPress={() => setConfirm(false)} />
           <Button
             small
             variant="ghost"
-            label="Delete account forever"
+            label={t('account.deleteForever')}
             loading={busy}
             onPress={async () => {
               setBusy(true);
@@ -140,8 +169,8 @@ function AccountCard() {
         </View>
       ) : (
         <Row style={{ gap: 8 }}>
-          <Button small variant="secondary" label="Log out" style={{ flex: 1 }} onPress={() => void account.logOut()} />
-          <Button small variant="ghost" label="Delete account" style={{ flex: 1 }} onPress={() => setConfirm(true)} />
+          <Button small variant="secondary" label={t('account.logOut')} style={{ flex: 1 }} onPress={() => void account.logOut()} />
+          <Button small variant="ghost" label={t('account.delete')} style={{ flex: 1 }} onPress={() => setConfirm(true)} />
         </Row>
       )}
     </Card>
@@ -158,6 +187,11 @@ function Stat({ label, value }: { label: string; value: number | string }) {
 }
 
 const styles = StyleSheet.create({
+  langLabel: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 15, marginTop: 4 },
+  langs: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  lang: { borderRadius: 99, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.2)', paddingHorizontal: 12, paddingVertical: 7 },
+  langOn: { backgroundColor: colors.gold, borderColor: colors.gold },
+  langText: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 14 },
   name: { color: colors.white, fontFamily: fonts.display, fontSize: 30 },
   premium: { color: colors.gold, fontFamily: fonts.display, fontSize: 16 },
   stat: { flex: 1, alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 16, paddingVertical: 8 },

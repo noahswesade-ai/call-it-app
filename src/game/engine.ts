@@ -120,7 +120,7 @@ export type Action =
   | { type: 'join'; player: Player }
   | { type: 'leave'; playerId: string }
   | { type: 'setConnected'; playerId: string; connected: boolean }
-  | { type: 'updatePlayer'; playerId: string; patch: { name?: string; avatar?: AvatarLoadout; premium?: boolean } }
+  | { type: 'updatePlayer'; playerId: string; patch: { name?: string; avatar?: AvatarLoadout; premium?: boolean; accountId?: string } }
   | { type: 'updateSettings'; patch: Partial<GameSettings> }
   | { type: 'setHostPlaying'; playing: boolean }
   | { type: 'start'; now: number }

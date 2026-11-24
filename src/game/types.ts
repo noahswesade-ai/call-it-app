@@ -76,6 +76,8 @@ export interface Player {
   premium: boolean;
   joinOrder: number;
   connected: boolean;
+  /** The player's account id when they're logged in (for friends); guests have none. */
+  accountId?: string;
 }
 
 export type Pick = 'A' | 'B' | 'NONE';

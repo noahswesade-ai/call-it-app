@@ -11,6 +11,8 @@ import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { AWARD_BONUS, computeAwards } from '@/game/awards';
 import { host, rankings, type GameState } from '@/game/engine';
 import { AdBreak } from '@/monetize/AdBreak';
+import { recordGameResult } from '@/net/friends';
+import { useAccount } from '@/state/account';
 import { isBotId, useRoom } from '@/net/RoomProvider';
 import { tokensForGame, useProfile } from '@/state/profile';
 import { Coin, CoinReward } from '@/ui/Coin';
@@ -62,6 +64,7 @@ export function Podium({ state }: { state: GameState }) {
 }
 
 function PodiumReveal({ state }: { state: GameState }) {
+  const account = useAccount();
   useEffect(() => {
     playSfx('podium');
   }, []);
@@ -95,12 +98,25 @@ function PodiumReveal({ state }: { state: GameState }) {
     const myAwards = awards.filter((a) => a.playerId === mine.player.id).length;
     const coins = tokensForGame(mine.rank, mine.totals.correctBets, profile.premium) + myAwards * AWARD_BONUS;
     setEarned(coins);
+    const practice = state.players.some((p) => isBotId(p.id));
     recordGame({
       gameId: state.gameId,
       won: mine.rank === 1 && mine.totals.points > 0,
       coins,
-      practice: state.players.some((p) => isBotId(p.id)),
+      practice,
     });
+    // Logged in: save the game to the account's history (friend stats and head-to-head).
+    if (!practice && state.gameId && account.mode === 'cloud' && account.user) {
+      void recordGameResult({
+        gameId: state.gameId,
+        userId: account.user.id,
+        rank: mine.rank,
+        points: mine.totals.points,
+        won: mine.rank === 1 && mine.totals.points > 0,
+        correctCalls: mine.totals.correctBets,
+        playerCount: state.players.filter((p) => p.playing).length,
+      }).catch(() => {});
+    }
   }, [mine, profile.premium, recordGame, awards]);
 
   // Ask for a store rating at a happy moment: a finished real game where this player

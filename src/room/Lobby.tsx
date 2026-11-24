@@ -26,6 +26,8 @@ import { playSfx } from '@/ui/sound';
 import { Icon, IconLabel } from '@/ui/Icon';
 import { Logo } from '@/ui/Logo';
 import { openPremium } from '@/monetize/openPremium';
+import { useT } from '@/i18n';
+import { InviteFriendsSheet } from './InviteFriends';
 
 /**
  * Link that opens the Join screen with the room code filled in. On the web it keeps
@@ -265,6 +267,8 @@ export function Lobby({ state }: { state: GameState }) {
   const [kickTarget, setKickTarget] = useState<{ id: string; name: string }>();
   const [inviteMsg, setInviteMsg] = useState<string>();
   const [showQr, setShowQr] = useState(false);
+  const [showFriends, setShowFriends] = useState(false);
+  const t = useT();
   const { profile, update } = useProfile();
   const [ageGateFor, setAgeGateFor] = useState<'party' | null>(null);
   const [showSettings, setShowSettings] = useState(false);
@@ -347,7 +351,7 @@ export function Lobby({ state }: { state: GameState }) {
             small
             variant="secondary"
             icon={inviteMsg ? 'check' : 'share'}
-            label={inviteMsg ?? 'Invite friends'}
+            label={inviteMsg ?? t('invite.shareLink')}
             onPress={async () => {
               const r = await shareOrCopy(`Join my Underdog game! Code ${state.code}. No download needed:`, link);
               setInviteMsg(r === 'copied' ? 'Link copied!' : r === 'shared' ? 'Invite sent' : undefined);
@@ -357,6 +361,15 @@ export function Lobby({ state }: { state: GameState }) {
           <Button small variant="secondary" icon="qr" label="QR code" onPress={() => setShowQr(true)} />
         </Row>
       )}
+      {connection !== 'practice' && (
+        <Button small icon="users" label={t('invite.button')} onPress={() => setShowFriends(true)} style={{ alignSelf: 'center' }} />
+      )}
+      <InviteFriendsSheet
+        visible={showFriends}
+        onClose={() => setShowFriends(false)}
+        code={state.code}
+        inLobby={state.players.map((p) => p.accountId).filter((x): x is string => !!x)}
+      />
       <Modal visible={showQr} transparent animationType="fade" onRequestClose={() => setShowQr(false)}>
         <Pressable style={styles.modalBg} onPress={() => setShowQr(false)} accessibilityLabel="Close QR code">
           <PopIn>

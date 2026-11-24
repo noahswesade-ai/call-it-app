@@ -1,5 +1,6 @@
 import { Redirect, router } from 'expo-router';
 import { useAccount } from '@/state/account';
+import { useT } from '@/i18n';
 import { launch } from '@/state/launch';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -29,6 +30,7 @@ function HomeLogo() {
 
 export default function Home() {
   const { profile, loaded, update } = useProfile();
+  const t = useT();
   const account = useAccount();
   const { hostRoom, onlineAvailable } = useRoom();
   const [ageGate, setAgeGate] = useState(false);
@@ -66,6 +68,10 @@ export default function Home() {
           <Pressable onPress={() => router.push('/welcome')} style={styles.help} accessibilityRole="button" accessibilityLabel="How to play">
             <Text style={styles.helpText}>?</Text>
           </Pressable>
+          {/* Friends (accounts): add friends, invite them, send gifts. */}
+          <Pressable onPress={() => router.push('/friends')} style={styles.help} accessibilityRole="button" accessibilityLabel={t('home.friends')}>
+            <Icon name="users" size={18} color={colors.white} />
+          </Pressable>
         </View>
         <CoinCounter coins={profile.tokens} onPress={() => router.push('/shop')} />
       </View>
@@ -74,8 +80,8 @@ export default function Home() {
         <HomeLogo />
         <SlideIn from="bottom" delay={400}>
           <Text style={styles.tagline}>
-            Back your friends. Talk your trash.{'\n'}
-            <Text style={{ color: colors.gold }}>Live for the upset.</Text>
+            {t('home.tagline1')}{'\n'}
+            <Text style={{ color: colors.gold }}>{t('home.tagline2')}</Text>
           </Text>
         </SlideIn>
       </View>
@@ -85,8 +91,8 @@ export default function Home() {
           <Button
             big
             icon="party"
-            label="Host a Game"
-            subtitle="Trivia, challenges & bragging rights"
+            label={t('home.host')}
+            subtitle={t('home.hostSub')}
             disabled={!onlineAvailable}
             onPress={() => {
               const code = hostRoom({ mode: 'classic' });
@@ -95,16 +101,16 @@ export default function Home() {
           />
         </SlideIn>
         <SlideIn from="right" delay={380}>
-          <Button big variant="secondary" icon="phone" label="Join a Game" subtitle="Got a code? Jump in" disabled={!onlineAvailable} onPress={() => router.push('/join')} />
+          <Button big variant="secondary" icon="phone" label={t('home.join')} subtitle={t('home.joinSub')} disabled={!onlineAvailable} onPress={() => router.push('/join')} />
         </SlideIn>
         <SlideIn from="left" delay={510}>
           <Button
             big
             variant="party"
             icon={locked && !trialAvailable ? 'lock' : 'beer'}
-            label="Party Mode"
-            subtitle="Sips, drinking & spicy challenges · 18+"
-            sticker={trialAvailable ? '1 FREE GAME!' : undefined}
+            label={t('home.party')}
+            subtitle={t('home.partySub')}
+            sticker={trialAvailable ? t('home.partyTrial') : undefined}
             disabled={!onlineAvailable}
             onPress={onParty}
           />
@@ -119,7 +125,7 @@ export default function Home() {
         style={{ alignSelf: 'center', padding: 8 }}
         accessibilityRole="button"
       >
-        <Dim style={{ textDecorationLine: 'underline' }}>No friends nearby? Practice with bots</Dim>
+        <Dim style={{ textDecorationLine: 'underline' }}>{t('home.practice')}</Dim>
       </Pressable>
 
       <AgeGate

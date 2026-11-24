@@ -1,4 +1,5 @@
 import { usePathname } from 'expo-router';
+import { useT } from '@/i18n';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -60,6 +61,7 @@ function useNudgeContext() {
 
 /** The always-visible yellow "👑 Upgrade to Premium" button. */
 export function UpgradeButton() {
+  const t = useT();
   const insets = useSafeAreaInsets();
   const { path, phase, onMenu, free } = useNudgeContext();
   // The podium's own reveal is busy at the top; the lobby and menus have this corner free.
@@ -73,13 +75,13 @@ export function UpgradeButton() {
         openPremium('general');
       }}
       accessibilityRole="button"
-      accessibilityLabel="Upgrade to Premium"
+      accessibilityLabel={t('common.upgrade')}
       hitSlop={6}
       style={[styles.pill, compact && styles.pillCompact, { top }]}
     >
       <Icon name="crown" size={compact ? 16 : 14} color={colors.ink} strokeWidth={2.6} />
       {/* In the lobby the room logo is centred at the top: two short lines stay clear of it. */}
-      <Text style={[styles.pillText, compact && styles.pillTextCompact]}>{compact ? 'Upgrade to\nPremium' : 'Upgrade to Premium'}</Text>
+      <Text style={[styles.pillText, compact && styles.pillTextCompact]}>{compact ? t('common.upgradeTwoLines') : t('common.upgrade')}</Text>
     </Pressable>
   );
 }

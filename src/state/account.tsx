@@ -49,6 +49,8 @@ interface AccountApi {
 export interface Gift {
   coins: number;
   premium?: boolean;
+  /** Friends who sent coins in this batch (from friend gifts). */
+  fromFriends?: string[];
 }
 
 const Ctx = createContext<AccountApi | null>(null);
@@ -238,12 +240,13 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       }
       const { data, error } = await getSupabase()!.rpc('claim_my_gifts');
       if (error || !Array.isArray(data) || data.length === 0) return;
-      const rows = data as { premium: boolean | null; coins: number }[];
+      const rows = data as { premium: boolean | null; coins: number; note?: string | null }[];
+      const fromFriends = rows.map((r) => r.note ?? '').filter((n) => n.startsWith('friend:')).map((n) => n.slice(7));
       const coins = rows.reduce((n, r) => n + (r.coins ?? 0), 0);
       const lastPremium = [...rows].reverse().find((r) => r.premium !== null)?.premium ?? undefined;
       if (coins) addTokens(coins);
       if (lastPremium !== undefined) update({ premium: lastPremium });
-      if (coins !== 0 || lastPremium !== undefined) setGift({ coins, premium: lastPremium });
+      if (coins !== 0 || lastPremium !== undefined) setGift({ coins, premium: lastPremium, fromFriends: fromFriends.length ? fromFriends : undefined });
     } catch {
       // Try again next time the app opens.
     } finally {
