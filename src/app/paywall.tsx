@@ -12,6 +12,7 @@ import { CategoryIcon } from '@/content/CategoryIcon';
 import { ALL_QUESTIONS } from '@/content/questions';
 import type { Category } from '@/game/types';
 import type { PremiumReason } from '@/monetize/openPremium';
+import { WEB_GUEST } from '@/state/webGuest';
 import { PREMIUM_PRICE, STORE_IS_PLACEHOLDER, STORE_NOT_LIVE, purchasePremium, restorePurchases } from '@/monetize/store';
 import { useProfile } from '@/state/profile';
 import { Background } from '@/ui/Background';
@@ -225,9 +226,11 @@ export default function Paywall() {
           <Button
             big
             icon="unlock"
-            label={t('pay.unlockAll')}
+            label={WEB_GUEST ? t('web.premiumInApp') : t('pay.unlockAll')}
             loading={busy}
             onPress={async () => {
+              // Website version: Premium is bought in the app.
+              if (WEB_GUEST) return router.push('/login');
               setBusy(true);
               const ok = await purchasePremium();
               setBusy(false);

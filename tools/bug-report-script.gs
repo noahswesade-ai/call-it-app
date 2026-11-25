@@ -1,6 +1,7 @@
 /**
  * Underdog bug reports and feedback → "Reported bugs" tab of the Underdog Google Doc.
  * Player reports → "Player reports" tab (newest at the top) AND an email to you straight away.
+ * Creator applications (website) → "Creator applications" tab (newest at the top) AND an email.
  *
  * Setup (once):
  *  1. Open the Underdog doc → Extensions → Apps Script. Delete the sample code, paste this file, save.
@@ -15,6 +16,7 @@
 const DOC_ID = '1Jp7BAglrJHX1XS7xHtp6_roxnE7AO0Ayq_CuN1O4qN8';
 const TAB_ID = 't.iviy3t3fjeir'; // "Reported bugs"
 const REPORTS_TAB_ID = 't.liqzsv5weajj'; // "Player reports"
+const CREATORS_TAB_ID = 't.8w29pggxnkqp'; // "Creator applications" (website form)
 
 function clip(s, n) {
   s = String(s == null ? '' : s);
@@ -28,6 +30,7 @@ function doPost(e) {
     const r = JSON.parse(e.postData.contents || '{}');
     if (!r.text || String(r.text).trim().length < 2) return ContentService.createTextOutput('empty');
     if (r.kind === 'report') return playerReport(r);
+    if (r.kind === 'creator') return creatorApplication(r);
     const body = DocumentApp.openById(DOC_ID).getTab(TAB_ID).asDocumentTab().getBody();
     const when = Utilities.formatDate(new Date(r.at || Date.now()), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm');
     // Styled with plain text formatting (bold, size, color): setHeading() fails on paragraphs
@@ -69,6 +72,30 @@ function playerReport(r) {
   return ContentService.createTextOutput('ok');
 }
 
+/** Creator applications from the website: top of the "Creator applications" tab, plus an email. */
+function creatorApplication(r) {
+  const f = r.fields || {};
+  const when = Utilities.formatDate(new Date(r.at || Date.now()), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm');
+  const body = DocumentApp.openById(DOC_ID).getTab(CREATORS_TAB_ID).asDocumentTab().getBody();
+  let i = Math.min(2, body.getNumChildren());
+  const head = body.insertParagraph(i++, '🎬 ' + when + ' · ' + clip(f.name, 60) + ' · ' + clip(f.platform, 20) + ' ' + clip(f.handle, 60) + ' · ' + clip(f.followers, 30) + ' followers');
+  head.editAsText().setBold(true).setItalic(false).setFontSize(12).setForegroundColor('#5B2A9E');
+  const lines = String(r.text).split('\n').slice(1);
+  const text = body.insertParagraph(i++, clip(lines.join('\n'), 3000));
+  text.editAsText().setBold(false).setItalic(false).setFontSize(11).setForegroundColor('#000000');
+  body.insertParagraph(i++, '');
+  const owner = Session.getEffectiveUser().getEmail();
+  if (owner) {
+    MailApp.sendEmail({
+      to: owner,
+      replyTo: String(f.email || '').indexOf('@') > 0 ? String(f.email) : owner,
+      subject: '🎬 Underdog creator application: ' + clip(f.handle, 40) + ' (' + clip(f.platform, 20) + ', ' + clip(f.followers, 30) + ')',
+      body: clip(r.text, 4000) + '\n\nReceived: ' + when + '\nAll applications: https://docs.google.com/document/d/' + DOC_ID + '/edit?tab=' + CREATORS_TAB_ID + '\n(Reply to this email to answer the applicant.)',
+    });
+  }
+  return ContentService.createTextOutput('ok');
+}
+
 /** Run this once from the editor (▶ Run) to check it works: it adds a test entry. */
 function testReport() {
   doPost({ postData: { contents: JSON.stringify({ text: 'Test report from the Apps Script editor', name: 'Setup test', context: 'editor', device: 'Apps Script', at: new Date().toISOString() }) } });
@@ -77,4 +104,9 @@ function testReport() {
 /** Run once from the editor to check player reports (adds a test entry and emails you). */
 function testPlayerReport() {
   doPost({ postData: { contents: JSON.stringify({ kind: 'report', text: '[PLAYER REPORT] TEST\nReported: Test player (guest, no account)\nBy: Setup test\nDetails: test from the Apps Script editor', name: 'Setup test', context: 'editor', device: 'Apps Script', at: new Date().toISOString() }) } });
+}
+
+/** Run once from the editor to check creator applications (adds a test entry and emails you). */
+function testCreatorApplication() {
+  doPost({ postData: { contents: JSON.stringify({ kind: 'creator', text: '[CREATOR APPLICATION] TikTok @test\nName: Setup test · Email: test@example.com · Country: Test', fields: { name: 'Setup test', platform: 'TikTok', handle: '@test', followers: 'Under 1,000', email: 'test@example.com' }, at: new Date().toISOString() }) } });
 }

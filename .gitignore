@@ -43,3 +43,5 @@ yarn-error.*
 # secrets
 .env
 dist-web/
+dist-site/
+dist-game/

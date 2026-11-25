@@ -15,6 +15,7 @@ import { BugReportButton } from '@/ui/BugReport';
 import { GiftNotice } from '@/ui/GiftNotice';
 import { Notifications } from '@/ui/Notifications';
 import { I18nProvider } from '@/i18n';
+import { WEB_GUEST } from '@/state/webGuest';
 import { PremiumNudges, UpgradeButton } from '@/monetize/PremiumNudges';
 
 /**
@@ -45,7 +46,7 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
       >
         {children}
       </View>
-      <Text style={{ position: 'absolute', bottom: 8, color: '#6E5A99', fontSize: 12 }}>Phone preview · 390 wide</Text>
+      {WEB_GUEST ? null : <Text style={{ position: 'absolute', bottom: 8, color: '#6E5A99', fontSize: 12 }}>Phone preview · 390 wide</Text>}
     </View>
   );
 }

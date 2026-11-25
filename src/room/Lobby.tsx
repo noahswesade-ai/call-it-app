@@ -28,6 +28,7 @@ import { Logo } from '@/ui/Logo';
 import { openPremium } from '@/monetize/openPremium';
 import { t, useT } from '@/i18n';
 import { InviteFriendsSheet } from './InviteFriends';
+import { WEB_GUEST } from '@/state/webGuest';
 import { PlayerSheet } from './PlayerProfile';
 
 /**
@@ -42,6 +43,12 @@ const DIFFS: { id: Difficulty; label: string; color: string }[] = [
 ];
 
 export function inviteLink(code: string): string {
+  // Website version (the game lives at …/play/app/ inside the Play page): link to the
+  // Play page itself, which opens the game straight into this room.
+  if (WEB_GUEST && typeof window !== 'undefined') {
+    const play = window.location.pathname.replace(/\/app(\/.*)?$/, '/');
+    return `${window.location.origin}${play}?join=${code}`;
+  }
   if (Platform.OS === 'web' && typeof window !== 'undefined') {
     const base = window.location.pathname.replace(/\/(room|join|avatar|shop|paywall|welcome)?\/?$/, '');
     return `${window.location.origin}${base}/join?code=${code}`;

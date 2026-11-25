@@ -7,6 +7,7 @@ import { PopIn, Pulse } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
 import { openPremium } from './openPremium';
 import { STORE_IS_PLACEHOLDER, showEndOfGameAd } from './store';
+import { WEB_GUEST } from '@/state/webGuest';
 
 /** Seconds before the ad can be skipped (AdMob interstitials: the network decides; this is the placeholder). */
 const SKIP_AFTER = 5;
@@ -32,9 +33,13 @@ export function AdBreak({
   doneIcon?: IconName;
 }) {
   const [left, setLeft] = useState(SKIP_AFTER);
+  // The website's guest version has no ads.
+  useEffect(() => {
+    if (WEB_GUEST) onDone();
+  }, [onDone]);
 
   useEffect(() => {
-    if (STORE_IS_PLACEHOLDER) return;
+    if (STORE_IS_PLACEHOLDER || WEB_GUEST) return;
     let done = false;
     void showEndOfGameAd(false).finally(() => {
       if (!done) onDone();
@@ -50,7 +55,7 @@ export function AdBreak({
     return () => clearTimeout(t);
   }, [left]);
 
-  if (!STORE_IS_PLACEHOLDER) {
+  if (!STORE_IS_PLACEHOLDER || WEB_GUEST) {
     return (
       <View style={styles.wrap}>
         <Text style={styles.sub}>{t('ad.resultsComing')}</Text>

@@ -13,6 +13,7 @@ import { actingHostId, host as hostOf } from '@/game/engine';
 import { preloadSounds } from '@/ui/sound';
 import { GameMenu } from '@/room/GameMenu';
 import { MidGameAdBreak } from '@/monetize/AdBreak';
+import { WEB_GUEST } from '@/state/webGuest';
 
 const playerName = (s: { players: { id: string; name: string }[] }, id: string) => s.players.find((p) => p.id === id)?.name ?? t('ph.theHost');
 import { View, Text } from 'react-native';
@@ -48,7 +49,7 @@ export default function Room() {
     }
     if (n > lastAdBreak.current) {
       lastAdBreak.current = n;
-      if (!profile.premium) setAdOpen(true);
+      if (!profile.premium && !WEB_GUEST) setAdOpen(true);
     }
   }, [state?.adBreak, !!state, profile.premium]);
   useEffect(() => {

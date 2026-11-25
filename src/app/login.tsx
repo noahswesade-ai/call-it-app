@@ -11,6 +11,8 @@ import { Button, Screen, tap } from '@/ui/kit';
 import { Logo } from '@/ui/Logo';
 import { FadeIn } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
+import { GetTheApp } from '@/ui/GetTheApp';
+import { WEB_GUEST } from '@/state/webGuest';
 
 /**
  * Sign up / log in. The first screen on every app open for guests (see state/launch.ts),
@@ -29,6 +31,12 @@ const WHY: [IconName, StringKey][] = [
 ];
 
 export default function Login() {
+  // Website version: accounts are only in the app.
+  if (WEB_GUEST) return <GetTheApp />;
+  return <LoginScreen />;
+}
+
+function LoginScreen() {
   const account = useAccount();
   const { profile } = useProfile();
   const t = useT();

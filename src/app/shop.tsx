@@ -16,6 +16,7 @@ import {
 import { useProfile } from '@/state/profile';
 import { UpgradeSpace } from '@/monetize/PremiumNudges';
 import { PromoCodeEntry } from '@/monetize/PromoCode';
+import { WEB_GUEST } from '@/state/webGuest';
 import { CoinCounter, SpinningCoin } from '@/ui/Coin';
 import { Body, Button, Card, Dim, H1, H2, Row, Screen } from '@/ui/kit';
 import { Pulse, PopIn } from '@/ui/motion';
@@ -45,7 +46,13 @@ export default function Shop() {
         <CoinCounter coins={profile.tokens} size="lg" />
       </Row>
       <UpgradeSpace />
-      {STORE_IS_PLACEHOLDER && (
+      {WEB_GUEST ? (
+        <Card style={{ alignItems: 'center', gap: 10 }}>
+          <Body style={{ textAlign: 'center' }}>{t('web.shopInApp')}</Body>
+          <Button icon="phone" label={t('web.getApp')} onPress={() => router.push('/login')} />
+        </Card>
+      ) : null}
+      {!WEB_GUEST && STORE_IS_PLACEHOLDER && (
         <Card style={{ backgroundColor: 'rgba(80,50,10,0.6)' }}>
           <Dim>{t('shop.testMode')}</Dim>
         </Card>
@@ -82,6 +89,7 @@ export default function Shop() {
         </PopIn>
       )}
 
+      {!WEB_GUEST && (<>
       <Card>
         <H2>{t('shop.free')}</H2>
         <Body>
@@ -122,6 +130,7 @@ export default function Shop() {
           </View>
         </PopIn>
       ))}
+      </>)}
       <PromoCodeEntry />
       <Button icon="palette" label={t('lob.customizeA11y')} variant="secondary" onPress={() => router.push('/avatar')} />
       <Button label={t('join.back')} variant="ghost" onPress={() => router.back()} />

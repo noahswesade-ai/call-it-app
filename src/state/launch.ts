@@ -1,3 +1,5 @@
+import { WEB_GUEST } from './webGuest';
+
 /**
  * What happens when the app opens (every launch, and after a 30+ minute break):
  *  1. Guests (not logged in) see the sign up / log in screen first.
@@ -8,13 +10,14 @@
  */
 export const launch = {
   /** The sign-in screen has been shown (or skipped) this launch. */
-  authDone: false,
+  authDone: WEB_GUEST,
   /** The Premium screen has been shown (or skipped) this launch. */
-  premiumDone: false,
+  premiumDone: WEB_GUEST,
 };
 
 /** Coming back after a long break counts as opening the app again. */
 export function resetLaunch() {
-  launch.authDone = false;
-  launch.premiumDone = false;
+  // The website's guest-only game never shows the sign-in or Premium launch screens.
+  launch.authDone = WEB_GUEST;
+  launch.premiumDone = WEB_GUEST;
 }
