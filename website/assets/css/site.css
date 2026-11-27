@@ -30,7 +30,7 @@
   --radius: 22px;
   --display: 'Bricolage', 'Arial Rounded MT Bold', system-ui, sans-serif;
   --body: 'Jakarta', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --nav-h: 68px;
+  --nav-h: 84px;
   --max: 1160px;
 }
 
@@ -105,7 +105,7 @@ p { margin: 0; }
 }
 .nav .wrap { height: 100%; display: flex; align-items: center; gap: 22px; }
 .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.nav-logo img { height: 44px; width: auto; transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1); }
+.nav-logo img { height: 68px; width: auto; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35)); transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1); }
 .nav-logo:hover img { transform: rotate(-6deg) scale(1.08); }
 .nav-links { display: flex; gap: 6px; margin-left: auto; list-style: none; padding: 0; margin-block: 0; }
 .nav-links a { display: block; padding: 10px 14px; border-radius: 12px; color: var(--white); text-decoration: none; font-weight: 700; font-size: 0.98rem; }
@@ -115,6 +115,8 @@ p { margin: 0; }
 .nav-toggle { display: none; margin-left: auto; background: rgba(255, 255, 255, 0.08); border: 1.5px solid var(--line); color: #fff; width: 46px; height: 46px; border-radius: 14px; cursor: pointer; }
 .nav-toggle svg { width: 22px; height: 22px; }
 @media (max-width: 820px) {
+  :root { --nav-h: 72px; }
+  .nav-logo img { height: 56px; }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .nav-cta { display: none; }
   .nav-links {
