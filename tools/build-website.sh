@@ -26,6 +26,15 @@ EXPO_BASE_URL="$SITE_BASE/play/app" EXPO_PUBLIC_WEB_GUEST=1 EXPO_PUBLIC_RELAY_UR
   EXPO_PUBLIC_BUG_REPORT_URL="$BUG_URL" EXPO_PUBLIC_APP_STORE_URL="$APP_STORE_URL" \
   EXPO_PUBLIC_WEB_URL="$SITE_BASE" \
   npx expo export -p web --output-dir dist-game >/dev/null
+# Hosts like Netlify skip any folder called node_modules when uploading, and Expo puts the
+# game's fonts and icons in assets/node_modules/. Rename it to assets/vendor/ and update the
+# links, or the game stays stuck on its loading logo.
+if [ -d dist-game/assets/node_modules ]; then
+  mv dist-game/assets/node_modules dist-game/assets/vendor
+  grep -rl 'assets/node_modules/' dist-game | while read -r f; do
+    sed -i.bak 's#assets/node_modules/#assets/vendor/#g' "$f" && rm -f "$f.bak"
+  done
+fi
 mkdir -p dist-site/play/app
 cp -R dist-game/. dist-site/play/app/
 rm -rf dist-game
@@ -37,4 +46,5 @@ printf '%s/play/app/*  %s/play/app/index.html  200\n' "$SITE_BASE" "$SITE_BASE" 
 printf '{ "rewrites": [ { "source": "%s/play/app/:path*", "destination": "%s/play/app/index.html" } ] }\n' "$SITE_BASE" "$SITE_BASE" > dist-site/vercel.json
 cp dist-site/play/app/index.html dist-site/404.html
 touch dist-site/.nojekyll
+if find dist-site -type d -name node_modules | grep -q .; then echo "❌ A node_modules folder is still in dist-site/: hosts will skip it."; exit 1; fi
 echo "✅ Built dist-site/ ($(du -sh dist-site | cut -f1)). Preview: node tools/serve-site.mjs"
