@@ -1,0 +1,172 @@
+// DEMO REEL (about 15 s): "Your friends are betting AGAINST you"
+// Beats: hook → wheel spins → Fox vs Panda, room bets 72/28 → underdog wins ×3 → end card.
+// Timings are in frames (30 frames = 1 second).
+import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
+import { art } from '../brand/assets';
+import { Img } from 'remotion';
+import { pop } from '../brand/motion';
+import { colors, fonts, SAFE } from '../brand/theme';
+import {
+  Avatar, Background, BetBar, Captions, Chip, Confetti, EndCard, FaceOff, Rays, SafeZones, Scene, Sfx,
+  UnderdogBurst, Wheel, wheelTickFrames, type WheelProps,
+} from '../components';
+
+export const DEMO_TIMELINE = { hook: 70, wheel: 90, faceoff: 125, win: 85, end: 74 };
+export const DEMO_DURATION = Object.values(DEMO_TIMELINE).reduce((a, b) => a + b, 0);
+
+export type DemoReelProps = { showSafeZones: boolean };
+
+export const DemoReel: React.FC<DemoReelProps> = ({ showSafeZones }) => {
+  const T = DEMO_TIMELINE;
+  let at = 0;
+  const next = (d: number) => { const from = at; at += d; return from; };
+  return (
+    <AbsoluteFill style={{ background: colors.bg }}>
+      <Sequence from={next(T.hook)} durationInFrames={T.hook} name="1 Hook"><Hook /></Sequence>
+      <Sequence from={next(T.wheel)} durationInFrames={T.wheel} name="2 Wheel"><WheelScene /></Sequence>
+      <Sequence from={next(T.faceoff)} durationInFrames={T.faceoff} name="3 Face-off + bets"><FaceOffScene /></Sequence>
+      <Sequence from={next(T.win)} durationInFrames={T.win} name="4 Underdog wins"><WinScene /></Sequence>
+      <Sequence from={next(T.end)} durationInFrames={T.end} name="5 End card">
+        <Scene><EndCard /></Scene>
+        <Sfx name="whoosh" at={0} volume={0.6} />
+        <Sfx name="ding" at={41} volume={0.7} />
+      </Sequence>
+      {showSafeZones && <SafeZones />}
+    </AbsoluteFill>
+  );
+};
+
+/* 1 ─ Hook: Fox gets bet against by the room */
+const FRIENDS = [
+  { animal: 'cat' as const, x: 230, chip: 'Panda. Easy.', rot: -6, at: 18 },
+  { animal: 'frog' as const, x: 540, chip: 'Sorry Fox', rot: 4, at: 26 },
+  { animal: 'owl' as const, x: 790, chip: 'No chance', rot: -3, at: 34 },
+];
+const Hook: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return (
+    <Scene flash={false}>
+      <Background seed="hook" />
+      <Captions text="Your friends are betting *AGAINST* you" start={-6} stagger={3} fontSize={112} />
+      <div style={{ position: 'absolute', left: 540 - 230, top: 640 }}>
+        <Avatar animal="fox" mood={frame < 30 ? 'neutral' : 'sad'} size={460} swayDegrees={frame < 30 ? 3 : 7} />
+      </div>
+      {FRIENDS.map((f, i) => {
+        const s = pop(frame, fps, f.at - 6);
+        const c = pop(frame, fps, f.at);
+        return (
+          <div key={f.animal} style={{ position: 'absolute', left: f.x, top: 1150, transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <div style={{ transform: `scale(${c})`, marginBottom: -10, zIndex: 2 }}>
+              <Chip fontSize={40} rotate={f.rot} bg={i === 1 ? colors.gold : colors.white}>{f.chip}</Chip>
+            </div>
+            <div style={{ transform: `scale(${s})` }}>
+              <Avatar animal={f.animal} mood="happy" size={190} offset={i * 0.8} />
+            </div>
+          </div>
+        );
+      })}
+      <Sfx name="whoosh" at={0} volume={0.6} />
+      {FRIENDS.map((f) => <Sfx key={f.animal} name="pop" at={f.at} />)}
+      <Sfx name="lose" at={31} volume={0.55} />
+    </Scene>
+  );
+};
+
+/* 2 ─ The wheel picks the challenge */
+const WHEEL: WheelProps = { land: 'physical', spinStart: 8, spinEnd: 58, turns: 5, size: 700 };
+const WheelScene: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const enter = pop(frame, fps, 0, { damping: 12, stiffness: 140 });
+  const card = pop(frame, fps, 62);
+  return (
+    <Scene>
+      <Background seed="wheel" glow="#3b1a8a" />
+      <Captions text="The wheel picks the *challenge*" stagger={3} fontSize={100} />
+      <div style={{ position: 'absolute', left: 540 - 350, top: 560, transform: `scale(${enter})` }}>
+        <Wheel {...WHEEL} />
+      </div>
+      <div style={{ position: 'absolute', left: SAFE.left, right: SAFE.left, top: 1310, display: 'flex', justifyContent: 'center' }}>
+        <div style={{
+          transform: `scale(${card})`, background: colors.white, borderRadius: 34, border: '8px solid #2ED18B',
+          padding: '18px 34px', display: 'flex', alignItems: 'center', gap: 22, boxShadow: '0 12px 0 #1f9a63, 0 24px 40px rgba(0,0,0,0.4)',
+        }}>
+          <Img src={art.category('physical')} style={{ width: 96, height: 96 }} />
+          <div>
+            <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 54, color: colors.ink, lineHeight: 1 }}>Physical</div>
+            <div style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 34, color: '#4B3D73', marginTop: 6 }}>Rock, Paper, Scissors, best of 3!</div>
+          </div>
+        </div>
+      </div>
+      {wheelTickFrames(WHEEL, 2).map((f) => <Sfx key={f} name="tick" at={f} volume={0.5} />)}
+      <Sfx name="land" at={WHEEL.spinEnd!} />
+      <Sfx name="reveal" at={62} volume={0.7} />
+    </Scene>
+  );
+};
+
+/* 3 ─ Fox vs Panda, the room bets 72 / 28 */
+const FaceOffScene: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const chip = pop(frame, fps, 84, { damping: 8, stiffness: 180 });
+  const nervous = frame > 84;
+  return (
+    <Scene>
+      <Background seed="vs" glow="#5a1670" />
+      <Captions text="Everyone else bets in *secret*" start={20} stagger={3} fontSize={100} />
+      <div style={{ position: 'absolute', left: SAFE.left - 20, right: SAFE.left - 20, top: 560 }}>
+        <FaceOff
+          a={{ animal: 'fox', name: 'Fox', mood: nervous ? 'sad' : 'neutral' }}
+          b={{ animal: 'panda', name: 'Panda', mood: nervous ? 'happy' : 'neutral', accessories: ['tophat'] }}
+          avatarSize={380}
+        />
+      </div>
+      <Sequence from={40} layout="none">
+        <div style={{ position: 'absolute', left: 90, top: 1120 }}>
+          <BetBar percentA={28} animalA="fox" animalB="panda" width={830} />
+        </div>
+      </Sequence>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1390, display: 'flex', justifyContent: 'center' }}>
+        <div style={{ transform: `scale(${chip})` }}>
+          <Chip fontSize={46} rotate={-3} bg={colors.gold}>
+            Fox is the <span style={{ color: colors.magenta }}>UNDERDOG</span> · pays ×3
+          </Chip>
+        </div>
+      </div>
+      <Sfx name="whoosh" at={0} volume={0.6} />
+      <Sfx name="reveal" at={10} />
+      {[50, 58, 66, 74].map((f) => <Sfx key={f} name="coin" at={f} volume={0.5} />)}
+      <Sfx name="ding" at={84} volume={0.7} />
+      <Sfx name="drumroll" at={88} volume={0.7} />
+    </Scene>
+  );
+};
+
+/* 4 ─ The underdog wins: ×3, confetti */
+const WinScene: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const jump = pop(frame, fps, 4, { damping: 8, stiffness: 150 });
+  return (
+    <Scene>
+      <Background seed="win" glow="#7a2a9e" />
+      <Rays size={2200} opacity={0.18} />
+      <div style={{ position: 'absolute', left: 820, top: 1010, opacity: 0.85 }}>
+        <Avatar animal="panda" mood="sad" size={230} accessories={['tophat']} swayDegrees={2} offset={1} />
+      </div>
+      <div style={{ position: 'absolute', left: 540 - 230, top: 860, transform: `translateY(${(1 - jump) * 300}px) scale(${0.7 + 0.3 * jump})` }}>
+        <Avatar animal="fox" mood="happy" size={460} accessories={['crown']} bobAmount={22} swayDegrees={7} />
+      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: SAFE.top, display: 'flex', justifyContent: 'center' }}>
+        <UnderdogBurst />
+      </div>
+      <Captions text="Backed the Fox? *Triple* points." start={26} stagger={3} fontSize={76} bottom={SAFE.bottom} />
+      <Confetti mode="burst" x={540} y={760} count={160} seed="win-burst" />
+      <Sequence from={10} layout="none"><Confetti mode="rain" count={70} seed="win-rain" /></Sequence>
+      <Sfx name="underdog" at={0} />
+      <Sfx name="jackpot" at={12} volume={0.7} />
+    </Scene>
+  );
+};

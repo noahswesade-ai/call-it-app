@@ -1,0 +1,12 @@
+node_modules/
+# Rendered videos and stills (never commit MP4s)
+out/
+*.mp4
+*.mov
+# Copied in from ../assets and ../website by scripts/sync-assets.mjs
+public/brand/
+public/avatars/
+public/accessories/
+public/categories/
+public/sounds/
+public/fonts/

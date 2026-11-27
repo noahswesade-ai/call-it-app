@@ -1,0 +1,25 @@
+{
+  "name": "underdog-reels",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Underdog reels studio: short vertical promo videos made with Remotion.",
+  "scripts": {
+    "assets": "node scripts/sync-assets.mjs",
+    "start": "npm run assets && remotion studio",
+    "render": "npm run assets && node scripts/render.mjs",
+    "still": "npm run assets && node scripts/still.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
