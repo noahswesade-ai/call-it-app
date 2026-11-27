@@ -1,5 +1,8 @@
 # Story reel: "Nobody bet on her" (Cookie Face)
 
+> The cast now has names (Maya, Jonah, Tess, Marcus, Yuna) and there are four test variants.
+> See **AB-TESTS.md** for the variants and the up-to-date `/animate` prompts.
+
 A painterly animated mini-story of friends playing Underdog, made with the
 `animated-short-film` skill. Vertical 9:16, about 18 s in total.
 
