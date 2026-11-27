@@ -144,3 +144,18 @@ Skills: if the owner adds Claude skills for video or motion design, read them be
 
 Licence note: Remotion is free for individuals and companies of up to 3 people. If Underdog grows past that,
 a Remotion company licence is needed (see remotion.dev/license).
+
+## Story reels (Cookie Face)
+
+The Cookie Face reels mix a painted film made in a video tool with the real game layer from this
+studio. The plan, the test variants and the video prompts are in `story/cookie-face/`.
+
+1. Save the finished films as `public/story/cookie-face/film1.mp4` and `film2.mp4`
+   (Claude can do this for you; these big files are never saved to git).
+2. In the preview, open the **CookieFace** folder and switch on **useFootage** to see the film
+   under the captions. With it off, you see the living-room picture as a stand-in.
+3. Render the test versions:
+
+```bash
+npm run render -- CookieFace-A CookieFace-B CookieFace-C CookieFace-D1 CookieFace-D2
+```

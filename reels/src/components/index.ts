@@ -14,3 +14,4 @@ export * from './Sfx';
 export * from './UnderdogBurst';
 export * from './Wheel';
 export * from './Scene';
+export * from './ChallengeCard';

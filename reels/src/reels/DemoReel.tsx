@@ -1,13 +1,12 @@
 // DEMO REEL (about 19 s): "Your friends are betting AGAINST you"
 // Beats: hook → wheel spins → Fox vs Panda, room bets 28/72 (challenge: Cookie face) → underdog wins ×3 → end card.
 // Timings are in frames (30 frames = 1 second).
-import { AbsoluteFill, Img, Sequence, Series, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Sequence, Series, useCurrentFrame, useVideoConfig } from 'remotion';
 import { z } from 'zod';
-import { art } from '../brand/assets';
 import { pop } from '../brand/motion';
-import { colors, fonts, SAFE } from '../brand/theme';
+import { colors, SAFE } from '../brand/theme';
 import {
-  Avatar, Background, BetBar, Captions, Chip, Confetti, EndCard, FaceOff, Rays, SafeZones, Scene, Sfx,
+  Avatar, Background, BetBar, Captions, ChallengeCard, Chip, Confetti, EndCard, FaceOff, Rays, SafeZones, Scene, Sfx,
   UnderdogBurst, Wheel, wheelTickFrames, type WheelProps,
 } from '../components';
 
@@ -100,19 +99,7 @@ export const WheelScene: React.FC = () => {
         <Wheel {...WHEEL} />
       </div>
       <div style={{ position: 'absolute', left: SAFE.left, right: SAFE.left, top: 1310, display: 'flex', justifyContent: 'center' }}>
-        <div style={{
-          transform: `scale(${card})`, background: colors.white, borderRadius: 34, border: '8px solid #2ED18B',
-          padding: '18px 34px', display: 'flex', alignItems: 'center', gap: 22, boxShadow: '0 12px 0 #1f9a63, 0 24px 40px rgba(0,0,0,0.4)',
-        }}>
-          <Img src={art.category('physical')} style={{ width: 120, height: 120, flexShrink: 0 }} />
-          <div style={{ maxWidth: 560 }}>
-            <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 30, color: '#1f9a63', letterSpacing: '0.12em' }}>PHYSICAL</div>
-            <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 68, color: colors.ink, lineHeight: 1 }}>Cookie face!</div>
-            <div style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 34, color: '#4B3D73', marginTop: 8, lineHeight: 1.2 }}>
-              Cookie on your forehead, into your mouth. No hands!
-            </div>
-          </div>
-        </div>
+        <ChallengeCard scale={card} />
       </div>
       {wheelTickFrames(WHEEL, 2).map((f) => <Sfx key={f} name="tick" at={f} volume={0.5} />)}
       <Sfx name="land" at={WHEEL.spinEnd!} />
