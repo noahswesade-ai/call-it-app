@@ -1,5 +1,7 @@
 // Loads the brand fonts (self-hosted woff2 copies from the website) before any frame renders.
-import { continueRender, delayRender, staticFile } from 'remotion';
+// @remotion/fonts waits for the fonts itself, so no frame is ever drawn in a fallback font.
+import { loadFont } from '@remotion/fonts';
+import { staticFile } from 'remotion';
 
 const FACES: [family: string, file: string, weight: string][] = [
   ['Bricolage', 'bricolage-800.woff2', '800'],
@@ -12,15 +14,9 @@ const FACES: [family: string, file: string, weight: string][] = [
 
 let started = false;
 export function loadBrandFonts() {
-  if (started || typeof document === 'undefined') return;
+  if (started) return;
   started = true;
-  const handle = delayRender('Loading Underdog fonts');
   Promise.all(
-    FACES.map(([family, file, weight]) => {
-      const face = new FontFace(family, `url(${staticFile(`fonts/${file}`)}) format('woff2')`, { weight });
-      return face.load().then((f) => document.fonts.add(f));
-    }),
-  )
-    .catch((e) => console.error('Font load failed', e))
-    .finally(() => continueRender(handle));
+    FACES.map(([family, file, weight]) => loadFont({ family, url: staticFile(`fonts/${file}`), weight, format: 'woff2' })),
+  ).catch((e) => console.error('Font load failed', e));
 }

@@ -1,9 +1,9 @@
 // DEMO REEL (about 15 s): "Your friends are betting AGAINST you"
 // Beats: hook → wheel spins → Fox vs Panda, room bets 72/28 → underdog wins ×3 → end card.
 // Timings are in frames (30 frames = 1 second).
-import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, Sequence, Series, useCurrentFrame, useVideoConfig } from 'remotion';
+import { z } from 'zod';
 import { art } from '../brand/assets';
-import { Img } from 'remotion';
 import { pop } from '../brand/motion';
 import { colors, fonts, SAFE } from '../brand/theme';
 import {
@@ -14,27 +14,39 @@ import {
 export const DEMO_TIMELINE = { hook: 70, wheel: 90, faceoff: 125, win: 85, end: 74 };
 export const DEMO_DURATION = Object.values(DEMO_TIMELINE).reduce((a, b) => a + b, 0);
 
-export type DemoReelProps = { showSafeZones: boolean };
+/** Options you can tick in the Studio's right-hand panel. */
+export const demoReelSchema = z.object({
+  showSafeZones: z.boolean().describe('Shade the areas TikTok/Reels/Shorts cover (preview only, turn off to render)'),
+});
+export type DemoReelProps = z.infer<typeof demoReelSchema>;
+
+/** Loads each scene's images a second early so the Studio preview never flashes a blank frame. */
+const PREMOUNT = 30;
 
 export const DemoReel: React.FC<DemoReelProps> = ({ showSafeZones }) => {
   const T = DEMO_TIMELINE;
-  let at = 0;
-  const next = (d: number) => { const from = at; at += d; return from; };
   return (
     <AbsoluteFill style={{ background: colors.bg }}>
-      <Sequence from={next(T.hook)} durationInFrames={T.hook} name="1 Hook"><Hook /></Sequence>
-      <Sequence from={next(T.wheel)} durationInFrames={T.wheel} name="2 Wheel"><WheelScene /></Sequence>
-      <Sequence from={next(T.faceoff)} durationInFrames={T.faceoff} name="3 Face-off + bets"><FaceOffScene /></Sequence>
-      <Sequence from={next(T.win)} durationInFrames={T.win} name="4 Underdog wins"><WinScene /></Sequence>
-      <Sequence from={next(T.end)} durationInFrames={T.end} name="5 End card">
-        <Scene><EndCard /></Scene>
-        <Sfx name="whoosh" at={0} volume={0.6} />
-        <Sfx name="ding" at={41} volume={0.7} />
-      </Sequence>
+      <Series>
+        <Series.Sequence durationInFrames={T.hook} premountFor={PREMOUNT} name="1 Hook"><Hook /></Series.Sequence>
+        <Series.Sequence durationInFrames={T.wheel} premountFor={PREMOUNT} name="2 Wheel"><WheelScene /></Series.Sequence>
+        <Series.Sequence durationInFrames={T.faceoff} premountFor={PREMOUNT} name="3 Face-off + bets"><FaceOffScene /></Series.Sequence>
+        <Series.Sequence durationInFrames={T.win} premountFor={PREMOUNT} name="4 Underdog wins"><WinScene /></Series.Sequence>
+        <Series.Sequence durationInFrames={T.end} premountFor={PREMOUNT} name="5 End card"><EndScene /></Series.Sequence>
+      </Series>
       {showSafeZones && <SafeZones />}
     </AbsoluteFill>
   );
 };
+
+/* 5 ─ End card */
+export const EndScene: React.FC = () => (
+  <>
+    <Scene><EndCard /></Scene>
+    <Sfx name="whoosh" at={0} volume={0.6} />
+    <Sfx name="ding" at={41} volume={0.7} />
+  </>
+);
 
 /* 1 ─ Hook: Fox gets bet against by the room */
 const FRIENDS = [
@@ -42,7 +54,7 @@ const FRIENDS = [
   { animal: 'frog' as const, x: 540, chip: 'Sorry Fox', rot: 4, at: 26 },
   { animal: 'owl' as const, x: 790, chip: 'No chance', rot: -3, at: 34 },
 ];
-const Hook: React.FC = () => {
+export const Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
@@ -75,7 +87,7 @@ const Hook: React.FC = () => {
 
 /* 2 ─ The wheel picks the challenge */
 const WHEEL: WheelProps = { land: 'physical', spinStart: 8, spinEnd: 58, turns: 5, size: 700 };
-const WheelScene: React.FC = () => {
+export const WheelScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enter = pop(frame, fps, 0, { damping: 12, stiffness: 140 });
@@ -107,7 +119,7 @@ const WheelScene: React.FC = () => {
 };
 
 /* 3 ─ Fox vs Panda, the room bets 72 / 28 */
-const FaceOffScene: React.FC = () => {
+export const FaceOffScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const chip = pop(frame, fps, 84, { damping: 8, stiffness: 180 });
@@ -145,7 +157,7 @@ const FaceOffScene: React.FC = () => {
 };
 
 /* 4 ─ The underdog wins: ×3, confetti */
-const WinScene: React.FC = () => {
+export const WinScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const jump = pop(frame, fps, 4, { damping: 8, stiffness: 150 });

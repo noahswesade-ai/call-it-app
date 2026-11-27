@@ -1,5 +1,5 @@
 // Renders reels to MP4 files in reels/out/.
-//   npm run render              -> renders every reel
+//   npm run render              -> renders every reel (not the single-scene previews like Demo-1-Hook)
 //   npm run render -- DemoReel  -> renders just that one
 import { bundle } from '@remotion/bundler';
 import { getCompositions, renderMedia } from '@remotion/renderer';
@@ -15,7 +15,8 @@ mkdirSync(outDir, { recursive: true });
 console.log('Bundling…');
 const serveUrl = await bundle({ entryPoint: join(reels, 'src/index.ts'), publicDir: join(reels, 'public') });
 const all = await getCompositions(serveUrl);
-const list = wanted.length ? all.filter((c) => wanted.includes(c.id)) : all;
+const isScene = (id) => /^[A-Za-z]+-\d+-/.test(id);
+const list = wanted.length ? all.filter((c) => wanted.includes(c.id)) : all.filter((c) => !isScene(c.id));
 if (!list.length) {
   console.error(`No reel called ${wanted.join(', ')}. Reels: ${all.map((c) => c.id).join(', ')}`);
   process.exit(1);
@@ -29,6 +30,9 @@ for (const composition of list) {
     serveUrl,
     codec: 'h264',
     crf: 16,
+    // remotion.config.ts only applies to the CLI, so set frame quality here too (default would be 80).
+    imageFormat: 'jpeg',
+    jpegQuality: 95,
     audioCodec: 'aac',
     outputLocation: file,
     onProgress: ({ progress }) => {

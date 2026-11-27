@@ -37,6 +37,9 @@ and press the space bar to play it. You can scrub through it like a video editor
 Tip: in the right-hand panel, switch **showSafeZones** on. Red shading marks the edges that TikTok and
 Instagram cover with their own buttons and captions. Text should stay out of the red.
 
+Each scene of a reel is also listed on its own (for example the **DemoReel-Scenes** folder has
+`Demo-1-Hook`, `Demo-2-Wheel` and so on), so you can look at one part without scrubbing the whole video.
+
 Press `Ctrl + C` in the Terminal to stop the preview.
 
 ## Make the MP4 (render)
@@ -45,7 +48,7 @@ Press `Ctrl + C` in the Terminal to stop the preview.
 npm run render
 ```
 
-That renders every reel. To render just one, add its name:
+That renders every full reel (the single-scene previews are skipped). To render just one, add its name:
 
 ```bash
 npm run render -- DemoReel
