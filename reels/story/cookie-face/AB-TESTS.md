@@ -112,3 +112,26 @@ Once this round has a winning hook, test the end card on that winner: the curren
 Friends join from their browser." This tests the last step of the funnel: does removing the
 "will my friends have to download it too?" worry raise downloads per 1,000 views? (Goals 1
 and 5: guests join with no install, and every room turns into the next host.)
+
+## Films made in the chat (cut-out puppets of the owner's art)
+
+The two films are made directly from the owner's character images in `Underdog/Reels Characters`:
+each character is cut off its grey sheet (`node scripts/cutout.mjs`, nothing repainted) and animated
+as a cut-out puppet over the living-room painting in `src/reels/CookieStage.tsx`. They slide, hop,
+lean and shake; the cookies, phone glows and camera moves are added in code. Film 1 watches the
+group; Film 2 is over Tess's shoulder (her back view from her sheet). Same beats as the master
+prompts, so the game layer lands on the picture. AI-video versions can still be swapped in later
+(`useFootage`).
+
+Rebuild the cut-outs (if the sheets change):
+
+```bash
+S="/path/to/Reels Characters"   # the folder with the character sheets
+node scripts/cutout.mjs "$S/maya.png" 105 0 400 1086 public/story/cookie-face/cast/maya.png
+node scripts/cutout.mjs "$S/jonah.png" 50 0 460 1086 public/story/cookie-face/cast/jonah.png
+node scripts/cutout.mjs "$S/tess (cropped).png" 0 0 196 1024 public/story/cookie-face/cast/tess.png
+node scripts/cutout.mjs "$S/tess (cropped).png" 332 0 156 1024 public/story/cookie-face/cast/tess-back.png
+node scripts/cutout.mjs "$S/marcus+yuna.png" 70 0 470 1536 public/story/cookie-face/cast/marcus.png
+node scripts/cutout.mjs "$S/marcus+yuna.png" 515 0 460 1536 public/story/cookie-face/cast/yuna.png
+```
+

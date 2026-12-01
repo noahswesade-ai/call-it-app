@@ -1,13 +1,14 @@
 // COOKIE FACE story reel: the generated painterly film with the real Underdog layer on top.
 // Variants (see story/cookie-face/AB-TESTS.md): A story hook, B explain-the-game hook,
 // C Tess's point of view, D1 cliffhanger (part 1), D2 the result (part 2).
-// Footage: public/story/cookie-face/film1.mp4 (A, B, D) and film2.mp4 (C).
-// Until the films exist, `useFootage: false` shows the living-room plate as a stand-in.
+// The films are the owner's character art as cut-out puppets (CookieStage.tsx). If AI videos are made later,
+// put them in public/story/cookie-face/film1.mp4 (A, B, D) and film2.mp4 (C) and switch on `useFootage`.
 import { Video } from '@remotion/media';
-import { AbsoluteFill, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { z } from 'zod';
 import { pop } from '../brand/motion';
 import { colors, fonts, SAFE } from '../brand/theme';
+import { CookieStage } from './CookieStage';
 import { Captions, ChallengeCard, Chip, Confetti, EndCard, SafeZones, Scene, Sfx } from '../components';
 
 /** Key moments in the 15 s films, in frames (30 = 1 s). Matches MASTER-PROMPTS.md. */
@@ -24,7 +25,7 @@ const D1_HOLD = 45; // the "comment your bet" freeze at the end of part 1
 
 export const cookieFaceSchema = z.object({
   variant: z.enum(['A', 'B', 'C', 'D1', 'D2']),
-  useFootage: z.boolean().describe('Off = show the living-room plate until the generated films are in public/story/cookie-face/'),
+  useFootage: z.boolean().describe('Off = the cut-out puppet films (your character art). On = AI videos film1.mp4 / film2.mp4 in public/story/cookie-face/'),
   showSafeZones: z.boolean(),
 });
 export type CookieFaceProps = z.infer<typeof cookieFaceSchema>;
@@ -67,9 +68,8 @@ export const CookieFace: React.FC<CookieFaceProps> = ({ variant, useFootage, sho
   );
 };
 
-/** The generated film, or the plate as a stand-in until it exists. */
+/** The film: the owner's characters as cut-out puppets (default), or an AI-generated video file. */
 const Footage: React.FC<{ film: 1 | 2; useFootage: boolean; trimBefore: number; freeze?: boolean }> = ({ film, useFootage, trimBefore, freeze }) => {
-  const frame = useCurrentFrame();
   const fill: React.CSSProperties = { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' };
   if (useFootage) {
     const src = staticFile(`story/cookie-face/film${film}.mp4`);
@@ -77,15 +77,7 @@ const Footage: React.FC<{ film: 1 | 2; useFootage: boolean; trimBefore: number; 
       ? <Video src={src} trimBefore={trimBefore} trimAfter={trimBefore + 1} muted style={fill} />
       : <Video src={src} trimBefore={trimBefore || undefined} volume={0.85} style={fill} />;
   }
-  return (
-    <AbsoluteFill>
-      <Img src={staticFile('story/cookie-face/plate.webp')} style={{ ...fill, scale: String(1.05 + frame * 0.0002) }} />
-      <div style={{
-        position: 'absolute', left: 0, right: 0, top: 860, textAlign: 'center', fontFamily: fonts.body, fontWeight: 800,
-        fontSize: 40, color: 'rgba(255,255,255,0.75)', textShadow: '0 3px 10px rgba(0,0,0,0.8)',
-      }}>FILM {film} GOES HERE</div>
-    </AbsoluteFill>
-  );
+  return <CookieStage film={film} offset={trimBefore} freezeAt={freeze ? trimBefore : undefined} />;
 };
 
 /** Captions, bet chip, challenge card, ×3 payoff and the game's own sounds, timed to the film. */
@@ -94,7 +86,7 @@ const GameLayer: React.FC<{ variant: CookieFaceProps['variant']; offset: number 
   const { fps } = useVideoConfig();
   const f = local + offset; // time in the film
   const hook = HOOK[variant];
-  const fadeHook = interpolate(local, [95, 110], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const fadeHook = interpolate(local, variant === 'D2' ? [50, 62] : [95, 110], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const chipIn = pop(f, fps, FILM.bets + 6);
   const chipOut = interpolate(f, [FILM.duel - 4, FILM.duel + 6], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const card = pop(f, fps, FILM.duel + 4, { damping: 9, stiffness: 150 });
@@ -145,8 +137,11 @@ const GameLayer: React.FC<{ variant: CookieFaceProps['variant']; offset: number 
       {offset === 0 && <Sfx name="whoosh" at={0} volume={0.5} />}
       {offset === 0 && <Sfx name="pop" at={at(FILM.bets + 6)} volume={0.6} />}
       {offset === 0 && <Sfx name="reveal" at={at(FILM.duel + 4)} volume={0.6} />}
+      {offset === 0 && <Sfx name="tick" at={at(87)} volume={0.6} />}
+      {offset === 0 && <Sfx name="pop" at={at(147)} volume={0.7} />}
       {offset === 0 && <Sfx name="drumroll" at={at(FILM.duel + 70)} volume={0.45} />}
       {variant !== 'D1' && <Sfx name="lose" at={at(FILM.drop)} volume={0.35} />}
+      {variant !== 'D1' && <Sfx name="pop" at={at(FILM.catch)} volume={0.7} />}
       {variant !== 'D1' && <Sfx name="underdog" at={at(FILM.payoff)} volume={0.8} />}
       {variant !== 'D1' && <Sfx name="jackpot" at={at(FILM.payoff + 10)} volume={0.6} />}
     </AbsoluteFill>
