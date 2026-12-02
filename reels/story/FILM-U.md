@@ -141,167 +141,259 @@ The first 1.5 s is the payoff frozen; the actual footage starts at the rewind. T
 
 ---
 
-## 5. Clip prompts
+## 5. Clip prompts (still frame → video workflow)
+
+**How it works:** for each clip you generate a **still opening frame** (text-to-image), then animate it into a **video clip** (image-to-video on Higgsfield Canvas). This gives you control over the starting composition before any motion happens.
 
 **Default model:** Kling 4.0 — References mode, 9:16, 1080p.
 **Fallback:** Seedance 2.5 — 9:16, 1080p, matching reference images attached.
-**Elements to create first:** @Sam, @Priya, @Leo, @Maya, @Jordan, @Ava (Character), @LivingRoom (Location).
+**Elements to set up first:** @Sam, @Priya, @Leo, @Maya, @Jordan, @Ava (Character), @LivingRoom (Location).
 
-### Clip 1 — The group on the sofa (3 s)
+**Style lock (use in every prompt):** Photorealistic, 35 mm film grain, shallow depth of field, warm 3200K lighting from a floor lamp and string lights, cosy night-time apartment. No text, no logos, no watermarks, no extra people.
 
-> **Model:** Kling 4.0 · References mode · 9:16 · 1080p · 3 s
-> **Elements:** @Sam @Priya @Leo @Maya @Jordan @Ava @LivingRoom
->
-> ```
-> SCENE: Six friends sit on a charcoal L-shaped sofa in a cosy apartment living room at night. Warm golden lighting from a floor lamp and string lights. One person in the centre-left holds up a smartphone toward the group. Everyone is smiling, leaning in, energy building. A bowl of popcorn sits on the coffee table.
->
-> ACTIVE REFERENCES: @Sam sits centre-left, holding up his phone, confident grin. @Priya sits to his right, calm small smile. @Leo sits to Priya's right, leaning forward with an eager grin. @Maya sits to Sam's left, nudging @Jordan beside her. @Jordan leans on the armrest, relaxed. @Ava sits on the far right of the L, laughing.
->
-> ACTION TIMING: 0–1 s everyone settles into position and looks at the phone Sam holds up. 1–2 s Maya nudges Jordan, Leo rubs his hands together. 2–3 s Sam lowers the phone as everyone picks up their own phones from the coffee table.
->
-> CAMERA: Wide shot at eye level, static with subtle handheld micro-drift. All six faces visible.
->
-> LIGHTING: Warm 3200K from a floor lamp camera-right, string lights along the back wall, soft fill from the left.
->
-> AUDIO: Room ambience — muffled laughter, sofa fabric rustling, the clink of a glass being set down. No music, no dialogue.
->
-> LOCKS: No text on screen, no visible logos on clothing, no extra people, no TV or monitor visible, no daylight. Exactly six people.
-> ```
->
-> **Start frame:** None (first clip).
-> **Acceptance checks:** All six characters recognisable and in the right seats. Living room matches the location plate. Warm night-time lighting. No text or logos generated. Faces not distorted.
-> **If it fails:** Reduce to 4 characters visible (Sam, Priya, Leo, plus one) and show the others in the next clip. Try Seedance 2.5 if faces are inconsistent.
+---
 
-### Clip 2 — Betting on phones (3 s)
+### Still 0 — The Payoff Freeze (for Shot 1, 0–1.5 s)
 
-> **Model:** Kling 4.0 · References mode · 9:16 · 1080p · 3 s
-> **Elements:** @Sam @Priya @Leo @Maya @Jordan @Ava @LivingRoom
->
-> ```
-> SCENE: Same living room, same group on the sofa. Everyone is looking down at their own phones, tapping the screen with their thumbs. Sam leans back with arms crossed, confident. Priya glances at her phone calmly. Leo grins to himself while tapping.
->
-> ACTIVE REFERENCES: @Sam centre-left, arms crossed, leaning back, confident smirk. @Priya centre-right, looking at phone, calm. @Leo to Priya's right, grinning while tapping phone. @Maya tapping phone, biting her lip. @Jordan tapping phone lazily. @Ava tapping phone, amused.
->
-> ACTION TIMING: 0–1.5 s everyone taps their phones, quick glances between Sam and Priya. 1.5–3 s one by one they finish tapping and look up — Leo is last, he looks up with a knowing grin.
->
-> CAMERA: Medium shot at eye level, slow drift left to right across the group. Focus shifts from Sam to Priya to Leo.
->
-> LIGHTING: Same warm 3200K setup as Clip 1.
->
-> AUDIO: Soft phone taps, fabric shifting, one person exhales a quiet laugh. No music, no dialogue.
->
-> LOCKS: No text on screen, no visible phone screens (they face the characters), no logos, no extra people. Phone screens must face away from camera.
-> ```
->
-> **Start frame:** Last frame of Clip 1.
-> **Acceptance checks:** Sam's confidence and Priya's calm must contrast visibly. Leo's grin reads as "I know something you don't." All phones face away from camera (the bet screen is a Remotion overlay). Clothing matches Clip 1.
-> **If it fails:** If phone screens show, re-prompt with "phones tilted away from camera, screens not visible." If character consistency breaks, attach Clip 1's last frame as a start frame reference.
+This is a **still image only** — no video. It opens the reel frozen, with the hook text over it.
 
-### Clip 3 — Sam misses twice (4 s)
+**Text-to-image prompt:**
 
-> **Model:** Kling 4.0 · References mode · 9:16 · 1080p · 5 s
-> **Elements:** @Sam @Priya @Leo @Maya @Jordan @Ava @LivingRoom
->
-> ```
-> SCENE: Sam stands up from the sofa, picks a piece of popcorn from the bowl on the coffee table, and throws it straight up above his head. He tilts his head back, opens his mouth — the popcorn bounces off his chin. The group laughs. Sam laughs too, picks up another piece, throws it — misses again, it hits his cheek. Bigger laughs.
->
-> ACTIVE REFERENCES: @Sam standing in front of the sofa, centre frame. @Priya seated behind him to his right, watching with a slight smile. @Leo seated, leaning forward, grinning. @Maya, @Jordan, @Ava seated, laughing.
->
-> ACTION TIMING: 0–0.5 s Sam stands and picks up popcorn. 0.5–2 s he throws it up, tilts head back, it bounces off his chin. 2–3 s he laughs, picks another piece. 3–5 s second throw, misses again (hits cheek), the whole group laughs harder.
->
-> CAMERA: Medium shot, slight low angle looking up at Sam. The seated friends visible in the background. Subtle handheld.
->
-> PHYSICS: Popcorn follows a natural arc — tossed about 30 cm above his head, falls with gravity. No slow motion.
->
-> LIGHTING: Same warm setup. Sam lit from the front by the floor lamp.
->
-> AUDIO: Popcorn tossed (a tiny pop of air), it bouncing off skin, laughter building. No music.
->
-> LOCKS: No text, no logos, no extra people. Sam does NOT catch the popcorn in this clip. Both attempts must visibly fail.
-> ```
->
-> **Start frame:** A still of Sam beginning to stand from Clip 2's final position.
-> **Acceptance checks:** Popcorn clearly misses his mouth both times. The group's laughter is visible. Sam's outfit matches. The arc of the popcorn looks natural, not teleporting.
-> **If it fails:** Split into two 3-s clips (one miss each). If popcorn physics are wrong, add "popcorn kernel is small, light, white — it tumbles as it falls" to the prompt. For Seedance 2.5, describe the physics more explicitly.
+```
+GLOBAL STYLE: Photorealistic, 35 mm film grain, shallow depth of field, warm 3200K lighting, cosy apartment at night.
 
-### Clip 4 — Priya catches it (3 s)
+SCENE: A young woman has just caught a piece of popcorn in her mouth. Her eyes are wide with delighted surprise, mouth closed around the popcorn, a grin breaking through. Beside her, a young man with curly auburn hair is half-rising off the sofa, mouth open in shock and joy, one fist starting to pump. Behind them, four friends on a charcoal sofa look stunned — jaws dropping, hands on heads. A bowl of popcorn on a coffee table, string lights on the back wall. Night-time living room.
 
-> **Model:** Kling 4.0 · References mode · 9:16 · 1080p · 3 s
-> **Elements:** @Sam @Priya @Leo @LivingRoom
->
-> ```
-> SCENE: Priya stands up calmly from the sofa. She picks one piece of popcorn from the bowl, tosses it up with a casual flick of her wrist, tilts her head back slightly, and catches it cleanly in her mouth. A beat of silence. Then her eyes go wide with delighted surprise — she didn't expect it either.
->
-> ACTIVE REFERENCES: @Priya standing centre frame, the focus. @Sam seated behind her to the left, jaw dropping. @Leo seated to the right, already starting to rise, eyes huge.
->
-> ACTION TIMING: 0–0.5 s Priya stands, picks up popcorn. 0.5–1.5 s she tosses it up casually, catches it in her mouth. 1.5–2.5 s a silent beat, then her eyes widen in surprise. 2.5–3 s Sam's jaw drops, Leo starts rising.
->
-> CAMERA: Medium shot matching Clip 3's angle (slight low angle), on Priya. Sam and Leo visible in background. Subtle handheld.
->
-> PHYSICS: One popcorn kernel, tossed about 25 cm up, caught cleanly. Natural gravity, no slow motion.
->
-> LIGHTING: Same warm setup.
->
-> AUDIO: The soft toss, a tiny "pop" of the catch, then dead silence for one beat, then the start of gasps. No music.
->
-> LOCKS: No text, no logos, no extra people beyond those named. Priya MUST catch the popcorn on the first try. Her expression must shift from calm to surprised after catching it.
-> ```
->
-> **Start frame:** Last frame of Clip 3.
-> **Acceptance checks:** The catch is clear and visible — the popcorn goes into her mouth, not just near her face. Her surprise reads as genuine. Sam and Leo's reactions start. Outfit and setting match.
-> **If it fails:** If the catch isn't clear, re-prompt with "close-up on Priya's face, popcorn enters her open mouth from above, she closes her mouth around it." If expressions are flat, describe the emotion more ("her eyebrows rise, eyes widen, a sudden open-mouthed grin").
+ACTIVE REFERENCES: @Priya centre-right, standing, eyes wide, grinning, popcorn just caught. @Leo to her right, half-standing, mouth open, ecstatic. @Sam centre-left, seated, jaw dropped. @Maya, @Jordan, @Ava seated behind, stunned reactions.
 
-### Clip 5 — Leo's celebration (3 s)
+CAMERA: Medium close-up on Priya and Leo, the others soft in the background. Eye level, static.
 
-> **Model:** Kling 4.0 · References mode · 9:16 · 1080p · 3 s
-> **Elements:** @Sam @Priya @Leo @Maya @Jordan @Ava @LivingRoom
->
-> ```
-> SCENE: Leo LEAPS off the sofa, both fists pumping in the air, mouth wide open yelling in triumph. He is the only one who bet on Priya. The others react: Maya shoves Jordan's shoulder in disbelief, Jordan throws his head back groaning, Ava claps her hand over her mouth laughing. Sam sits back down, shaking his head with a rueful grin. Priya covers her mouth with both hands, grinning behind them.
->
-> ACTIVE REFERENCES: @Leo centre frame, airborne or just landed, fists up, ecstatic. @Sam sinking back onto the sofa, shaking his head, smiling. @Priya hands over mouth, eyes crinkled, grinning. @Maya shoving @Jordan. @Jordan head thrown back. @Ava hand over mouth.
->
-> ACTION TIMING: 0–1 s Leo launches off the sofa, fists up. 1–2 s Maya shoves Jordan, Ava gasps, Sam sits back down shaking his head. 2–3 s Leo lands and turns to Priya with arms spread ("I believed!"), Priya giggles behind her hands.
->
-> CAMERA: Wide shot, eye level, slight shake from Leo's jump. All six visible.
->
-> LIGHTING: Same warm setup.
->
-> AUDIO: Leo's triumphant yell, overlapping groans, laughter, the thud of his feet landing, sofa springs. No music.
->
-> LOCKS: No text, no logos, no extra people. Leo must be the most energetic person in the frame. The contrast between Leo's triumph and the others' shock must be clear.
-> ```
->
-> **Start frame:** Last frame of Clip 4.
-> **Acceptance checks:** Leo's celebration is unmistakably bigger than anyone else's reaction. All six are visible and recognisable. The emotion reads: Leo is thrilled, Sam is a good sport, Priya is quietly delighted, the rest are in playful disbelief. Outfits match.
-> **If it fails:** If too many things happen at once, simplify: keep only Leo jumping and Sam/Priya reacting, cut the others' specific actions to "the rest react with laughter and groans."
+LIGHTING: Warm floor lamp camera-right, string lights along the back wall.
+
+LOCKS: No text, no logos, no extra people, no TV. Exactly six people. Priya's expression must read as genuine surprise. This is a frozen moment — all motion is implied.
+```
+
+**Audio:** None (silent freeze, Remotion adds a bass hit).
+**R11 voiceover line (if used):** None — the voiceover hasn't started yet.
+**Acceptance checks:** Priya's catch moment is clear (mouth closed around popcorn, not mid-toss). Leo's reaction contrasts with the stunned group. All six recognisable. Warm night lighting.
+**If it fails:** Simplify to only Priya and Leo in frame, the others cropped or blurred behind.
+
+---
+
+### Clip 1 — The Group on the Sofa (Shot 2, ~3 s)
+
+The story rewinds to the start. Six friends are on the sofa, the game is about to begin.
+
+**Text-to-image prompt (opening frame):**
+
+```
+GLOBAL STYLE: Photorealistic, 35 mm film grain, shallow depth of field, warm 3200K lighting, cosy apartment at night.
+
+SCENE: Six friends sit on a charcoal L-shaped sofa in a small apartment living room at night. The young man in the centre-left holds up a smartphone toward the group, showing them the screen. Everyone is smiling and leaning in. A half-full bowl of popcorn sits on a low wooden coffee table in front of them. String lights along the bookshelf behind, a warm floor lamp in the corner.
+
+ACTIVE REFERENCES: @Sam centre-left, holding phone up, confident grin. @Priya to his right, calm small smile, legs tucked under her. @Leo to Priya's right, leaning forward eagerly, hands on knees. @Maya to Sam's left, mid-nudge toward @Jordan. @Jordan on the left armrest, one arm draped over the back, relaxed. @Ava on the far right of the L-shape, laughing warmly.
+
+CAMERA: Wide shot, eye level, all six faces visible. Static.
+
+LIGHTING: Warm floor lamp camera-right, string lights on back wall, soft ambient fill.
+
+LOCKS: No text, no logos on clothing, no TV, no extra people, no daylight. Exactly six people. Phone screen faces toward the group, not the camera.
+```
+
+**Image-to-video prompt:**
+
+```
+Animate from this still frame. The group comes alive over 3 seconds: Sam lowers his phone and sets it on the coffee table (0–1 s). Maya nudges Jordan's arm and Leo rubs his hands together excitedly (1–2 s). Everyone picks up their own phones from the coffee table and their laps (2–3 s). Camera holds static with subtle handheld micro-drift. Warm golden lighting throughout. No text, no logos, no extra people appear. Natural room ambience — quiet laughter, sofa fabric, a glass clinks.
+```
+
+**Audio:** Room ambience — quiet chatter, fabric rustling, a glass set down. No music, no dialogue.
+**R11 voiceover line:** *"Two friends get picked to face off."*
+**Acceptance checks:** All six recognisable and in correct seats. Living room matches the location plate. Warm night-time lighting. No text or logos generated. Motion feels natural — no limbs teleporting.
+**If it fails:** Reduce to 4 visible (Sam, Priya, Leo + one). If motion is jittery, shorten to 2 s and slow down in post. Try Seedance 2.5 if faces are inconsistent.
+
+---
+
+### Clip 2 — Betting on Phones (Shot 3, ~3 s)
+
+Everyone bets. Sam is cocky, Priya is calm, Leo knows something they don't.
+
+**Text-to-image prompt (opening frame):**
+
+```
+GLOBAL STYLE: Photorealistic, 35 mm film grain, shallow depth of field, warm 3200K lighting, cosy apartment at night.
+
+SCENE: Same living room. Six friends on the charcoal sofa, each looking down at a phone in their hands, thumbs hovering over the screens. The young man centre-left leans back with arms crossed and no phone, a confident smirk — he's one of the two playing, not betting. The young woman to his right holds her phone loosely, calm. The young man with curly auburn hair to her right grins to himself while tapping his phone. The others are focused on their screens.
+
+ACTIVE REFERENCES: @Sam centre-left, arms crossed, leaning back, smirk, no phone. @Priya centre-right, phone in hand, calm expression. @Leo to Priya's right, grinning while looking at his phone. @Maya tapping phone, biting her lip. @Jordan tapping phone, relaxed. @Ava tapping phone, amused half-smile.
+
+CAMERA: Medium shot, eye level, slight left-to-right composition. All six visible.
+
+LIGHTING: Same warm 3200K, floor lamp and string lights.
+
+LOCKS: No text, no logos, no extra people. All phone screens face the characters, NOT the camera. Exactly six people.
+```
+
+**Image-to-video prompt:**
+
+```
+Animate from this still frame over 3 seconds. Everyone taps their phones with quick glances between Sam and Priya (0–1.5 s). One by one they finish tapping and look up — Maya first, then Jordan, then Ava (1.5–2.5 s). Leo is last to look up; he raises his eyes with a knowing, mischievous grin (2.5–3 s). Camera drifts slowly left to right. Phone screens stay facing the characters, never the camera. No text, no logos. Room ambience — soft taps on glass screens, fabric shifting, one person exhales a quiet laugh.
+```
+
+**Audio:** Soft phone taps, fabric shifting, a quiet exhale-laugh. No music, no dialogue.
+**R11 voiceover line:** *"Tonight: Sam and Priya."*
+**Acceptance checks:** Sam's confidence and Priya's calm must contrast visibly. Leo's grin reads as "I know something you don't." Phone screens never face the camera (the bet screen is a Remotion overlay). Clothing and seating match Clip 1.
+**If it fails:** If screens show, re-prompt with "all phones angled sharply away from camera, only the backs of phones visible." If character consistency breaks, attach the Clip 1 opening frame as an additional reference.
+
+---
+
+### Clip 3 — Sam Misses Twice (Shot 4, ~5 s)
+
+Sam stands, grabs popcorn, misses twice. The group cracks up.
+
+**Text-to-image prompt (opening frame):**
+
+```
+GLOBAL STYLE: Photorealistic, 35 mm film grain, shallow depth of field, warm 3200K lighting, cosy apartment at night.
+
+SCENE: A young man stands in front of a charcoal sofa, reaching toward a half-full bowl of popcorn on a coffee table. He's confident, grinning, about to pick up a piece. Behind him on the sofa, five friends watch — the young woman in the sage sweater has a slight amused smile, the man with curly auburn hair leans forward eagerly. The others lean in, excited.
+
+ACTIVE REFERENCES: @Sam standing centre frame, bending slightly toward the coffee table, reaching for popcorn, confident grin. @Priya seated behind him to his right, slight amused smile. @Leo seated, leaning forward, eager. @Maya, @Jordan, @Ava seated, watching with anticipation.
+
+CAMERA: Medium shot, slight low angle looking up at Sam. The seated friends visible in the soft-focus background. Static.
+
+LIGHTING: Floor lamp lights Sam from the front-right. String lights behind.
+
+LOCKS: No text, no logos, no extra people. Sam is the clear focal point. Exactly six people.
+```
+
+**Image-to-video prompt:**
+
+```
+Animate from this still frame over 5 seconds. Sam picks up a piece of popcorn, stands up straight, and throws it up above his head (0–1 s). He tilts his head back, opens his mouth — the popcorn bounces off his chin and falls. Everyone laughs (1–2.5 s). Sam laughs too, picks up another piece of popcorn from the bowl (2.5–3.5 s). He throws it up again — it hits his cheek and bounces away. The group laughs even harder, some clapping (3.5–5 s). Camera holds at a slight low angle with subtle handheld shake. Popcorn follows a natural arc, tossed about 30 cm up, falling with real gravity. No slow motion. No text, no logos. Sound: the tiny pop of the toss, popcorn bouncing off skin, building laughter.
+```
+
+**Audio:** Popcorn tossing, bouncing off skin, building group laughter. No music.
+**R11 voiceover line:** *"First to catch popcorn in their mouth wins. Everyone else secretly bets. Three on Sam. One on Priya."*
+**Acceptance checks:** Popcorn clearly misses his mouth both times (bounces off chin, then cheek). The group's laughter is visible. Sam's outfit matches. Popcorn arc looks natural, not teleporting.
+**If it fails:** Split into two separate clips — one miss each (3 s + 3 s), each with its own opening frame. If popcorn physics are wrong, add "small white popcorn kernel, it tumbles and spins as it falls" to the prompt. For Seedance 2.5, describe each physics beat frame by frame.
+
+---
+
+### Clip 4 — Priya Catches It (Shot 5, ~3 s)
+
+Priya's turn. She catches it first try. Her own surprise sells the moment.
+
+**Text-to-image prompt (opening frame):**
+
+```
+GLOBAL STYLE: Photorealistic, 35 mm film grain, shallow depth of field, warm 3200K lighting, cosy apartment at night.
+
+SCENE: A young woman stands calmly in front of a charcoal sofa, holding a single piece of popcorn between her thumb and forefinger at chest height. She looks at it with quiet focus, a trace of a smile. Behind her to the left, the young man in the navy tee is seated, watching with an amused "this won't work" expression. To the right, the man with curly auburn hair is on the edge of his seat, eyes locked on her.
+
+ACTIVE REFERENCES: @Priya standing centre frame, holding popcorn, calm and focused. @Sam seated behind her to the left, amused skepticism. @Leo seated to the right, leaning forward, intense focus.
+
+CAMERA: Medium shot, slight low angle matching Clip 3. Priya is the clear focal point. Static.
+
+LIGHTING: Floor lamp lights Priya from the front-right. String lights behind.
+
+LOCKS: No text, no logos, no extra people beyond those named. Priya holds exactly one piece of popcorn.
+```
+
+**Image-to-video prompt:**
+
+```
+Animate from this still frame over 3 seconds. Priya casually flicks the popcorn up with her wrist (0–0.5 s). She tilts her head back slightly, the popcorn arcs up and drops cleanly into her open mouth. She closes her mouth around it (0.5–1.5 s). A beat of silence. Then her eyes widen with genuine surprise — she didn't expect to catch it (1.5–2.5 s). Behind her, Sam's jaw drops. Leo's eyes go huge and he starts rising from the sofa (2.5–3 s). Camera holds steady. One popcorn kernel, tossed about 25 cm up, caught cleanly. Natural gravity. No text, no logos. Sound: the soft flick of the toss, a tiny pop of the catch landing in her mouth, then dead silence for one beat, then the beginning of gasps from the group.
+```
+
+**Audio:** Soft toss, the catch, a beat of silence, then the start of gasps. No music.
+**R11 voiceover line:** *"Here's the twist: if a third of the room or fewer backed the winner, those bets pay triple."*
+**Acceptance checks:** The catch is visible and unambiguous — popcorn enters her mouth, not just near her face. Her expression shifts from calm to genuinely surprised (eyebrows up, eyes wide, grin breaking). Sam and Leo's background reactions start. Outfit and setting match.
+**If it fails:** If the catch isn't visible, generate a tighter opening frame (close-up on Priya's face and hand, popcorn between fingers) and animate just the toss and catch at that closer framing. If expressions are flat, add "her eyebrows shoot up, her eyes go round, an involuntary open-mouthed grin" to the video prompt.
+
+---
+
+### Clip 5 — Leo's Celebration (Shot 6, ~3 s)
+
+Leo erupts. He was the only one who believed. Everyone else groans and laughs.
+
+**Text-to-image prompt (opening frame):**
+
+```
+GLOBAL STYLE: Photorealistic, 35 mm film grain, shallow depth of field, warm 3200K lighting, cosy apartment at night.
+
+SCENE: In a living room at night, a young man with curly auburn hair is mid-leap off a charcoal sofa, both fists pumped above his head, mouth wide open in a triumphant yell. He is the most energetic person in the frame. Around him on the sofa: a young man in a navy tee sits back shaking his head with a rueful grin, a young woman in a sage sweater covers her mouth with both hands while grinning, another young woman shoves the shoulder of the tall man beside her, and a woman in a coral cardigan has her hand clapped over her mouth in shock.
+
+ACTIVE REFERENCES: @Leo centre frame, mid-leap or just launched, fists up, mouth open, ecstatic. @Sam sinking into the sofa, shaking his head, smiling. @Priya hands over mouth, eyes crinkled, grinning. @Maya shoving @Jordan's shoulder. @Jordan head thrown back, groaning. @Ava hand over mouth, eyes wide.
+
+CAMERA: Wide shot, eye level. All six visible. Static.
+
+LIGHTING: Floor lamp and string lights. Warm throughout.
+
+LOCKS: No text, no logos, no extra people. Leo is clearly the most energetic figure. Exactly six people.
+```
+
+**Image-to-video prompt:**
+
+```
+Animate from this still frame over 3 seconds. Leo lands from his jump and spins toward Priya with his arms spread wide — a "I believed in you!" gesture (0–1 s). Maya shoves Jordan again, Jordan throws both hands up, Ava doubles over laughing (1–2 s). Sam leans back and slow-claps with a "fair enough" grin. Priya giggles behind her hands, her eyes shining (2–3 s). Camera shakes subtly from Leo's landing impact, then steadies. All six stay in frame. No text, no logos. Sound: Leo's triumphant yell, overlapping groans and laughter, the thud of his feet landing, sofa springs creaking. No music.
+```
+
+**Audio:** Leo's yell, overlapping groans, laughter, feet thudding, sofa springs. No music.
+**R11 voiceover line:** *"Sam misses. Priya… catches it. Leo was the only one who believed. Triple points. Back the underdog."*
+**Acceptance checks:** Leo's energy is unmistakably the biggest in the frame. All six are visible and recognisable. Emotions read clearly: Leo thrilled, Sam a good sport, Priya quietly delighted, the rest in playful disbelief. Outfits match throughout.
+**If it fails:** Simplify to Leo, Sam and Priya only — the others can be blurred in background. Reduce the number of simultaneous reactions. If Leo's jump looks unnatural, start the opening frame with him already standing (feet on floor, fists up) instead of mid-air.
 
 ---
 
 ## 6. How to generate
 
-1. **Make the character sheets first** (section 2). Generate each one as a single image. Send them back here — I'll check that the face is consistent across views, the outfit matches, and the style is cohesive across all six.
-2. **Make the location plate** (section 3). Send it back for a check.
+1. **Character sheets first** (section 2). Generate each one as a text-to-image. Send them back — I'll check that the face is consistent across the three views, the outfit is right, and all six share a cohesive look.
+2. **Location plate** (section 3). Generate as text-to-image. Send it back for a check.
 3. **Set up Elements** on Higgsfield: upload each approved character sheet as a Character Element (@Sam, @Priya, @Leo, @Maya, @Jordan, @Ava) and the location as a Location Element (@LivingRoom).
-4. **Generate Clip 1** first. If it looks right, use its last frame as the start frame for Clip 2, and so on through Clip 5.
-5. **Send each clip** as you go — I'll check continuity and tell you whether to accept or re-generate.
-6. Once all 5 clips are approved, I'll assemble R1, R2 and R3 in Remotion with the game overlays.
+4. **Still 0 (the freeze frame).** Generate as text-to-image. No video — this opens the reel frozen. Send it back for a check.
+5. **Clip 1 through Clip 5, in order.** For each one:
+   - Generate the **opening frame** (text-to-image) and send it. I'll check composition and character consistency.
+   - Once approved, animate it into a **video clip** (image-to-video) using the animation prompt. Send the video.
+   - I'll check motion, continuity, and expression. If accepted, move to the next clip.
+6. Once everything is approved, I'll assemble R1, R2 and R3 in Remotion with the game overlays.
+
+**Consistency between clips:** use the character Elements in every prompt. If a character drifts between clips, attach the previous clip's opening frame as an extra reference image. Keep the same lighting description in every prompt — the warm 3200K / floor lamp / string lights setup should not change.
 
 ---
 
 ## 7. What Remotion adds per reel
 
-These are **not** in the generated clips — they're composited in post:
+These are composited in post, **not** in the generated clips:
 
-- **Shot 1 (0–1.5 s):** The freeze frame (Clip 5's last frame or Clip 4's end, reversed and frozen) + the hook text overlay (different per reel) + subtle zoom-in + bass-hit sound
-- **Shot 2 (1.5–3 s):** VHS rewind transition into Clip 1 + wheel-spin overlay landing on "Physical"
-- **Shot 3 (3–5 s):** Clip 2 + bet-screen overlay ("3 on Sam · 1 on Priya") + bet lock-in sound
-- **Shot 4 (5–6.5 s):** Clip 3 (first 3 s or sped up) + challenge-card overlay fading in and out
-- **Shot 5 (6.5–8 s):** Clip 4 (the catch)
-- **Shot 6 (8–9.5 s):** Clip 5 (Leo's celebration) + "UNDERDOG ×3" burst + Leo's name highlighted
-- **Shot 7 (9.5–11 s):** End card (Remotion component, no generated clip)
+| Shot | Time | Generated asset | Remotion overlay | Audio layer |
+|---|---|---|---|---|
+| 1 | 0–1.5 s | Still 0 (frozen) | **Hook text** (varies per reel) + slow zoom-in | Silence → bass hit (game asset) |
+| 2 | 1.5–3 s | Clip 1 video | VHS rewind transition + **Wheel overlay** landing on "Physical" | Wheel spin sound (game asset) |
+| 3 | 3–5 s | Clip 2 video | **Bet screen** "3 on Sam · 1 on Priya" | Bet lock-in sound (game asset) |
+| 4 | 5–6.5 s | Clip 3 video (trimmed or sped to fit) | **Challenge card** fading in/out | Generated clip audio |
+| 5 | 6.5–8 s | Clip 4 video | — | Generated clip audio |
+| 6 | 8–9.5 s | Clip 5 video | **"UNDERDOG ×3" burst** + Leo's name | Celebration sound (game asset) |
+| 7 | 9.5–11 s | None | **End card** | End card jingle (game asset) |
 
 **Hook text per reel (Shot 1):**
 - **R1:** "This game might ruin our friendship."
 - **R2:** "Nobody bet on her."
 - **R3:** "Everyone backs the favourite. Whoever backs the underdog wins ×3."
+
+---
+
+## 8. R11 Voiceover script (Test 7)
+
+R11 uses the same Film U footage but with a spoken voiceover instead of text. The voiceover is recorded by you or a friend — your own voice, natural, conversational, like explaining the game to someone at a party. Not a podcast voice, not a hype voice. Just a friend telling you about a game.
+
+| Clip | Time | Voiceover line | What's on screen |
+|---|---|---|---|
+| 1 | 0–3 s | "Two friends get picked to face off. Tonight: Sam and Priya." | The group on the sofa, wheel overlay |
+| 2 | 3–5 s | "First to catch popcorn in their mouth wins. Everyone else secretly bets." | Betting on phones, bet screen overlay |
+| 3 | 5–8 s | "Three on Sam. One on Priya." | Sam misses twice |
+| 4 | 8–10 s | "Here's the twist: if a third of the room or fewer backed the winner, those bets pay triple." | Priya catches it |
+| 5 | 10–12 s | "Sam misses. Priya… catches it." | Still 0 payoff moment (brief freeze) |
+| 6 | 12–14 s | "Leo was the only one who believed. Triple points." | Leo's celebration, ×3 burst |
+| 7 | 14–15 s | "Back the underdog." | End card |
+
+**Recording tips:** speak at a walking pace, not fast. Pause before "catches it" for a beat — that's where the drama is. "Back the underdog" is the last line, said with quiet conviction, not shouting. Record in a quiet room, phone voice memo is fine, we can clean it up. Total: about 15 seconds of speech.
