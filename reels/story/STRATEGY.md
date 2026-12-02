@@ -4,12 +4,12 @@
 
 ## 1. Positioning
 
-**Underdog is the party game where everyone bets on their friends, on the phones already in the room.** It is made for the friend who gets everyone together, and it makes that friend look good: nobody has to set anything up, nobody gets left out, and nobody pays every week.
+**Underdog is the party game where everyone bets on their friends, and whoever backs the underdog wins triple, on the phones already in the room.** It is made for the friend who gets everyone together, and it makes that friend look good: nobody has to set anything up, nobody gets left out, and nobody pays every week.
 
 ## 2. Messaging hierarchy
 
-**Main promise: "Bet on your friends. Back the underdog." The night turns into a story about your friends.**
-Research: the share unit is a person, not the app. The top comments under the biggest game-night videos name the friend who got betrayed or picked (report section 8). A two-person face-off watched by friends has 251.6M views. Underdog's exact structure is "You actually remember the night. And who betrayed you." About two-thirds of people say they root for the underdog (section 6).
+**Main promise: "Back the underdog. Win ×3." The night turns into a story about your friends.**
+Research: the share unit is a person, not the app. The top comments under the biggest game-night videos name the friend who got betrayed or picked (report section 8). A two-person face-off watched by friends has 251.6M views. Underdog's exact structure is "You actually remember the night. And who betrayed you." About two-thirds of people say they root for the underdog (section 6). Update after the competitor scripts (2 Dec): Party Duels (Android first, iOS "pretty soon") sells the same face-off-plus-bets loop, where losing bettors take a penalty ("a challenge or an extra drink"). So betting on friends alone is not unique. What is: backing the underdog is rewarded with ×3. Lead with the reward, not the betting.
 
 Supporting reason 1: **Nobody sets anything up.** "Every phone is a controller: no console, no TV." Friends join from their browser, with no download. Always say all three together, because "no download" on its own isn't unique.
 Research: hosts are tired of the admin, not of their friends ("After a while it stops being fun and just feels like admin."; "Friend groups notoriously have like 1-2 planners"). One of the top objections is "Everyone will have to pay or download."
@@ -26,7 +26,7 @@ Always in the background: Party and Spicy are 18+, organic posts only, and never
 
 | # | Angle | Research behind it | Segment | Funnel stage |
 |---|---|---|---|---|
-| A | **The Upset**: everyone bets against one friend, the one person who backed them cashes ×3 | 251.6M face-off video; two-thirds root for underdogs; comments are about a person ("THE WAY THEY YEETED CARTER…") | Host | Stop the scroll (top) |
+| A | **The Upset**: everyone bets against one friend, the one person who backed them cashes ×3 | 251.6M face-off video; two-thirds root for underdogs; comments are about a person ("THE WAY THEY YEETED CARTER…"); the ×3 reward is what separates Underdog from Party Duels' penalty model | Host | Stop the scroll (top) |
 | B | **"This game might ruin our friendship"**: betrayal and trash talk | Titles "This Game ALMOST Ruined our Friendship" (5.2M) and "This Trivia Game Ruined Our Friendship" (4.2M); Reddit "biggest argument… over a boardgame" (442 votes, 644 comments) | Host | Top, plus shares |
 | C | **The host's relief**: "You did the inviting. The game runs the night." *(ours)* | "feels like admin"; "Anyone else tired of being the friend that's always planning??"; "Nobody sends dates." | Host | Middle (cares → profile visit) |
 | D | **No console, no TV, no download**: the proof | Objection "everyone will have to download"; Jackbox needs a screen; "only one person votes in most games is what kinda kills the fun" | Host | Bottom (link tap) |
@@ -35,7 +35,7 @@ Always in the background: Party and Spicy are 18+, organic posts only, and never
 | G | **Pay once, not weekly** | Weekly-billing anger in English, French and German; "Is it free :)??" | Host | Bottom (download) |
 | H | **The odd history**: crowd-set odds were invented in 1860s Paris by a man who was jailed for it and later co-founded the Moulin Rouge | Report section 6 (Medium); "Thanks for unlocking a memory" (people love origins) | Curious viewers | Top (follows), organic only |
 
-## 4. Hook bank (36 hooks)
+## 4. Hook bank (37 hooks)
 
 Each hook is written from the market's own words. The source line is underneath. Lines in quote marks are verbatim; the rest is our wording built on that source.
 
@@ -86,14 +86,15 @@ Each hook is written from the market's own words. The source line is underneath.
 **Curiosity and comments (angles A, H)**
 35. "The man who invented crowd betting went to jail for it." — Report section 6 (Oller, 1860s Paris; Medium)
 36. "Who wins? Comment your bet." — Instagram: rule-testing and character comments drew the most likes ("what if tom didn't see lena wink", 14.8K)
+37. "Everyone backs the favourite. Whoever backs the underdog wins ×3." *(ours)* — Vandello: about two-thirds root for the underdog; the contrast with Party Duels' "they go down with them and take the consequences"
 
 ## 5. Reel concepts and A/B tests
 
 **How they're made (Phase 3):** you generate short clips on Higgsfield, and I add the real game layer in Remotion: wheel, bet screen, challenge card, ×3 burst, captions, game sounds and end card. To keep tests fair, **most tests reuse the same footage and change only one thing.**
 
-**Rules for every reel:** open on the payoff, put text on screen in the first second, and show the app by 3–8 s. Show the players' first names on screen (Instagram: named characters get comments). Paid versions are Classic only, with no drinks in shot. The standard end card is "Bet on your friends. Back the underdog." / "Free to play" / "Friends join from their browser, no download" / "App Store". Ask a question in every caption.
+**Rules for every reel:** open on the payoff, put text on screen in the first second, and show the app by 3–8 s. Show the players' first names on screen (Instagram: named characters get comments). Paid versions are Classic only, with no drinks in shot. The standard end card is "Bet on your friends. Back the underdog." / "Free to play" / "Friends join from their browser, no download" / "App Store". Ask a question in every caption. Never name a competitor, and never use "voted the best" style claims (Party Duels uses one we couldn't verify).
 
-**Footage to generate (3 films, shared by 8 of the 11 reels):**
+**Footage to generate (3 films, shared by 9 of the 12 reels):**
 - **Film U, the Upset (about 12 s):** six friends on a sofa at night. The wheel lands on Physical: "Who can throw a piece of popcorn in the air and catch it in their mouth first?" (a real Classic challenge). Confident Sam faces quiet Priya. The other four bet; all of them back Sam except Leo. Sam misses twice, Priya catches it first try, and Leo jumps up.
 - **Film F, the Family (about 12 s):** a holiday living room, a family of eight. Grandma faces her adult grandson Jake in "Staring contest — first to blink loses!" (a real Classic challenge). Five of the six bettors back Jake, and Grandma wins. Everyone on screen is clearly an adult.
 - **Film H, the Host (about 10 s):** the host holds up her phone showing the QR code. Friends scan it and appear in the lobby, then the room is already mid-game and laughing.
@@ -103,7 +104,7 @@ Each hook is written from the market's own words. The source line is underneath.
 |---|---|---|
 | R1 Friendship | "This game might ruin our friendship." (hook 1) | Organic, 11 s |
 | R2 Upset | "Nobody bet on her." (hook 6) | Organic, 11 s |
-| R3 Explain | "Two friends face off. Everyone else bets." *(ours, from the one-sentence pitch)* | Organic, 11 s |
+| R3 Explain | "Everyone backs the favourite. Whoever backs the underdog wins ×3." (hook 37) | Organic, 11 s |
 Beats: 0–1.5 s Priya catching the popcorn, frozen (payoff first) → 1.5–3 s rewind to the wheel landing on Physical → 3–5 s the bet screen "3 on Sam · 1 on Priya" → 5–8 s Sam misses, Priya catches → 8–9.5 s Leo jumps up, "UNDERDOG ×3" → 9.5–11 s end card.
 Caption: "who's the underdog in your group?"
 Watch: % who stay past 3 s, average watch time.
@@ -143,11 +144,20 @@ Watch: link taps and downloads per 1,000 views during the holiday week.
 | R10 History | "The man who invented crowd betting went to jail for it." (hook 35) → 3 facts (1860s Paris, about two weeks in jail in 1874, later co-founded the Moulin Rouge) → "Underdog is inspired by the idea. No money, just points." | Organic, 12 s |
 Watch: follows and saves per 1,000 views.
 
+**Test 7: Voiceover explainer or text only?** (format test, from the competitor scripts) Both competitors' reels are "how to play" voiceovers with named players and the app in one line at the end. Same Film U and length; only the sound changes.
+
+| Reel | What | Track, length |
+|---|---|---|
+| R11 Voiceover | Film U with a spoken rules explainer: "Two friends get picked to face off. Tonight: Sam and Priya. First to catch popcorn in their mouth wins. Everyone else secretly bets. Three on Sam. One on Priya. Here's the twist: if a third of the room or fewer backed the winner, those bets pay triple. Sam misses. Priya… catches it. Leo was the only one who believed. Triple points. Back the underdog." End card as usual. Recorded by you or a friend (your own voice, so it fits the sound rules). | Organic, then paid, 15 s |
+| Compare with | The Test 1 winner (text only), with its hook and end card | — |
+
+Watch: average watch time, shares and link taps per 1,000 views.
+
 **How to run each test:** post the variants as trial reels on the same weekday, about an hour apart. Give each one its own App Store campaign link (for example reel-r1). After 72 hours, fill in the scoreboard and compare per 1,000 views. A winner must be about 20% or more ahead; otherwise re-test those two with new footage.
 
 ## 6. What to produce first
 
-1. **Film U → R1, R2 and R3 (and later R4 and R7).** One film gives three reels and answers the most important question first: which hook stops people. Every later test reuses its winner.
+1. **Film U → R1, R2 and R3 (and later R4, R7 and R11).** One film gives three reels and answers the most important question first: which hook stops people. Every later test reuses its winner.
 2. **Film F → R8, the family holiday reel.** The install peak is Dec 26 to Jan 1, and it's 24 days away, so this one has a deadline. It's Classic, so it's safe for paid ads, and it tests the second segment at the one time of year that segment is searching.
 3. **R9, Tag who'd lose (Remotion only).** It needs no clips, so it can start posting this week from the Question Bank while you make Films U and F. That keeps the account active, which the research says matters more than polish ("volume and speed over polish", Content Ideas tab).
 
