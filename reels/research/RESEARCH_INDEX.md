@@ -85,7 +85,7 @@ Google Docs copies of the key documents, in the owner's Drive folder **Underdog 
 
 | File | Google Doc id | Last synced |
 |---|---|---|
-| `research/RESEARCH_INDEX.md` | `1tIxzUTAazOifozLwFOxpUSp7uC6X7kTSsIrvKJJHK3U` | 3 Dec |
-| `REEL_PLAYBOOK.md` | not created yet | |
-| `AVATAR_STUDY.md` | not created yet | |
-| `CAST.md` | not created yet | |
+| `research/RESEARCH_INDEX.md` | `1tIxzUTAazOifozLwFOxpUSp7uC6X7kTSsIrvKJJHK3U` | 4 Dec |
+| `REEL_PLAYBOOK.md` | `1AtSabVfwF8D4mQMw0x38Morn6s2vfgvERD5wasTguEg` | 4 Dec |
+| `AVATAR_STUDY.md` | `1BzfeflV8_8Z23i8ht6AtiU-wBIqn8ESGqfsNCZ_pKHU` | 4 Dec |
+| `CAST.md` | `1IW-tH_VlR1FNDzeVAnPHq9CoA4c7sSrofoyrxJ6m7sU` | 4 Dec |
