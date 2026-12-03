@@ -63,4 +63,14 @@ Log each future decision here, including any conflict with the competitor-reel r
 ## Known gaps
 
 - Unverified product claims (don't use in reels): the minimum player count, and whether guests can join mid-game.
-- Backups of key docs are in Google Drive under Underdog / Reel Research (see CLAUDE.md).
+
+## Drive backups
+
+Google Docs copies of the key documents, in the owner's Drive folder **Underdog / Reel Research** (folder id `1SXjvCu1VY1lMFVeb5toJrHkzE74_oIf3`). When a file changes, update its copy. When a new key document is created, add its copy here.
+
+| File | Google Doc id | Last synced |
+|---|---|---|
+| `research/RESEARCH_INDEX.md` | `1tIxzUTAazOifozLwFOxpUSp7uC6X7kTSsIrvKJJHK3U` | 3 Dec |
+| `REEL_PLAYBOOK.md` | not created yet | |
+| `AVATAR_STUDY.md` | not created yet | |
+| `CAST.md` | not created yet | |
