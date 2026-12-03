@@ -1,0 +1,18 @@
+{
+ "name": "insight_DbWAM-MMrri",
+ "duration": 45.83,
+ "fps": 30.0,
+ "size": [
+  1080,
+  1920
+ ],
+ "cuts": [],
+ "n_shots": 1,
+ "avg_shot": 45.83,
+ "shots": [
+  [
+   0.0,
+   45.83
+  ]
+ ]
+}

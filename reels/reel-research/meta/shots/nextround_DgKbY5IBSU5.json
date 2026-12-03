@@ -1,0 +1,24 @@
+{
+ "name": "nextround_DgKbY5IBSU5",
+ "duration": 25.05,
+ "fps": 60.0,
+ "size": [
+  1080,
+  1920
+ ],
+ "cuts": [
+  8.95
+ ],
+ "n_shots": 2,
+ "avg_shot": 12.53,
+ "shots": [
+  [
+   0.0,
+   8.95
+  ],
+  [
+   8.95,
+   16.1
+  ]
+ ]
+}

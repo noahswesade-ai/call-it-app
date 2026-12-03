@@ -1,5 +1,13 @@
 # Underdog reels: rules for every session
 
+## Spending rule (owner, 3 Dec 2026; overrides everything else, permanently)
+
+- **Never use anything that costs money, credits or tokens without the owner's explicit "yes" in chat for that specific action.** This covers Higgsfield (all of its tools), Canva AI generation, paid stock or music, paid text-to-speech, paid transcription and any paid API, even when the account is already connected.
+- **Research runs only on free, local tools:** ffmpeg, yt-dlp, local Whisper (not the OpenAI API), librosa, OpenCV and local OCR.
+- **Reels built entirely in code** (code-rendered animation, synthesized audio, free local tools) may be made without asking.
+- **Any reel needing a paid platform is a MANUAL HANDOFF.** Never generate it yourself. Write `reel-research/handoff/<reel>.md`, wait for the owner's files, then do the free assembly.
+- **Unsure whether something costs money?** Treat it as paid and ask.
+
 ## Research and quality
 
 1. **Research first.** Before planning, scripting or building any reel, read `research/RESEARCH_INDEX.md`, then open the files it lists as relevant to the task.

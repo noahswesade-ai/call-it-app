@@ -15,3 +15,7 @@ public/sounds/
 public/fonts/
 # Owner-supplied story footage and plates (big binaries, keep out of git)
 public/story/
+
+# Competitor reel downloads (never commit; re-download from reel-research/reels.tsv)
+reel-research/reels/
+reel-research/work/
