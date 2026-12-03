@@ -1,0 +1,3 @@
+**148K (about 70× median).** VO: "It is three in the morning and you are all still sitting in a circle. Then a question pops up. Everyone secretly picks someone… The question? Who in your group sends the most embarrassing texts at three in the morning? Think about it. Who would it be in your group? Then comes the reveal. Four out of five votes for Nico!…"
+**Formula:** 2nd-person setting ("you are all…") → mechanic in 2 lines → a juicy question about a friend type everyone knows → "Who would it be in your group?" (viewer plays along, and thinks of and tags a friend) → reveal with vote counts and a name → a consequence joke. 26 s, 4.85 words/sec, single shot, characters named on screen.
+**Note:** their penalty is drinking. Ours must be points/×3 (and no drinks in paid).

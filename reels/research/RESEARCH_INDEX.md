@@ -49,6 +49,18 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 23 | Affiliates tab (partial) | Doc tab "Affiliates" (`t.4zcxjg9e5lrp`): creator deliverables + section C | Creator video format rules and recruitment-video playbook | SUBSTANCE |
 | 24 | Memory: research-first marketing | Claude memory `research-first-marketing.md` | Reels and copy start from the Customer Research tab | PROCESS |
 
+## Competitor reel research (4 Dec)
+
+| # | Item | Location | One-line summary | Governs |
+|---|---|---|---|---|
+| 25 | Reel playbook | `reels/reel-research/REEL_PLAYBOOK.md` | Part A universal rules A1–A16 with evidence and confidence; Part B code-built motion language; Underdog translation; conflicts C1–C5 awaiting the owner | BOTH |
+| 26 | Motion tokens | `reels/src/brand/motionTokens.ts` + `reels/reel-research/motion-tokens.json` | Calibrated springs, durations, camera, rig, type and audio values for code-built reels | PROCESS |
+| 27 | Avatar study | `reels/reel-research/avatars/AVATAR_STUDY.md` | Why PadConsole's avatars worked (and why the same-style flop didn't): design, acting, staging | BOTH |
+| 28 | Underdog cast | `reels/reel-research/avatars/CAST.md` | Sam, Priya, Leo, Maya, Jordan, Ava (host), Grandma Rosa, Jake: roles, looks, colours, props | SUBSTANCE |
+| 29 | ChatGPT asset guide | `reels/reel-research/handoff/chatgpt-assets.md` | ChatGPT-vs-code table + copy-paste prompts and file specs for the cast, rooms and props | PROCESS |
+| 30 | Competitor breakdowns | `reels/reel-research/breakdowns/` (34 beat sheets + `_observations.md`), `contact-sheets/`, `motion-strips/`, `meta/`, `calibration/` | Measured evidence behind the playbook; links in `reel-research/reels.tsv` (videos not committed) | BOTH |
+| 31 | Reel workflow skill | `reels/.claude/skills/underdog-reel/SKILL.md` | The standing workflow: classify → shot list → checkpoint → build/handoff/footage → QA → proof-check | PROCESS |
+
 ## Decision log
 
 | Date | Decision | Source |
@@ -57,6 +69,9 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 3 Dec | Cartoon style replaces photoreal for Film U | owner-direction.md |
 | 3 Dec | Real viral or meme audio for organic posts; licensed audio before any paid ad; replaces "game sounds only" | owner-direction.md, PROOF-CHECK.md Decisions |
 | 3 Dec | Every reel teaches the full game loop to a cold viewer | owner-direction.md |
+
+| 4 Dec | PENDING owner decision: playbook conflicts C1–C5 (story-reel length 25–35 s, opening on situation not frozen payoff, hook styles, voiceover default) | REEL_PLAYBOOK.md §C |
+| 3 Dec | Avatars drawn in ChatGPT by the owner, rigged and animated in code by Claude; app UI, text and logo always code | owner, 3 Dec |
 
 Log each future decision here, including any conflict with the competitor-reel research and how the owner resolved it.
 

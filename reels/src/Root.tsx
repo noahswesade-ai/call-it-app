@@ -11,6 +11,8 @@ import {
   HookScene, ClipAScene, ClipBScene, ClipCScene, FilmUEndScene,
 } from './reels/FilmU';
 
+import { CalibGroupPop, CalibPushIn, CalibStaccato } from './reels/Calibration';
+
 loadBrandFonts();
 
 const v = { fps: VIDEO.fps, width: VIDEO.width, height: VIDEO.height };
@@ -50,6 +52,11 @@ export const Root: React.FC = () => (
       <Composition id="Demo-3-FaceOff" component={FaceOffScene} durationInFrames={DEMO_TIMELINE.faceoff} {...v} />
       <Composition id="Demo-4-Win" component={WinScene} durationInFrames={DEMO_TIMELINE.win} {...v} />
       <Composition id="Demo-5-End" component={EndScene} durationInFrames={DEMO_TIMELINE.end} {...v} />
+    </Folder>
+    <Folder name="Calibration">
+      <Composition id="Calib-GroupPop" component={CalibGroupPop} durationInFrames={60} {...v} />
+      <Composition id="Calib-Staccato" component={CalibStaccato} durationInFrames={120} {...v} />
+      <Composition id="Calib-PushIn" component={CalibPushIn} durationInFrames={90} {...v} />
     </Folder>
     <Folder name="CookieFace">
       {(['A', 'B', 'C', 'D1', 'D2'] as const).map((variant) => (

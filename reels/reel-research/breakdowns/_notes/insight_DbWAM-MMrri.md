@@ -1,0 +1,2 @@
+**5.6M, coloured-heads version of the same game.** Characters tumble in with motion blur (about 1 s), glowing heads, eyes do the acting.
+**Comments:** "High risk no reward overall 2/10" (42K), "'Do you want to be alone forever?' aah game" (18.8K), "Y si no tengo amigos?" (2.3K). Viewers comment jokes about losing friends or having none.

@@ -1,0 +1,1 @@
+**666, same template as the hits.** The question is "who in your group should never be allowed to date your daughter?": a parent perspective that doesn't fit 18–30, so there's less "that's my friend" recognition. The kitchen setting is weaker than 3 am or the couch. **Caveat:** posted 3 Dec, the same day as the view snapshot, so it may still grow. Low confidence.

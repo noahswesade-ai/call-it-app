@@ -1,0 +1,17 @@
+{
+  "_source": "REEL_PLAYBOOK Part B. Mirror of src/brand/motionTokens.ts (the TS file is the one code imports). Measured from competitor hits (meta/motion), fitted to Remotion springs, calibrated v1-v3 (calibration/).",
+  "fps": 30,
+  "spring": {
+    "snap":   {"stiffness": 720, "damping": 31, "mass": 1, "reach_f": 3, "overshoot_pct": 10, "settle_f": 7, "use": "hook/title lines"},
+    "pop":    {"stiffness": 220, "damping": 16, "mass": 1, "reach_f": 5, "overshoot_pct": 13, "settle_f": 12, "use": "characters, icons, labels, chips"},
+    "bubble": {"stiffness": 100, "damping": 9,  "mass": 1, "reach_f": 7, "overshoot_pct": 20, "settle_f": 24, "use": "speech bubbles, big callouts"},
+    "land":   {"stiffness": 120, "damping": 11, "mass": 1, "reach_f": 7, "overshoot_pct": 16, "settle_f": 16, "use": "fly/fall in and land"},
+    "soft":   {"stiffness": 120, "damping": 16, "mass": 1, "reach_f": 9, "overshoot_pct": 3,  "settle_f": 14, "use": "panels, end card blocks"}
+  },
+  "ease": {"slam": [0.16, 1, 0.3, 1], "out": [0.33, 1, 0.68, 1], "exit": [0.32, 0, 0.67, 0], "camera": "linear"},
+  "dur_frames": {"slam": 7, "panelIn": 8, "exit": 6, "staggerGroup": 3, "groupFirstPop": 2, "groupReadyBy": 16, "hookLineFrames": [0, 20, 31], "hookFirstLineAt": 0, "textFramesPerWord": 12, "textMinFrames": 30, "crossfade": 6, "whip": 8},
+  "camera": {"pushInPerSecond": 0.045, "pullOutPerSecond": 0.02, "punchScale": 1.08, "punchFrames": 4, "shake": {"amplitudePx": 14, "frames": 8}},
+  "character": {"blinkEveryFrames": [75, 150], "blinkClosedFrames": 3, "breathe": {"amount": 0.012, "seconds": 3.2}, "sway": {"degrees": 1.5, "seconds": 4.2}, "microActionEveryFrames": [21, 45], "squash": {"scaleY": 0.94, "scaleX": 1.04, "frames": 4}, "reactionDelayFrames": 4, "headTiltDeg": 6, "talkSwapFrames": 3, "jump": {"anticipationFrames": 4, "airFrames": 10, "heightPx": 120}},
+  "type": {"captionMaxWords": 4, "captionActive": "#FFC23D", "hookTitlePx": 108, "nativeBarPx": 56, "captionPx": 68, "bubblePx": 46, "strokePx": 8},
+  "audio": {"voicePeakDb": -14, "musicUnderVoiceDb": -24, "musicNoVoiceDb": -16, "sfxDb": -12, "sfxOffsetFrames": 0, "tempoBpm": [95, 130]}
+}

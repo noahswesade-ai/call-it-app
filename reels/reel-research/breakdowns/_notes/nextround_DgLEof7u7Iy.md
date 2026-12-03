@@ -1,0 +1,1 @@
+**560.** A brand origin story in the first person ("We always used to pre-game with Imposter… so we built our own app"). It names a competitor, puts drinking up front, and the characters are tiny in a detailed club scene. Clear contrast with the "you" hits from the same account, same week.

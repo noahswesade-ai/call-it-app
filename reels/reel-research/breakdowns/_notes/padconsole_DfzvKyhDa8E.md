@@ -1,0 +1,2 @@
+**Translation (VO):** "Sofía, can you hear me? — Yes mum. — Did you eat? — I ate. — What? — Pasta. — Pasta again? Put a jacket on… — Grandma: can you see me? — I see your ear, Grandma… — Every Sunday, the same call." Then they play remotely: "Mum came first, I came last. — Is this what we paid university for? — Did you eat?"
+**Why it flopped (477):** 84 s long, a slow family-call setup (the product arrives late), close-up single face, and the audience (family video calls) doesn't share it the way friend groups do. The idea is warm, but the pace and length kill it.

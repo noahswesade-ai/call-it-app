@@ -1,0 +1,1 @@
+**297, same "In Mafia, …" format.** A lore statement ("the Seer is dead but she's going to kill the wolf") that only experts understand, with no opinion to argue with, and a single detailed dark illustration instead of a relatable group.

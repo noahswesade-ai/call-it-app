@@ -1,0 +1,3 @@
+**Original post (Aug 2024) of the "mean or nice question" game.** Illustrated beach, white person icons, slow push-in (13.5% over 3 s), word-by-word caption, fast VO (4.3 words/sec).
+**Script structure:** setup ("All the players sit in a circle") → secret question → "mean or nice, e.g. who is the ugliest person here?" (shock example) → the named player ("Marcus") → coin flip → reveal. A named character + a spicy example question in the first 6 s.
+**Top comment:** "Oh boy, and I thought playing Uno was risky for friendships" (59.6K likes): the friendship-risk joke again.

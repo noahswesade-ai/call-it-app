@@ -8,6 +8,10 @@
 - **Any reel needing a paid platform is a MANUAL HANDOFF.** Never generate it yourself. Write `reel-research/handoff/<reel>.md`, wait for the owner's files, then do the free assembly.
 - **Unsure whether something costs money?** Treat it as paid and ask.
 
+## Reel workflow
+
+For any reel task (an idea, an R-number, "today's reel", or competitor research), follow `.claude/skills/underdog-reel/SKILL.md`. It covers classifying the reel, the shot list with rule tags, checkpoints, handoffs, the pre-show QA and the proof-check. The playbook is `reel-research/REEL_PLAYBOOK.md`; the motion tokens are `src/brand/motionTokens.ts`; the cast is `reel-research/avatars/CAST.md`.
+
 ## Research and quality
 
 1. **Research first.** Before planning, scripting or building any reel, read `research/RESEARCH_INDEX.md`, then open the files it lists as relevant to the task.
@@ -35,7 +39,7 @@ The working folder is a temporary session workspace. Anything not pushed to GitH
 9. **Never commit downloaded competitor videos.** They're too big and not ours to redistribute.
    - Store them only in `research/competitors/_downloads/`, which is ignored.
    - Record each source link so they can be downloaded again.
-10. **Drive backups.** Keep Google Docs copies of the key documents in the owner's Drive, in the folder **Underdog / Reel Research**, and update each copy whenever its file changes. The key documents are `RESEARCH_INDEX.md`, `REEL_PLAYBOOK.md`, `AVATAR_STUDY.md` and `CAST.md`. Doc ids are listed under "Drive backups" in `research/RESEARCH_INDEX.md`.
+10. **Drive backups.** Keep Google Docs copies of the key documents in the owner's Drive, in the folder **Underdog / Reel Research**, and update each copy whenever its file changes. The key documents are `research/RESEARCH_INDEX.md`, `reel-research/REEL_PLAYBOOK.md`, `reel-research/avatars/AVATAR_STUDY.md` and `reel-research/avatars/CAST.md`. Doc ids are listed under "Drive backups" in `research/RESEARCH_INDEX.md`.
 
 ## Repo hygiene
 

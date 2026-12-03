@@ -1,0 +1,2 @@
+**Translation (VO):** "Tonight the gang comes to my place. I open PadConsole on the TV. Everyone scans the QR with their phone, and that's it. The phones are controllers. And trust me, this isn't about gaming, it's about partying. In [game] 16 people…" (a quick tour of the games).
+**Why it worked (58.7K):** it's in the HOST's voice ("the gang comes to my place"), the setup is shown in 3 lines, and it promises a party, not a "game". 12 shots, about 4 words/sec. A direct explainer, which works because the host framing is aspirational.

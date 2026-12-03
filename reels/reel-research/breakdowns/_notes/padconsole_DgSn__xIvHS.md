@@ -1,0 +1,2 @@
+**Translation (VO):** "Oh, here they go again… Wait wait wait, my turn! — Oh! Hello Doña Carmen, did we make too much noise? — Son, it's 11. What are you doing at this hour? — We're playing. Look, the phone is the controller and we play on the TV. — With the phone? Come on. Is that Madrid? — No dear, that's Barcelona. — Ay, I'm in! Tonight I'm joining."
+**Why it flopped (277):** the hero is an elderly neighbour (off-target for 18–30 sharers), the setup is a noise complaint, the hook "Saturday, 11 pm" is small and gives no stakes.
