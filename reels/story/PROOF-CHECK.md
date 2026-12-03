@@ -1,0 +1,132 @@
+# Reel Proof-Check (v1)
+
+Run before any reel goes back to the owner. Every check is pass/fail. A fail gets fixed or explained, never skipped.
+
+**The goal chain every element must serve:**
+Downloads ← people understand the game and want to play it with *their* friends ← they watch to the end (retention) and the reel gets pushed to more people (shares, comments, saves) ← every frame, word and sound earns its place.
+
+For each element, ask three things: **What is it for? What should the viewer feel? Does its design (size, place, colour, timing, sound) deliver exactly that?**
+
+---
+
+## 1. Cold-viewer test (can a stranger learn the game?)
+
+Watch as someone who has never heard of Underdog. Every beat must be shown *and* understood:
+
+- [ ] **Head-to-head:** it's clear two friends are picked to face off (names on screen).
+- [ ] **Wheel picks the challenge:** the wheel is seen spinning, the category is readable, then the challenge itself is readable.
+- [ ] **Friends back who they believe in:** each bettor's avatar and name visibly goes to the player they back. The pile-up shows who the favourite is.
+- [ ] **Underdog trigger:** the reel *explains* the rule: one third of the votes or fewer makes you the underdog, and backing the underdog pays ×3. It isn't just a "×3" graphic.
+- [ ] **The challenge plays out:** the viewer sees who wins, clearly.
+- [ ] **Payoff:** it's clear the underdog *and* their backers get ×3.
+- [ ] **What is this / how do I get it:** app name, free, iOS, and friends join from their browser.
+- [ ] **No step relies on knowledge the viewer doesn't have.** If a beat needs explaining, explain it on screen and freeze the frame if needed.
+
+## 2. Hook (0–3 s)
+
+Why: the first 1–3 s decide whether the reel is shown to anyone else.
+
+- [ ] **Wording** comes from the hook bank (it is sourced) and creates conflict, curiosity or recognition. Short (aim for ≤ 8 words).
+- [ ] **Visual weight:** biggest, boldest text in the reel. Readable at a thumb-scroll glance on a phone. High contrast, inside the safe zone, never over a face.
+- [ ] **On screen by ~0.2 s.** No blank or slow fade-in start.
+- [ ] **Sound from frame 0.** No silent opening, because silence is jarring in a loud feed.
+- [ ] The opening image shows emotion (friends laughing, shocked, yelling), not an empty room.
+
+## 3. Readability and timing
+
+- [ ] **Reading-time rule:** each text block stays on screen for at least **1 s + 0.3 s per word**, counted from when it's fully visible. Example: a 10-word line holds ≥ 4 s.
+- [ ] If the footage is shorter than the text needs, **freeze the frame**. Never shorten the text time.
+- [ ] Only **one text block competes for attention at a time.**
+- [ ] Text never covers a face or the key action (the popcorn, the catch, the jump).
+- [ ] Everything sits inside the safe zones: top 250 px, bottom 420 px, right 160 px (Instagram UI).
+- [ ] Minimum sizes at 1080 px wide: hook ≥ 90 px bold, explanation text ≥ 56 px, labels and names ≥ 40 px.
+
+## 4. Visual design of every element
+
+For each overlay (hook, wheel, challenge card, bet avatars, underdog reveal, ×3, end card), write its purpose in one line, then check:
+
+- [ ] **Size** matches importance. Big moments are big (the wheel should be hero-sized while it spins).
+- [ ] **Placement** keeps faces and the action visible. Use the empty wall or the space above heads.
+- [ ] **Colour and font:** game UI uses brand colours and Bricolage/Plus Jakarta, so it feels like the real app. Use high contrast against the footage.
+- [ ] **Motion has a job:** pop-ins for reveals, pile-ups for momentum, slow builds for tension. No motion just for decoration.
+- [ ] **One focal point per moment.** The eye knows where to look.
+
+## 5. Pacing and retention
+
+- [ ] Something new (information, motion or sound) at least every **~2 s**. No dead air.
+- [ ] **Rising action:** the stakes build (picked → challenge → bets pile up → underdog alert) before the result.
+- [ ] **The payoff lands after the action.** Nothing is revealed before it happens on screen.
+- [ ] No beat outstays its welcome once its text has been read.
+- [ ] The total length is justified by the content. Every second either teaches or entertains.
+
+## 6. Audio
+
+**Music**
+- [ ] Background music from frame 0 to the end.
+- [ ] Mood follows the beat: **hook** = catchy and familiar; **wheel and bets** = building and playful; **challenge** = tension; **miss** = comedic sting; **underdog win** = upbeat release; **end card** = upbeat and warm.
+- [ ] Music ducks under key sound effects and stays below any speech.
+
+**Sound effects**
+- [ ] Every on-screen event has a sound: pop-ins, wheel ticks and landing, each bet avatar landing, the toss, the miss, the catch, the reveal, the ×3.
+- [ ] **No more:** no sound without a visual cause.
+- [ ] A mix of **game sounds** (the app feels real) and **human or meme sounds** (laughs, "ooh", the "yaaay" kids, a record scratch) so the reel feels lighthearted and personal, not corporate.
+- [ ] No Higgsfield audio artefacts.
+
+**Mix**
+- [ ] Consistent loudness (about −14 LUFS for Instagram). Nothing clips, and nothing is too quiet to hear on a phone speaker.
+
+## 7. Familiar, relatable, fun
+
+- [ ] The situation is one viewers have lived: couch, snacks, friends, the friend who's sure they'll win.
+- [ ] Sounds and formats viewers already know (viral audio, meme reactions) make a brand they've never seen feel familiar.
+- [ ] Text sounds like a friend talking (casual, lowercase where natural), not an ad.
+- [ ] Characters are named and have clear personalities: the cocky favourite, the quiet underdog, the one believer.
+- [ ] Nothing feels corporate: no stock-ad tone, no slogan overload.
+
+## 8. Engagement prompt
+
+- [ ] The end card asks a **question tied to the hook**, in brand font and colour, worded as Underdog speaking directly to the viewer. It must clearly read as a question, not a slogan. Example for R1: *"Would your friend group survive?"*
+- [ ] It invites a comment, tag or share (for example *"Tag the friend who'd ruin it"*).
+- [ ] The caption also asks a question.
+
+## 9. Congruence
+
+- [ ] At every moment, picture, text, music and sound effects all push the **same emotion** (tension with tension, joy with joy).
+- [ ] The brand look is consistent across all overlays.
+- [ ] The story the visuals tell matches the story the text tells.
+
+## 10. Conversion
+
+- [ ] The end card shows: Underdog name and logo, "Play free", "App Store" as plain text, and that friends join from the browser.
+- [ ] The end card holds long enough to read everything, using the reading-time rule.
+
+## 11. Compliance (from the strategy rules)
+
+- [ ] No fake reviews, ratings, download counts, awards or "best" claims.
+- [ ] No Apple or Google logos. No competitor names.
+- [ ] Paid versions are Classic only, with no alcohol. Party and Spicy are labelled 18+ if shown.
+- [ ] Only verified product claims. (Minimum player count and mid-game joining are still unverified.)
+- [ ] **Audio rights:** real viral sounds are fine for organic posts. Paid ads must use licensed audio only (see Decisions).
+
+## 12. Technical
+
+- [ ] 1080×1920, 30 fps, correct length, no black frames.
+- [ ] No AI glitches that distract (objects popping in or out, hands melting). Trim, freeze or cover them.
+- [ ] Each scene starts on a clean frame. No jump in the footage at cuts.
+
+## 13. How I run it
+
+1. Render the reel.
+2. Pull a still at every beat and every text change, and check placement, size, faces and safe zones.
+3. Check timing: list every text block with its word count, hold time and required time.
+4. Map audio: list music mood and sound effects per beat against what's on screen.
+5. Run the cold-viewer test (section 1) beat by beat.
+6. Return the reel with a pass/fail table. Any fail is fixed first or flagged with the reason.
+
+---
+
+## Decisions
+
+**Audio rights (owner, 3 Dec):** use the **real, recognisable** viral and meme sounds, because familiarity matters more than safety. If Instagram mutes a reel that's performing, re-upload it with a copyright-free version. Before a reel becomes a **paid ad**, swap in licensed audio, because ads can't use copyrighted clips.
+
+**Sound rule:** this replaces the strategy's old rule "game sounds only". Background music, game sounds and human/meme sounds are all allowed (section 6).

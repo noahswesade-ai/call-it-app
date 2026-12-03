@@ -1,0 +1,37 @@
+# Underdog reels: rules for every session
+
+## Research and quality
+
+1. **Research first.** Before planning, scripting or building any reel, read `research/RESEARCH_INDEX.md`, then open the files it lists as relevant to the task.
+2. **Proof-check gate.** No reel goes to the owner as finished until it passes `story/PROOF-CHECK.md` (mirrored in the Google Doc tab "Reel Proof-Check"). Report pass/fail per item with the reel.
+3. **Existing research stays valid** unless new research clearly refutes it. If new findings (e.g. the competitor-reel research) conflict with it:
+   - flag the conflict briefly, with the evidence on both sides
+   - recommend one
+   - wait for the owner's decision
+   - log the decision in the index's Decision log
+4. **REEL_PLAYBOOK.md** (when it exists) adds to the indexed research. It doesn't replace any of it.
+
+## Permanence (owner rule, 3 Dec 2026)
+
+The working folder is a temporary session workspace. Anything not pushed to GitHub or saved to Google Drive can be lost.
+
+5. **Pull first.** At the start of every session, run `git pull` on the current branch before doing anything else.
+6. **Commit and push often.** Do it after every checkpoint, every finished reel, and every playbook, token, cast or research change.
+   - Remote: `origin` = github.com/noahswesade-ai/call-it-app.
+   - Branch: the current one (`build/core-game`).
+7. **Everything lives in the repo.**
+   - Skills you create go in `reels/.claude/skills/`.
+   - Research goes in `reels/research/`, with sources in `reels/research/sources/`.
+   - Never keep the only copy in the workspace root or a temp folder.
+8. **Commit these:** breakdowns, contact sheets, strips, the playbook, tokens, cast, research notes, our own footage (`public/footage/`) and our own renders (`out/`).
+9. **Never commit downloaded competitor videos.** They're too big and not ours to redistribute.
+   - Store them only in `research/competitors/_downloads/`, which is ignored.
+   - Record each source link so they can be downloaded again.
+10. **Drive backups.** Keep Google Docs copies of the key documents in the owner's Drive, in the folder **Underdog / Reel Research**, and update each copy whenever its file changes. The key documents are `RESEARCH_INDEX.md`, `REEL_PLAYBOOK.md`, `AVATAR_STUDY.md` and `CAST.md`. Doc ids are listed under "Drive backups" in `research/RESEARCH_INDEX.md`.
+
+## Repo hygiene
+
+11. **Stay in your lane.**
+    - Commit only files inside `call-it-app/reels/`, staged by name, because another session shares this folder.
+    - Don't touch `call-it-app/src` or `call-it-app/website`.
+    - Never switch branches, stash or reset.

@@ -1,8 +1,11 @@
 node_modules/
-# Rendered videos and stills (never commit MP4s)
-out/
-*.mp4
-*.mov
+# Our own renders (out/) and generated footage (public/footage/) ARE committed (owner rule, 3 Dec 2026).
+# Never commit downloaded competitor videos: not ours to redistribute; re-download from the links.
+research/competitors/_downloads/
+research/competitors/**/*.mp4
+research/competitors/**/*.mov
+research/competitors/**/*.webm
+research/competitors/**/*.mkv
 # Copied in from ../assets and ../website by scripts/sync-assets.mjs
 public/brand/
 public/avatars/

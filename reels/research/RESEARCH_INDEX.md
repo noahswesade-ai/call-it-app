@@ -1,0 +1,66 @@
+# Reel research index
+
+Read this before you plan, script or build any reel, then open the files relevant to the task. Only research that affects **how reels are made** (PROCESS) or **what goes in them and why** (SUBSTANCE) is listed here.
+
+**Path keys**
+- `reels/` = `call-it-app/reels/` (in the repo)
+- `src/` = `reels/research/sources/`. Copies of the research reports and notes, now committed. The originals were in a session workspace that isn't permanent.
+- `Doc` = the Underdog Google Doc, id `1Jp7BAglrJHX1XS7xHtp6_roxnE7AO0Ayq_CuN1O4qN8`. Tab ids are given per row.
+- `Drive` = a separate Google Doc, id given per row.
+
+**Precedence**
+1. Owner direction and logged decisions
+2. story/PROOF-CHECK.md
+3. story/STRATEGY.md
+4. The research reports
+5. REEL_PLAYBOOK.md (when it exists) adds to these files and replaces none of them.
+
+## Process and rules
+
+| # | Item | Location | One-line summary | Governs |
+|---|---|---|---|---|
+| 1 | Reel proof-check | `reels/story/PROOF-CHECK.md` + Doc tab "Reel Proof-Check" (`t.hcehns3n8uii`) | 13-section pass/fail gate every reel must clear before it's shown as finished | PROCESS |
+| 2 | Owner direction (chat, 2–3 Dec) | `reels/research/owner-direction.md` | Owner's verbatim rules: cartoon style, story pacing, teach the full game, bet avatars, end-card question, music and meme sounds, copy-paste prompts | BOTH |
+| 3 | Generation lessons | `reels/research/higgsfield-lessons.md` | Higgsfield/Kling failure modes and the prompt fixes; ChatGPT-still → Higgsfield workflow; clip specs | PROCESS |
+| 4 | Phase brief and content rules | `reels/story/DEEP-RESEARCH-PROMPT.md` | Owner's 3-phase brief (research → strategy → production), evidence rules (Strong/Medium/Weak, no invented quotes), content and legal rules | PROCESS |
+| 5 | Film U production package | `reels/story/FILM-U.md` | Cartoon style anchor, cast, ChatGPT and Higgsfield prompts, v2 overlay timeline; photoreal v1 kept for reference | PROCESS |
+| 6 | Cookie Face round (earlier) | `reels/story/cookie-face/` (README, AB-TESTS, HIGGSFIELD, MASTER-PROMPTS) | First story-reel attempt: cast, A/B variants, Kling 4.0 settings, master prompts | PROCESS |
+| 7 | Remotion project and brand tokens | `reels/README.md`, `reels/src/brand/theme.ts`, `reels/src/brand/assets.ts`, `reels/src/components/` | How to preview and render; brand colours, fonts, safe zones, game sounds, reusable UI (wheel, avatars, cards) | PROCESS |
+| 8 | Memory: Higgsfield @ tags | Claude memory `higgsfield-at-tags.md` | Every Element mention in a Higgsfield prompt needs @ | PROCESS |
+| 9 | Memory: reel craft rules | Claude memory `reel-craft-rules.md` | Standing reel rules (mirrors #1 and #2) | BOTH |
+| 10 | Memory: doc sync | Claude memory `underdog-doc-sync.md` | Keep the Google Doc and repo in sync both ways | PROCESS |
+| 11 | Goals research: compliance (partial) | `src/goals-research/compliance.md`: sections "Drinking-game apps", "Simulated gambling, points betting" and "Responsible drinking messaging" | What reels and ads may show or claim about drinking, 18+ and points betting | PROCESS |
+
+## Substance: who, what and why
+
+| # | Item | Location | One-line summary | Governs |
+|---|---|---|---|---|
+| 12 | Reel strategy (Phase 2) | `reels/story/STRATEGY.md` + Drive "Underdog: Reel Strategy" (`1Vl9hQC9VvyjUZORbCzgbDA4Q0PpnnSalBsiInSEX8HY`) + Doc tab "Reels" (`t.wua364eyhxn2`) | Positioning, 8 angles, 37 sourced hooks, 12 reels in 7 tests, rules for every reel, scoreboard | BOTH |
+| 13 | Customer research report (Phase 1) | Drive "Underdog: Customer Research Report" (`1QfriAEDLvMFrgNqfBzmuoF4RliZfGdENFzYfaZpc-rA`) + `src/customer-research/REPORT.md` | Segments (Host first), pains, beliefs, competitors, 113-line language bank, 115 sources | SUBSTANCE |
+| 14 | Customer research notes | `src/customer-research/`: host_persona, other_segments, digital_competitors, physical_games, history_and_change, discovery_sharing_pricing | Verbatim quotes with URLs and ratings behind the report; history facts for R10 (Oller, "1860s Paris") | SUBSTANCE |
+| 15 | Reddit round | `src/customer-research/reddit_answers.md` | 54 Reddit quotes the owner gathered via Reddit Answers (planning fatigue, no-shows, game-night fights, non-gamers, Jackbox, family, pregame, Picolo) | SUBSTANCE |
+| 16 | Instagram comments | `src/customer-research/instagram_comments.md` + `comment_screenshots/` (7 images) | Top comments on rival party-game reels; the share unit is a person; the "comment for iOS reminder" tactic | SUBSTANCE |
+| 17 | Competitor reel scripts | `src/customer-research/competitor_reel_scripts.md` | @partyduels (same face-off + bets loop, penalty model) and @socialgamebox (voiceover how-to format), as pasted by the owner | SUBSTANCE |
+| 18 | Customer Research tab | Doc tab "Customer Research" (`t.zd7bdmarusqs`) | Owner's research method adapted for an app; personas; language bank; next steps | SUBSTANCE |
+| 19 | Content Ideas tab | Doc tab "Content Ideas" (`t.2ayortd5os7o`) | What competitors do, "Rules for every Underdog reel", 14 reel ideas, posting plan and metrics | BOTH |
+| 20 | Short-form marketing research | `src/short-form-marketing/REPORT.md` + `src/short-form-marketing/` (growth_strategies, ugc_best_practices, competitor_reels_ads) | What makes party-game reels work: film the room, prompt-as-content, reaction-first hooks, organic then amplify, clean paid track | BOTH |
+| 21 | Goals research: growth (partial) | `src/goals-research/growth.md`, §3 (word of mouth, TikTok, seasonality) and §6 (shareable content) | How party games spread; why shares and the holiday window matter | SUBSTANCE |
+| 22 | Goals tab | Doc tab "Goals" (`t.iqom3ywstac0`) | App goals that reels must serve (downloads, every room becomes the next host) | SUBSTANCE |
+| 23 | Affiliates tab (partial) | Doc tab "Affiliates" (`t.4zcxjg9e5lrp`): creator deliverables + section C | Creator video format rules and recruitment-video playbook | SUBSTANCE |
+| 24 | Memory: research-first marketing | Claude memory `research-first-marketing.md` | Reels and copy start from the Customer Research tab | PROCESS |
+
+## Decision log
+
+| Date | Decision | Source |
+|---|---|---|
+| 2 Dec | Lead message "Back the underdog. Win ×3." (the ×3 reward is what is unique, not betting) | STRATEGY.md, after the competitor scripts |
+| 3 Dec | Cartoon style replaces photoreal for Film U | owner-direction.md |
+| 3 Dec | Real viral or meme audio for organic posts; licensed audio before any paid ad; replaces "game sounds only" | owner-direction.md, PROOF-CHECK.md Decisions |
+| 3 Dec | Every reel teaches the full game loop to a cold viewer | owner-direction.md |
+
+Log each future decision here, including any conflict with the competitor-reel research and how the owner resolved it.
+
+## Known gaps
+
+- Unverified product claims (don't use in reels): the minimum player count, and whether guests can join mid-game.
+- Backups of key docs are in Google Drive under Underdog / Reel Research (see CLAUDE.md).

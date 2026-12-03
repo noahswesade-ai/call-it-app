@@ -1,5 +1,4 @@
 // The list of reels. Each <Composition> is one video you can preview and render.
-// The "DemoReel-Scenes" folder holds each scene on its own, handy for tweaking one part at a time.
 import { Composition, Folder } from 'remotion';
 import { cookieFaceDuration, CookieFace, cookieFaceSchema, type CookieFaceProps } from './reels/CookieFace';
 import { loadBrandFonts } from './brand/Fonts';
@@ -7,13 +6,42 @@ import { VIDEO } from './brand/theme';
 import {
   DEMO_DURATION, DEMO_TIMELINE, DemoReel, demoReelSchema, EndScene, FaceOffScene, Hook, WheelScene, WinScene,
 } from './reels/DemoReel';
+import {
+  FILMU_DURATION, FILMU_TIMELINE, FilmUReel, filmUSchema, type FilmUProps,
+  HookScene, ClipAScene, ClipBScene, ClipCScene, FilmUEndScene,
+} from './reels/FilmU';
 
 loadBrandFonts();
 
 const v = { fps: VIDEO.fps, width: VIDEO.width, height: VIDEO.height };
 
+const R1_PROPS: FilmUProps = { hook: 'This game might ruin our friendship.', showSafeZones: false, clipATrim: 0 };
+const R2_PROPS: FilmUProps = { hook: 'Nobody bet on her.', showSafeZones: false, clipATrim: 0 };
+const R3_PROPS: FilmUProps = { hook: 'Everyone backs the favourite.\nWhoever backs the underdog wins ×3.', showSafeZones: false, clipATrim: 0 };
+
 export const Root: React.FC = () => (
   <>
+    {/* ── Film U: R1, R2, R3 (same footage, different hooks) ── */}
+    <Composition id="R1" component={FilmUReel} durationInFrames={FILMU_DURATION} {...v}
+      schema={filmUSchema} defaultProps={R1_PROPS} />
+    <Composition id="R2" component={FilmUReel} durationInFrames={FILMU_DURATION} {...v}
+      schema={filmUSchema} defaultProps={R2_PROPS} />
+    <Composition id="R3" component={FilmUReel} durationInFrames={FILMU_DURATION} {...v}
+      schema={filmUSchema} defaultProps={R3_PROPS} />
+    <Folder name="FilmU-Scenes">
+      <Composition id="FilmU-1-Hook" component={() => <HookScene text={R1_PROPS.hook} />}
+        durationInFrames={FILMU_TIMELINE.hook} {...v} />
+      <Composition id="FilmU-2-ClipA" component={() => <ClipAScene trim={0} />}
+        durationInFrames={FILMU_TIMELINE.clipA} {...v} />
+      <Composition id="FilmU-3-ClipB" component={ClipBScene}
+        durationInFrames={FILMU_TIMELINE.clipB} {...v} />
+      <Composition id="FilmU-4-ClipC" component={ClipCScene}
+        durationInFrames={FILMU_TIMELINE.clipC} {...v} />
+      <Composition id="FilmU-5-End" component={FilmUEndScene}
+        durationInFrames={FILMU_TIMELINE.end} {...v} />
+    </Folder>
+
+    {/* ── DemoReel (animated avatars) ── */}
     <Composition id="DemoReel" component={DemoReel} durationInFrames={DEMO_DURATION} {...v}
       schema={demoReelSchema} defaultProps={{ showSafeZones: false }} />
     <Folder name="DemoReel-Scenes">
