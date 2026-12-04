@@ -60,6 +60,7 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 29 | ChatGPT asset guide | `reels/reel-research/handoff/chatgpt-assets.md` | ChatGPT-vs-code table + copy-paste prompts and file specs for the cast, rooms and props | PROCESS |
 | 30 | Competitor breakdowns | `reels/reel-research/breakdowns/` (34 beat sheets + `_observations.md`), `contact-sheets/`, `motion-strips/`, `meta/`, `calibration/` | Measured evidence behind the playbook; links in `reel-research/reels.tsv` (videos not committed) | BOTH |
 | 32 | Test 1 (hooks) plan + results | `reels/reel-research/tests/TEST1_hooks.md` | The 5 hook variants, what each comparison tests, predictions, posting protocol, scoreboard. Read before any hook or pacing decision | BOTH |
+| 33 | Test 8 (water wall sit) plan + proof-check | `reels/reel-research/tests/TEST8_water.md`, `TEST8_proofcheck.md` | When to answer the reel's question: at 6 s (A), at the end (B) or never (C). Read before deciding where any reel puts its payoff | BOTH |
 | 31 | Reel workflow skill | `reels/.claude/skills/underdog-reel/SKILL.md` | The standing workflow: classify → shot list → checkpoint → build/handoff/footage → QA → proof-check | PROCESS |
 
 ## Decision log
@@ -71,6 +72,9 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 4 Dec | Test 1 is text and speech bubbles, no voiceover. Only robotic local voices exist and would add a variable; PadConsole's sofa hit (our closest style) also has none. Voiceover gets its own test (Test 7) | REEL_PLAYBOOK A4 exception, B10 |
 | 4 Dec | Test 1 end card is identical in all variants (no hook-specific callback), so only the hook differs | Test hygiene over A14; TEST1_hooks.md |
 | 4 Dec | Music bed synthesised in code (117 bpm, sections follow the beats) until owner music or trending audio is chosen | A13, spending rule; `reel-research/tools/music_bed.py` |
+| 4 Dec | Test 8 (water reel) varies *when the viewer learns if she spills* (6 s / end / never), not the hook: the mood flip is the concept's new risk, Test 1 already covers hooks, and the answer applies to every future reel | A10, C1 vs the A-variant's early shock; TEST8_water.md |
+| 4 Dec | Water reel: Ava (the glass holder) is the *favourite* so the owner's line "they all believed in you" is literally true, and the twist is that she spills and the underdog wins ×3 | Story fit with the owner's hook line; A4 |
+| 4 Dec | Water reel has its own look (code-drawn cinematic close-up + split-screen hallway), not the sofa/cast; no new ChatGPT images (would need a spending yes) | Owner, 4 Dec; spending rule |
 | 2 Dec | Lead message "Back the underdog. Win ×3." (the ×3 reward is what is unique, not betting) | STRATEGY.md, after the competitor scripts |
 | 3 Dec | Cartoon style replaces photoreal for Film U | owner-direction.md |
 | 3 Dec | Real viral or meme audio for organic posts; licensed audio before any paid ad; replaces "game sounds only" | owner-direction.md, PROOF-CHECK.md Decisions |
