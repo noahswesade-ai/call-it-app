@@ -70,7 +70,8 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 3 Dec | Real viral or meme audio for organic posts; licensed audio before any paid ad; replaces "game sounds only" | owner-direction.md, PROOF-CHECK.md Decisions |
 | 3 Dec | Every reel teaches the full game loop to a cold viewer | owner-direction.md |
 
-| 4 Dec | PENDING owner decision: playbook conflicts C1–C5 (story-reel length 25–35 s, opening on situation not frozen payoff, hook styles, voiceover default) | REEL_PLAYBOOK.md §C |
+| 4 Dec | Owner rule: always choose what the research shows is best, even over the owner's earlier instructions (spending, safety and legal content rules excepted) | owner, 4 Dec |
+| 4 Dec | Playbook conflicts decided by research: story reels 25–35 s opening on situation + stakes (C1); app UI by ~5 s, brand at the end (C2); native bar for POV/question hooks, staccato for situation hooks (C3); voiceover default (C4); films built free in code with the ChatGPT cast. STRATEGY §5 updated | REEL_PLAYBOOK.md §C |
 | 3 Dec | Avatars drawn in ChatGPT by the owner, rigged and animated in code by Claude; app UI, text and logo always code | owner, 3 Dec |
 
 Log each future decision here, including any conflict with the competitor-reel research and how the owner resolved it.

@@ -15,7 +15,7 @@ description: Make an Underdog reel from a one-line idea, a reel ID (R1–R11) or
    - `reels/story/PROOF-CHECK.md`
    - `reels/story/STRATEGY.md`
    
-   Precedence: owner decisions > PROOF-CHECK > STRATEGY > research > playbook. Flag conflicts, recommend one, wait for the owner.
+   **Decisions follow the evidence (owner rule, 4 Dec):** when research and an earlier instruction (or STRATEGY) disagree, pick what the research shows works best, apply it, log it in the index's Decision log and tell the owner in one line. Don't wait for approval. The spending rule, safety and legal/content rules (adults only, Classic-only and no drinks in paid, no competitor names, no unverifiable claims, ×3 wording) are never overridden.
 4. **Run unattended-safe:**
    - Nothing that triggers pop-ups or needs the owner's input. Skip it, carry on, and list it at the next checkpoint.
    - Run `caffeinate` during long work and stop it at checkpoints.

@@ -333,9 +333,9 @@ All values are in `src/brand/motionTokens.ts` (imported by code) and mirrored in
   - R10 (history) doesn't need the cast
 - **Test 7 (voiceover vs text):** the research favours voiceover (18 of 19 animated hits). Keep the test; R11 becomes the main candidate.
 
-### Conflicts (need the owner's decision; STRATEGY.md is unchanged until then)
+### Conflicts (decided 4 Dec: the owner told Claude to always pick what the research shows is best; STRATEGY.md §5 updated)
 
-| # | Existing research says | New evidence says | Recommendation |
+| # | Existing research says | New evidence says | Decision (4 Dec, adopted) |
 |---|---|---|---|
 | C1 | STRATEGY §5: R1–R3 are **11 s**; beats 0–1.5 s "Priya catching the popcorn, frozen (payoff first)" | Hits are 25–66 s and teach the full loop (A4, A12). They open on the **situation and stakes**, not a frozen payoff. The owner already asked for the full game to be taught (3 Dec). | Make story reels **25–35 s**, opening on situation + stakes text on frame 0. The payoff stays for the end (A10). An optional 0.5 s flash-forward is allowed. |
 | C2 | STRATEGY §5: "show the app by 3–8 s" | Hits show the mechanic through characters and phones by 3–10 s, and say the product name late (end of the voiceover or the end card) | Compatible: show the **app UI** (wheel, bet screen) by about 5 s, and keep the **brand name** for the end card. |

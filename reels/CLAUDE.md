@@ -17,10 +17,10 @@ For any reel task (an idea, an R-number, "today's reel", or competitor research)
 1. **Research first.** Before planning, scripting or building any reel, read `research/RESEARCH_INDEX.md`, then open the files it lists as relevant to the task.
 2. **Proof-check gate.** No reel goes to the owner as finished until it passes `story/PROOF-CHECK.md` (mirrored in the Google Doc tab "Reel Proof-Check"). Report pass/fail per item with the reel.
 3. **Existing research stays valid** unless new research clearly refutes it. If new findings (e.g. the competitor-reel research) conflict with it:
-   - flag the conflict briefly, with the evidence on both sides
-   - recommend one
-   - wait for the owner's decision
-   - log the decision in the index's Decision log
+   - choose what the research shows works best, even over the owner's earlier instructions (owner rule, 4 Dec)
+   - apply it and log it in the index's Decision log, with the evidence
+   - tell the owner in one line; don't wait for approval
+   - never override the spending rule or the safety, legal and content rules
 4. **REEL_PLAYBOOK.md** (when it exists) adds to the indexed research. It doesn't replace any of it.
 
 ## Permanence (owner rule, 3 Dec 2026)

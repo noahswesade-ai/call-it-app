@@ -90,37 +90,38 @@ Each hook is written from the market's own words. The source line is underneath.
 
 ## 5. Reel concepts and A/B tests
 
-**How they're made (Phase 3):** you generate short clips on Higgsfield, and I add the real game layer in Remotion: wheel, bet screen, challenge card, ×3 burst, captions, game sounds and end card. To keep tests fair, **most tests reuse the same footage and change only one thing.**
+**How they're made (updated 4 Dec, research decision):** the films are built **free, in code**, with the ChatGPT-drawn cast (`reel-research/avatars/CAST.md`) rigged and animated by Claude, because every animated competitor hit is an illustrated puppet reel, not AI video (REEL_PLAYBOOK §C). Higgsfield is only an optional paid handoff. I add the real game layer in Remotion: wheel, bet screen, challenge card, ×3 burst, captions, sound and end card. To keep tests fair, **most tests reuse the same footage and change only one thing.**
 
-**Rules for every reel:** open on the payoff, put text on screen in the first second, and show the app by 3–8 s. Show the players' first names on screen (Instagram: named characters get comments). Paid versions are Classic only, with no drinks in shot. The standard end card is "Bet on your friends. Back the underdog." / "Free to play" / "Friends join from their browser, no download" / "App Store". Ask a question in every caption. Never name a competitor, and never use "voted the best" style claims (Party Duels uses one we couldn't verify).
+**Rules for every reel (updated 4 Dec from the competitor research, REEL_PLAYBOOK A1–A16):** hook text is on screen on frame 0. Story reels open on the **situation and stakes**, not a frozen payoff; the payoff is the climax at the end (an optional 0.5 s flash-forward is allowed). Story reels run **25–35 s** and teach the full game loop to a cold viewer. Show the **app UI** (wheel, bet screen) by about 5 s; say the **brand name** only at the end. Story reels have a **voiceover by default**, starting at 0.0 s. Hook style: native caption bar for POV and question hooks, big staccato title for situation hooks. Show the players' first names on screen (Instagram: named characters get comments). Paid versions are Classic only, with no drinks in shot. The standard end card is "Bet on your friends. Back the underdog." / "Free to play" / "Friends join from their browser, no download" / "App Store". Ask a question in every caption. Never name a competitor, and never use "voted the best" style claims (Party Duels uses one we couldn't verify).
 
 **Footage to generate (3 films, shared by 9 of the 12 reels):**
-- **Film U, the Upset (about 12 s):** six friends on a sofa at night. The wheel lands on Physical: "Who can throw a piece of popcorn in the air and catch it in their mouth first?" (a real Classic challenge). Confident Sam faces quiet Priya. The other four bet; all of them back Sam except Leo. Sam misses twice, Priya catches it first try, and Leo jumps up.
-- **Film F, the Family (about 12 s):** a holiday living room, a family of eight. Grandma faces her adult grandson Jake in "Staring contest — first to blink loses!" (a real Classic challenge). Five of the six bettors back Jake, and Grandma wins. Everyone on screen is clearly an adult.
-- **Film H, the Host (about 10 s):** the host holds up her phone showing the QR code. Friends scan it and appear in the lobby, then the room is already mid-game and laughing.
+- **Film U, the Upset (25–35 s story reel):** six friends on a sofa at night. The wheel lands on Physical: "Who can throw a piece of popcorn in the air and catch it in their mouth first?" (a real Classic challenge). Confident Sam faces quiet Priya. The other four bet; all of them back Sam except Leo. Sam misses twice, Priya catches it first try, and Leo jumps up.
+- **Film F, the Family (25–35 s story reel):** a holiday living room, a family of eight. Grandma faces her adult grandson Jake in "Staring contest — first to blink loses!" (a real Classic challenge). Five of the six bettors back Jake, and Grandma wins. Everyone on screen is clearly an adult.
+- **Film H, the Host (20–30 s):** the host holds up her phone showing the QR code. Friends scan it and appear in the lobby, then the room is already mid-game and laughing.
 
 **Test 1: Which hook stops the scroll?** (top of funnel) Same Film U, end card and length. Only the first-second text changes.
 | Reel | Hook (0–1.5 s) | Track, length |
 |---|---|---|
-| R1 Friendship | "This game might ruin our friendship." (hook 1) | Organic, 11 s |
-| R2 Upset | "Nobody bet on her." (hook 6) | Organic, 11 s |
-| R3 Explain | "Everyone backs the favourite. Whoever backs the underdog wins ×3." (hook 37) | Organic, 11 s |
-Beats: 0–1.5 s Priya catching the popcorn, frozen (payoff first) → 1.5–3 s rewind to the wheel landing on Physical → 3–5 s the bet screen "3 on Sam · 1 on Priya" → 5–8 s Sam misses, Priya catches → 8–9.5 s Leo jumps up, "UNDERDOG ×3" → 9.5–11 s end card.
+| R1 Friendship | "This game might ruin our friendship." (hook 1), staccato title | Organic, about 30 s |
+| R2 Upset | "Nobody bet on her." (hook 6), staccato title | Organic, about 30 s |
+| R3 Explain | "Everyone backs the favourite. Whoever backs the underdog wins ×3." (hook 37) | Organic, about 30 s |
+| R1n Native bar | "POV: you backed the friend nobody believed in." as a native-looking caption bar *(ours)* | Organic, about 30 s |
+Beats (voiceover from 0.0 s): 0–3 s the group on the sofa at night, hook on frame 0 → 3–6 s the wheel lands on Physical, the popcorn challenge on the app UI → 6–12 s Sam vs Priya, everyone bets: "3 on Sam · 1 on Priya" (names and avatars stack up) → 12–20 s rising tension: Sam misses twice, Priya steps up → 20–25 s Priya catches it; "Only 1 of 4 backed Priya → UNDERDOG ×3" (33% of the vote or less = UNDERDOG ×3) → 25–28 s Leo jumps up, callback joke → 28–31 s end card + "Who's the underdog in your group?".
 Caption: "who's the underdog in your group?"
 Watch: % who stay past 3 s, average watch time.
 
 **Test 2: Does making viewers bet bring comments and follows?** (engagement)
 | Reel | What changes | Track, length |
 |---|---|---|
-| R2 (control) | Full story with the ending | Organic, 11 s |
-| R4 Cliffhanger | Same Film U cut before anyone catches: "Sam or Priya? Comment your bet." (hook 36). Part 2 the next day shows the ending. | Organic, 7 s + 9 s |
+| R2 (control) | Full story with the ending | Organic, about 30 s |
+| R4 Cliffhanger | Same Film U cut before anyone catches: "Sam or Priya? Comment your bet." (hook 36). Part 2 the next day shows the ending. | Organic, about 20 s + 12 s |
 Watch: comments and follows per 1,000 views, and part 2's views.
 
 **Test 3: The host's pain or the setup proof?** (middle and bottom of funnel) Same Film H plus the same 3 s of Film U. Only the text overlays change.
 | Reel | Text | Track, length |
 |---|---|---|
-| R5 Host relief | "Anyone else tired of being the friend who always plans?" (hook 15) → "you send one link" → "they join from their browser" → "the game runs the night" | Organic + paid, 15 s |
-| R6 Setup proof | "No console. No TV. Nobody downloads anything." (hook 21) → "scan the code" → "every phone is a controller" → "bet on your friends" | Organic + paid, 15 s |
+| R5 Host relief | "Anyone else tired of being the friend who always plans?" (hook 15) → "you send one link" → "they join from their browser" → "the game runs the night" | Organic + paid, 20–30 s |
+| R6 Setup proof | "No console. No TV. Nobody downloads anything." (hook 21) → "scan the code" → "every phone is a controller" → "bet on your friends" | Organic + paid, 20–30 s |
 Watch: profile visits and link taps per 1,000 views.
 
 **Test 4: Does showing the price raise downloads?** (bottom of funnel) This runs on whichever reel wins Test 1, with only the end card changed.
@@ -133,7 +134,7 @@ Watch: link taps and campaign downloads per 1,000 views.
 **Test 5: Does the family angle win the holiday window?** (segment test, Dec 26 – Jan 1)
 | Reel | What | Track, length |
 |---|---|---|
-| R8 Family | Film F. Hook: "Keeping adult(ish) children at the table." (hook 29) → bets "5 on Jake · 1 on Grandma" → Grandma never blinks → "UNDERDOG ×3" → caption "Grandma didn't know a single answer. She still won." (hook 30) | Paid (Classic) + organic, 15 s |
+| R8 Family | Film F. Hook: "Keeping adult(ish) children at the table." (hook 29) → bets "5 on Jake · 1 on Grandma" → Grandma never blinks → "UNDERDOG ×3" → caption "Grandma didn't know a single answer. She still won." (hook 30) | Paid (Classic) + organic, 25–35 s |
 | Compare with | The Test 1 winner, posted the same week | — |
 Watch: link taps and downloads per 1,000 views during the holiday week.
 
@@ -144,12 +145,12 @@ Watch: link taps and downloads per 1,000 views during the holiday week.
 | R10 History | "The man who invented crowd betting went to jail for it." (hook 35) → 3 facts (1860s Paris, about two weeks in jail in 1874, later co-founded the Moulin Rouge) → "Underdog is inspired by the idea. No money, just points." | Organic, 12 s |
 Watch: follows and saves per 1,000 views.
 
-**Test 7: Voiceover explainer or text only?** (format test, from the competitor scripts) Both competitors' reels are "how to play" voiceovers with named players and the app in one line at the end. Same Film U and length; only the sound changes.
+**Test 7: Voiceover explainer or text only?** (format test) Updated 4 Dec: voiceover is now the **default** for story reels (18 of 19 animated competitor hits use one), so R11 is the voiceover control and a text-only cut of the same reel is the challenger. Same Film U and length; only the sound changes.
 
 | Reel | What | Track, length |
 |---|---|---|
-| R11 Voiceover | Film U with a spoken rules explainer: "Two friends get picked to face off. Tonight: Sam and Priya. First to catch popcorn in their mouth wins. Everyone else secretly bets. Three on Sam. One on Priya. Here's the twist: if a third of the room or fewer backed the winner, those bets pay triple. Sam misses. Priya… catches it. Leo was the only one who believed. Triple points. Back the underdog." End card as usual. Recorded by you or a friend (your own voice, so it fits the sound rules). | Organic, then paid, 15 s |
-| Compare with | The Test 1 winner (text only), with its hook and end card | — |
+| R11 Voiceover | Film U with a spoken rules explainer: "Two friends get picked to face off. Tonight: Sam and Priya. First to catch popcorn in their mouth wins. Everyone else secretly bets. Three on Sam. One on Priya. Here's the twist: if a third of the room or fewer backed the winner, those bets pay triple. Sam misses. Priya… catches it. Leo was the only one who believed. Triple points. Back the underdog." End card as usual. Recorded by you or a friend (your own voice, so it fits the sound rules). | Organic, then paid, about 30 s |
+| Challenger | The same reel with text only (no voiceover) | — |
 
 Watch: average watch time, shares and link taps per 1,000 views.
 
@@ -168,4 +169,4 @@ Watch: average watch time, shares and link taps per 1,000 views.
 - **Goal 5 (every room becomes the next host):** CTAs always say friends join from their browser.
 - **Goal 7 (earn from the host, never the outcome):** price claims are only "$4.99 once, whole room". There are no "free trial" words and no countdowns.
 - **Goal 8 (honest 18+):** every paid concept is Classic only, and no reel leads with drinking.
-- **Content rules:** no fake reviews, ratings or counts; no Apple or Google logos (plain text "App Store" only); game sounds only.
+- **Content rules:** no fake reviews, ratings or counts; no Apple or Google logos (plain text "App Store" only); sound per the 3 Dec decision (music bed about 10 dB under the voiceover, plus meme sounds in organic).
