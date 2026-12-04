@@ -12,6 +12,7 @@ import {
 } from './reels/FilmU';
 
 import { CalibGroupPop, CalibPushIn, CalibStaccato } from './reels/Calibration';
+import { CAST_TEST_DURATION, CastTest } from './reels/CastTest';
 
 loadBrandFonts();
 
@@ -57,6 +58,7 @@ export const Root: React.FC = () => (
       <Composition id="Calib-GroupPop" component={CalibGroupPop} durationInFrames={60} {...v} />
       <Composition id="Calib-Staccato" component={CalibStaccato} durationInFrames={120} {...v} />
       <Composition id="Calib-PushIn" component={CalibPushIn} durationInFrames={90} {...v} />
+      <Composition id="Calib-CastRig" component={CastTest} durationInFrames={CAST_TEST_DURATION} {...v} />
     </Folder>
     <Folder name="CookieFace">
       {(['A', 'B', 'C', 'D1', 'D2'] as const).map((variant) => (

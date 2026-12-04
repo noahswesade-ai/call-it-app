@@ -51,14 +51,25 @@ In the real app, players pick animal avatars (`public/avatars/` + `public/access
 
 | Character | In-app avatar (choose once, then keep) |
 |---|---|
-| Sam | to be picked from `public/avatars/` at rig time, logged here |
-| Priya | ditto |
-| Leo | ditto |
-| Maya | ditto |
-| Jordan | ditto |
+| Sam | **bear** (picked 4 Dec: the big, confident favourite) |
+| Priya | **fox** (picked 4 Dec: quiet, sly, the one who wins) |
+| Leo | **dog** (picked 4 Dec: loud, loyal hype man) |
+| Maya | **flamingo** (picked 4 Dec: playful show-off) |
+| Jordan | to be picked from `public/avatars/` at rig time, logged here |
 | Ava | ditto |
 | Grandma | ditto |
 | Jake | ditto |
+
+## Rig (code puppet, 4 Dec)
+
+Code: `src/components/Puppet.tsx` (playbook B9, timings only from `CHARACTER` in `src/brand/motionTokens.ts`). Test: composition `Calib-CastRig` (`src/reels/CastTest.tsx`), render `out/Calib-CastRig.mp4`, frames in `avatars/compare/phase1_rig_*.jpg`.
+
+- **Alignment:** every expression file is pixel-aligned with its master (torso cross-correlation: 0 px offset on all 28 variants). No fix-ups needed.
+- **Head swap, not whole-image swap:** the body is always the master; only the head comes from the expression file, cut at a neck line with a 36 px feathered blend. About 2% of body pixels differ between ChatGPT variants, so whole-image swaps would make bodies shimmer. Neck lines (art px): Sam 570, Priya 620, Leo 620, Maya 620.
+- **Blinks** only on the neutral face (the blink file has a neutral mouth). Seeded per character, so blinks never line up.
+- **Pose files** replace the whole puppet. `leo_jump` is drawn smaller (full body), so it is scaled 1.35× with its neck mapped onto the master's neck. The other poses match the master scale.
+- **Scene scale:** 0.5 at 1080×1920, four across the sofa (x 150 / 410 / 670 / 930), art bottom at y 1760 behind the coffee-table layer. Room plates at 1.25× (1280 wide, 100 px cropped each side).
+- **New characters:** add their neck line to `NECK`/`HEAD_X` in `Puppet.tsx`, measure any pose drawn at a different scale (`POSE_FIT`), and log it here.
 
 ## Rules
 

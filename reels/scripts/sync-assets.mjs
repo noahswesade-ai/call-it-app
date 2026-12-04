@@ -17,6 +17,8 @@ const copies = [
   ['assets/categories', 'categories'],
   ['assets/sounds', 'sounds'],
   ['website/assets/fonts', 'fonts'],
+  // The ChatGPT cast (characters, rooms, props). Source of truth: reels/reel-research/avatars/assets.
+  ['reels/reel-research/avatars/assets', 'cast'],
 ];
 
 for (const [from, to] of copies) {

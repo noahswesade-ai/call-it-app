@@ -13,6 +13,7 @@ public/accessories/
 public/categories/
 public/sounds/
 public/fonts/
+public/cast/
 # Owner-supplied story footage and plates (big binaries, keep out of git)
 public/story/
 
