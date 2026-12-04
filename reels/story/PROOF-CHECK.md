@@ -1,4 +1,4 @@
-# Reel Proof-Check (v1)
+# Reel Proof-Check (v2, 4 Dec 2026)
 
 Run before any reel goes back to the owner. Every check is pass/fail. A fail gets fixed or explained, never skipped.
 
@@ -9,6 +9,36 @@ For each element, ask three things: **What is it for? What should the viewer fee
 
 ---
 
+## 0. The ideal-customer test: do I UNDERSTAND it and WANT it? (owner, 4 Dec; a living section)
+
+Views only matter if they move people toward playing. Before anything else, watch the reel **as the ideal customer for this reel**, with **zero** knowledge of Underdog:
+- **Default:** an 18–30 friend group (STRATEGY §1–2), plus "the host" who organises the nights.
+- **Party-mode reels:** the pregame crew.
+- **Family reels:** the family organiser.
+
+Write the answers down in the reel's proof-check, per variant. A "no" is a fail.
+
+**Understanding**
+- [ ] Do I know this is a **party game app** you play with friends in the same room?
+- [ ] Could I explain **how it works, step by step**: two friends get picked → the wheel picks a challenge → everyone else backs who they think will win → 33% of the vote or less = underdog → backers of a winning underdog get **×3 points**?
+- [ ] Is every ×3 said as **×3 *what***? **Points** in every reel, except reels aimed at the Party-mode persona (18+, organic only), which say **sips**/drinks.
+- [ ] Do I know **when, where and with whom** I'd play it (game night, pregame, on the sofa, at a party)?
+- [ ] Do I know **how to get it and start**: free on the App Store, one person hosts, friends join from their browser with no download?
+
+**Desire**
+- [ ] Can I **picture myself and my own friends** playing? Have I lived a situation like this one?
+- [ ] Does the **backing-a-friend moment** make me feel something (picking a side, loyalty, nerves, the thrill of being right)? It must **build up and reveal**, not appear as one block of text.
+- [ ] Does it make me **want to play**, not just understand it?
+- [ ] Could I **convince my friends**, by sending them the reel or by explaining the game from memory?
+
+**Feel**
+- [ ] Does it feel like a **fun video from my feed**, not AI slop and not a corporate push to sign me up?
+- [ ] What **doubts or questions** would I still have (price, how many players, do we all need the app, is it a drinking game, is it cringe)? Does the reel answer the important ones, or at least not raise them?
+
+**Verdict:** in one or two sentences, how effective will this reel be for this persona, and why? Keep these verdicts. They get compared with the real insights later.
+
+**This section evolves.** Each time insights come back or the owner adjusts something, add what we learned here and in `reel-research/tests/LEARNINGS.md`.
+
 ## 1. Cold-viewer test (can a stranger learn the game?)
 
 Watch as someone who has never heard of Underdog. Every beat must be shown *and* understood:
@@ -18,7 +48,7 @@ Watch as someone who has never heard of Underdog. Every beat must be shown *and*
 - [ ] **Friends back who they believe in:** each bettor's avatar and name visibly goes to the player they back. The pile-up shows who the favourite is.
 - [ ] **Underdog trigger:** the reel *explains* the rule: one third of the votes or fewer makes you the underdog, and backing the underdog pays ×3. It isn't just a "×3" graphic.
 - [ ] **The challenge plays out:** the viewer sees who wins, clearly.
-- [ ] **Payoff:** it's clear the underdog *and* their backers get ×3.
+- [ ] **Payoff:** it's clear the underdog *and* their backers get ×3 **points** (or ×3 sips in Party-mode reels). Never a bare "×3".
 - [ ] **What is this / how do I get it:** app name, free, iOS, and friends join from their browser.
 - [ ] **No step relies on knowledge the viewer doesn't have.** If a beat needs explaining, explain it on screen and freeze the frame if needed.
 
