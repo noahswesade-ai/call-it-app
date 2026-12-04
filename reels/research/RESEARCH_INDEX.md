@@ -61,6 +61,7 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 30 | Competitor breakdowns | `reels/reel-research/breakdowns/` (34 beat sheets + `_observations.md`), `contact-sheets/`, `motion-strips/`, `meta/`, `calibration/` | Measured evidence behind the playbook; links in `reel-research/reels.tsv` (videos not committed) | BOTH |
 | 32 | Test 1 (hooks) plan + results | `reels/reel-research/tests/TEST1_hooks.md` | The 5 hook variants, what each comparison tests, predictions, posting protocol, scoreboard. Read before any hook or pacing decision | BOTH |
 | 33 | Test 8 (water wall sit) plan + proof-check | `reels/reel-research/tests/TEST8_water.md`, `TEST8_proofcheck.md` | When to answer the reel's question: at 6 s (A), at the end (B) or never (C). Read before deciding where any reel puts its payoff | BOTH |
+| 34 | Test 9 (party, bottle flip) plan + proof-check | `reels/reel-research/tests/TEST9_party.md`, `TEST9_proofcheck.md` | Points vs sips (owner's hypothesis) and situation hook vs drinking-first hook (A15). Also the alcohol reach-throttling risk and how to spot it. Read before any Party-mode or drinking content | BOTH |
 | 31 | Reel workflow skill | `reels/.claude/skills/underdog-reel/SKILL.md` | The standing workflow: classify → shot list → checkpoint → build/handoff/footage → QA → proof-check | PROCESS |
 
 ## Decision log
@@ -75,6 +76,9 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 4 Dec | Test 8 (water reel) varies *when the viewer learns if she spills* (6 s / end / never), not the hook: the mood flip is the concept's new risk, Test 1 already covers hooks, and the answer applies to every future reel | A10, C1 vs the A-variant's early shock; TEST8_water.md |
 | 4 Dec | Water reel: Ava (the glass holder) is the *favourite* so the owner's line "they all believed in you" is literally true, and the twist is that she spills and the underdog wins ×3 | Story fit with the owner's hook line; A4 |
 | 4 Dec | Water reel has its own look (code-drawn cinematic close-up + split-screen hallway), not the sofa/cast; no new ChatGPT images (would need a spending yes) | Owner, 4 Dec; spending rule |
+| 4 Dec | Party/drinking reels are tested, not banned (owner's hypothesis: sips beat points for young adults). A15's "drinking-first flops" rests on one confounded flop (NextRound club reel: also brand backstory, "we", tiny characters), so it's weak evidence. Organic trial reels only; paid stays Classic | Owner 4 Dec; _observations.md; TEST9_party.md |
+| 4 Dec | Party reel safety design: plain cups (no bottles, brands, amounts), 3 sips (the app's rule), "any drink counts, non-alcoholic too", 18+ on screen, adults only. Reason: Meta's recommendation guidelines name alcohol promotion as non-recommendable, and trial reels depend on non-follower reach | Meta recommendation guidelines; Apple 1.4.3; Google Play; compliance.md |
+| 4 Dec | Test 9 uses bottle flip (physical-15to512), which is in both Classic and Party, so A (points) vs B (sips) changes only the stakes | Test design |
 | 2 Dec | Lead message "Back the underdog. Win ×3." (the ×3 reward is what is unique, not betting) | STRATEGY.md, after the competitor scripts |
 | 3 Dec | Cartoon style replaces photoreal for Film U | owner-direction.md |
 | 3 Dec | Real viral or meme audio for organic posts; licensed audio before any paid ad; replaces "game sounds only" | owner-direction.md, PROOF-CHECK.md Decisions |

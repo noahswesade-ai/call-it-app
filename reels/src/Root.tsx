@@ -15,6 +15,7 @@ import { CalibGroupPop, CalibPushIn, CalibStaccato } from './reels/Calibration';
 import { CAST_TEST_DURATION, CastTest } from './reels/CastTest';
 import { FILMU_CAST_DURATION, FILMU_CAST_VARIANTS, FilmUCast } from './reels/FilmUCast';
 import { WATER_DURATION, WATER_VARIANTS, WaterCup } from './reels/WaterCup';
+import { PARTY_DURATION, PARTY_VARIANTS, PartyFlip } from './reels/PartyFlip';
 
 loadBrandFonts();
 
@@ -30,6 +31,12 @@ export const Root: React.FC = () => (
     <Folder name="Test1-Hooks">
       {Object.keys(FILMU_CAST_VARIANTS).map((id) => (
         <Composition key={id} id={id} component={FilmUCast} durationInFrames={FILMU_CAST_DURATION} {...v} defaultProps={{ variant: id }} />
+      ))}
+    </Folder>
+    {/* ── Test 9 (party): points vs sips, and leading with drinking. Organic only, 18+. Plan: reel-research/tests/TEST9_party.md ── */}
+    <Folder name="Test9-Party">
+      {Object.keys(PARTY_VARIANTS).map((id) => (
+        <Composition key={id} id={id} component={PartyFlip} durationInFrames={PARTY_DURATION} {...v} defaultProps={{ variant: id }} />
       ))}
     </Folder>
     {/* ── Test 8 (water wall sit): when do we answer "does she spill?". Plan: reel-research/tests/TEST8_water.md ── */}

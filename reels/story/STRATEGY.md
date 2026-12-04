@@ -156,6 +156,8 @@ Watch: average watch time, shares and link taps per 1,000 views.
 
 **Test 8: When should the reel answer its own question?** (retention) The water wall-sit reel (owner's idea, 4 Dec), same 6 s cold open and story in all three. Only *when the viewer learns whether she spills* changes: at 6 s (A), at the end (B), never (C, a cliffhanger). Plan and scoreboard in `reel-research/tests/TEST8_water.md`. Paid-ad-safe (Classic, water, our own audio).
 
+**Test 9: Do drinking stakes beat points, and can a reel lead with drinking?** (owner's hypothesis, 4 Dec) The bottle-flip pregame reel: A points (Classic, paid-safe), B sips (Party, same hook), C sips with a drinking-first hook. Organic trial reels only, 18+. Goal 8's "no reel leads with drinking" is under test for organic. Plan: `reel-research/tests/TEST9_party.md`.
+
 **How to run each test:** post the variants as trial reels on the same weekday, about an hour apart. Give each one its own App Store campaign link (for example reel-r1). After 72 hours, fill in the scoreboard and compare per 1,000 views. A winner must be about 20% or more ahead; otherwise re-test those two with new footage.
 
 ## 6. What to produce first
