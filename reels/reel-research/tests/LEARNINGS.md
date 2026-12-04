@@ -1,0 +1,28 @@
+# What our reels are teaching us (the learning ledger)
+
+**Why this file exists (owner, 4 Dec 2026):** for now, the goal is to **learn** what makes a reel work in our niche (party games, betting on friends). Going viral is a bonus. Each test changes one thing (or crosses two things in a grid), and this ledger keeps the running answers. Over time it becomes our viral-content strategy.
+
+**How to use it:** when a test's 72-hour results come in, fill in its scoreboard in its own file, then write the one-line lesson here. A lesson needs a gap of about 20% (STRATEGY §5); smaller gaps are "no difference yet". Repeat surprising results before trusting them.
+
+| Test | Question (the variable) | Variants | Status | Lesson so far |
+|---|---|---|---|---|
+| 1 | Which hook style and wording stops the scroll? | 5 hooks, Film U | waiting for results | — |
+| 8 | When should the viewer learn the answer? (6 s / end / never) | 3, water wall sit | waiting for results | — |
+| 9 | Do drinking stakes beat points? Can a reel lead with drinking? | 3, bottle flip (organic, 18+) | waiting for results | — |
+| 10 | How long should a reel be? (22 / 29 / 38 s) | 3, stare-down (cast) | waiting for results | — |
+| 11 | Does inviting the viewer in make them act? (none / play along / place a bet) | 3, alphabet race (cast) | waiting for results | — |
+| 12 | Whose story is it? × big title or native bar? (3×2 grid) | 6, blink trivia (cast) | waiting for results | — |
+
+## Things every test so far holds constant (so we can compare across tests)
+
+- The standard end card, the exact ×3 rule line, the wheel → challenge → bets → underdog → payoff loop.
+- Synthesised music and sound effects (no meme sounds yet), no voiceover.
+- Instagram trial reels, posted about an hour apart, 72-hour read-out.
+
+## Open questions for future tests (not yet built)
+
+- Meme sounds vs our own synth sounds (needs the owner's picks).
+- Voiceover vs text only (Test 7, needs the owner's voice).
+- Cast characters vs code-drawn figures (compare Tests 8/9 with 10–12 once results are in).
+- Physical vs trivia vs "know your friends" challenges.
+- Posting time and day.

@@ -63,6 +63,8 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 33 | Test 8 (water wall sit) plan + proof-check | `reels/reel-research/tests/TEST8_water.md`, `TEST8_proofcheck.md` | When to answer the reel's question: at 6 s (A), at the end (B) or never (C). Read before deciding where any reel puts its payoff | BOTH |
 | 34 | Test 9 (party, bottle flip) plan + proof-check | `reels/reel-research/tests/TEST9_party.md`, `TEST9_proofcheck.md` | Points vs sips (owner's hypothesis) and situation hook vs drinking-first hook (A15). Also the alcohol reach-throttling risk and how to spot it. Read before any Party-mode or drinking content | BOTH |
 | 35 | Test 10 (stare-down, length) plan + proof-check | `reels/reel-research/tests/TEST10_length.md`, `TEST10_proofcheck.md` | Short (22 s) vs Medium (29 s) vs Full (38 s) of the same cast reel. Decides the default reel length. Also the first reel built to *sell the fun* (betting on friends, cheering). Read before choosing any reel's length | BOTH |
+| 36 | Test 11 (alphabet race, viewer invite) + Test 12 (blink trivia, perspective × hook style grid) | `reels/reel-research/tests/TEST11_invite.md`, `TEST12_perspective.md`, `TEST11_12_proofcheck.md` | T11: none / play along / place a bet. T12: narrator / backer POV / underdog POV × big title / native bar (6 cuts). Read before writing any caption, invite or POV hook | BOTH |
+| 37 | The learning ledger | `reels/reel-research/tests/LEARNINGS.md` | One line per test: the question, the status, the lesson. Update it whenever results arrive; read it before planning any new test | BOTH |
 | 31 | Reel workflow skill | `reels/.claude/skills/underdog-reel/SKILL.md` | The standing workflow: classify → shot list → checkpoint → build/handoff/footage → QA → proof-check | PROCESS |
 
 ## Decision log
@@ -83,6 +85,9 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 4 Dec | Use the ChatGPT cast whenever a high-quality version is possible; code-drawn figures only when the concept needs poses the cast doesn't have (new poses need a spending yes) | Owner, 4 Dec ("far more engaging and relatable") |
 | 4 Dec | Every reel sells the fun, not just the rules: a hype beat for **betting on your friends and cheering them on** (the main download motivator), backers visibly cheering during the challenge, a celebration payoff | Owner, 4 Dec; applies to all future reels |
 | 4 Dec | Test 10 varies length (22 / 29 / 38 s) with one faces-only cast concept (stare-down). The playbook's 25–66 s hits vs the plan's 11 s conflict, and Tests 1, 8, 9 are all 37–38 s, so length is untested | REEL_PLAYBOOK C1, observations; TEST10_length.md |
+| 4 Dec | The reel programme's goal for now is LEARNING: every test isolates a variable (or crosses two in a grid), results go into LEARNINGS.md, and the winning strategy is built from them later | Owner, 4 Dec |
+| 4 Dec | Grids are allowed and encouraged when a concept has several things worth testing (Test 12 = 3 perspectives × 2 hook styles); read main effects as averages across the other factor | Owner, 4 Dec; TEST12_perspective.md |
+| 4 Dec | QA adds a −1.5 dB peak limiter after loudness normalising (linear loudnorm let peaks go above 0 dBFS on Test 12) | `reel-research/tools/qa_reel.sh` |
 | 2 Dec | Lead message "Back the underdog. Win ×3." (the ×3 reward is what is unique, not betting) | STRATEGY.md, after the competitor scripts |
 | 3 Dec | Cartoon style replaces photoreal for Film U | owner-direction.md |
 | 3 Dec | Real viral or meme audio for organic posts; licensed audio before any paid ad; replaces "game sounds only" | owner-direction.md, PROOF-CHECK.md Decisions |

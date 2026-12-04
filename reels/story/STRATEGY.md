@@ -160,6 +160,10 @@ Watch: average watch time, shares and link taps per 1,000 views.
 
 **Test 10: How long should a reel be?** (4 Dec) The cast stare-down reel ("first to laugh loses") in three cuts: A Short 22 s, B Medium 29 s, C Full 38 s. Same story, hook and payoff; only the setup beats change. Classic, paid-safe. Judge by % to the end (reach) and follows per 1K (installs intent). First reel built to sell the fun: betting on your friends and cheering them on. Plan: `reel-research/tests/TEST10_length.md`.
 
+**Test 11: Does inviting the viewer in make them act?** (4 Dec) The alphabet-backwards race (cast): A no invite, B "say it with them", C "your bet?". Main metric: comments per 1K. Plan: `reel-research/tests/TEST11_invite.md`.
+
+**Test 12: Whose story × which hook style?** (4 Dec) Blink trivia, closest number wins (cast), as a 3×2 grid: narrator / backer POV / underdog POV × big title / native bar. Plan: `reel-research/tests/TEST12_perspective.md`. All tests and their lessons: `reel-research/tests/LEARNINGS.md`.
+
 **How to run each test:** post the variants as trial reels on the same weekday, about an hour apart. Give each one its own App Store campaign link (for example reel-r1). After 72 hours, fill in the scoreboard and compare per 1,000 views. A winner must be about 20% or more ahead; otherwise re-test those two with new footage.
 
 ## 6. What to produce first

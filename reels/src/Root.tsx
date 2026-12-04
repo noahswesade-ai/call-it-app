@@ -18,6 +18,7 @@ import { WATER_DURATION, WATER_VARIANTS, WaterCup } from './reels/WaterCup';
 import { PARTY_DURATION, PARTY_VARIANTS, PartyFlip } from './reels/PartyFlip';
 import { STARE_VARIANTS, StareDown } from './reels/StareDown';
 import { ALPHA_DURATION, ALPHA_VARIANTS, AlphabetRace } from './reels/AlphabetRace';
+import { BLINK_DURATION, BLINK_VARIANTS, BlinkGuess } from './reels/BlinkGuess';
 
 loadBrandFonts();
 
@@ -33,6 +34,12 @@ export const Root: React.FC = () => (
     <Folder name="Test1-Hooks">
       {Object.keys(FILMU_CAST_VARIANTS).map((id) => (
         <Composition key={id} id={id} component={FilmUCast} durationInFrames={FILMU_CAST_DURATION} {...v} defaultProps={{ variant: id }} />
+      ))}
+    </Folder>
+    {/* ── Test 12 (perspective, cast): closest-number trivia; narrator / backer POV / underdog POV x big title / native bar. Plan: reel-research/tests/TEST12_perspective.md ── */}
+    <Folder name="Test12-Perspective">
+      {Object.keys(BLINK_VARIANTS).map((id) => (
+        <Composition key={id} id={id} component={BlinkGuess} durationInFrames={BLINK_DURATION} {...v} defaultProps={{ variant: id }} />
       ))}
     </Folder>
     {/* ── Test 11 (viewer invite, cast): alphabet-backwards race; none / play along / place a bet. Plan: reel-research/tests/TEST11_invite.md ── */}
