@@ -158,6 +158,8 @@ Watch: average watch time, shares and link taps per 1,000 views.
 
 **Test 9: Do drinking stakes beat points, and can a reel lead with drinking?** (owner's hypothesis, 4 Dec) The bottle-flip pregame reel: A points (Classic, paid-safe), B sips (Party, same hook), C sips with a drinking-first hook. Organic trial reels only, 18+. Goal 8's "no reel leads with drinking" is under test for organic. Plan: `reel-research/tests/TEST9_party.md`.
 
+**Test 10: How long should a reel be?** (4 Dec) The cast stare-down reel ("first to laugh loses") in three cuts: A Short 22 s, B Medium 29 s, C Full 38 s. Same story, hook and payoff; only the setup beats change. Classic, paid-safe. Judge by % to the end (reach) and follows per 1K (installs intent). First reel built to sell the fun: betting on your friends and cheering them on. Plan: `reel-research/tests/TEST10_length.md`.
+
 **How to run each test:** post the variants as trial reels on the same weekday, about an hour apart. Give each one its own App Store campaign link (for example reel-r1). After 72 hours, fill in the scoreboard and compare per 1,000 views. A winner must be about 20% or more ahead; otherwise re-test those two with new footage.
 
 ## 6. What to produce first

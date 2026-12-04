@@ -16,6 +16,7 @@ import { CAST_TEST_DURATION, CastTest } from './reels/CastTest';
 import { FILMU_CAST_DURATION, FILMU_CAST_VARIANTS, FilmUCast } from './reels/FilmUCast';
 import { WATER_DURATION, WATER_VARIANTS, WaterCup } from './reels/WaterCup';
 import { PARTY_DURATION, PARTY_VARIANTS, PartyFlip } from './reels/PartyFlip';
+import { STARE_VARIANTS, StareDown } from './reels/StareDown';
 
 loadBrandFonts();
 
@@ -31,6 +32,12 @@ export const Root: React.FC = () => (
     <Folder name="Test1-Hooks">
       {Object.keys(FILMU_CAST_VARIANTS).map((id) => (
         <Composition key={id} id={id} component={FilmUCast} durationInFrames={FILMU_CAST_DURATION} {...v} defaultProps={{ variant: id }} />
+      ))}
+    </Folder>
+    {/* ── Test 10 (length, cast): the same stare-down story at 22 / 29 / 38 s. Plan: reel-research/tests/TEST10_length.md ── */}
+    <Folder name="Test10-Length">
+      {Object.entries(STARE_VARIANTS).map(([id, c]) => (
+        <Composition key={id} id={id} component={StareDown} durationInFrames={c.total} {...v} defaultProps={{ variant: id }} />
       ))}
     </Folder>
     {/* ── Test 9 (party): points vs sips, and leading with drinking. Organic only, 18+. Plan: reel-research/tests/TEST9_party.md ── */}
