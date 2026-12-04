@@ -62,6 +62,8 @@ In the real app, players pick animal avatars (`public/avatars/` + `public/access
 
 ## Rules
 
+- **Grandma Rosa stays out of party reels** (owner, 4 Dec). Party/friend-group reels (Film U, Film H, R1–R7, R9, R11) show only the friend group. Grandma appears only in the family reel (Film F, R8) or where her presence is the deliberate point of the reel (e.g. a planned "even Grandma beat him" upset). An older character dropped into a party scene looks out of place and doesn't speak to the 18–30 party audience.
+
 - Everyone is an adult. Jake is clearly 20+.
 - No alcohol in any Classic or paid scene. Soda cans, tea and popcorn only.
 - The ×3 rule is worded exactly as the app words it: "33% of the vote or less = UNDERDOG ×3".
