@@ -1,0 +1,204 @@
+// Shared building blocks for the cast close-up reels (Tests 11 and 12). Everything respects the proof-check safe zone:
+// text and UI inside x 70–920 and y 250–1500 (Instagram UI: top 250, bottom 420, right 160).
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Audio } from '@remotion/media';
+import { Puppet, type CastName, type Cue } from '../components/Puppet';
+import { Avatar } from '../components/Avatar';
+import { Rays } from '../components/UnderdogBurst';
+import { ChunkyButton } from '../components/ChunkyButton';
+import { Background } from '../components/Background';
+import { Wheel } from '../components/Wheel';
+import { art, CATEGORY_INFO, type Animal, type CategoryId } from '../brand/assets';
+import { colors, fonts } from '../brand/theme';
+import { DUR, EASE, SPRING, TYPE } from '../brand/motionTokens';
+
+export type R = [number, number];
+export const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+export const lin = (f: number, a: number, b: number, c = 0, d = 1, easing?: (t: number) => number) => interpolate(f, [a, b], [c, d], { ...clamp, easing });
+export const INK = '#1b1430';
+export const stroke = (px: number) => ({ WebkitTextStroke: `${px}px ${colors.ink}`, paintOrder: 'stroke fill' } as React.CSSProperties);
+export const Fx: React.FC<{ n: string; at: number; v?: number }> = ({ n, at, v = 0.8 }) => <Audio src={staticFile(`reelsfx/${n}.wav`)} from={at} volume={v} name={`fx: ${n}`} />;
+
+/** Same in-app avatar for each character every time (CAST.md "In-app identity"). */
+export const ANIMAL: Record<string, Animal> = { Sam: 'bear', Priya: 'fox', Leo: 'dog', Maya: 'flamingo', Jordan: 'owl', Ava: 'panda' };
+
+// Head centres in the art (measured 4 Dec).
+const HEAD: Record<CastName, [number, number]> = { sam: [406, 320], priya: [476, 390], leo: [470, 375], maya: [465, 380] };
+
+/** A cast puppet framed as a head-and-shoulders close-up inside a box (art head centre → box point). */
+export const CloseUp: React.FC<{ name: CastName; w: number; h: number; s: number; cx: number; cy: number; cues: Cue[]; talk?: R[]; seed: number; flip?: boolean }> = ({ name, w, h, s, cx, cy, cues, talk, seed, flip }) => {
+  const [hx, hy] = HEAD[name];
+  const x = cx - (hx - 512) * s * (flip ? -1 : 1);
+  return (
+    <div style={{ position: 'absolute', inset: 0, width: w, height: h, overflow: 'hidden' }}>
+      <Puppet name={name} x={x} y={cy + (1536 - hy) * s} scale={s} cues={cues} talk={talk} seed={seed} flip={flip} />
+    </div>
+  );
+};
+
+/** One text line in the top band. *word* = highlighted. */
+export const Line: React.FC<{ text: string; from: number; to: number; top?: number; px?: number; color?: string }> = ({ text, from, to, top = 300, px = 66, color = '#fff' }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < from || f >= to) return null;
+  const s = spring({ frame: f - from, fps, config: SPRING.pop });
+  const out = lin(f, to - DUR.exit, to, 1, 0, EASE.exit);
+  return (
+    <div style={{ position: 'absolute', top, left: 70, width: 850, textAlign: 'center', transform: `scale(${s})`, opacity: out }}>
+      <span style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: px, lineHeight: 1.1, color, ...stroke(7), textShadow: '0 6px 0 rgba(0,0,0,.35)' }}>
+        {text.split(/(\*[^*]+\*)/).map((p, i) => p.startsWith('*') ? <span key={i} style={{ color: TYPE.captionActive }}>{p.slice(1, -1)}</span> : p)}
+      </span>
+    </div>
+  );
+};
+
+/** Staccato hook: lines land at f0 / f20 / f31 (REEL_PLAYBOOK v3), last line pink. */
+export const StaccatoHook: React.FC<{ lines: string[]; end: number; px?: number }> = ({ lines, end, px = 112 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f >= end) return null;
+  const out = lin(f, end - DUR.exit, end, 1, 0, EASE.exit);
+  const at = [0, 20, 31];
+  return (
+    <div style={{ position: 'absolute', top: 262, left: 70, width: 850, textAlign: 'center', opacity: out }}>
+      {lines.map((l, i) => {
+        const s = at[i] === 0 ? 1 : spring({ frame: f - at[i] + 2, fps, config: SPRING.snap });
+        return <div key={i} style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: px, lineHeight: 1.0, color: i === lines.length - 1 ? colors.pink : '#fff', ...stroke(TYPE.strokePx), textShadow: '0 8px 0 rgba(0,0,0,.4)', opacity: s > 0.01 ? 1 : 0, transform: `scale(${s})` }}>{l}</div>;
+      })}
+    </div>
+  );
+};
+
+/** Native caption bar hook (POV / question hooks, REEL_PLAYBOOK A2/C3): white bar, black text, from frame 0. */
+export const NativeHook: React.FC<{ text: string; end: number }> = ({ text, end }) => {
+  const f = useCurrentFrame();
+  if (f >= end) return null;
+  const out = lin(f, end - DUR.exit, end, 1, 0, EASE.exit);
+  return (
+    <div style={{ position: 'absolute', top: 290, left: 90, width: 810, textAlign: 'center', opacity: out }}>
+      <span style={{ background: '#fff', color: '#000', fontFamily: fonts.body, fontWeight: 800, fontSize: 64, lineHeight: 1.45, padding: '6px 20px', borderRadius: 16, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' }}>{text}</span>
+    </div>
+  );
+};
+
+/** Speech bubble in the top band ("Sam:" + line). */
+export const Quote: React.FC<{ who: string; text: string; from: number; to: number; gold?: boolean; top?: number }> = ({ who, text, from, to, gold, top = 290 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < from || f >= to) return null;
+  const s = spring({ frame: f - from, fps, config: SPRING.bubble });
+  const out = lin(f, to - DUR.exit, to, 1, 0, EASE.exit);
+  return (
+    <div style={{ position: 'absolute', top, left: 70, width: 850, display: 'flex', justifyContent: 'center', transform: `scale(${s})`, opacity: out, transformOrigin: '50% 100%' }}>
+      <div style={{ background: gold ? colors.gold : '#fff', border: `6px solid ${INK}`, borderRadius: 36, padding: '14px 34px', maxWidth: 820, boxShadow: '0 10px 0 rgba(0,0,0,.35)' }}>
+        <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 40, color: '#7a5cff' }}>{who}:</div>
+        <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 64, color: INK, lineHeight: 1.05 }}>{text}</div>
+      </div>
+    </div>
+  );
+};
+
+/** The app's wheel, hero-sized while it spins, over a dim backdrop; lands on `land` at `r[0] + 50`. */
+export const WheelMoment: React.FC<{ r: R; land: CategoryId }> = ({ r, land }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < r[0] || f >= r[1]) return null;
+  const s = spring({ frame: f - r[0], fps, config: SPRING.pop });
+  const out = lin(f, r[1] - DUR.exit, r[1], 1, 0, EASE.exit);
+  const info = CATEGORY_INFO[land];
+  const lab = spring({ frame: f - r[0] - 52, fps, config: SPRING.snap });
+  return (
+    <AbsoluteFill style={{ opacity: out }}>
+      <AbsoluteFill style={{ background: 'rgba(10,4,26,.72)' }} />
+      <div style={{ position: 'absolute', left: 495 - 330, top: 560, width: 660, height: 660, transform: `scale(${s})` }}>
+        <Wheel size={660} land={land} spinStart={r[0] + 4} spinEnd={r[0] + 50} turns={4} />
+      </div>
+      <div style={{ position: 'absolute', top: 300, left: 70, width: 850, textAlign: 'center' }}>
+        <span style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 72, color: '#fff', ...stroke(7) }}>the app spins…</span>
+      </div>
+      {lab > 0.01 && (
+        <div style={{ position: 'absolute', top: 1250, left: 70, width: 850, textAlign: 'center', transform: `scale(${lab})` }}>
+          <span style={{ background: info.color, border: `6px solid ${INK}`, borderRadius: 22, padding: '6px 30px', fontFamily: fonts.display, fontWeight: 800, fontSize: 72, color: '#fff', ...stroke(5) }}>{info.label.toUpperCase()}</span>
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+/** The app's challenge card for the landed category. */
+export const ChallengeCard: React.FC<{ r: R; cat: CategoryId; prompt: string; top?: number }> = ({ r, cat, prompt, top = 262 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < r[0] || f >= r[1]) return null;
+  const s = spring({ frame: f - r[0], fps, config: SPRING.pop });
+  const out = lin(f, r[1] - DUR.exit, r[1], 1, 0, EASE.exit);
+  const info = CATEGORY_INFO[cat];
+  return (
+    <div style={{ position: 'absolute', left: 70, top, width: 850, transform: `scale(${s})`, opacity: out, background: '#fff', borderRadius: 34, border: `8px solid ${info.color}`, padding: '18px 28px', boxShadow: `0 12px 0 ${INK}`, display: 'flex', gap: 20, alignItems: 'center' }}>
+      <Img src={art.category(cat)} style={{ width: 104, height: 104, flexShrink: 0 }} />
+      <div>
+        <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 34, color: info.color, letterSpacing: '0.12em', filter: 'brightness(0.8)' }}>{info.label.toUpperCase()}</div>
+        <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 58, color: colors.ink, lineHeight: 1.05 }}>{prompt}</div>
+      </div>
+    </div>
+  );
+};
+
+/** A bettor's in-app avatar + name, dropping in at `at`; bounces while `cheer`. */
+export const BetChip: React.FC<{ who: string; at: number; cheer?: boolean; sad?: boolean; x3At?: number; i?: number; size?: number }> = ({ who, at, cheer, sad, x3At, i = 0, size = 92 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < at) return null;
+  const s = spring({ frame: f - at, fps, config: SPRING.land });
+  const bounce = cheer ? -Math.abs(Math.sin((f + i * 7) / 4)) * 16 : 0;
+  const b = x3At !== undefined ? spring({ frame: f - x3At, fps, config: SPRING.pop }) : 0;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', transform: `translateY(${(1 - s) * -80 + bounce}px) scale(${0.6 + 0.4 * Math.min(1, s)})`, opacity: Math.min(1, s * 2) }}>
+      <Avatar animal={ANIMAL[who]} size={size} bobAmount={0} swayDegrees={0} flat mood={sad ? 'sad' : 'happy'} />
+      <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 40, color: '#fff', ...stroke(4) }}>{who}</div>
+      {x3At !== undefined && f >= x3At && <div style={{ position: 'absolute', top: -16, right: -30, transform: `scale(${b}) rotate(-8deg)`, background: colors.magenta, border: `4px solid ${INK}`, borderRadius: 14, padding: '0 12px', fontFamily: fonts.display, fontWeight: 800, fontSize: 40, color: '#fff' }}>×3</div>}
+    </div>
+  );
+};
+
+/** A cheer shout that pops on a loop (every 45 f it swaps line). */
+export const Cheer: React.FC<{ lines: string[]; from: number; to: number; color: string; left: number; top: number; width: number; tilt?: number }> = ({ lines, from, to, color, left, top, width, tilt = -3 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < from || f >= to) return null;
+  const k = Math.floor((f - from) / 45) % lines.length;
+  const s = spring({ frame: (f - from) % 45, fps, config: SPRING.pop });
+  return (
+    <div style={{ position: 'absolute', left, top, width, textAlign: 'center', transform: `scale(${s}) rotate(${tilt}deg)` }}>
+      <span style={{ background: color, border: `5px solid ${INK}`, borderRadius: 16, padding: '4px 16px', fontFamily: fonts.display, fontWeight: 800, fontSize: 44, color: '#fff', whiteSpace: 'nowrap' }}>{lines[k]}</span>
+    </div>
+  );
+};
+
+/** Standard Underdog end card with the reel's question on top. Everything inside the safe zone (y ≤ 1500). */
+export const EndCard: React.FC<{ at: number; question: string; seed: string; glow?: string }> = ({ at, question, seed, glow = '#5a1a9e' }) => {
+  const f = useCurrentFrame() - at;
+  const { fps } = useVideoConfig();
+  if (f < 0) return null;
+  const p = (d: number, cfg: { stiffness: number; damping: number; mass: number } = SPRING.pop) => spring({ frame: f - d, fps, config: cfg });
+  const cast: Animal[] = ['bear', 'fox', 'flamingo', 'dog', 'owl', 'panda'];
+  return (
+    <AbsoluteFill style={{ opacity: lin(f, 0, DUR.crossfade, 0, 1) }}>
+      <Background glow={glow} seed={seed} />
+      <Rays size={1700} opacity={0.12} />
+      <div style={{ position: 'absolute', top: 275, left: 70, width: 850, textAlign: 'center', transform: `scale(${p(0, SPRING.snap)})` }}>
+        <span style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 76, lineHeight: 1.08, color: colors.gold, ...stroke(8) }}>{question}</span>
+      </div>
+      <div style={{ position: 'absolute', top: 470, left: 70, width: 850, display: 'flex', justifyContent: 'center', gap: 8 }}>
+        {cast.map((a, i) => <div key={a} style={{ transform: `scale(${p(8 + i * DUR.staggerGroup)})` }}><Avatar animal={a} size={112} mood="happy" offset={i * 0.6} bobAmount={8} swayDegrees={3} /></div>)}
+      </div>
+      <div style={{ position: 'absolute', top: 610, left: 70, width: 850, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
+        <Img src={art.logo()} style={{ width: 380, transform: `scale(${p(6, SPRING.bubble)})` }} />
+        <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 56, color: '#fff', textAlign: 'center', lineHeight: 1.18, transform: `scale(${p(12)})` }}>Bet on your friends.<br />Back the underdog.</div>
+        <div style={{ transform: `scale(${p(18)})` }}><ChunkyButton fontSize={70}>Free to play</ChunkyButton></div>
+        <div style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 44, color: colors.dim, textAlign: 'center', transform: `scale(${p(22)})` }}>Friends join from their browser, no download</div>
+        <div style={{ transform: `scale(${p(26)})`, background: '#0b0b0f', color: '#fff', border: '3px solid rgba(255,255,255,0.35)', borderRadius: 26, padding: '16px 40px', fontFamily: fonts.body, fontWeight: 700, fontSize: 42, boxShadow: '0 8px 0 #000' }}>App Store</div>
+      </div>
+    </AbsoluteFill>
+  );
+};

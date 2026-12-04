@@ -17,6 +17,7 @@ import { FILMU_CAST_DURATION, FILMU_CAST_VARIANTS, FilmUCast } from './reels/Fil
 import { WATER_DURATION, WATER_VARIANTS, WaterCup } from './reels/WaterCup';
 import { PARTY_DURATION, PARTY_VARIANTS, PartyFlip } from './reels/PartyFlip';
 import { STARE_VARIANTS, StareDown } from './reels/StareDown';
+import { ALPHA_DURATION, ALPHA_VARIANTS, AlphabetRace } from './reels/AlphabetRace';
 
 loadBrandFonts();
 
@@ -32,6 +33,12 @@ export const Root: React.FC = () => (
     <Folder name="Test1-Hooks">
       {Object.keys(FILMU_CAST_VARIANTS).map((id) => (
         <Composition key={id} id={id} component={FilmUCast} durationInFrames={FILMU_CAST_DURATION} {...v} defaultProps={{ variant: id }} />
+      ))}
+    </Folder>
+    {/* ── Test 11 (viewer invite, cast): alphabet-backwards race; none / play along / place a bet. Plan: reel-research/tests/TEST11_invite.md ── */}
+    <Folder name="Test11-Invite">
+      {Object.keys(ALPHA_VARIANTS).map((id) => (
+        <Composition key={id} id={id} component={AlphabetRace} durationInFrames={ALPHA_DURATION} {...v} defaultProps={{ variant: id }} />
       ))}
     </Folder>
     {/* ── Test 10 (length, cast): the same stare-down story at 22 / 29 / 38 s. Plan: reel-research/tests/TEST10_length.md ── */}
