@@ -59,12 +59,18 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 28 | Underdog cast | `reels/reel-research/avatars/CAST.md` | Sam, Priya, Leo, Maya, Jordan, Ava (host), Grandma Rosa, Jake: roles, looks, colours, props | SUBSTANCE |
 | 29 | ChatGPT asset guide | `reels/reel-research/handoff/chatgpt-assets.md` | ChatGPT-vs-code table + copy-paste prompts and file specs for the cast, rooms and props | PROCESS |
 | 30 | Competitor breakdowns | `reels/reel-research/breakdowns/` (34 beat sheets + `_observations.md`), `contact-sheets/`, `motion-strips/`, `meta/`, `calibration/` | Measured evidence behind the playbook; links in `reel-research/reels.tsv` (videos not committed) | BOTH |
+| 32 | Test 1 (hooks) plan + results | `reels/reel-research/tests/TEST1_hooks.md` | The 5 hook variants, what each comparison tests, predictions, posting protocol, scoreboard. Read before any hook or pacing decision | BOTH |
 | 31 | Reel workflow skill | `reels/.claude/skills/underdog-reel/SKILL.md` | The standing workflow: classify → shot list → checkpoint → build/handoff/footage → QA → proof-check | PROCESS |
 
 ## Decision log
 
 | Date | Decision | Source |
 |---|---|---|
+| 4 Dec | Film U rebuilt in code with the cast; the app UI (face-off, wheel, challenge, bet board, ×3) fills the wall above the sofa, and the hook stays pinned as a header | Owner feedback "too much empty purple space" + REEL_PLAYBOOK B8 |
+| 4 Dec | Test 1 gets a 5th variant (E: "Nobody bet on her." as a native bar) so B vs E isolates hook style; D alone would change words and style at once | Test design; TEST1_hooks.md |
+| 4 Dec | Test 1 is text and speech bubbles, no voiceover. Only robotic local voices exist and would add a variable; PadConsole's sofa hit (our closest style) also has none. Voiceover gets its own test (Test 7) | REEL_PLAYBOOK A4 exception, B10 |
+| 4 Dec | Test 1 end card is identical in all variants (no hook-specific callback), so only the hook differs | Test hygiene over A14; TEST1_hooks.md |
+| 4 Dec | Music bed synthesised in code (117 bpm, sections follow the beats) until owner music or trending audio is chosen | A13, spending rule; `reel-research/tools/music_bed.py` |
 | 2 Dec | Lead message "Back the underdog. Win ×3." (the ×3 reward is what is unique, not betting) | STRATEGY.md, after the competitor scripts |
 | 3 Dec | Cartoon style replaces photoreal for Film U | owner-direction.md |
 | 3 Dec | Real viral or meme audio for organic posts; licensed audio before any paid ad; replaces "game sounds only" | owner-direction.md, PROOF-CHECK.md Decisions |

@@ -1,6 +1,6 @@
 # Competitor reel research: status
 
-Updated 4 Dec 2026. **Phase 1 cast made, rigged and tested.** Next: the first reel from the cast (shot list → Checkpoint 2).
+Updated 4 Dec 2026. **Test 1 (hooks) built: 5 variants of Film U (cast), ready to post as trial reels.** Waiting on the owner's 72-hour insights. Plan: `tests/TEST1_hooks.md`.
 
 **Done**
 - 34 reels downloaded (gitignored; links in `reels.tsv`), measured and broken down in `breakdowns/`.
@@ -13,5 +13,6 @@ Updated 4 Dec 2026. **Phase 1 cast made, rigged and tested.** Next: the first re
 - No cookies.txt was ever created.
 
 **Next**
-1. First cast reel: shot list (SKILL step 2) → owner approves (Checkpoint 2) → build → pre-show QA.
-2. Phase 2 (Ava, 9 files) when a host reel needs her. Phase 3 (Grandma, Jake, holiday room) only for the family reel R8.
+1. Owner posts T1A–T1E as trial reels (same day, ~1 h apart, same caption) and sends insights after 72 h → fill the scoreboard, pick the winner, then Test 2 (cliffhanger) and Test 7 (voiceover) on it.
+2. Meme sounds: the owner picks 3–4 (laugh, "ooh", "yaaay") for the next batch.
+3. Phase 2 (Ava, 9 files) when a host reel needs her. Phase 3 (Grandma, Jake, holiday room) only for the family reel R8.

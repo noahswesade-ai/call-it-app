@@ -13,6 +13,7 @@ import {
 
 import { CalibGroupPop, CalibPushIn, CalibStaccato } from './reels/Calibration';
 import { CAST_TEST_DURATION, CastTest } from './reels/CastTest';
+import { FILMU_CAST_DURATION, FILMU_CAST_VARIANTS, FilmUCast } from './reels/FilmUCast';
 
 loadBrandFonts();
 
@@ -24,6 +25,13 @@ const R3_PROPS: FilmUProps = { hook: 'Everyone backs the favourite.\nWhoever bac
 
 export const Root: React.FC = () => (
   <>
+    {/* ── Test 1 (hooks): Film U built in code with the ChatGPT cast. Plan: reel-research/tests/TEST1_hooks.md ── */}
+    <Folder name="Test1-Hooks">
+      {Object.keys(FILMU_CAST_VARIANTS).map((id) => (
+        <Composition key={id} id={id} component={FilmUCast} durationInFrames={FILMU_CAST_DURATION} {...v} defaultProps={{ variant: id }} />
+      ))}
+    </Folder>
+
     {/* ── Film U: R1, R2, R3 (same footage, different hooks) ── */}
     <Composition id="R1" component={FilmUReel} durationInFrames={FILMU_DURATION} {...v}
       schema={filmUSchema} defaultProps={R1_PROPS} />

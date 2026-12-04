@@ -55,8 +55,8 @@ In the real app, players pick animal avatars (`public/avatars/` + `public/access
 | Priya | **fox** (picked 4 Dec: quiet, sly, the one who wins) |
 | Leo | **dog** (picked 4 Dec: loud, loyal hype man) |
 | Maya | **flamingo** (picked 4 Dec: playful show-off) |
-| Jordan | to be picked from `public/avatars/` at rig time, logged here |
-| Ava | ditto |
+| Jordan | **owl** (picked 4 Dec: deadpan sceptic; bets from his phone in Film U) |
+| Ava | **panda** (picked 4 Dec: warm host; bets from her phone in Film U) |
 | Grandma | ditto |
 | Jake | ditto |
 

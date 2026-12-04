@@ -99,7 +99,7 @@ Each hook is written from the market's own words. The source line is underneath.
 - **Film F, the Family (25–35 s story reel):** a holiday living room, a family of eight. Grandma faces her adult grandson Jake in "Staring contest — first to blink loses!" (a real Classic challenge). Five of the six bettors back Jake, and Grandma wins. Everyone on screen is clearly an adult.
 - **Film H, the Host (20–30 s):** the host holds up her phone showing the QR code. Friends scan it and appear in the lobby, then the room is already mid-game and laughing.
 
-**Test 1: Which hook stops the scroll?** (top of funnel) Same Film U, end card and length. Only the first-second text changes.
+**Test 1: Which hook stops the scroll?** (top of funnel) Same Film U, end card and length. Only the first-second text changes. **Built 4 Dec as 5 variants (A–E, adds E = "Nobody bet on her." as a native bar to isolate style); plan, predictions and scoreboard in `reel-research/tests/TEST1_hooks.md`.**
 | Reel | Hook (0–1.5 s) | Track, length |
 |---|---|---|
 | R1 Friendship | "This game might ruin our friendship." (hook 1), staccato title | Organic, about 30 s |
