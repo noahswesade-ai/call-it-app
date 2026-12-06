@@ -65,6 +65,7 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 35 | Test 10 (stare-down, length) plan + proof-check | `reels/reel-research/tests/TEST10_length.md`, `TEST10_proofcheck.md` | Short (22 s) vs Medium (29 s) vs Full (38 s) of the same cast reel. Decides the default reel length. Also the first reel built to *sell the fun* (betting on friends, cheering). Read before choosing any reel's length | BOTH |
 | 36 | Test 11 (alphabet race, viewer invite) + Test 12 (blink trivia, perspective × hook style grid) | `reels/reel-research/tests/TEST11_invite.md`, `TEST12_perspective.md`, `TEST11_12_proofcheck.md` | T11: none / play along / place a bet. T12: narrator / backer POV / underdog POV × big title / native bar (6 cuts). Read before writing any caption, invite or POV hook | BOTH |
 | 37 | The learning ledger | `reels/reel-research/tests/LEARNINGS.md` | One line per test: the question, the status, the lesson. Update it whenever results arrive; read it before planning any new test | BOTH |
+| 38 | Desire playbook | `reels/reel-research/DESIRE_PLAYBOOK.md` | What makes a viewer WANT to play, from competitor comments: desire rules D1–D9, the animated backing-a-friend beat (5 copy sequences with timings), end-card and caption rewrites, open desire tests D-T1–D-T6. Read before writing any betting beat, end card or caption | BOTH |
 | 31 | Reel workflow skill | `reels/.claude/skills/underdog-reel/SKILL.md` | The standing workflow: classify → shot list → checkpoint → build/handoff/footage → QA → proof-check | PROCESS |
 
 ## Decision log
@@ -88,6 +89,8 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 4 Dec | The reel programme's goal for now is LEARNING: every test isolates a variable (or crosses two in a grid), results go into LEARNINGS.md, and the winning strategy is built from them later | Owner, 4 Dec |
 | 4 Dec | Grids are allowed and encouraged when a concept has several things worth testing (Test 12 = 3 perspectives × 2 hook styles); read main effects as averages across the other factor | Owner, 4 Dec; TEST12_perspective.md |
 | 4 Dec | QA adds a −1.5 dB peak limiter after loudness normalising (linear loudnorm let peaks go above 0 dBFS on Test 12) | `reel-research/tools/qa_reel.sh` |
+| 6 Dec | The backing beat is always an animated build-up and reveal in second person ("Which friend wins this?" → "You decide who you back." → pile-on one by one → the lone backer hovers and lands → UNDERDOG + the rule as a promise, dashed "×3 pts?"); never one block of "bet on your friends". Applied to Tests 11–12 (+5–6.5 s) | Owner, 4 Dec; DESIRE_PLAYBOOK §4 |
+| 6 Dec | Every ×3 names its unit: "×3 points" (Party-persona reels: sips). End card line 1 is now "Back the underdog. Win ×3 points."; the wheel line says "game night" so viewers know when you'd play | Owner, 4 Dec; DESIRE_PLAYBOOK §5; PROOF-CHECK §0 |
 | 2 Dec | Lead message "Back the underdog. Win ×3." (the ×3 reward is what is unique, not betting) | STRATEGY.md, after the competitor scripts |
 | 3 Dec | Cartoon style replaces photoreal for Film U | owner-direction.md |
 | 3 Dec | Real viral or meme audio for organic posts; licensed audio before any paid ad; replaces "game sounds only" | owner-direction.md, PROOF-CHECK.md Decisions |

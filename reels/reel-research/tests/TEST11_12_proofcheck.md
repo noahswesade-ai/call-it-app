@@ -1,5 +1,76 @@
 # Tests 11 and 12: proof-check report
 
+## v2: 6 Dec rework (this supersedes the 4 Dec report below where they differ)
+
+**What changed in all 9 cuts** (owner feedback 4 Dec, `DESIRE_PLAYBOOK.md` §4–5, `PROOF-CHECK.md` v2):
+- The one-block "bet on your friends" is now an **animated build-up and reveal in second person**: "Which friend wins this? 🤔" (the app's own WHO WINS? CALL IT! buttons) → "*You* decide who you back. 👇" (buttons pulse, clock ticks) → "Everyone backs Sam/Maya… 👀" (three avatars land one by one, rising dings) → "…except Leo/Ava/me. 😳" (the last avatar wobbles between the sides over a drumroll, then lands alone, punch-in) → "33% of the vote or less = UNDERDOG ×3 points" (stamp; a dashed "×3 pts?" promise, not a win).
+- **Every ×3 says points**: rule line, stamps ("WINS ×3 PTS"), the burst ("×3 POINTS"), the backer badge ("×3 pts"), payoffs, end card.
+- **End card** line 1: "Back the underdog. Win ×3 points." (was "Bet on your friends. Back the underdog.").
+- **Context**: the wheel line is now "game night: the app spins… 📱".
+- Length: T11 37.2 → **43.7 s**, T12 38.5 → **43.9 s** (see open items).
+
+**Method:** stills of every new beat while building (two layout fixes, below), then contact sheets of the final MP4s at 2 fps, a reading-time table, loudness/peak/black-frame checks.
+
+| Problem found | Fix |
+|---|---|
+| The hovering avatar overlapped Ava's chip (T11) and its 🤔 hit the % pills | It wobbles in the gap between the two sides; emoji removed |
+| A cold viewer couldn't tell *when* you'd play | "game night:" added to the wheel line |
+
+### Readability of the new blocks (1 s + 0.3 s per word)
+
+| Block | Needs | Shown | Result |
+|---|---|---|---|
+| game night: the app spins… | 2.5 s | 3.1 s | PASS |
+| Which friend wins this? | 2.2 s | 2.2 s | PASS |
+| You decide who you back. | 2.5 s | 2.5 s | PASS |
+| Everyone backs Sam / Maya… | 1.9 s | 2.0 s | PASS |
+| …except Leo / Ava / me. | 1.6 s | 2.0 s | PASS |
+| 33% of the vote or less = UNDERDOG ×3 points (9) | 3.7 s | 3.7 s | PASS (tight) |
+| Payoffs, longest "Leo called it! Priya and Leo ×3 points" (8) | 3.4 s | 3.5 s | PASS |
+
+All other blocks unchanged from the 4 Dec table. One text block at a time in the top band, no text over a face, everything inside the safe zone: PASS on all sheets.
+
+### Sound and file
+
+| | Loudness | Peak | Black frames | Length |
+|---|---|---|---|---|
+| T11 A / B / C | −14.0 LUFS | −1.4 dBFS | 0 | 43.7 s |
+| T12 A1 / B1 / C1 | −13.9 LUFS | −1.4 / −1.2 / −1.4 dBFS | 0 | 43.9 s |
+| T12 A2 / B2 / C2 | −13.9 LUFS | −1.2 dBFS | 0 | 43.9 s |
+
+New sounds: whoosh + pops on the question, 4 clock ticks on "you decide", a coin + rising ding per avatar, a drumroll under the hover, a landing thud. Music beds re-timed to the new beats.
+
+### 0. Ideal-customer test (persona: 18–30 friend group / the host; Classic, points)
+
+| Check | T11 (all 3) | T12 (all 6) |
+|---|---|---|
+| Party game app, played with friends? | YES: "game night: the app spins…", six friends, the app's own screens | YES, same |
+| How it works, step by step? | YES: two friends face off → wheel → challenge → "you decide who you back" → pile-on → lone backer → 33% rule → race → ×3 points | YES, plus "closest number wins" and the number line |
+| Every ×3 says ×3 *points*? | YES | YES |
+| When / where / with whom? | PARTLY: "game night" + the friend group; no room or sofa is ever shown | PARTLY, same |
+| How to get it and start? | YES: Free to play, App Store, friends join from their browser. "One person hosts" is not said | YES, same |
+| Can I picture me and my friends? | YES: everyone has a cocky friend who "knows the song" and a quiet one | YES: everyone has the know-it-all and the guesser |
+| Does the backing moment build up and reveal? | YES: question → my pick → pile-on → hover → lone landing → stakes | YES |
+| Do I want to play? | MOSTLY: I picked Priya before the reel did, so her win feels like *my* win | MOSTLY: strongest in B (I'm the lone backer) |
+| Could I convince my friends? | YES: "it's the app where you bet who wins, and if nobody backs them you get ×3" | YES |
+| Feed video or slop / ad? | Feels like a fun animated game clip. Risk: the HUD is busy at 1× speed, which could read as "an ad" | Bright and playful; the POV cuts feel most native |
+| Doubts left | Is it a drinking game? (not raised: good). Do we all need the app? (answered). How many players? (implied six). Android? (not claimed) | Same; plus "is the blink fact right?" (it's the bank's own range) |
+
+**Verdicts (kept for comparison with real insights):**
+- **T11 A (no invite):** clear and fun; the new "you decide" beat already invites a pick, so A is no longer "no invite". Expect decent retention, fewer comments than C.
+- **T11 B (play along):** the most *doable* invite; likely the best rewatch and share rate ("send to the friend who'd sing the song").
+- **T11 C (place a bet):** the bet is asked twice now (in the story and at the countdown). It's the most on-message for downloads, but the repetition risks feeling pushy. Comments should still lead.
+- **T12 A (narrator):** clearest story for a stranger; the weakest personal pull.
+- **T12 B (backer POV):** the best fit for the product's main motivator: you *are* the lone backer, and the hover lands on "…except me". Our pick to drive installs.
+- **T12 C (underdog POV):** the most emotional hook, but the viewer is the player, not the bettor, so it sells betting less directly.
+- **Title vs bar:** no change from 4 Dec; the bar should look more native on the POV cuts.
+
+**Open items:** meme sounds (owner). **Length 43–44 s** is now well above playbook C1's 25–35 s. Test 10 decides; if short wins, swap in the 9 s sequence B from DESIRE_PLAYBOOK §4.2. Show a real room or sofa in a future reel to fully pass "where".
+
+---
+
+## v1: 4 Dec report
+
 4 Dec 2026, against `story/PROOF-CHECK.md`, for all 9 cuts (T11 A–C, T12 A1–C2). Method:
 1. Stills at every beat during the build.
 2. A contact sheet of the **final MP4s** at 2 frames/second (`reel-research/tools/qa_reel.sh`), checked beat by beat.

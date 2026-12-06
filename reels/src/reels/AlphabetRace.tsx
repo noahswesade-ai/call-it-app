@@ -5,7 +5,8 @@
 // Story: Sam (the cocky favourite: "easy.") vs Priya (the quiet underdog). Maya, Jordan and Ava bet on Sam; only Leo
 // backs Priya (25% -> UNDERDOG x3). Sam blazes Z→Q, blanks, panics and sings the alphabet song. Priya never stops.
 // Leo called it: Priya and Leo x3. Classic mode, points only: paid-safe.
-// The ONE thing the variants change: how the reel invites the VIEWER in (none / play along / place a bet) —
+// 6 Dec: the backing beat is now an animated build-up and reveal in second person (owner feedback, DESIRE_PLAYBOOK §4),
+// and every ×3 says points. The ONE thing the variants change: how the reel invites the VIEWER in (none / play along / place a bet) —
 // the 2.5 s countdown line and the end-card question. Plan: reel-research/tests/TEST11_invite.md
 import { AbsoluteFill, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Audio } from '@remotion/media';
@@ -14,7 +15,7 @@ import { Sfx } from '../components/Sfx';
 import { Rays, UnderdogBurst } from '../components/UnderdogBurst';
 import { colors, fonts } from '../brand/theme';
 import { DUR, EASE, SPRING } from '../brand/motionTokens';
-import { BetChip, ChallengeCard, Cheer, CloseUp, EndCard, Fx, INK, Line, StaccatoHook, WheelMoment, lin, stroke } from './kit';
+import { BetChip, CallIt, ChallengeCard, Cheer, HoverChip, CloseUp, EndCard, Fx, INK, Line, StaccatoHook, WheelMoment, lin, stroke } from './kit';
 
 export const ALPHA_VARIANTS: Record<string, { label: string; countLine?: string; question: string }> = {
   'T11A-NoInvite': { label: 'No invite', question: 'Who in your group could actually do it?' },
@@ -24,12 +25,14 @@ export const ALPHA_VARIANTS: Record<string, { label: string; countLine?: string;
 
 // Beats (frames, 30 fps). Identical in all three variants.
 export const T = {
-  hookEnd: 90, wheel: [90, 182] as const, card: [182, 296] as const, betsLine: [296, 366] as const,
-  betAt: { Maya: 304, Jordan: 316, Ava: 328, Leo: 346 } as Record<string, number>,
-  rule: [366, 472] as const, count: [472, 547] as const, go: 547,
-  flying: [584, 652] as const, stall: 610, song: [652, 697] as const, singLine: [654, 740] as const,
-  restart: 697, finish: 772, noStop: [742, 808] as const, burst: [808, 858] as const, payoff: [858, 963] as const,
-  end: 963, total: 1113,
+  hookEnd: 90, wheel: [90, 182] as const, card: [182, 296] as const,
+  // the backing beat (DESIRE_PLAYBOOK §4 sequence A): ask YOU -> you decide -> pile-on -> the lone believer -> the stakes
+  ask: [296, 362] as const, decide: [362, 437] as const, pile: [437, 497] as const, except: [497, 557] as const,
+  betAt: { Maya: 443, Jordan: 457, Ava: 471, Leo: 537 } as Record<string, number>,
+  rule: [557, 668] as const, count: [668, 743] as const, go: 743,
+  flying: [780, 848] as const, stall: 806, song: [848, 893] as const, singLine: [850, 936] as const,
+  restart: 893, finish: 968, noStop: [938, 1004] as const, burst: [1004, 1054] as const, payoff: [1054, 1159] as const,
+  end: 1159, total: 1309,
 };
 export const ALPHA_DURATION = T.total;
 
@@ -78,8 +81,8 @@ const Lane: React.FC<{ who: 'sam' | 'priya' }> = ({ who }) => {
   const stamp = lin(f, T.rule[0] + 4, T.rule[0] + 4 + DUR.slam, 0, 1, EASE.slam);
   const finS = spring({ frame: f - T.finish, fps, config: SPRING.snap });
   const cues: Cue[] = sam
-    ? [{ at: 0, face: 'smug' }, { at: T.hookEnd, face: 'master' }, { at: T.betAt.Maya + 4, face: 'smug' }, { at: T.rule[0] + 30, face: 'master' }, { at: T.stall + 4, face: 'shocked' }, { at: T.song[0], face: 'happy' }, { at: T.restart, face: 'master' }, { at: T.finish + 2, face: 'shocked' }, { at: T.payoff[0], face: 'sad' }]
-    : [{ at: 0, face: 'master' }, { at: T.finish + 2, face: 'happy' }, { at: T.finish + 30, face: 'laughing' }];
+    ? [{ at: 0, face: 'smug' }, { at: T.hookEnd, face: 'master' }, { at: T.ask[0] + 10, face: 'smug' }, { at: T.decide[0], face: 'master' }, { at: T.betAt.Maya + 4, face: 'smug' }, { at: T.rule[0] + 30, face: 'master' }, { at: T.stall + 4, face: 'shocked' }, { at: T.song[0], face: 'happy' }, { at: T.restart, face: 'master' }, { at: T.finish + 2, face: 'shocked' }, { at: T.payoff[0], face: 'sad' }]
+    : [{ at: 0, face: 'master' }, { at: T.ask[0] + 14, face: 'shocked' }, { at: T.ask[0] + 40, face: 'master' }, { at: T.pile[0] + 30, face: 'sad' }, { at: T.betAt.Leo + 3, face: 'happy' }, { at: T.rule[0] + 40, face: 'master' }, { at: T.finish + 2, face: 'happy' }, { at: T.finish + 30, face: 'laughing' }];
   const talk: [number, number][] = sam ? [[T.go + 2, T.stall - 2], [T.song[0] + 2, T.song[1] - 4], [T.restart + 6, T.finish - 2]] : [[T.go + 2, T.finish - 2]];
   const shake = sam && f >= T.stall && f < T.stall + 10 ? Math.sin(f * 9) * 10 : 0;
   const glow = dog ? `0 0 ${30 + 12 * Math.sin(f / 4)}px rgba(255,194,61,.8)` : `0 0 26px ${neon}88`;
@@ -121,7 +124,7 @@ const Lane: React.FC<{ who: 'sam' | 'priya' }> = ({ who }) => {
     {/* stamps sit on the shoulders at the bottom of the face circle: never over the letters, the timer or a face */}
     <div style={{ position: 'absolute', left: LANE.left + 8, top: top + 268, width: 320, display: 'flex', justifyContent: 'center' }}>
       {dog && !done && <div style={{ transform: `scale(${2 - stamp}) rotate(8deg)`, opacity: stamp, background: colors.gold, border: `5px solid ${INK}`, borderRadius: 14, padding: '2px 16px', fontFamily: fonts.display, fontWeight: 800, fontSize: 46, color: INK, whiteSpace: 'nowrap' }}>UNDERDOG</div>}
-      {done && <div style={{ transform: `scale(${finS}) rotate(8deg)`, background: colors.gold, border: `5px solid ${INK}`, borderRadius: 16, padding: '2px 18px', fontFamily: fonts.display, fontWeight: 800, fontSize: 54, color: INK, whiteSpace: 'nowrap' }}>{f >= T.payoff[0] ? 'WINS ×3' : 'DONE! 🏁'}</div>}
+      {done && <div style={{ transform: `scale(${finS}) rotate(8deg)`, background: colors.gold, border: `5px solid ${INK}`, borderRadius: 16, padding: '2px 18px', fontFamily: fonts.display, fontWeight: 800, fontSize: 54, color: INK, whiteSpace: 'nowrap' }}>{f >= T.payoff[0] ? 'WINS ×3 PTS' : 'DONE! 🏁'}</div>}
       {lost && <div style={{ transform: `scale(${finS}) rotate(-8deg)`, background: colors.red, border: `5px solid ${INK}`, borderRadius: 16, padding: '2px 18px', fontFamily: fonts.display, fontWeight: 800, fontSize: 44, color: '#fff', whiteSpace: 'nowrap' }}>STUCK ON M</div>}
     </div>
     </>
@@ -138,8 +141,8 @@ const Board: React.FC = () => {
   ];
   const all = Object.values(T.betAt).filter((a) => f >= a).length;
   const racing = f >= T.go && f < T.finish;
-  if (f < T.betsLine[0]) return null;
-  const head = spring({ frame: f - T.betsLine[0], fps, config: SPRING.pop });
+  if (f < T.pile[0]) return null;
+  const head = spring({ frame: f - T.pile[0], fps, config: SPRING.pop });
   return (
     <>
       {sides.map((s) => {
@@ -155,11 +158,12 @@ const Board: React.FC = () => {
             )}
             {racing && <div style={{ height: 66 }} />}
             <div style={{ display: 'flex', gap: 18, marginTop: 14 }}>
-              {s.backers.map((b, i) => <BetChip key={b} who={b} at={T.betAt[b]} i={i} cheer={racing} sad={s.who === 'Sam' && f >= T.payoff[0]} x3At={won ? T.payoff[0] + 2 : undefined} />)}
+              {s.backers.map((b, i) => <BetChip key={b} who={b} at={T.betAt[b]} i={i} cheer={racing} sad={s.who === 'Sam' && f >= T.payoff[0]} x3At={won ? T.payoff[0] + 2 : undefined} maybeAt={s.who === 'Priya' ? [T.rule[0] + 24, T.go] : undefined} />)}
             </div>
           </div>
         );
       })}
+      <HoverChip who="Leo" from={T.except[0]} land={T.betAt.Leo} xA={490} xB={630} xTo={705} top={BOARD_TOP + 80} />
       <Cheer lines={['GO SAM! 📣', 'EASY, SAM!']} from={T.go} to={T.finish} color="#1f9a63" left={40} top={BOARD_TOP - 4} width={430} tilt={-3} />
       <Cheer lines={['C\'MON PRIYA! 📣', 'DON\'T STOP!']} from={T.go} to={T.finish} color="#2a7fb0" left={490} top={BOARD_TOP - 4} width={430} tilt={3} />
     </>
@@ -190,7 +194,8 @@ const Countdown: React.FC<{ line?: string }> = ({ line }) => {
 export const AlphabetRace: React.FC<{ variant: string }> = ({ variant }) => {
   const v = ALPHA_VARIANTS[variant] ?? ALPHA_VARIANTS['T11A-NoInvite'];
   const f = useCurrentFrame();
-  const punch = lin(f, T.finish, T.finish + 4, 1, 1.04) * lin(f, T.finish + 4, T.finish + 12, 1, 1 / 1.04);
+  const pk = (a: number, k: number) => lin(f, a, a + 4, 1, k) * lin(f, a + 4, a + 12, 1, 1 / k);
+  const punch = pk(T.finish, 1.04) * pk(T.betAt.Leo, 1.06);
   return (
     <AbsoluteFill style={{ background: '#0d0624', overflow: 'hidden' }}>
       {f < T.end && (
@@ -202,6 +207,7 @@ export const AlphabetRace: React.FC<{ variant: string }> = ({ variant }) => {
             <Lane who="sam" />
             <Lane who="priya" />
             <div style={{ position: 'absolute', left: 400, top: 862, width: 120, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: 62, color: colors.gold, ...stroke(8), transform: `rotate(-6deg) scale(${1 + 0.05 * Math.sin(f / 5)})` }}>VS</div>
+            <CallIt r={[T.ask[0] + 10, T.pile[0]]} top={BOARD_TOP} sides={[{ name: 'SAM', color: '#3DDC97', left: 40, w: 430 }, { name: 'PRIYA', color: '#4CC9F0', left: 490, w: 430 }]} />
             <Board />
           </AbsoluteFill>
           <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(8,3,20,.8) 0%, rgba(8,3,20,.35) 25%, rgba(8,3,20,0) 28%)' }} />
@@ -212,18 +218,21 @@ export const AlphabetRace: React.FC<{ variant: string }> = ({ variant }) => {
       <StaccatoHook lines={['NOBODY BET', 'ON HER.']} end={T.hookEnd} px={112} />
       <WheelMoment r={[...T.wheel]} land="physical" />
       <ChallengeCard r={[...T.card]} cat="physical" prompt="Who can say the alphabet backwards the fastest?" />
-      <Line text="*bet on your friends* 📣" from={T.betsLine[0]} to={T.betsLine[1]} px={84} />
-      <Line text="33% of the vote or less = *UNDERDOG ×3*" from={T.rule[0]} to={T.rule[1]} />
+      <Line text="Which friend wins this? 🤔" from={T.ask[0]} to={T.ask[1]} px={80} />
+      <Line text="*You* decide who you back. 👇" from={T.decide[0]} to={T.decide[1]} px={80} />
+      <Line text="Everyone backs *Sam*… 👀" from={T.pile[0]} to={T.pile[1]} px={80} />
+      <Line text="…except *Leo*. 😳" from={T.except[0]} to={T.except[1]} px={92} />
+      <Line text="33% of the vote or less = *UNDERDOG ×3 points*" from={T.rule[0]} to={T.rule[1]} />
       <Countdown line={v.countLine} />
       <Line text="*Sam* is flying… 👀" from={T.flying[0]} to={T.flying[1]} px={76} />
       <Line text="wait… is he *singing the song?* 🎵" from={T.singLine[0]} to={T.singLine[1]} />
       <Line text="*Priya* hasn't stopped once 😳" from={T.noStop[0]} to={T.noStop[1]} />
       {f >= T.burst[0] && f < T.payoff[0] && (
         <div style={{ position: 'absolute', left: 70, top: 230, width: 850, height: 320, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ position: 'relative', transform: 'scale(0.5)' }}><Rays size={1200} opacity={0.25} /><Sequence from={T.burst[0]} layout="none"><UnderdogBurst /></Sequence></div>
+          <div style={{ position: 'relative', transform: 'scale(0.5)' }}><Rays size={1200} opacity={0.25} /><Sequence from={T.burst[0]} layout="none"><UnderdogBurst multiplier="×3 POINTS" /></Sequence></div>
         </div>
       )}
-      <Line text="Leo called it! *Priya and Leo ×3* 🎉" from={T.payoff[0]} to={T.end} />
+      <Line text="Leo called it! *Priya and Leo ×3 points* 🎉" from={T.payoff[0]} to={T.end} />
 
       <EndCard at={T.end} question={v.question} seed="alpha-end" />
 
@@ -236,7 +245,14 @@ export const AlphabetRace: React.FC<{ variant: string }> = ({ variant }) => {
       <Fx n="wheelticks" at={T.wheel[0] + 4} v={0.55} />
       <Sfx name="ding" at={T.wheel[0] + 50} volume={0.7} />
       <Sfx name="reveal" at={T.card[0]} volume={0.6} />
+      <Sfx name="whoosh" at={T.ask[0]} volume={0.45} />
+      <Sfx name="pop" at={T.ask[0] + 16} volume={0.5} />
+      <Sfx name="pop" at={T.ask[0] + 20} volume={0.5} />
+      {[0, 15, 30, 45].map((d) => <Sfx key={`t${d}`} name="tick" at={T.decide[0] + d} volume={0.5} />)}
       {Object.values(T.betAt).map((a, i) => <Sfx key={i} name="coin" at={a} volume={0.6} />)}
+      {[T.betAt.Maya, T.betAt.Jordan, T.betAt.Ava].map((a, i) => <Sfx key={`d${i}`} name="ding" at={a + 2} volume={0.35 + i * 0.12} />)}
+      <Sfx name="drumroll" at={T.except[0] + 2} volume={0.55} />
+      <Sfx name="land" at={T.betAt.Leo} volume={0.8} />
       <Sfx name="underdog" at={T.rule[0] + 4} volume={0.8} />
       {[0, 20, 40].map((d) => <Fx key={d} n="beep_lo" at={T.count[0] + d} v={0.7} />)}
       <Fx n="beep_hi" at={T.count[0] + 60} v={0.8} />

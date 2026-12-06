@@ -5,7 +5,8 @@
 // Story: Maya (the favourite: "knows every fact") vs Leo (the underdog: "guesses everything"). Sam, Priya and Jordan
 // bet on Maya; only Ava backs Leo (25% -> UNDERDOG x3). 3-2-1: Maya says 1,200. Leo says 20,000?
 // The answer is about 17,000, so Leo is closest. Leo and Ava x3. Classic mode, points only: paid-safe.
-// The ONE thing the variants change: WHOSE STORY it is (perspective) — the hook and four caption lines. Pictures,
+// 6 Dec: the backing beat is now an animated build-up and reveal in second person (owner feedback, DESIRE_PLAYBOOK §4),
+// and every ×3 says points. The ONE thing the variants change: WHOSE STORY it is (perspective) — the hook and four caption lines. Pictures,
 // timing, sound and the facts are identical. Plan: reel-research/tests/TEST12_perspective.md
 import { AbsoluteFill, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Audio } from '@remotion/media';
@@ -14,18 +15,18 @@ import { Sfx } from '../components/Sfx';
 import { Rays, UnderdogBurst } from '../components/UnderdogBurst';
 import { colors, fonts } from '../brand/theme';
 import { DUR, EASE, SPRING } from '../brand/motionTokens';
-import { BetChip, ChallengeCard, Cheer, CloseUp, EndCard, Fx, INK, Line, NativeHook, StaccatoHook, WheelMoment, lin, stroke } from './kit';
+import { BetChip, CallIt, ChallengeCard, Cheer, HoverChip, CloseUp, EndCard, Fx, INK, Line, NativeHook, StaccatoHook, WheelMoment, lin, stroke } from './kit';
 
-type Persp = { label: string; hook: { native?: string; staccato?: string[]; px?: number }; bets: string; guess: string; payoff: string; question: string; you?: 'Ava' | 'Leo' };
+type Persp = { label: string; hook: { native?: string; staccato?: string[]; px?: number }; pile: string; except: string; guess: string; payoff: string; question: string; you?: 'Ava' | 'Leo' };
 /** 3 perspectives x 2 hook styles. Same words in both styles of a perspective. */
 const P = {
-  A: { label: 'Narrator', bar: 'she never loses trivia.', title: ['SHE NEVER', 'LOSES TRIVIA.'], px: 108, bets: '*bet on your friends* and cheer them on 📣', guess: 'who\'s closer? 👀', payoff: 'Ava called it! *Leo and Ava ×3* 🎉', question: 'Who\'s the know-it-all in your group?' },
-  B: { label: 'Backer POV', bar: 'POV: you\'re the only one who bet on Leo', title: ['POV: YOU\'RE THE', 'ONLY ONE WHO', 'BET ON LEO.'], px: 92, bets: 'everyone bet on Maya… *except me* 😬', guess: 'please be close, Leo 🙏', payoff: 'told you. *Leo and me ×3* 😌', question: 'Who would YOU have bet on? 👇', you: 'Ava' as const },
-  C: { label: 'Underdog POV', bar: 'POV: nobody bet on you.', title: ['POV: NOBODY', 'BET ON YOU.'], px: 108, bets: 'everyone bet on Maya. *except Ava* 🥹', guess: 'i just guessed 😅', payoff: 'me and my one believer: *×3* 🎉', question: 'Who in your group would nobody bet on? 👇', you: 'Leo' as const },
+  A: { label: 'Narrator', bar: 'she never loses trivia.', title: ['SHE NEVER', 'LOSES TRIVIA.'], px: 108, pile: 'Everyone backs *Maya*… 👀', except: '…except *Ava*. 😳', guess: 'who\'s closer? 👀', payoff: 'Ava called it! *Leo and Ava ×3 points* 🎉', question: 'Who\'s the know-it-all in your group?' },
+  B: { label: 'Backer POV', bar: 'POV: you\'re the only one who bet on Leo', title: ['POV: YOU\'RE THE', 'ONLY ONE WHO', 'BET ON LEO.'], px: 92, pile: 'Everyone backs *Maya*… 👀', except: '…except *me*. 😬', guess: 'please be close, Leo 🙏', payoff: 'told you. *Leo and me ×3 points* 😌', question: 'Who would YOU have bet on? 👇', you: 'Ava' as const },
+  C: { label: 'Underdog POV', bar: 'POV: nobody bet on you.', title: ['POV: NOBODY', 'BET ON YOU.'], px: 108, pile: 'Everyone backs *Maya*… 😶', except: '…except *Ava*. 🥹', guess: 'i just guessed 😅', payoff: 'me and my one believer: *×3 points* 🎉', question: 'Who in your group would nobody bet on? 👇', you: 'Leo' as const },
 };
 const mk = (k: keyof typeof P, style: 'Title' | 'Bar'): Persp => {
   const p = P[k];
-  return { label: `${p.label}, ${style === 'Title' ? 'big title' : 'native bar'}`, hook: style === 'Title' ? { staccato: p.title, px: p.px } : { native: p.bar }, bets: p.bets, guess: p.guess, payoff: p.payoff, question: p.question, you: 'you' in p ? p.you : undefined };
+  return { label: `${p.label}, ${style === 'Title' ? 'big title' : 'native bar'}`, hook: style === 'Title' ? { staccato: p.title, px: p.px } : { native: p.bar }, pile: p.pile, except: p.except, guess: p.guess, payoff: p.payoff, question: p.question, you: 'you' in p ? p.you : undefined };
 };
 export const BLINK_VARIANTS: Record<string, Persp> = {
   'T12A1-Narrator-Title': mk('A', 'Title'), 'T12A2-Narrator-Bar': mk('A', 'Bar'),
@@ -34,11 +35,13 @@ export const BLINK_VARIANTS: Record<string, Persp> = {
 };
 
 export const B = {
-  hookEnd: 150, wheel: [150, 242] as const, card: [242, 375] as const, bets: [375, 479] as const,
-  betAt: { Sam: 387, Priya: 399, Jordan: 411, Ava: 443 } as Record<string, number>,
-  rule: [479, 584] as const, closest: [584, 654] as const, count: [594, 614, 634, 654], mayaSays: 658, leoSays: 668,
-  guessLine: [670, 738] as const, reveal: [738, 848] as const, pin: 750, verdict: 790, burst: [848, 898] as const,
-  payoff: [898, 1003] as const, end: 1003, total: 1153,
+  hookEnd: 150, wheel: [150, 242] as const, card: [242, 375] as const,
+  // the backing beat (DESIRE_PLAYBOOK §4 sequence A): ask YOU -> you decide -> pile-on -> the lone believer -> the stakes
+  ask: [375, 441] as const, decide: [441, 516] as const, pile: [516, 576] as const, except: [576, 636] as const,
+  betAt: { Sam: 522, Priya: 536, Jordan: 550, Ava: 616 } as Record<string, number>,
+  rule: [636, 747] as const, closest: [747, 817] as const, count: [757, 777, 797, 817], mayaSays: 821, leoSays: 831,
+  guessLine: [833, 901] as const, reveal: [901, 1011] as const, pin: 913, verdict: 953, burst: [1011, 1061] as const,
+  payoff: [1061, 1166] as const, end: 1166, total: 1316,
 };
 export const BLINK_DURATION = B.total;
 
@@ -59,8 +62,8 @@ const Card: React.FC<{ who: 'maya' | 'leo'; you?: string }> = ({ who, you }) => 
   const says = maya ? B.mayaSays : B.leoSays;
   const sayS = spring({ frame: f - says, fps, config: SPRING.pop });
   const cues: Cue[] = maya
-    ? [{ at: 0, face: 'smug' }, { at: 56, face: 'laughing' }, { at: 104, face: 'smug' }, { at: B.hookEnd, face: 'master' }, { at: B.betAt.Priya + 4, face: 'smug' }, { at: B.rule[0] + 30, face: 'master' }, { at: B.mayaSays + 14, face: 'smug' }, { at: B.pin + 6, face: 'shocked' }, { at: B.payoff[0], face: 'sad' }]
-    : [{ at: 0, face: 'master' }, { at: 66, face: 'shocked' }, { at: 112, face: 'sad' }, { at: B.hookEnd, face: 'master' }, { at: B.betAt.Jordan + 4, face: 'sad' }, { at: B.betAt.Ava + 4, face: 'happy' }, { at: B.rule[0] + 40, face: 'master' }, { at: B.pin + 6, face: 'shocked' }, { at: B.verdict, face: 'laughing' }, { at: B.payoff[0] + 40, face: 'happy' }];
+    ? [{ at: 0, face: 'smug' }, { at: 56, face: 'laughing' }, { at: 104, face: 'smug' }, { at: B.hookEnd, face: 'master' }, { at: B.ask[0] + 10, face: 'smug' }, { at: B.decide[0], face: 'master' }, { at: B.betAt.Priya + 4, face: 'smug' }, { at: B.rule[0] + 30, face: 'master' }, { at: B.mayaSays + 14, face: 'smug' }, { at: B.pin + 6, face: 'shocked' }, { at: B.payoff[0], face: 'sad' }]
+    : [{ at: 0, face: 'master' }, { at: 66, face: 'shocked' }, { at: 112, face: 'sad' }, { at: B.hookEnd, face: 'master' }, { at: B.ask[0] + 14, face: 'shocked' }, { at: B.ask[0] + 40, face: 'master' }, { at: B.betAt.Jordan + 4, face: 'sad' }, { at: B.betAt.Ava + 4, face: 'happy' }, { at: B.rule[0] + 40, face: 'master' }, { at: B.pin + 6, face: 'shocked' }, { at: B.verdict, face: 'laughing' }, { at: B.payoff[0] + 40, face: 'happy' }];
   const talk: [number, number][] = [[says + 2, says + 16]];
   const bg = maya ? 'radial-gradient(circle at 50% 35%, #ffe08a 0%, #FFC23D 70%)' : 'radial-gradient(circle at 50% 35%, #ff9db0 0%, #FF5C7A 70%)';
   const won = !maya && f >= B.payoff[0];
@@ -83,7 +86,7 @@ const Card: React.FC<{ who: 'maya' | 'leo'; you?: string }> = ({ who, you }) => 
       {/* the guess sits above the card; at the verdict it turns red ✗ / gold ✓ (then WINS ×3) */}
       {f >= says && (
         <div style={{ position: 'absolute', left, top: CARD.top - 100, width: CARD.w, display: 'flex', justifyContent: 'center', transform: `scale(${sayS * (verdict ? 0.9 + 0.1 * vS : 1)}) rotate(${verdict ? (maya ? 4 : -4) * vS : 0}deg)` }}>
-          <span style={{ background: verdict ? (maya ? colors.red : colors.gold) : '#fff', border: `6px solid ${INK}`, borderRadius: 24, padding: '0 24px', fontFamily: fonts.display, fontWeight: 800, fontSize: 72, color: verdict && maya ? '#fff' : INK, boxShadow: '0 8px 0 rgba(0,0,0,.35)', whiteSpace: 'nowrap' }}>{!verdict ? (maya ? '1,200!' : '20,000?') : maya ? '1,200 ✗' : won ? 'WINS ×3' : '20,000 ✓'}</span>
+          <span style={{ background: verdict ? (maya ? colors.red : colors.gold) : '#fff', border: `6px solid ${INK}`, borderRadius: 24, padding: '0 24px', fontFamily: fonts.display, fontWeight: 800, fontSize: 72, color: verdict && maya ? '#fff' : INK, boxShadow: '0 8px 0 rgba(0,0,0,.35)', whiteSpace: 'nowrap' }}>{!verdict ? (maya ? '1,200!' : '20,000?') : maya ? '1,200 ✗' : won ? 'WINS ×3 PTS' : '20,000 ✓'}</span>
         </div>
       )}
     </>
@@ -128,11 +131,11 @@ const NumberLine: React.FC = () => {
 const Bets: React.FC<{ you?: string }> = ({ you }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  if (f < B.bets[0]) return null;
+  if (f < B.pile[0]) return null;
   const sides: { on: 'maya' | 'leo'; backers: string[] }[] = [{ on: 'maya', backers: ['Sam', 'Priya', 'Jordan'] }, { on: 'leo', backers: ['Ava'] }];
   const all = Object.values(B.betAt).filter((a) => f >= a).length;
   const cheering = f >= B.count[0] && f < B.reveal[0];
-  const head = spring({ frame: f - B.bets[0], fps, config: SPRING.pop });
+  const head = spring({ frame: f - B.pile[0], fps, config: SPRING.pop });
   return (
     <>
       {sides.map((s) => {
@@ -146,7 +149,7 @@ const Bets: React.FC<{ you?: string }> = ({ you }) => {
             <div style={{ display: 'flex', gap: 18, marginTop: 12 }}>
               {s.backers.map((b, i) => (
                 <div key={b} style={{ position: 'relative' }}>
-                  <BetChip who={b} at={B.betAt[b]} i={i} cheer={cheering} sad={s.on === 'maya' && f >= B.payoff[0]} x3At={s.on === 'leo' && f >= B.payoff[0] ? B.payoff[0] + 2 : undefined} />
+                  <BetChip who={b} at={B.betAt[b]} i={i} cheer={cheering} sad={s.on === 'maya' && f >= B.payoff[0]} x3At={s.on === 'leo' && f >= B.payoff[0] ? B.payoff[0] + 2 : undefined} maybeAt={s.on === 'leo' ? [B.rule[0] + 24, B.count[0]] : undefined} />
                   {you === b && f >= B.betAt[b] && <div style={{ position: 'absolute', top: 34, left: -62, background: '#fff', border: `4px solid ${INK}`, borderRadius: 12, padding: '0 10px', fontFamily: fonts.display, fontWeight: 800, fontSize: 40, color: INK, transform: 'rotate(-8deg)' }}>you</div>}
                 </div>
               ))}
@@ -154,6 +157,7 @@ const Bets: React.FC<{ you?: string }> = ({ you }) => {
           </div>
         );
       })}
+      <HoverChip who="Ava" from={B.except[0]} land={B.betAt.Ava} xA={495} xB={635} xTo={CARD.left.leo + CARD.w / 2} top={BETS_TOP + 76} />
       <Cheer lines={['C\'MON MAYA! 📣', 'EASY ONE!']} from={B.count[0]} to={B.reveal[0]} color="#c58a00" left={CARD.left.maya} top={BETS_TOP - 4} width={CARD.w} tilt={-3} />
       <Cheer lines={['GO LEO! 📣', 'TRUST YOUR GUT!']} from={B.count[0]} to={B.reveal[0]} color="#e0446a" left={CARD.left.leo} top={BETS_TOP - 4} width={CARD.w} tilt={3} />
     </>
@@ -194,7 +198,8 @@ const Countdown: React.FC = () => {
 export const BlinkGuess: React.FC<{ variant: string }> = ({ variant }) => {
   const v = BLINK_VARIANTS[variant] ?? BLINK_VARIANTS['T12A1-Narrator-Title'];
   const f = useCurrentFrame();
-  const punch = lin(f, B.verdict, B.verdict + 4, 1, 1.04) * lin(f, B.verdict + 4, B.verdict + 12, 1, 1 / 1.04);
+  const pk = (a: number, k: number) => lin(f, a, a + 4, 1, k) * lin(f, a + 4, a + 12, 1, 1 / k);
+  const punch = pk(B.verdict, 1.04) * pk(B.betAt.Ava, 1.06);
   return (
     <AbsoluteFill style={{ background: '#ff7a59', overflow: 'hidden' }}>
       {f < B.end && (
@@ -207,6 +212,7 @@ export const BlinkGuess: React.FC<{ variant: string }> = ({ variant }) => {
             <Card who="maya" you={v.you} />
             <Card who="leo" you={v.you} />
             <div style={{ position: 'absolute', left: 495 - 70, top: CARD.top + 180, width: 140, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: 84, color: '#fff', ...stroke(9), transform: `rotate(-6deg) scale(${1 + 0.05 * Math.sin(f / 5)})` }}>VS</div>
+            <CallIt r={[B.ask[0] + 10, B.pile[0]]} top={BETS_TOP - 6} sides={[{ name: 'MAYA', color: '#FFC23D', left: CARD.left.maya, w: CARD.w }, { name: 'LEO', color: '#FF8FA3', left: CARD.left.leo, w: CARD.w }]} />
             <Bets you={v.you} />
             <QuestionChip />
             <NumberLine />
@@ -219,15 +225,18 @@ export const BlinkGuess: React.FC<{ variant: string }> = ({ variant }) => {
       {v.hook.staccato ? <StaccatoHook lines={v.hook.staccato} end={B.hookEnd} px={v.hook.px} /> : <NativeHook text={v.hook.native!} end={B.hookEnd} />}
       <WheelMoment r={[...B.wheel]} land="basic" />
       <ChallengeCard r={[...B.card]} cat="basic" prompt="How many times does the average person blink in a day?" />
-      <Line text={v.bets} from={B.bets[0]} to={B.bets[1]} />
-      <Line text="33% of the vote or less = *UNDERDOG ×3*" from={B.rule[0]} to={B.rule[1]} />
+      <Line text="Which friend wins this? 🤔" from={B.ask[0]} to={B.ask[1]} px={80} />
+      <Line text="*You* decide who you back. 👇" from={B.decide[0]} to={B.decide[1]} px={80} />
+      <Line text={v.pile} from={B.pile[0]} to={B.pile[1]} px={80} />
+      <Line text={v.except} from={B.except[0]} to={B.except[1]} px={92} />
+      <Line text="33% of the vote or less = *UNDERDOG ×3 points*" from={B.rule[0]} to={B.rule[1]} />
       <Line text="*closest number* wins 🔢" from={B.closest[0]} to={B.closest[1]} px={78} />
       <Countdown />
       <Line text={v.guess} from={B.guessLine[0]} to={B.guessLine[1]} px={76} />
       <Line text="the answer: about *15,000–20,000*" from={B.reveal[0]} to={B.reveal[1]} />
       {f >= B.burst[0] && f < B.payoff[0] && (
         <div style={{ position: 'absolute', left: 70, top: 230, width: 850, height: 320, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ position: 'relative', transform: 'scale(0.5)' }}><Rays size={1200} opacity={0.3} /><Sequence from={B.burst[0]} layout="none"><UnderdogBurst /></Sequence></div>
+          <div style={{ position: 'relative', transform: 'scale(0.5)' }}><Rays size={1200} opacity={0.3} /><Sequence from={B.burst[0]} layout="none"><UnderdogBurst multiplier="×3 POINTS" /></Sequence></div>
         </div>
       )}
       <Line text={v.payoff} from={B.payoff[0]} to={B.end} />
@@ -243,7 +252,14 @@ export const BlinkGuess: React.FC<{ variant: string }> = ({ variant }) => {
       <Fx n="wheelticks" at={B.wheel[0] + 4} v={0.55} />
       <Sfx name="ding" at={B.wheel[0] + 50} volume={0.7} />
       <Sfx name="reveal" at={B.card[0]} volume={0.6} />
+      <Sfx name="whoosh" at={B.ask[0]} volume={0.45} />
+      <Sfx name="pop" at={B.ask[0] + 16} volume={0.5} />
+      <Sfx name="pop" at={B.ask[0] + 20} volume={0.5} />
+      {[0, 15, 30, 45].map((d) => <Sfx key={`t${d}`} name="tick" at={B.decide[0] + d} volume={0.5} />)}
       {Object.values(B.betAt).map((a, i) => <Sfx key={i} name="coin" at={a} volume={0.6} />)}
+      {[B.betAt.Sam, B.betAt.Priya, B.betAt.Jordan].map((a, i) => <Sfx key={`d${i}`} name="ding" at={a + 2} volume={0.35 + i * 0.12} />)}
+      <Sfx name="drumroll" at={B.except[0] + 2} volume={0.55} />
+      <Sfx name="land" at={B.betAt.Ava} volume={0.8} />
       <Sfx name="underdog" at={B.rule[0] + 4} volume={0.8} />
       {B.count.slice(0, 3).map((a) => <Fx key={a} n="beep_lo" at={a} v={0.7} />)}
       <Fx n="beep_hi" at={B.count[3]} v={0.8} />

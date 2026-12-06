@@ -1,6 +1,6 @@
 # Test 12: Whose story is it? × Which hook style? (a 3×2 grid)
 
-Started 4 Dec 2026. Reel: **BlinkGuess** (`src/reels/BlinkGuess.tsx`), 38.5 s, built free in code with the **ChatGPT cast** (Maya and Leo close-ups; the bettors as their in-app avatars). Music synthesised (`reel-research/tools/blink_audio.py`).
+Started 4 Dec 2026, **reworked 6 Dec** (see below). Reel: **BlinkGuess** (`src/reels/BlinkGuess.tsx`), 43.9 s, built free in code with the **ChatGPT cast** (Maya and Leo close-ups; the bettors as their in-app avatars). Music synthesised (`reel-research/tools/blink_audio.py`).
 Renders: six files `out/T12*.mp4` (1080×1920, 30 fps, −13.9 LUFS). Proof-check: `TEST11_12_proofcheck.md`.
 Question: the real bank prompt basic-14st9od, "How many times does the average person blink in a day?" (type SPOKEN_CLOSEST, answer "About 15,000–20,000"). The app's rule: count down 3-2-1, both say a number, closest wins. Classic mode, points only: **paid-ad-safe**.
 
@@ -19,11 +19,13 @@ The number line exists so a cold viewer *sees* "closest wins" instead of reading
 | | **A: Narrator** | **B: Backer POV** (you are Ava) | **C: Underdog POV** (you are Leo) |
 |---|---|---|---|
 | Hook words | she never loses trivia. | POV: you're the only one who bet on Leo | POV: nobody bet on you. |
-| Bets line | *bet on your friends* and cheer them on 📣 | everyone bet on Maya… *except me* 😬 | everyone bet on Maya. *except Ava* 🥹 |
+| Pile-on → lone backer | Everyone backs *Maya*… 👀 → …except *Ava*. 😳 | Everyone backs *Maya*… 👀 → …except *me*. 😬 | Everyone backs *Maya*… 😶 → …except *Ava*. 🥹 |
 | While they guess | who's closer? 👀 | please be close, Leo 🙏 | i just guessed 😅 |
-| Payoff | Ava called it! *Leo and Ava ×3* 🎉 | told you. *Leo and me ×3* 😌 | me and my one believer: *×3* 🎉 |
+| Payoff | Ava called it! *Leo and Ava ×3 points* 🎉 | told you. *Leo and me ×3 points* 😌 | me and my one believer: *×3 points* 🎉 |
 | "you" tag | — | on Ava's avatar | "Leo (you)" |
 | End question | Who's the know-it-all in your group? | Who would YOU have bet on? 👇 | Who in your group would nobody bet on? 👇 |
+
+**6 Dec rework (owner feedback, `DESIRE_PLAYBOOK.md` §4–5), the same in all six:** after the question card, "Which friend wins this? 🤔" (the app's WHO WINS? CALL IT! buttons) → "*You* decide who you back. 👇" → the pile-on → the lone backer's avatar wobbles between the sides and lands on Leo → "33% of the vote or less = UNDERDOG ×3 points" with a dashed "×3 pts?" promise. Every ×3 says points; the end card says "Back the underdog. Win ×3 points."; the wheel line says "game night". Cost: +5.4 s (38.5 → 43.9 s). The perspective variable now lives in the hook, the pile-on/lone-backer pair, the guess line, the payoff and the end question.
 
 ## Factor 2: hook style (REEL_PLAYBOOK A2/C3)
 

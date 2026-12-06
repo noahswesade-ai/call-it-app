@@ -13,7 +13,7 @@ from scipy.signal import butter, lfilter
 
 SR, FPS = 44100, 30
 rng = np.random.default_rng(11)
-T = dict(count=472, go=547, stall=610, song=652, restart=697, finish=772, burst=808, end=963, total=1113)
+T = dict(count=668, go=743, stall=806, song=848, restart=893, finish=968, burst=1004, end=1159, total=1309)
 def t(s): return np.arange(int(s * SR)) / SR
 def env(L, a=0.003, d=0.2): x = t(L); return np.clip(x / a, 0, 1) * np.exp(-x / d)
 def bp(x, lo, hi): b, a = butter(2, [lo / (SR / 2), hi / (SR / 2)], 'band'); return lfilter(b, a, x)

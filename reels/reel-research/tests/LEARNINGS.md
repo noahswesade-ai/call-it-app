@@ -15,7 +15,7 @@
 
 ## Things every test so far holds constant (so we can compare across tests)
 
-- The standard end card, the exact ×3 rule line, the wheel → challenge → bets → underdog → payoff loop.
+- The standard end card (from 6 Dec: "Back the underdog. Win ×3 points."), the exact ×3 rule line (from 6 Dec: "… = UNDERDOG ×3 points"), the wheel → challenge → bets → underdog → payoff loop.
 - Synthesised music and sound effects (no meme sounds yet), no voiceover.
 - Instagram trial reels, posted about an hour apart, 72-hour read-out.
 
@@ -26,3 +26,6 @@
 - Cast characters vs code-drawn figures (compare Tests 8/9 with 10–12 once results are in).
 - Physical vs trivia vs "know your friends" challenges.
 - Posting time and day.
+- Desire tests from `DESIRE_PLAYBOOK.md` §6 (D-T1 to D-T6): the "you decide" pause, one-by-one pile-on vs all at once, POV vs narrator, an early name/"Free" tag, which end question drives action, a warm ending vs sulking.
+- For every test from now on: copy the top 20 comments, code them (I / Q / S / R / E / O / N) and log the **desire rate** = (I + Q + S) / comments next to link taps per 1K.
+- Length: Tests 11–12 grew to 43.6–43.9 s with the animated backing beat (6 Dec). If Test 10 shows the 22 s cut wins, use the short backing sequence (DESIRE_PLAYBOOK §4.2 B, about 9 s).

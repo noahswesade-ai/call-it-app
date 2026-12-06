@@ -11,7 +11,7 @@ from scipy.signal import butter, lfilter
 
 SR, FPS = 44100, 30
 rng = np.random.default_rng(12)
-B = dict(count=594, pin=750, end=1003, total=1153)
+B = dict(count=757, pin=913, end=1166, total=1316)
 def t(s): return np.arange(int(s * SR)) / SR
 def env(L, a=0.003, d=0.2): x = t(L); return np.clip(x / a, 0, 1) * np.exp(-x / d)
 def bp(x, lo, hi): b, a = butter(2, [lo / (SR / 2), hi / (SR / 2)], 'band'); return lfilter(b, a, x)

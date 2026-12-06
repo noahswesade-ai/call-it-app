@@ -99,7 +99,7 @@ export const Quote: React.FC<{ who: string; text: string; from: number; to: numb
 };
 
 /** The app's wheel, hero-sized while it spins, over a dim backdrop; lands on `land` at `r[0] + 50`. */
-export const WheelMoment: React.FC<{ r: R; land: CategoryId }> = ({ r, land }) => {
+export const WheelMoment: React.FC<{ r: R; land: CategoryId; text?: string }> = ({ r, land, text = '*game night:* the app spins… 📱' }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (f < r[0] || f >= r[1]) return null;
@@ -114,7 +114,7 @@ export const WheelMoment: React.FC<{ r: R; land: CategoryId }> = ({ r, land }) =
         <Wheel size={660} land={land} spinStart={r[0] + 4} spinEnd={r[0] + 50} turns={4} />
       </div>
       <div style={{ position: 'absolute', top: 300, left: 70, width: 850, textAlign: 'center' }}>
-        <span style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 72, color: '#fff', ...stroke(7) }}>the app spins…</span>
+        <span style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 72, color: '#fff', ...stroke(7) }}>{text.split(/(\*[^*]+\*)/).map((p, i) => p.startsWith('*') ? <span key={i} style={{ color: TYPE.captionActive }}>{p.slice(1, -1)}</span> : p)}</span>
       </div>
       {lab > 0.01 && (
         <div style={{ position: 'absolute', top: 1250, left: 70, width: 850, textAlign: 'center', transform: `scale(${lab})` }}>
@@ -145,7 +145,7 @@ export const ChallengeCard: React.FC<{ r: R; cat: CategoryId; prompt: string; to
 };
 
 /** A bettor's in-app avatar + name, dropping in at `at`; bounces while `cheer`. */
-export const BetChip: React.FC<{ who: string; at: number; cheer?: boolean; sad?: boolean; x3At?: number; i?: number; size?: number }> = ({ who, at, cheer, sad, x3At, i = 0, size = 92 }) => {
+export const BetChip: React.FC<{ who: string; at: number; cheer?: boolean; sad?: boolean; x3At?: number; maybeAt?: [number, number]; i?: number; size?: number }> = ({ who, at, cheer, sad, x3At, maybeAt, i = 0, size = 92 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (f < at) return null;
@@ -156,7 +156,8 @@ export const BetChip: React.FC<{ who: string; at: number; cheer?: boolean; sad?:
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', transform: `translateY(${(1 - s) * -80 + bounce}px) scale(${0.6 + 0.4 * Math.min(1, s)})`, opacity: Math.min(1, s * 2) }}>
       <Avatar animal={ANIMAL[who]} size={size} bobAmount={0} swayDegrees={0} flat mood={sad ? 'sad' : 'happy'} />
       <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 40, color: '#fff', ...stroke(4) }}>{who}</div>
-      {x3At !== undefined && f >= x3At && <div style={{ position: 'absolute', top: -16, right: -30, transform: `scale(${b}) rotate(-8deg)`, background: colors.magenta, border: `4px solid ${INK}`, borderRadius: 14, padding: '0 12px', fontFamily: fonts.display, fontWeight: 800, fontSize: 40, color: '#fff' }}>×3</div>}
+      {x3At !== undefined && f >= x3At && <div style={{ position: 'absolute', top: -16, right: -30, transform: `scale(${b}) rotate(-8deg)`, background: colors.magenta, border: `4px solid ${INK}`, borderRadius: 14, padding: '0 12px', fontFamily: fonts.display, fontWeight: 800, fontSize: 40, color: '#fff', whiteSpace: 'nowrap' }}>×3 pts</div>}
+      {maybeAt && f >= maybeAt[0] && f < maybeAt[1] && <div style={{ position: 'absolute', top: -20, right: -46, transform: `scale(${spring({ frame: f - maybeAt[0], fps, config: SPRING.pop }) * (1 + 0.06 * Math.sin(f / 5))}) rotate(-8deg)`, background: 'rgba(20,10,40,.55)', border: `4px dashed ${colors.gold}`, borderRadius: 14, padding: '0 10px', fontFamily: fonts.display, fontWeight: 800, fontSize: 38, color: colors.gold, whiteSpace: 'nowrap' }}>×3 pts?</div>}
     </div>
   );
 };
@@ -194,11 +195,52 @@ export const EndCard: React.FC<{ at: number; question: string; seed: string; glo
       </div>
       <div style={{ position: 'absolute', top: 610, left: 70, width: 850, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
         <Img src={art.logo()} style={{ width: 380, transform: `scale(${p(6, SPRING.bubble)})` }} />
-        <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 56, color: '#fff', textAlign: 'center', lineHeight: 1.18, transform: `scale(${p(12)})` }}>Bet on your friends.<br />Back the underdog.</div>
+        <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 56, color: '#fff', textAlign: 'center', lineHeight: 1.18, transform: `scale(${p(12)})` }}>Back the underdog.<br />Win ×3 points.</div>
         <div style={{ transform: `scale(${p(18)})` }}><ChunkyButton fontSize={70}>Free to play</ChunkyButton></div>
         <div style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 44, color: colors.dim, textAlign: 'center', transform: `scale(${p(22)})` }}>Friends join from their browser, no download</div>
         <div style={{ transform: `scale(${p(26)})`, background: '#0b0b0f', color: '#fff', border: '3px solid rgba(255,255,255,0.35)', borderRadius: 26, padding: '16px 40px', fontFamily: fonts.body, fontWeight: 700, fontSize: 42, boxShadow: '0 8px 0 #000' }}>App Store</div>
       </div>
     </AbsoluteFill>
+  );
+};
+
+/** The app's own bet prompt ("WHO WINS? CALL IT!", ph.whoWins) with a button per player, pulsing until `r[1]`. */
+export const CallIt: React.FC<{ r: R; top: number; sides: { name: string; color: string; left: number; w: number }[] }> = ({ r, top, sides }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < r[0] || f >= r[1]) return null;
+  const s = spring({ frame: f - r[0], fps, config: SPRING.pop });
+  const out = lin(f, r[1] - DUR.exit, r[1], 1, 0, EASE.exit);
+  return (
+    <div style={{ position: 'absolute', inset: 0, opacity: out }}>
+      <div style={{ position: 'absolute', top, left: 70, width: 850, textAlign: 'center', transform: `scale(${s})` }}>
+        <span style={{ background: '#fff', border: `5px solid ${INK}`, borderRadius: 16, padding: '2px 22px', fontFamily: fonts.display, fontWeight: 800, fontSize: 48, color: INK, whiteSpace: 'nowrap' }}>WHO WINS? CALL IT!</span>
+      </div>
+      {sides.map((b, i) => {
+        const pulse = 1 + 0.07 * Math.max(0, Math.sin((f - r[0]) / 4 + i * Math.PI));
+        return (
+          <div key={b.name} style={{ position: 'absolute', top: top + 92, left: b.left, width: b.w, display: 'flex', justifyContent: 'center', transform: `scale(${spring({ frame: f - r[0] - 6 - i * 4, fps, config: SPRING.pop }) * pulse})` }}>
+            <span style={{ background: b.color, border: `6px solid ${INK}`, borderRadius: 26, padding: '8px 40px', fontFamily: fonts.display, fontWeight: 800, fontSize: 64, color: INK, boxShadow: `0 10px 0 ${INK}`, whiteSpace: 'nowrap' }}>{b.name}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/** The last bettor's avatar wobbling between xA and xB (keep that clear of the other chips), then flying to `xTo` and landing at `land`. */
+export const HoverChip: React.FC<{ who: string; from: number; land: number; xA: number; xB: number; xTo: number; top: number; size?: number }> = ({ who, from, land, xA, xB, xTo, top, size = 92 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < from || f >= land) return null;
+  const s = spring({ frame: f - from, fps, config: SPRING.pop });
+  const mid = (xA + xB) / 2;
+  const fly = lin(f, land - 8, land, 0, 1, EASE.slam);
+  const x = (mid + Math.sin((f - from) / 5) * (xB - xA) / 2) * (1 - fly) + xTo * fly;
+  return (
+    <div style={{ position: 'absolute', left: x - 70, top: top - 30 * (1 - fly), width: 140, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${s}) rotate(${Math.sin(f / 3) * 8 * (1 - fly)}deg)` }}>
+      <Avatar animal={ANIMAL[who]} size={size} bobAmount={0} swayDegrees={0} flat mood="happy" />
+      <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 40, color: '#fff', ...stroke(4) }}>{who}</div>
+    </div>
   );
 };
