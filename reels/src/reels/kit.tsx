@@ -176,7 +176,7 @@ export const Cheer: React.FC<{ lines: string[]; from: number; to: number; color:
   );
 };
 
-/** Standard Underdog end card with the reel's question on top. Everything inside the safe zone (y ≤ 1500). */
+/** Standard Underdog end card (7 Dec: both store badges, owner) with the reel's question on top. Everything inside the safe zone (y ≤ 1500). */
 export const EndCard: React.FC<{ at: number; question: string; seed: string; glow?: string }> = ({ at, question, seed, glow = '#5a1a9e' }) => {
   const f = useCurrentFrame() - at;
   const { fps } = useVideoConfig();
@@ -197,8 +197,15 @@ export const EndCard: React.FC<{ at: number; question: string; seed: string; glo
         <Img src={art.logo()} style={{ width: 380, transform: `scale(${p(6, SPRING.bubble)})` }} />
         <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 56, color: '#fff', textAlign: 'center', lineHeight: 1.18, transform: `scale(${p(12)})` }}>Back the underdog.<br />Win ×3 points.</div>
         <div style={{ transform: `scale(${p(18)})` }}><ChunkyButton fontSize={70}>Free to play</ChunkyButton></div>
-        <div style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 44, color: colors.dim, textAlign: 'center', transform: `scale(${p(22)})` }}>Friends join from their browser, no download</div>
-        <div style={{ transform: `scale(${p(26)})`, background: '#0b0b0f', color: '#fff', border: '3px solid rgba(255,255,255,0.35)', borderRadius: 26, padding: '16px 40px', fontFamily: fonts.body, fontWeight: 700, fontSize: 42, boxShadow: '0 8px 0 #000' }}>App Store</div>
+        <div style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 42, color: colors.dim, textAlign: 'center', lineHeight: 1.2, transform: `scale(${p(22)})` }}>One phone hosts. Friends join from<br />their browser, no download.</div>
+        <div style={{ display: 'flex', gap: 22, marginTop: 4 }}>
+          {[['Download on the', 'App Store'], ['GET IT ON', 'Google Play']].map(([small, big], i) => (
+            <div key={big} style={{ transform: `scale(${p(26 + i * 3)})`, background: '#0b0b0f', color: '#fff', border: '3px solid rgba(255,255,255,0.45)', borderRadius: 22, padding: '8px 30px 10px', boxShadow: '0 8px 0 #000', textAlign: 'left', minWidth: 300 }}>
+              <div style={{ fontFamily: fonts.body, fontWeight: 600, fontSize: 26, lineHeight: 1.1, opacity: 0.85 }}>{small}</div>
+              <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 46, lineHeight: 1.05 }}>{big}</div>
+            </div>
+          ))}
+        </div>
       </div>
     </AbsoluteFill>
   );

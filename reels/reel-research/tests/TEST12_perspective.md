@@ -61,10 +61,7 @@ The six IDs: `T12A1-Narrator-Title`, `T12A2-Narrator-Bar`, `T12B1-Backer-Title`,
 
 Six Instagram trial reels over **two days** (three a day, about an hour apart, mixing perspectives and styles so no factor always goes first). Same caption, hashtags and cover (frame 0). After 72 h: the usual insight screenshots + the top 10 comments.
 
-**Caption (all six):**
-> closest number wins 🔢 how many times do YOU blink a day? 👇
->
-> #gamenight #partygames #triviagame #friendgroup #funfacts
+**Caption, pinned comment and posting order (all six):** see `TEST12_captions.md` (7 Dec). Test 12 is the **first trial-reel experiment** on the new Underdog Instagram account (owner, 7 Dec). Track it in the Google Sheet "Underdog Reel Tracker".
 
 ## How we'll decide
 

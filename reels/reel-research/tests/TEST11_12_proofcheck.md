@@ -1,5 +1,9 @@
 # Tests 11 and 12: proof-check report
 
+## v2.1: 7 Dec end card (T12 only, the cuts to be posted)
+
+The end card now shows both stores ("Download on the App Store" + "GET IT ON Google Play", owner 7 Dec) and "One phone hosts. Friends join from their browser, no download." That also closes the section 0 gap "one person hosts is not said". The six T12 cuts were re-rendered and checked: −13.9 LUFS, peak ≤ −1.2 dBFS, 0 black frames, 43.9 s, and the end card is inside the safe zone. T11 keeps the 6 Dec card until it's scheduled to post.
+
 ## v2: 6 Dec rework (this supersedes the 4 Dec report below where they differ)
 
 **What changed in all 9 cuts** (owner feedback 4 Dec, `DESIRE_PLAYBOOK.md` §4–5, `PROOF-CHECK.md` v2):
