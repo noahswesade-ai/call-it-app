@@ -128,13 +128,24 @@ Every morning, build **one new reel concept with its variants**, fully proof-che
     - what the variants test
     - the recommended posting order
     - any open issue
+13. **Schedule it in Drive Daily Posts** (owner, 7 Dec). The owner posts from Drive on their phone. Rules and format: `reel-research/daily-posts/README.md` (read it every run); a finished example is `reel-research/daily-posts/2026-12-08.md`.
+    - **Folder:** Google Drive "Underdog / Reels / Daily Posts", id `1wcC_x7QDEcFe8YHnci-5FYPSMCmsmUqc`. List its day folders (`'1wcC_x7QDEcFe8YHnci-5FYPSMCmsmUqc' in parents`). The new reel starts on the **first day after the last scheduled day**, and never earlier than tomorrow.
+    - **Spread the variants** with the README's rollout table (1 → 19:00; 2 → 14:30 + 21:30; 3 → all three slots; 4–6 → two days; 7–9 → three days). Never more than 3 posts a day. Rotate slots so no variant always gets the same time, and mix the tested levels within each day.
+    - **Default to about 3 variants per concept**, so one reel a day fills one posting day and the queue doesn't grow. If a backlog of more than 3 days builds up, say so in the summary.
+    - **Phone copies:** Drive uploads are capped at about 7 MB. For each MP4: `ffmpeg -i out/<ID>.mp4 -c:v libx264 -preset slower -tune animation -crf 29 -c:a aac -b:a 128k -movflags +faststart <tmp>/<ID>.mp4`. If it's still over 7,000,000 bytes, raise the CRF by 2 and retry. Look at one frame of the result before uploading.
+    - **Per posting day**, create a folder named `YYYY-MM-DD (Ddd) · Test <n> <short name> · day x of y`. In it, upload:
+      - the videos, named `<order> · <HH.MM> · <ID>.mp4`
+      - a Google Doc "Posting guide · <Ddd> <d> <Mon>", uploaded as `text/markdown`. Write it in the format of `2026-12-08.md`: the schedule table, a one-time checklist only if it's still relevant, the caption, the pinned comment, how to post, success tips specific to this reel, what the test answers, and when the 72-hour screenshots are due.
+      - Save each guide in the repo as `reel-research/daily-posts/<YYYY-MM-DD>.md` too.
+    - **Tracker:** put the planned date and time in the "Planned post" column (AS) of each variant's Reel log row.
+    - **No Drive tool?** Skip this step, leave the Mac copy only, and start the summary with "Drive missing: Daily Posts not scheduled".
 
 ## 4. Finish
 
 The run's last message is a short summary for the owner:
 - the concept
 - the variants
-- the folder path
+- the folder path and the Drive posting days (dates and times)
 - anything that needs their decision
 
 Do not ask questions mid-run. Make the research-best choice, log it, and mention it in the summary.
