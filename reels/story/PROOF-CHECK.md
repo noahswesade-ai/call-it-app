@@ -23,7 +23,7 @@ Write the answers down in the reel's proof-check, per variant. A "no" is a fail.
 - [ ] Could I explain **how it works, step by step**: two friends get picked → the wheel picks a challenge → everyone else backs who they think will win → 33% of the vote or less = underdog → backers of a winning underdog get **×3 points**?
 - [ ] Is every ×3 said as **×3 *what***? **Points** in every reel, except reels aimed at the Party-mode persona (18+, organic only), which say **sips**/drinks.
 - [ ] Do I know **when, where and with whom** I'd play it (game night, pregame, on the sofa, at a party)?
-- [ ] Do I know **how to get it and start**: free on the App Store, one person hosts, friends join from their browser with no download?
+- [ ] Do I know **how to get it and start**: free on the App Store, one person hosts, friends can join with the app or a browser? (Browser join is an option, never a reason to skip the app: owner, 7 Dec.)
 
 **Desire**
 - [ ] Can I **picture myself and my own friends** playing? Have I lived a situation like this one?
@@ -49,7 +49,7 @@ Watch as someone who has never heard of Underdog. Every beat must be shown *and*
 - [ ] **Underdog trigger:** the reel *explains* the rule: one third of the votes or fewer makes you the underdog, and backing the underdog pays ×3. It isn't just a "×3" graphic.
 - [ ] **The challenge plays out:** the viewer sees who wins, clearly.
 - [ ] **Payoff:** it's clear the underdog *and* their backers get ×3 **points** (or ×3 sips in Party-mode reels). Never a bare "×3".
-- [ ] **What is this / how do I get it:** app name, free, iOS, and friends join from their browser.
+- [ ] **What is this / how do I get it:** app name, free, iOS, and that friends can join with the app or a browser.
 - [ ] **No step relies on knowledge the viewer doesn't have.** If a beat needs explaining, explain it on screen and freeze the frame if needed.
 
 ## 2. Hook (0–3 s)
@@ -127,7 +127,7 @@ For each overlay (hook, wheel, challenge card, bet avatars, underdog reveal, ×3
 
 ## 10. Conversion
 
-- [ ] The end card shows: Underdog name and logo, "Play free", "App Store" as plain text, and that friends join from the browser.
+- [ ] The end card shows: Underdog name and logo, "Play free", "App Store" as plain text, and that friends can join with the app or a browser (never "no download").
 - [ ] The end card holds long enough to read everything, using the reading-time rule.
 
 ## 11. Compliance (from the strategy rules)

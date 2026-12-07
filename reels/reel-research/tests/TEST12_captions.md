@@ -9,7 +9,7 @@ how many times do YOU blink a day? closest number wins 🔢👇
 🐶 Underdog: the free party game on the App Store & Google Play
 ¿y tú cuántas veces parpadeas al día? 👀
 
-You bet on which friend wins. Back the underdog and win ×3 points. One phone hosts, friends join from their browser.
+You bet on which friend wins. Back the underdog and win ×3 points. One phone hosts, and friends can join with the app or from their browser.
 
 #gamenight #partygames #triviagame #friendgroup #juegosdemesa
 ```
@@ -17,7 +17,7 @@ You bet on which friend wins. Back the underdog and win ×3 points. One phone ho
 ## Pinned comment (post it right after the reel goes live, then pin it)
 
 ```
-your friends don't need the app, they join from their browser 📲 who are you backing: Maya or Leo? 👇
+who are you backing: Maya or Leo? 👇 friends can join with the app or from their browser 📲
 ```
 
 ## Why each line is there (the research)
@@ -27,9 +27,9 @@ your friends don't need the app, they join from their browser 📲 who are you b
 | 1. The question, first | A question you can answer with one number gets the most comments, and comments drive reach. It also matches the reel's own question card, so the caption and video feel like one thing | REEL_PLAYBOOK A14; Test 8 reasoning; TEST12 plan |
 | 2. Name + free + stores, in the visible first two lines | "What's the game name?", "is it free?" and "for Android?" were the most common objections under competitor reels (24% of coded comments), and people ask even when the caption says "name at the end", because they never open the caption | DESIRE_PLAYBOOK §1 finding 7, §5 |
 | 3. One line in Spanish | The account's audience is Barcelona students, and Spanish-speaking viewers dominated the competitor comment sections. One line invites them in without changing the reel. It's the same in all six, so it doesn't spoil the test | DESIRE_PLAYBOOK §1, §2; owner, 7 Dec |
-| 4. How it works, in two sentences | A viewer who opens the caption should be able to explain the game: bet → underdog → ×3 points → one host, browser join. It answers "do we all need the app?" | PROOF-CHECK §0; DESIRE_PLAYBOOK D7 |
+| 4. How it works, in two sentences | A viewer who opens the caption should be able to explain the game: bet → underdog → ×3 points → one host, friends join with the app or a browser. It answers "do we all need the app?" without suggesting anyone skip it (owner, 7 Dec) | PROOF-CHECK §0; DESIRE_PLAYBOOK D7 |
 | 5. Five hashtags | A few relevant tags (the format, the audience, the topic). Long tag walls look spammy and don't help reels | TEST11/12 plans |
-| Pinned comment | Kills the biggest doubt and asks a two-word question (a name) | DESIRE_PLAYBOOK §5 (Party Duels tactic) |
+| Pinned comment | Asks a two-word question (a name) first, then answers the "do we all need it?" doubt as an option, not an invitation to skip the app (owner, 7 Dec) | DESIRE_PLAYBOOK §5 (Party Duels tactic) |
 
 ## Posting (you, about 2 minutes per cut)
 
@@ -44,4 +44,4 @@ your friends don't need the app, they join from their browser 📲 who are you b
 
 ## Replies (first 48 hours)
 
-Reply to every "what's it called / is it free / Android?" comment, for example: "Underdog 🐶 free on the App Store & Google Play, friends join from their browser". Before launch, the website says it isn't out yet (owner, 7 Dec).
+Reply to every "what's it called / is it free / Android?" comment, for example: "Underdog 🐶 free on the App Store & Google Play (friends can also join from a browser)". Before launch, the website says it isn't out yet (owner, 7 Dec).

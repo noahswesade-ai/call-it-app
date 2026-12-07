@@ -229,7 +229,7 @@ Each rule builds on `REEL_PLAYBOOK.md` (A1–A16) and doesn't replace it.
 
 ### D7. Answer the four doubts inside the reel: what's it called, is it free, does it work on my phone, do I need everyone to download it
 - **Rule:**
-  - Say "free" and "friends join from their browser" on screen in the last 5 s, plus the app name.
+  - Say "free" and "friends can join with the app or a browser" on screen in the last 5 s, plus the app name.
   - Consider a small persistent name tag earlier (test it, see section 6).
   - Put the name and "free" in the first line of the caption.
 - **Evidence for:**
@@ -242,7 +242,7 @@ Each rule builds on `REEL_PLAYBOOK.md` (A1–A16) and doesn't replace it.
   - REEL_PLAYBOOK C2 keeps the brand name for the end. An early name tag is untested and may look like an ad. That's why it's a test, not a rule.
   - **Never claim Android works unless the owner confirms that Android friends can join from the browser.** The host needs iOS.
 - **For Underdog:**
-  - DO (end card): "Free · friends join from any browser · App Store".
+  - DO (end card): "Free · friends can join with the app or a browser · App Store". (Owner, 7 Dec: the browser is an option, never framed as a reason not to download.)
   - DON'T: end on a logo with no price or join information.
 
 ### D8. Show belonging and a happy ending, not just "this will ruin friendships"
@@ -406,14 +406,14 @@ The payoff: "Leo: told you. ×3" (4 words → 2.2 s).
    - "Would you back your best mate?" (6 words → 2.8 s; matches sequence C)
    - "Who's your Leo? Tag them 👇" (5 words → 2.5 s; the loyal-friend version)
 2. **The promise, in one line:** "Back the underdog. Win ×3." (5 words, 2.5 s). This replaces "Bet on your friends."
-3. **The doubt-killers (small, always the same):** "Underdog · Free · Friends join from any browser · App Store" (D7). Only say "any phone" or "Android" if the owner confirms that an Android browser join works.
+3. **The doubt-killers (small, always the same):** "Underdog · Free · Friends can join with the app or a browser · App Store" (D7; owner, 7 Dec: never "no download"). Only say "any phone" or "Android" if the owner confirms that an Android browser join works.
 
 **Captions: first line**
-- Name the game and say it's free before the hashtags, for example: "Underdog is free on the App Store, and friends join from their browser. Who would you back? 👇"
+- Name the game and say it's free before the hashtags, for example: "Underdog is free on the App Store & Google Play, and friends can join with the app or a browser. Who would you back? 👇"
 - Reason: "Game name at the end!!!" did not stop "What's the game name?" comments (D7).
 
 **Pinned comment** (Party Duels tactic, `instagram_comments.md`):
-- "Your friends don't need the app, they join from their browser. Who are you backing? 👇"
+- "Who are you backing? 👇 friends can join with the app or from their browser 📲" (owner, 7 Dec: replaced "your friends don't need the app")
 - Reply to every "what's it called / is it free" comment in the first 48 h.
 
 **Avoid:** "Download now!", "best party game", stacking several asks, and any price claim except "Free" or "$4.99 once, whole room" (Test 4).

@@ -178,3 +178,11 @@ The opening shows emotion in all of them (smug favourite, nervous underdog).
 | Plain-text "App Store", standard end card | PASS |
 
 **Open items:** meme sounds (owner). Length is 37–38.5 s, above playbook C1's 25–35 s; Test 10 will tell us whether that matters.
+
+## v2.3 (7 Dec, browser-join wording)
+
+- **Owner change:** the end card now says "One phone hosts. Friends can join with the app or a browser." (it used to say "Friends join from their browser, no download"). The caption and pinned comment now name the browser as an option, not a reason to skip the app.
+- **Re-rendered:** all six Test 12 cuts.
+- **QA:** −13.9 LUFS, peak ≤ −1.2 dBFS, 0 black frames, 43.9 s. The end-card frame was checked: two lines, inside the safe zone, readable.
+- **Delivery:** the Drive Daily Posts videos were replaced (old ones are in the trash), and the Mac copies were refreshed.
+- **§0 verdicts:** unchanged. The "do we all need the app?" doubt is still answered.

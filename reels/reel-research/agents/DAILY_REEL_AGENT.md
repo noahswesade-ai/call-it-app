@@ -54,7 +54,8 @@ Every morning, build **one new reel concept with its variants**, fully proof-che
   - 33% of the vote or less = UNDERDOG
   - backers of a winning underdog get **×3 points** (Party-mode reels aimed at the pregame crew say **×3 sips**)
 - **Never a bare "×3".**
-- **End card:** always the kit's `EndCard`. Both store badges ("Download on the App Store", "GET IT ON Google Play"), "Free to play", "One phone hosts. Friends join from their browser, no download.", and a question tied to the hook.
+- **End card:** always the kit's `EndCard`. Both store badges ("Download on the App Store", "GET IT ON Google Play"), "Free to play", "One phone hosts. Friends can join with the app or a browser.", and a question tied to the hook.
+  - **Browser join is an option, never a reason to skip the app** (owner, 7 Dec). Say friends *can* join from a browser, with the app named first. Never write "no download", "don't need the app" or anything that suggests not downloading.
 - **Cast:** use the ChatGPT cast (Puppet / CloseUp) whenever it works. New poses or images need the owner's spending yes, so don't make them.
 - **Every concept has its own story and its own look.** Use a real prompt from `call-it-app/content/question-bank.txt` (read it, don't edit it).
 - **Content limits:**
@@ -69,6 +70,12 @@ Every morning, build **one new reel concept with its variants**, fully proof-che
   - Don't repeat a variable that's already being tested unless the results call for a follow-up.
   - Vary the challenge category from day to day.
 - **Length:** the owner likes the longer cuts (about 40–45 s). Keep that unless a test says otherwise.
+- **"In this game…" voice-over opener (owner, 7 Dec): a variant to mix in regularly.**
+  - **What:** the reel opens by saying what the fun is, straight away, with a voice-over that starts at 0.0 s and says the same words as the on-screen text. For example: "In this game, you bet on which friend wins… and if nobody backs them, you win triple." Viewers who don't like this kind of game leave in the first seconds, and the ones who stay are the people who'd download it.
+  - **Research:** 18 of the 19 animated hits had a voice-over, and every one started talking at 0.0 s (REEL_PLAYBOOK A4; DESIRE_PLAYBOOK §2). It is also Test 7 (voice-over vs text) from LEARNINGS.
+  - **How often:** about one concept in three. In that concept, make the "In this game…" opener one of the variants and compare it with a normal hook, so we learn whether it costs reach (fewer people past 3 s) and gains intent (comments, follows, desire rate).
+  - **Voice:** use only the voice set in `reel-research/voice/VOICE.md`. If that file says no voice is approved yet, build the opener with text only, and say in the summary that it's waiting for a voice. Never use paid text-to-speech (spending rule).
+  - **Teach the reference:** the owner's example reel is analysed in `reel-research/tests/REF_in_this_game.md` (once it exists). Copy its structure, not its content, characters or art.
 - **Research decides conflicts** (owner rule), except spending, safety and legal. Log the decision in RESEARCH_INDEX's decision log.
 
 ## 3. The build (in order)

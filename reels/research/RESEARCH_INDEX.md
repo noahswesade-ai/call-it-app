@@ -101,6 +101,7 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 3 Dec | Avatars drawn in ChatGPT by the owner, rigged and animated in code by Claude; app UI, text and logo always code | owner, 3 Dec |
 
 Log each future decision here, including any conflict with the competitor-reel research and how the owner resolved it.
+- **7 Dec 2026, browser-join wording (owner):** reels, captions and pinned comments no longer say "friends join from their browser, no download" or "your friends don't need the app". They now say friends *can* join with the app or a browser. **Why:** the old wording read as advice not to download. The research reason for mentioning it (DESIRE_PLAYBOOK D7: "do we all need the app?" was a top doubt) is still met, because the option is named, just not recommended. I agreed with the owner; the research didn't favour the stronger "no download" claim enough to keep it. Applied to the kit `EndCard`, Test 12's re-renders, TEST12_captions, the posting guides, PROOF-CHECK, DESIRE_PLAYBOOK and the daily agent.
 
 ## Known gaps
 

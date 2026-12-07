@@ -445,7 +445,7 @@ const EndScene: React.FC<{ v: PartyVariant }> = ({ v }) => {
         <Img src={art.logo()} style={{ width: 360, transform: `scale(${p(6, SPRING.bubble)})` }} />
         <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 56, color: '#fff', textAlign: 'center', lineHeight: 1.18, transform: `scale(${p(12)})` }}>Bet on your friends.<br />Back the underdog.</div>
         <div style={{ transform: `scale(${p(18)})` }}><ChunkyButton fontSize={70}>Free to play</ChunkyButton></div>
-        <div style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 44, color: colors.dim, textAlign: 'center', transform: `scale(${p(22)})` }}>Friends join from their browser, no download</div>
+        <div style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 44, color: colors.dim, textAlign: 'center', transform: `scale(${p(22)})` }}>Friends can join via app or browser</div>
         {sips && <div style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 40, color: '#fff', textAlign: 'center', lineHeight: 1.2, transform: `scale(${p(24)})` }}>Party Mode is 18+, one unlock for the whole room.<br />Any drink counts, non-alcoholic too.</div>}
         <div style={{ transform: `scale(${p(26)})`, background: '#0b0b0f', color: '#fff', border: '3px solid rgba(255,255,255,0.35)', borderRadius: 26, padding: '14px 40px', fontFamily: fonts.body, fontWeight: 700, fontSize: 42, boxShadow: '0 8px 0 #000' }}>App Store</div>
       </div>

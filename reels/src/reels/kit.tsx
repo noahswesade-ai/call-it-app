@@ -197,7 +197,7 @@ export const EndCard: React.FC<{ at: number; question: string; seed: string; glo
         <Img src={art.logo()} style={{ width: 380, transform: `scale(${p(6, SPRING.bubble)})` }} />
         <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 56, color: '#fff', textAlign: 'center', lineHeight: 1.18, transform: `scale(${p(12)})` }}>Back the underdog.<br />Win ×3 points.</div>
         <div style={{ transform: `scale(${p(18)})` }}><ChunkyButton fontSize={70}>Free to play</ChunkyButton></div>
-        <div style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 42, color: colors.dim, textAlign: 'center', lineHeight: 1.2, transform: `scale(${p(22)})` }}>One phone hosts. Friends join from<br />their browser, no download.</div>
+        <div style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 42, color: colors.dim, textAlign: 'center', lineHeight: 1.2, transform: `scale(${p(22)})` }}>One phone hosts. Friends can join<br />with the app or a browser.</div>
         <div style={{ display: 'flex', gap: 22, marginTop: 4 }}>
           {[['Download on the', 'App Store'], ['GET IT ON', 'Google Play']].map(([small, big], i) => (
             <div key={big} style={{ transform: `scale(${p(26 + i * 3)})`, background: '#0b0b0f', color: '#fff', border: '3px solid rgba(255,255,255,0.45)', borderRadius: 22, padding: '8px 30px 10px', boxShadow: '0 8px 0 #000', textAlign: 'left', minWidth: 300 }}>
