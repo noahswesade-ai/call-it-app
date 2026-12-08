@@ -54,7 +54,7 @@ Every morning, build **one new reel concept with its variants**, fully proof-che
   - 33% of the vote or less = UNDERDOG
   - backers of a winning underdog get **×3 points** (Party-mode reels aimed at the pregame crew say **×3 sips**)
 - **Never a bare "×3".**
-- **End card:** always the kit's `EndCard`. Both store badges ("Download on the App Store", "GET IT ON Google Play"), "Free to play", "One phone hosts. Friends can join with the app or a browser.", and a question tied to the hook.
+- **End card:** always the kit's `EndCard`: both store badges, "Free to play", "One phone hosts. Friends can join with the app or a browser.", the pregame line, and a question tied to the hook. Use `lang="es"` for Spanish reels, and `audience="family"` only for family-only reels (it hides the pregame line).
   - **Browser join is an option, never a reason to skip the app** (owner, 7 Dec). Say friends *can* join from a browser, with the app named first. Never write "no download", "don't need the app" or anything that suggests not downloading.
 - **Cast:** use the ChatGPT cast (Puppet / CloseUp) whenever it works. New poses or images need the owner's spending yes, so don't make them.
 - **Every concept has its own story and its own look.** Use a real prompt from `call-it-app/content/question-bank.txt` (read it, don't edit it).
@@ -70,6 +70,24 @@ Every morning, build **one new reel concept with its variants**, fully proof-che
   - Don't repeat a variable that's already being tested unless the results call for a follow-up.
   - Vary the challenge category from day to day.
 - **Length:** the owner likes the longer cuts (about 40–45 s). Keep that unless a test says otherwise.
+- **Positioning: a party game that doubles as a pregame game (owner, 8 Dec; `story/PARTY_POSITIONING.md`, read it).**
+  - **The default for every reel:** you can play for points… or for sips at the pregame, plus Party mode (18+), and it's still the game for game night.
+  - **Party-led reels:** about one concept in three. Lead with the game (the bet, the underdog), set at a pregame, with sips and "18+" on screen. Never lead with drinking itself: REEL_PLAYBOOK lists "drinking-first framing" as an anti-pattern.
+  - **Family-only reels** (aimed at parents with kids) need a written reason in the test plan. Use `audience="family"`, with no sips and no Party mode.
+  - **Drinking is implied, never named.** Use sips, pregame/pres/previa, plain cups 🥤 and "any drink counts". Never use alcohol, shots, chug, drunk, bottles or brands. Keep to the guardrails in §5 of that file.
+- **Language (owner, 8 Dec; `story/LANGUAGE_PLAN.md`, read it).**
+  - **Never mix English and Spanish** in one reel, caption or comment.
+  - **Every run builds:**
+    - **two English variants** of today's concept (the tested variable)
+    - **a Spanish version** of yesterday's concept's predicted-best variant: Spain Spanish (*vosotros*, móvil, previa, sorbos), the app's own Spanish terms, `EndCard lang="es"`, a Spanish voice, and a Spanish caption, hashtags and pinned comment
+  - **Spanish IDs:** end in `-ES` (e.g. `T12B2-Backer-Bar-ES`). Add a `lang` prop to the reel's component rather than copying the file.
+  - **First run (for 10 Dec):** yesterday's concept is Test 12, so build `T12B2-Backer-Bar-ES` (from B2, the predicted best) if time allows.
+- **Voice-over on every reel (owner, 8 Dec; research: 18 of 19 animated hits, REEL_PLAYBOOK A4).**
+  - **What:** the voice starts at 0.0 s and says the on-screen words, timed so each spoken line starts with its text.
+  - **Tool:** `reel-research/tools/vo.py`. It builds the voice track from a script and reports any line that runs into the next beat. Fix those by moving the beats, not by speeding past 1.15. It also ducks the music about 9 dB under the voice.
+  - **Voice:** use the voice set in `reel-research/voice/VOICE.md`, one for English and one for Spanish. If it says none is ready, build the reel without a voice-over and say so at the top of the summary.
+  - **Leave the voice out only as a deliberate test variant**, with the reason in the plan (for example a meme-style POV caption-bar cut). Then keep everything else the same.
+  - **Never use paid text-to-speech** (spending rule).
 - **"In this game…" voice-over opener (owner, 7 Dec): a variant to mix in regularly.**
   - **What:** the reel opens by saying what the fun is, straight away, with a voice-over that starts at 0.0 s and says the same words as the on-screen text. For example: "In this game, you bet on which friend wins… and if nobody backs them, you win triple." Viewers who don't like this kind of game leave in the first seconds, and the ones who stay are the people who'd download it.
   - **Research:** 18 of the 19 animated hits had a voice-over, and every one started talking at 0.0 s (REEL_PLAYBOOK A4; DESIRE_PLAYBOOK §2). It is also Test 7 (voice-over vs text) from LEARNINGS.
@@ -115,7 +133,8 @@ Every morning, build **one new reel concept with its variants**, fully proof-che
    - the same caption on all variants, unless the caption is the variable
    - a question you can answer in a word or a number first
    - the name + free + both stores in the first two lines
-   - one Spanish line (the audience is Barcelona students)
+   - one language only (owner, 8 Dec): an English caption for English reels, a Spanish one for Spanish reels
+   - the points-or-sips line ("play for points… or for sips at the pregame 🥤 (Party mode 18+)" / "¿Previa? Jugad por sorbos 🥤 (Modo Party +18)"), except on family-only reels
    - a two-sentence how-it-works
    - about 5 hashtags
    - the pinned comment
@@ -137,8 +156,8 @@ Every morning, build **one new reel concept with its variants**, fully proof-che
     - any open issue
 13. **Schedule it in Drive Daily Posts** (owner, 7 Dec). The owner posts from Drive on their phone. Rules and format: `reel-research/daily-posts/README.md` (read it every run); a finished example is `reel-research/daily-posts/2026-12-08.md`.
     - **Folder:** Google Drive "Underdog / Reels / Daily Posts", id `1wcC_x7QDEcFe8YHnci-5FYPSMCmsmUqc`. List its day folders (`'1wcC_x7QDEcFe8YHnci-5FYPSMCmsmUqc' in parents`). The new reel starts on the **first day after the last scheduled day**, and never earlier than tomorrow.
-    - **Spread the variants** with the README's rollout table (1 → 19:00; 2 → 14:30 + 21:30; 3 → all three slots; 4–6 → two days; 7–9 → three days). Never more than 3 posts a day. Rotate slots so no variant always gets the same time, and mix the tested levels within each day.
-    - **Default to about 3 variants per concept**, so one reel a day fills one posting day and the queue doesn't grow. If a backlog of more than 3 days builds up, say so in the summary.
+    - **The standard day** (LANGUAGE_PLAN §2): English variant A, the Spanish post (yesterday's concept) and English variant B, spread over 14:30 / 19:00 / 21:30. Rotate the Spanish slot each day. Never more than 3 posts a day, and never the same visuals twice on one day.
+    - If a concept has more variants than fit, spread them with the README's rollout table (4–6 → two days). If a backlog of more than 3 days builds up, say so in the summary.
     - **Phone copies:** Drive uploads are capped at about 7 MB. For each MP4: `ffmpeg -i out/<ID>.mp4 -c:v libx264 -preset slower -tune animation -crf 29 -c:a aac -b:a 128k -movflags +faststart <tmp>/<ID>.mp4`. If it's still over 7,000,000 bytes, raise the CRF by 2 and retry. Look at one frame of the result before uploading.
     - **Per posting day**, create a folder named `YYYY-MM-DD (Ddd) · Test <n> <short name> · day x of y`. In it, upload:
       - the videos, named `<order> · <HH.MM> · <ID>.mp4`

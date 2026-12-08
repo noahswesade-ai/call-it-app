@@ -1,12 +1,24 @@
-# Voice-over voice (for the "In this game…" opener and any voice-over reel)
+# Voice-over voices (owner, 8 Dec 2026: every reel gets a voice-over)
 
-**Status: no voice approved yet (7 Dec 2026).** Until the owner picks one, voice-over variants are built with text only.
+**Status: waiting for the voices to be downloaded.** The tool is `reel-research/tools/vo.py`. Run `vo.py check` to see which voices it finds.
 
-| Option | Cost | Quality | Notes |
-|---|---|---|---|
-| The owner's own voice | Free | Best: real and natural | Record lines on a phone in a quiet room. Drop the files in Drive or `reel-research/voice/owner/`. The agent times captions to them. |
-| Piper (local, open-source text-to-speech) | Free | Good, slightly synthetic | A one-time install of the program and one English voice model (about 60 MB). Needs the owner's OK to download. |
-| macOS `say` | Free | Robotic | Already on the Mac. It sounds cheap, so only use it for drafts. |
-| Paid voices (ElevenLabs, Higgsfield, etc.) | Paid | Very natural | Needs the owner's explicit yes for each use (spending rule). |
+## Chosen voices (free, Piper, run locally)
 
-When a voice is chosen, change the status line above and add how to use it (the command or the file names).
+| Use | Piper voice | Why |
+|---|---|---|
+| **English, main** | `en_US-ryan-high` (male, US) | The most natural male Piper voice, with an upbeat, narrator-style read that suits reels. |
+| **English, second** | `en_US-lessac-high` (female, US) | The clearest Piper voice. Male vs female becomes a test variable later. |
+| **Spanish, main** | `es_ES-davefx-medium` (male, Spain) | Spain accent (not Latin American), and the best of the Spain voices. |
+| **Spanish, second** | `es_ES-sharvard-medium` (Spain, male and female speakers) | A backup Spain voice, and a female option. |
+
+**Default:** Ryan for English, davefx for Spanish, at speed 1.08. Use the second voices only as a test variable.
+
+**Fallback:** if a Piper voice can't be loaded, the agent builds without a voice-over and says so. It never uses macOS `say` voices in a finished reel (too robotic), and never paid voices without a yes.
+
+## Where the voices live
+
+`vo.py` looks for `.onnx` voice files in:
+1. `~/Downloads/Underdog/voices/`
+2. the Piper app's data folder
+
+Every voice is a pair of files: `<name>.onnx` and `<name>.onnx.json`.

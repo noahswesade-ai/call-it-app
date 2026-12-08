@@ -24,6 +24,9 @@ Write the answers down in the reel's proof-check, per variant. A "no" is a fail.
 - [ ] Is every ×3 said as **×3 *what***? **Points** in every reel, except reels aimed at the Party-mode persona (18+, organic only), which say **sips**/drinks.
 - [ ] Do I know **when, where and with whom** I'd play it (game night, pregame, on the sofa, at a party)?
 - [ ] Do I know **how to get it and start**: free on the App Store, one person hosts, friends can join with the app or a browser? (Browser join is an option, never a reason to skip the app: owner, 7 Dec.)
+- [ ] Do I know I can **play it at the pregame, for sips**, and that there's a Party mode (18+), *as well as* playing it for points? If not, is there a written reason this is a family-only reel? (Dual positioning: owner, 8 Dec, `story/PARTY_POSITIONING.md`. Drinking is implied, never named.)
+- [ ] Is the reel **one language from start to finish** (text, voice, end card, caption, hashtags, pinned comment)? (Owner, 8 Dec, `story/LANGUAGE_PLAN.md`.)
+- [ ] Does it have a **voice-over** that starts at 0.0 s and says what's on screen, or a written reason why this variant has none? (Owner, 8 Dec; REEL_PLAYBOOK A4.)
 
 **Desire**
 - [ ] Can I **picture myself and my own friends** playing? Have I lived a situation like this one?

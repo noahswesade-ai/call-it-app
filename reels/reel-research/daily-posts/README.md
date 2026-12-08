@@ -19,6 +19,16 @@ At least **2 hours between posts**, and at most **3 trial reels a day** across a
 
 **These times are a starting guess, not a rule.** The studies disagree, and none of them measured Spanish students. Every post's time goes in the tracker. After about two weeks, the tracker compares the three slots and we move the schedule toward whatever works for *our* audience.
 
+## The standard day (from 10 Dec): two English posts, one Spanish
+
+| Slot | Post |
+|---|---|
+| 1 | English: today's reel, version A |
+| 2 | **Spanish:** yesterday's reel, its best-predicted version |
+| 3 | English: today's reel, version B |
+
+The Spanish post moves to a different time each day. Each reel is fully in one language: text, voice, caption and pinned comment. The reasons are in `story/LANGUAGE_PLAN.md`. After about two weeks, the tracker compares English with Spanish and we adjust the mix.
+
 ## How a reel's variants are spread over days
 
 | Variants | Plan |

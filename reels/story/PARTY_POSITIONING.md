@@ -1,6 +1,10 @@
 # Positioning: a party game that doubles as a pregame game (owner, 7 Dec 2026)
 
-**Status: outline for the owner's approval.** Nothing here is applied yet.
+**Status: approved by the owner on 8 Dec 2026, and applied** to the kit `EndCard` (the pregame line, with `audience="family"` to hide it), the daily agent, PROOF-CHECK §0 and the Test 12 caption.
+
+**Languages:** every line below exists in English and in Spain Spanish. Never mix the two in one reel or caption (see `story/LANGUAGE_PLAN.md`).
+
+**Party-led ≠ drinking-first:** REEL_PLAYBOOK lists "drinking-first framing" as an anti-pattern. Even party-led reels lead with the game (the bet, the underdog), with the pregame as the setting.
 
 ## 1. The decision
 
@@ -23,7 +27,9 @@ Three layers, always in this order:
 2. **The pregame twist:** in Classic, play for sips instead of points (the losers sip). Party mode adds pregame challenges.
 3. **Not just that:** it's one more way to play, not the only one.
 
-**Spanish line (for captions and the website):** "¿Previa? Jugad por tragos en vez de puntos 🥤" or "Modo Fiesta para la previa (+18)".
+**The line in each language** (one per reel, never both):
+- **English:** "Play for points… or for sips at the pregame 🥤 (Party mode 18+)". On the end card: "Pregame? Play for sips 🥤 · Party mode 18+".
+- **Spanish (Spain):** "Jugad por puntos… o por sorbos en la previa 🥤 (Modo Party +18)". On the end card: "¿Previa? Jugad por sorbos 🥤 · Modo Party +18". These match the app's own words, "sorbos" and "Modo Party".
 
 ## 3. Words: drinking is implied, never named
 

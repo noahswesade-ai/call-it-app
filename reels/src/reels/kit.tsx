@@ -176,31 +176,59 @@ export const Cheer: React.FC<{ lines: string[]; from: number; to: number; color:
   );
 };
 
-/** Standard Underdog end card (7 Dec: both store badges, owner) with the reel's question on top. Everything inside the safe zone (y ≤ 1500). */
-export const EndCard: React.FC<{ at: number; question: string; seed: string; glow?: string }> = ({ at, question, seed, glow = '#5a1a9e' }) => {
+/** End-card copy per language. Never mix languages in one reel (owner, 8 Dec). */
+export const END_COPY = {
+  en: {
+    promise: <>Back the underdog.<br />Win ×3 points.</>,
+    free: 'Free to play',
+    join: <>One phone hosts. Friends can join<br />with the app or a browser.</>,
+    pregame: 'Pregame? Play for sips 🥤 · Party mode 18+',
+    badges: [['Download on the', 'App Store'], ['GET IT ON', 'Google Play']] as [string, string][],
+  },
+  es: {
+    promise: <>Apuesta por el Underdog.<br />Gana ×3 puntos.</>,
+    free: 'Gratis',
+    join: <>Un móvil crea la partida. Tus amigos<br />pueden unirse por app o navegador.</>,
+    pregame: '¿Previa? Jugad por sorbos 🥤 · Modo Party +18',
+    badges: [['Descárgalo en el', 'App Store'], ['DISPONIBLE EN', 'Google Play']] as [string, string][],
+  },
+};
+
+/**
+ * Standard Underdog end card with the reel's question on top. Everything inside the safe zone (y 250–1500).
+ * - 7 Dec: both store badges (owner).
+ * - 8 Dec: the "pregame" line is the default (dual positioning, story/PARTY_POSITIONING.md). Set
+ *   `audience="family"` only for reels aimed at families with kids, with the reason in the test plan.
+ * - `lang`: 'en' (default) or 'es'.
+ */
+export const EndCard: React.FC<{ at: number; question: string; seed: string; glow?: string; lang?: 'en' | 'es'; audience?: 'dual' | 'family' }> = ({ at, question, seed, glow = '#5a1a9e', lang = 'en', audience = 'dual' }) => {
   const f = useCurrentFrame() - at;
   const { fps } = useVideoConfig();
   if (f < 0) return null;
+  const c = END_COPY[lang];
   const p = (d: number, cfg: { stiffness: number; damping: number; mass: number } = SPRING.pop) => spring({ frame: f - d, fps, config: cfg });
   const cast: Animal[] = ['bear', 'fox', 'flamingo', 'dog', 'owl', 'panda'];
   return (
     <AbsoluteFill style={{ opacity: lin(f, 0, DUR.crossfade, 0, 1) }}>
       <Background glow={glow} seed={seed} />
       <Rays size={1700} opacity={0.12} />
-      <div style={{ position: 'absolute', top: 275, left: 70, width: 850, textAlign: 'center', transform: `scale(${p(0, SPRING.snap)})` }}>
+      <div style={{ position: 'absolute', top: 260, left: 70, width: 850, textAlign: 'center', transform: `scale(${p(0, SPRING.snap)})` }}>
         <span style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 76, lineHeight: 1.08, color: colors.gold, ...stroke(8) }}>{question}</span>
       </div>
-      <div style={{ position: 'absolute', top: 470, left: 70, width: 850, display: 'flex', justifyContent: 'center', gap: 8 }}>
-        {cast.map((a, i) => <div key={a} style={{ transform: `scale(${p(8 + i * DUR.staggerGroup)})` }}><Avatar animal={a} size={112} mood="happy" offset={i * 0.6} bobAmount={8} swayDegrees={3} /></div>)}
+      <div style={{ position: 'absolute', top: 450, left: 70, width: 850, display: 'flex', justifyContent: 'center', gap: 8 }}>
+        {cast.map((a, i) => <div key={a} style={{ transform: `scale(${p(8 + i * DUR.staggerGroup)})` }}><Avatar animal={a} size={104} mood="happy" offset={i * 0.6} bobAmount={8} swayDegrees={3} /></div>)}
       </div>
-      <div style={{ position: 'absolute', top: 610, left: 70, width: 850, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
-        <Img src={art.logo()} style={{ width: 380, transform: `scale(${p(6, SPRING.bubble)})` }} />
-        <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 56, color: '#fff', textAlign: 'center', lineHeight: 1.18, transform: `scale(${p(12)})` }}>Back the underdog.<br />Win ×3 points.</div>
-        <div style={{ transform: `scale(${p(18)})` }}><ChunkyButton fontSize={70}>Free to play</ChunkyButton></div>
-        <div style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 42, color: colors.dim, textAlign: 'center', lineHeight: 1.2, transform: `scale(${p(22)})` }}>One phone hosts. Friends can join<br />with the app or a browser.</div>
+      <div style={{ position: 'absolute', top: 580, left: 70, width: 850, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+        <Img src={art.logo()} style={{ width: 320, transform: `scale(${p(6, SPRING.bubble)})` }} />
+        <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 56, color: '#fff', textAlign: 'center', lineHeight: 1.16, transform: `scale(${p(12)})` }}>{c.promise}</div>
+        <div style={{ transform: `scale(${p(18)})` }}><ChunkyButton fontSize={66}>{c.free}</ChunkyButton></div>
+        <div style={{ fontFamily: fonts.body, fontWeight: 700, fontSize: 40, color: colors.dim, textAlign: 'center', lineHeight: 1.2, transform: `scale(${p(22)})` }}>{c.join}</div>
+        {audience === 'dual' && (
+          <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 40, color: colors.gold, textAlign: 'center', lineHeight: 1.2, transform: `scale(${p(24)})` }}>{c.pregame}</div>
+        )}
         <div style={{ display: 'flex', gap: 22, marginTop: 4 }}>
-          {[['Download on the', 'App Store'], ['GET IT ON', 'Google Play']].map(([small, big], i) => (
-            <div key={big} style={{ transform: `scale(${p(26 + i * 3)})`, background: '#0b0b0f', color: '#fff', border: '3px solid rgba(255,255,255,0.45)', borderRadius: 22, padding: '8px 30px 10px', boxShadow: '0 8px 0 #000', textAlign: 'left', minWidth: 300 }}>
+          {c.badges.map(([small, big], i) => (
+            <div key={big} style={{ transform: `scale(${p(27 + i * 3)})`, background: '#0b0b0f', color: '#fff', border: '3px solid rgba(255,255,255,0.45)', borderRadius: 22, padding: '8px 30px 10px', boxShadow: '0 8px 0 #000', textAlign: 'left', minWidth: 300 }}>
               <div style={{ fontFamily: fonts.body, fontWeight: 600, fontSize: 26, lineHeight: 1.1, opacity: 0.85 }}>{small}</div>
               <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 46, lineHeight: 1.05 }}>{big}</div>
             </div>
@@ -211,7 +239,6 @@ export const EndCard: React.FC<{ at: number; question: string; seed: string; glo
   );
 };
 
-/** The app's own bet prompt ("WHO WINS? CALL IT!", ph.whoWins) with a button per player, pulsing until `r[1]`. */
 export const CallIt: React.FC<{ r: R; top: number; sides: { name: string; color: string; left: number; w: number }[] }> = ({ r, top, sides }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();

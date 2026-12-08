@@ -1,0 +1,125 @@
+"""Voice-over for Underdog reels, using free local Piper text-to-speech (owner, 8 Dec 2026).
+
+Usage (run with ~/.local/reeltools/bin/python):
+  vo.py check                      lists the voices it can find and whether Piper works
+  vo.py build <script.json> <out>  synthesises every line, places it on the timeline, writes <out>.wav + <out>.json
+  vo.py mix <music.wav> <vo.wav> <out.wav> [--duck -9]   ducks the music under the voice and mixes them
+
+script.json:
+  {"voice": "en_US-ryan-high", "speed": 1.08, "fps": 30, "total": 1316,
+   "lines": [{"id": "hook", "at": 0, "text": "In this game, you bet on which friend wins."}, ...]}
+  - "at" is the frame where the line starts. It must match the frame where the same words appear on screen.
+  - The report (<out>.json) gives each line's length in frames and flags any line that runs into the next one.
+    Fix those by moving beats, never by speeding the voice past about 1.15.
+
+Voices are looked up in: $UNDERDOG_VOICES, ~/Downloads/Underdog/voices, and the Piper app's data folder.
+Free and local only: never call a paid voice API from here (spending rule).
+"""
+import json, os, subprocess, sys, tempfile, wave
+from pathlib import Path
+
+import numpy as np
+
+SR = 48000
+SEARCH = [
+    os.environ.get("UNDERDOG_VOICES", ""),
+    str(Path.home() / "Downloads/Underdog/voices"),
+    str(Path.home() / "Library/Group Containers/group.pipertts.data"),
+]
+
+
+def find_models():
+    found = {}
+    for d in SEARCH:
+        if d and Path(d).exists():
+            for m in Path(d).rglob("*.onnx"):
+                found.setdefault(m.stem, m)
+    return found
+
+
+def _read_wav(path):
+    with wave.open(str(path)) as w:
+        sr, ch, n = w.getframerate(), w.getnchannels(), w.getnframes()
+        a = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float32) / 32768
+    if ch > 1:
+        a = a.reshape(-1, ch).mean(axis=1)
+    if sr != SR:  # simple linear resample, fine for speech
+        x = np.linspace(0, len(a) - 1, int(len(a) * SR / sr))
+        a = np.interp(x, np.arange(len(a)), a)
+    return a
+
+
+def _write_wav(path, a):
+    a = np.clip(a, -1, 1)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((a * 32767).astype(np.int16).tobytes())
+
+
+def synth(text, voice, speed=1.0):
+    """Returns mono float audio at 48 kHz for one line."""
+    models = find_models()
+    tmp = Path(tempfile.mkdtemp()) / "line.wav"
+    if voice in models:
+        from piper import PiperVoice  # pip install piper-tts
+        v = PiperVoice.load(str(models[voice]))
+        with wave.open(str(tmp), "wb") as wf:
+            try:  # piper-tts >= 1.3
+                from piper import SynthesisConfig
+                v.synthesize_wav(text, wf, syn_config=SynthesisConfig(length_scale=1 / speed))
+            except ImportError:  # older piper-tts
+                v.synthesize(text, wf, length_scale=1 / speed)
+    else:  # a macOS system voice name (e.g. a Piper app voice, if it shows in `say -v ?`)
+        aiff = tmp.with_suffix(".aiff")
+        subprocess.run(["say", "-v", voice, "-r", str(int(185 * speed)), "-o", str(aiff), text], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(aiff), "-ar", str(SR), "-ac", "1", str(tmp)], check=True)
+    a = _read_wav(tmp)
+    nz = np.nonzero(np.abs(a) > 0.01)[0]  # trim silence
+    return a[max(nz[0] - 480, 0): nz[-1] + 2400] if len(nz) else a
+
+
+def build(script_path, out):
+    s = json.loads(Path(script_path).read_text())
+    fps, total = s.get("fps", 30), s["total"]
+    track = np.zeros(int(total / fps * SR) + SR)
+    lines = sorted(s["lines"], key=lambda l: l["at"])
+    report = []
+    for i, l in enumerate(lines):
+        a = synth(l["text"], s["voice"], s.get("speed", 1.0)) * 0.9
+        start = int(l["at"] / fps * SR)
+        track[start:start + len(a)] += a[: len(track) - start]
+        frames = int(np.ceil(len(a) / SR * fps))
+        nxt = lines[i + 1]["at"] if i + 1 < len(lines) else total
+        report.append({"id": l.get("id", i), "at": l["at"], "frames": frames, "ends": l["at"] + frames,
+                       "room": nxt - l["at"], "overlaps_next": l["at"] + frames > nxt})
+    _write_wav(f"{out}.wav", track[: int(total / fps * SR)])
+    Path(f"{out}.json").write_text(json.dumps(report, indent=1))
+    bad = [r for r in report if r["overlaps_next"]]
+    print(f"{len(report)} lines -> {out}.wav; {len(bad)} run into the next line" + (": " + ", ".join(f"{r['id']} needs {r['frames']} has {r['room']}" for r in bad) if bad else ""))
+
+
+def mix(music, vo, out, duck_db=-9.0):
+    m, v = _read_wav(music), _read_wav(vo)
+    n = max(len(m), len(v)); m = np.pad(m, (0, n - len(m))); v = np.pad(v, (0, n - len(v)))
+    env = np.convolve(np.abs(v) > 0.02, np.ones(int(0.25 * SR)) / (0.25 * SR), mode="same")  # voice present
+    env = np.convolve(np.clip(env * 4, 0, 1), np.ones(int(0.12 * SR)) / (0.12 * SR), mode="same")  # smooth attack/release
+    gain = 10 ** (duck_db / 20 * env)
+    _write_wav(out, m * gain + v)
+    print(f"mixed -> {out} (music ducked {duck_db} dB under the voice)")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
+    if cmd == "check":
+        ms = find_models()
+        print("Piper voices found:", ", ".join(sorted(ms)) or "none")
+        try:
+            import piper  # noqa: F401
+            print("Piper program: installed")
+        except ImportError:
+            print("Piper program: NOT installed (run: ~/.local/reeltools/bin/python -m pip install piper-tts)")
+    elif cmd == "build":
+        build(sys.argv[2], sys.argv[3])
+    elif cmd == "mix":
+        duck = float(sys.argv[sys.argv.index("--duck") + 1]) if "--duck" in sys.argv else -9.0
+        mix(sys.argv[2], sys.argv[3], sys.argv[4], duck)
