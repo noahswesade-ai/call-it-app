@@ -186,3 +186,11 @@ The opening shows emotion in all of them (smug favourite, nervous underdog).
 - **QA:** −13.9 LUFS, peak ≤ −1.2 dBFS, 0 black frames, 43.9 s. The end-card frame was checked: two lines, inside the safe zone, readable.
 - **Delivery:** the Drive Daily Posts videos were replaced (old ones are in the trash), and the Mac copies were refreshed.
 - **§0 verdicts:** unchanged. The "do we all need the app?" doubt is still answered.
+
+## v2.4 (8 Dec): voice-over on all six Test 12 cuts
+
+- Kokoro af_heart via VoiceStudio (speed 1.05); scripts `reel-research/voice/scripts/t12_{A,B,C}.json`; tracks `public/vo/t12_{A,B,C}.wav`. Same voice and the same shared lines on all six, so the perspective × hook test stays fair.
+- Two lines were shortened to fit their beats: "Leo just guesses." and "A third of the vote or less? Underdog. Triple points." 0 overlaps.
+- Music ducks to 0.075 under each line (from 0.17).
+- QA: all six at −14.0 LUFS, peak ≤ 0 dBFS, no black frames, 43.9 s. Whisper (small) on the clean A track is word-accurate ("know-it-all" heard as "no-it-all", which is a homophone).
+- Schedule: the 8 Dec 14:30 slot had passed, so B2 moved to 17:30. 8 Dec = Tuesday and 9 Dec = Wednesday (weekday labels fixed in the guides).

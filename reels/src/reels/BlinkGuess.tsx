@@ -17,7 +17,7 @@ import { colors, fonts } from '../brand/theme';
 import { DUR, EASE, SPRING } from '../brand/motionTokens';
 import { BetChip, CallIt, ChallengeCard, Cheer, HoverChip, CloseUp, EndCard, Fx, INK, Line, NativeHook, StaccatoHook, WheelMoment, lin, stroke } from './kit';
 
-type Persp = { label: string; hook: { native?: string; staccato?: string[]; px?: number }; pile: string; except: string; guess: string; payoff: string; question: string; you?: 'Ava' | 'Leo' };
+type Persp = { k: 'A' | 'B' | 'C'; label: string; hook: { native?: string; staccato?: string[]; px?: number }; pile: string; except: string; guess: string; payoff: string; question: string; you?: 'Ava' | 'Leo' };
 /** 3 perspectives x 2 hook styles. Same words in both styles of a perspective. */
 const P = {
   A: { label: 'Narrator', bar: 'she never loses trivia.', title: ['SHE NEVER', 'LOSES TRIVIA.'], px: 108, pile: 'Everyone backs *Maya*… 👀', except: '…except *Ava*. 😳', guess: 'who\'s closer? 👀', payoff: 'Ava called it! *Leo and Ava ×3 points* 🎉', question: 'Who\'s the know-it-all in your group?' },
@@ -26,7 +26,7 @@ const P = {
 };
 const mk = (k: keyof typeof P, style: 'Title' | 'Bar'): Persp => {
   const p = P[k];
-  return { label: `${p.label}, ${style === 'Title' ? 'big title' : 'native bar'}`, hook: style === 'Title' ? { staccato: p.title, px: p.px } : { native: p.bar }, pile: p.pile, except: p.except, guess: p.guess, payoff: p.payoff, question: p.question, you: 'you' in p ? p.you : undefined };
+  return { k, label: `${p.label}, ${style === 'Title' ? 'big title' : 'native bar'}`, hook: style === 'Title' ? { staccato: p.title, px: p.px } : { native: p.bar }, pile: p.pile, except: p.except, guess: p.guess, payoff: p.payoff, question: p.question, you: 'you' in p ? p.you : undefined };
 };
 export const BLINK_VARIANTS: Record<string, Persp> = {
   'T12A1-Narrator-Title': mk('A', 'Title'), 'T12A2-Narrator-Bar': mk('A', 'Bar'),
@@ -43,6 +43,10 @@ export const B = {
   guessLine: [833, 901] as const, reveal: [901, 1011] as const, pin: 913, verdict: 953, burst: [1011, 1061] as const,
   payoff: [1061, 1166] as const, end: 1166, total: 1316,
 };
+// voice-over line spans (frames), from public/vo/t12_*.json — music ducks under these
+const VO_SPANS: Record<'A' | 'B' | 'C', number[][]> = {"A": [[6, 47], [70, 150], [154, 197], [250, 331], [379, 414], [445, 480], [520, 554], [580, 605], [640, 733], [749, 784], [835, 859], [905, 979], [1013, 1044], [1063, 1143], [1170, 1259]], "B": [[6, 56], [70, 150], [154, 197], [250, 331], [379, 414], [445, 480], [520, 554], [580, 603], [640, 733], [749, 784], [835, 871], [905, 979], [1013, 1044], [1063, 1130], [1170, 1244]], "C": [[6, 36], [70, 150], [154, 197], [250, 331], [379, 414], [445, 480], [520, 554], [580, 605], [640, 733], [749, 784], [835, 859], [905, 979], [1013, 1044], [1063, 1127], [1170, 1268]]};
+const duckedMusic = (k: 'A' | 'B' | 'C') => (f: number) => (VO_SPANS[k].some(([a, b]) => f >= a - 4 && f <= b + 6) ? 0.075 : 0.17);
+
 export const BLINK_DURATION = B.total;
 
 const CARD = { top: 832, h: 440, w: 410, left: { maya: 60, leo: 490 } as Record<'maya' | 'leo', number> };
@@ -244,7 +248,8 @@ export const BlinkGuess: React.FC<{ variant: string }> = ({ variant }) => {
       <EndCard at={B.end} question={v.question} seed="blink-end" glow="#9e1a5a" />
 
       {/* Sound */}
-      <Audio src={staticFile('music/blink_bed.wav')} volume={0.17} name="score" />
+      <Audio src={staticFile('music/blink_bed.wav')} volume={duckedMusic(v.k)} name="score" />
+      <Audio src={staticFile(`vo/t12_${v.k}.wav`)} volume={1} name="voice-over" />
       <Sfx name="pop" at={0} volume={0.5} />
       {v.hook.staccato && <Sfx name="pop" at={20} volume={0.6} />}
       {v.hook.staccato?.length === 3 && <Sfx name="pop" at={31} volume={0.6} />}

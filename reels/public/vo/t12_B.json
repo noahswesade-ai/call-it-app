@@ -1,0 +1,122 @@
+[
+ {
+  "id": "hook",
+  "at": 6,
+  "frames": 50,
+  "ends": 56,
+  "room": 64,
+  "overlaps_next": false
+ },
+ {
+  "id": "labels",
+  "at": 70,
+  "frames": 80,
+  "ends": 150,
+  "room": 84,
+  "overlaps_next": false
+ },
+ {
+  "id": "wheel",
+  "at": 154,
+  "frames": 43,
+  "ends": 197,
+  "room": 96,
+  "overlaps_next": false
+ },
+ {
+  "id": "card",
+  "at": 250,
+  "frames": 81,
+  "ends": 331,
+  "room": 129,
+  "overlaps_next": false
+ },
+ {
+  "id": "ask",
+  "at": 379,
+  "frames": 35,
+  "ends": 414,
+  "room": 66,
+  "overlaps_next": false
+ },
+ {
+  "id": "decide",
+  "at": 445,
+  "frames": 35,
+  "ends": 480,
+  "room": 75,
+  "overlaps_next": false
+ },
+ {
+  "id": "pile",
+  "at": 520,
+  "frames": 34,
+  "ends": 554,
+  "room": 60,
+  "overlaps_next": false
+ },
+ {
+  "id": "except",
+  "at": 580,
+  "frames": 23,
+  "ends": 603,
+  "room": 60,
+  "overlaps_next": false
+ },
+ {
+  "id": "rule",
+  "at": 640,
+  "frames": 93,
+  "ends": 733,
+  "room": 109,
+  "overlaps_next": false
+ },
+ {
+  "id": "closest",
+  "at": 749,
+  "frames": 35,
+  "ends": 784,
+  "room": 86,
+  "overlaps_next": false
+ },
+ {
+  "id": "guess",
+  "at": 835,
+  "frames": 36,
+  "ends": 871,
+  "room": 70,
+  "overlaps_next": false
+ },
+ {
+  "id": "reveal",
+  "at": 905,
+  "frames": 74,
+  "ends": 979,
+  "room": 108,
+  "overlaps_next": false
+ },
+ {
+  "id": "burst",
+  "at": 1013,
+  "frames": 31,
+  "ends": 1044,
+  "room": 50,
+  "overlaps_next": false
+ },
+ {
+  "id": "payoff",
+  "at": 1063,
+  "frames": 67,
+  "ends": 1130,
+  "room": 107,
+  "overlaps_next": false
+ },
+ {
+  "id": "end",
+  "at": 1170,
+  "frames": 74,
+  "ends": 1244,
+  "room": 146,
+  "overlaps_next": false
+ }
+]
