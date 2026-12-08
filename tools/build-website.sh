@@ -42,10 +42,15 @@ rm -rf dist-game
 # Links inside the game (e.g. /play/app/room?code=ABCD) must load the game's index.html.
 # Netlify and Cloudflare Pages read _redirects, Vercel reads vercel.json, GitHub Pages
 # uses 404.html.
-# Short tracked links (Netlify / Cloudflare _redirects). /ig is the Instagram bio link: a
-# clean address that lands on the home page tagged as Instagram → bio in Google Analytics.
+# Short tracked links (Netlify / Cloudflare _redirects), one per platform's bio/profile link:
+# /ig Instagram, /tt TikTok, /yt YouTube, /sc Snapchat, /fb Facebook. Each is a clean address
+# that lands on the home page, tagged in Google Analytics as <platform> / social, campaign "bio".
 {
   printf '%s/ig  %s/?utm_source=instagram&utm_medium=social&utm_campaign=bio  302\n' "$SITE_BASE" "$SITE_BASE"
+  printf '%s/tt  %s/?utm_source=tiktok&utm_medium=social&utm_campaign=bio  302\n' "$SITE_BASE" "$SITE_BASE"
+  printf '%s/yt  %s/?utm_source=youtube&utm_medium=social&utm_campaign=bio  302\n' "$SITE_BASE" "$SITE_BASE"
+  printf '%s/sc  %s/?utm_source=snapchat&utm_medium=social&utm_campaign=bio  302\n' "$SITE_BASE" "$SITE_BASE"
+  printf '%s/fb  %s/?utm_source=facebook&utm_medium=social&utm_campaign=bio  302\n' "$SITE_BASE" "$SITE_BASE"
   printf '%s/play/app/*  %s/play/app/index.html  200\n' "$SITE_BASE" "$SITE_BASE"
 } > dist-site/_redirects
 printf '{ "rewrites": [ { "source": "%s/play/app/:path*", "destination": "%s/play/app/index.html" } ] }\n' "$SITE_BASE" "$SITE_BASE" > dist-site/vercel.json
