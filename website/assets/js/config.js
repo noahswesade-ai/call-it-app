@@ -12,6 +12,8 @@ window.UNDERDOG = {
   useOfficialBadges: false,
   // Where creator applications are sent (the same Apps Script web app as bug reports).
   formUrl: 'https://script.google.com/macros/s/AKfycbwfnbYwBWbYP5NG3fmd4ljJc2V6g9qsU0Xeatb6cX-8Rb9WWmYdJy7NeuqAYC0EJxZT/exec',
+  // Google Analytics 4 Measurement ID (Admin → Data streams → Underdog). Empty = analytics and the cookie banner switched off.
+  gaMeasurementId: 'G-QPNVNNVGWX',
   // Support / contact email shown in the footer and the creators page (empty = hidden).
   contactEmail: '',
 };

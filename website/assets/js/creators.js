@@ -117,6 +117,7 @@
         body: JSON.stringify({ kind: 'creator', text: lines.join('\n'), fields: data, name: data.name, at: new Date().toISOString(), context: 'website creators page', device: navigator.userAgent }),
       });
       localStorage.setItem('underdogApplied', data.email);
+      window.udTrack && window.udTrack('creator_application_sent', { platform: data.platform, followers: data.followers });
       steps.forEach((s) => (s.hidden = true));
       foot.hidden = true;
       form.querySelector('.progress').hidden = true;
