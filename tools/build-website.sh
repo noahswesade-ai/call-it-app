@@ -42,7 +42,12 @@ rm -rf dist-game
 # Links inside the game (e.g. /play/app/room?code=ABCD) must load the game's index.html.
 # Netlify and Cloudflare Pages read _redirects, Vercel reads vercel.json, GitHub Pages
 # uses 404.html.
-printf '%s/play/app/*  %s/play/app/index.html  200\n' "$SITE_BASE" "$SITE_BASE" > dist-site/_redirects
+# Short tracked links (Netlify / Cloudflare _redirects). /ig is the Instagram bio link: a
+# clean address that lands on the Play page tagged as Instagram → bio in Google Analytics.
+{
+  printf '%s/ig  %s/play/?utm_source=instagram&utm_medium=social&utm_campaign=bio  302\n' "$SITE_BASE" "$SITE_BASE"
+  printf '%s/play/app/*  %s/play/app/index.html  200\n' "$SITE_BASE" "$SITE_BASE"
+} > dist-site/_redirects
 printf '{ "rewrites": [ { "source": "%s/play/app/:path*", "destination": "%s/play/app/index.html" } ] }\n' "$SITE_BASE" "$SITE_BASE" > dist-site/vercel.json
 cp dist-site/play/app/index.html dist-site/404.html
 touch dist-site/.nojekyll
