@@ -12,6 +12,7 @@
 | 10 | How long should a reel be? (22 / 29 / 38 s) | 3, stare-down (cast) | waiting for results | — |
 | 11 | Does inviting the viewer in make them act? (none / play along / place a bet) | 3, alphabet race (cast) | waiting for results | — |
 | 12 | Whose story is it? × big title or native bar? (3×2 grid) | 6, blink trivia (cast) | waiting for results | — |
+| 13 | What should the first 7.5 s say? Story hook vs "In this game…" (text only, no voice yet) vs story + ×3 promise | 3, Know Your Friends "2am snack" (cast) | ready to post (Thu 10 Dec) | — |
 
 ## Things every test so far holds constant (so we can compare across tests)
 

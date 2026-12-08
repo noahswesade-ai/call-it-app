@@ -66,6 +66,7 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 36 | Test 11 (alphabet race, viewer invite) + Test 12 (blink trivia, perspective × hook style grid) | `reels/reel-research/tests/TEST11_invite.md`, `TEST12_perspective.md`, `TEST11_12_proofcheck.md` | T11: none / play along / place a bet. T12: narrator / backer POV / underdog POV × big title / native bar (6 cuts). Read before writing any caption, invite or POV hook | BOTH |
 | 37 | The learning ledger | `reels/reel-research/tests/LEARNINGS.md` | One line per test: the question, the status, the lesson. Update it whenever results arrive; read it before planning any new test | BOTH |
 | 38 | Desire playbook | `reels/reel-research/DESIRE_PLAYBOOK.md` | What makes a viewer WANT to play, from competitor comments: desire rules D1–D9, the animated backing-a-friend beat (5 copy sequences with timings), end-card and caption rewrites, open desire tests D-T1–D-T6. Read before writing any betting beat, end card or caption | BOTH |
+| 39 | Test 13 (opener: story / "In this game…" / story + promise) plan, captions, proof-check | `reels/reel-research/tests/TEST13_opener.md`, `TEST13_captions.md`, `TEST13_proofcheck.md` | First test of the owner's "In this game…" opener (text only until a voice is approved), on a Know Your Friends round (SUBJECT_JUDGED: the friend locks in the answer). Read before choosing any reel's first seconds | BOTH |
 | 31 | Reel workflow skill | `reels/.claude/skills/underdog-reel/SKILL.md` | The standing workflow: classify → shot list → checkpoint → build/handoff/footage → QA → proof-check | PROCESS |
 
 ## Decision log
@@ -117,3 +118,6 @@ Google Docs copies of the key documents, in the owner's Drive folder **Underdog 
 | `REEL_PLAYBOOK.md` | `1AtSabVfwF8D4mQMw0x38Morn6s2vfgvERD5wasTguEg` | 4 Dec |
 | `AVATAR_STUDY.md` | `1BzfeflV8_8Z23i8ht6AtiU-wBIqn8ESGqfsNCZ_pKHU` | 4 Dec |
 | `CAST.md` | `1IW-tH_VlR1FNDzeVAnPHq9CoA4c7sSrofoyrxJ6m7sU` | 4 Dec |
+
+- **8 Dec 2026, Test 13 opener test is text only (daily agent):** the owner's "In this game…" opener calls for a voice-over from 0.0 s, but `reel-research/voice/VOICE.md` says no voice is approved, and paid voices need a spending yes. Built text-only so the *words* are tested now; the voice version waits for the owner's pick. **Why:** REEL_PLAYBOOK A4 (voice-over hits) vs the spending rule; a robotic `say` voice would add a confound.
+- **8 Dec 2026, Test 13 opener held to 7.5 s (daily agent):** the reading-time rule (PROOF-CHECK §3) beat a shorter opener: B's 8-word title needs 3.4 s after its last line lands, so all three openers run 7.5 s (+0.9 s, total 46.3 s), keeping everything after the opener identical.
