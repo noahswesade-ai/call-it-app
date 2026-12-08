@@ -7,11 +7,11 @@
 ```
 how many times do YOU blink a day? closest number wins 🔢👇
 🐶 Underdog: the free party game on the App Store & Google Play
-¿y tú cuántas veces parpadeas al día? 👀
+play for points… or for sips at the pregame 🥤 (Party mode 18+)
 
 You bet on which friend wins. Back the underdog and win ×3 points. One phone hosts, and friends can join with the app or from their browser.
 
-#gamenight #partygames #triviagame #friendgroup #juegosdemesa
+#gamenight #partygames #triviagame #friendgroup #pregame
 ```
 
 ## Pinned comment (post it right after the reel goes live, then pin it)
@@ -26,7 +26,7 @@ who are you backing: Maya or Leo? 👇 friends can join with the app or from the
 |---|---|---|
 | 1. The question, first | A question you can answer with one number gets the most comments, and comments drive reach. It also matches the reel's own question card, so the caption and video feel like one thing | REEL_PLAYBOOK A14; Test 8 reasoning; TEST12 plan |
 | 2. Name + free + stores, in the visible first two lines | "What's the game name?", "is it free?" and "for Android?" were the most common objections under competitor reels (24% of coded comments), and people ask even when the caption says "name at the end", because they never open the caption | DESIRE_PLAYBOOK §1 finding 7, §5 |
-| 3. One line in Spanish | The account's audience is Barcelona students, and Spanish-speaking viewers dominated the competitor comment sections. One line invites them in without changing the reel. It's the same in all six, so it doesn't spoil the test | DESIRE_PLAYBOOK §1, §2; owner, 7 Dec |
+| 3. Points or sips | The default positioning (owner, 8 Dec): it's a party game that doubles as a pregame game. Drinking is implied (sips, pregame), never named, so reach isn't limited. It's the same in all six, so the test stays fair. (Replaced a Spanish line: the owner's rule is never to mix languages; Spanish gets its own reels) | story/PARTY_POSITIONING.md; story/LANGUAGE_PLAN.md |
 | 4. How it works, in two sentences | A viewer who opens the caption should be able to explain the game: bet → underdog → ×3 points → one host, friends join with the app or a browser. It answers "do we all need the app?" without suggesting anyone skip it (owner, 7 Dec) | PROOF-CHECK §0; DESIRE_PLAYBOOK D7 |
 | 5. Five hashtags | A few relevant tags (the format, the audience, the topic). Long tag walls look spammy and don't help reels | TEST11/12 plans |
 | Pinned comment | Asks a two-word question (a name) first, then answers the "do we all need it?" doubt as an option, not an invitation to skip the app (owner, 7 Dec) | DESIRE_PLAYBOOK §5 (Party Duels tactic) |
