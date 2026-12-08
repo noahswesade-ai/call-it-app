@@ -16,6 +16,9 @@ Usage (run with ~/.local/reeltools/bin/python):
 script.json:
   {"voice": "en_US-ryan-high", "speed": 1.08, "fps": 30, "total": 1316,
    "lines": [{"id": "hook", "at": 0, "text": "In this game, you bet on which friend wins."}, ...]}
+  - Per line, optional: "speed" (overrides the script speed; ~0.85-0.95 for words to stress) and "gain_db"
+    (+1 to +3 for an emphasised word). For emphasis, give the key word its OWN line with a pause before it
+    ("A third of the vote or less?" ... "Underdog!" ... "Triple points!"), never one fast run-on sentence.
   - "at" is the frame where the line starts. It must match the frame where the same words appear on screen.
   - The report (<out>.json) gives each line's length in frames and flags any line that runs into the next one.
     Fix those by moving beats, never by speeding the voice past about 1.15.
@@ -103,7 +106,7 @@ def build(script_path, out):
     lines = sorted(s["lines"], key=lambda l: l["at"])
     report = []
     for i, l in enumerate(lines):
-        a = synth(l["text"], s["voice"], s.get("speed", 1.0)) * 0.9
+        a = synth(l["text"], s["voice"], l.get("speed", s.get("speed", 1.0))) * 0.9 * 10 ** (l.get("gain_db", 0) / 20)
         start = int(l["at"] / fps * SR)
         track[start:start + len(a)] += a[: len(track) - start]
         frames = int(np.ceil(len(a) / SR * fps))

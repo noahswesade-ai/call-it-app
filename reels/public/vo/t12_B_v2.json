@@ -1,0 +1,162 @@
+[
+ {
+  "id": "hook",
+  "at": 6,
+  "frames": 50,
+  "ends": 56,
+  "room": 60,
+  "overlaps_next": false
+ },
+ {
+  "id": "labels1",
+  "at": 66,
+  "frames": 41,
+  "ends": 107,
+  "room": 47,
+  "overlaps_next": false
+ },
+ {
+  "id": "labels2",
+  "at": 113,
+  "frames": 45,
+  "ends": 158,
+  "room": 52,
+  "overlaps_next": false
+ },
+ {
+  "id": "wheel",
+  "at": 165,
+  "frames": 42,
+  "ends": 207,
+  "room": 85,
+  "overlaps_next": false
+ },
+ {
+  "id": "card",
+  "at": 250,
+  "frames": 81,
+  "ends": 331,
+  "room": 129,
+  "overlaps_next": false
+ },
+ {
+  "id": "ask",
+  "at": 379,
+  "frames": 41,
+  "ends": 420,
+  "room": 66,
+  "overlaps_next": false
+ },
+ {
+  "id": "decide",
+  "at": 445,
+  "frames": 35,
+  "ends": 480,
+  "room": 75,
+  "overlaps_next": false
+ },
+ {
+  "id": "pile",
+  "at": 520,
+  "frames": 35,
+  "ends": 555,
+  "room": 70,
+  "overlaps_next": false
+ },
+ {
+  "id": "except",
+  "at": 590,
+  "frames": 25,
+  "ends": 615,
+  "room": 45,
+  "overlaps_next": false
+ },
+ {
+  "id": "rule1",
+  "at": 635,
+  "frames": 44,
+  "ends": 679,
+  "room": 58,
+  "overlaps_next": false
+ },
+ {
+  "id": "rule2",
+  "at": 693,
+  "frames": 24,
+  "ends": 717,
+  "room": 37,
+  "overlaps_next": false
+ },
+ {
+  "id": "rule3",
+  "at": 730,
+  "frames": 27,
+  "ends": 757,
+  "room": 40,
+  "overlaps_next": false
+ },
+ {
+  "id": "closest",
+  "at": 770,
+  "frames": 35,
+  "ends": 805,
+  "room": 65,
+  "overlaps_next": false
+ },
+ {
+  "id": "guess",
+  "at": 835,
+  "frames": 38,
+  "ends": 873,
+  "room": 68,
+  "overlaps_next": false
+ },
+ {
+  "id": "reveal",
+  "at": 903,
+  "frames": 75,
+  "ends": 978,
+  "room": 110,
+  "overlaps_next": false
+ },
+ {
+  "id": "burst",
+  "at": 1013,
+  "frames": 35,
+  "ends": 1048,
+  "room": 50,
+  "overlaps_next": false
+ },
+ {
+  "id": "payoff1",
+  "at": 1063,
+  "frames": 20,
+  "ends": 1083,
+  "room": 30,
+  "overlaps_next": false
+ },
+ {
+  "id": "payoff2",
+  "at": 1093,
+  "frames": 49,
+  "ends": 1142,
+  "room": 77,
+  "overlaps_next": false
+ },
+ {
+  "id": "end1",
+  "at": 1170,
+  "frames": 36,
+  "ends": 1206,
+  "room": 66,
+  "overlaps_next": false
+ },
+ {
+  "id": "end2",
+  "at": 1236,
+  "frames": 42,
+  "ends": 1278,
+  "room": 80,
+  "overlaps_next": false
+ }
+]

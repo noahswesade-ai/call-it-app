@@ -23,3 +23,12 @@
 ## How it runs (for agents)
 
 `vo.py` calls VoiceStudio's Python environment (`~/Library/Application Support/VoiceStudio/runtime/project/.venv/bin/python3`) with `mlx_audio.tts.generate --model mlx-community/Kokoro-82M-bf16`. The VoiceStudio app doesn't need to be open.
+
+## Pacing and emphasis (owner feedback, 8 Dec 2026; applies to every reel)
+
+The first Test 12 voice-over was "WAY too fast" on the rule. Write voice-over the way a person would say it out loud:
+- **One idea per line, with a pause between lines.** The rule is three lines, not one sentence: "A third of the vote or less?" … (≈0.4 s) "Underdog!" … (≈0.4 s) "Triple points."
+- **Key words get their own line:** "Underdog!", the payoff ("Triple points!") and the answer reveal. Give them `"speed": 0.85–0.95` and `"gain_db": +1 to +2.5` (supported by `tools/vo.py`).
+- **Use punctuation for emotion:** "?" for set-ups, "!" for wins, "…" for suspense or a trailing beat ("And Leo… just guesses.").
+- **Time each line to what's on screen:** start it on the frame its text or event appears, never earlier, and leave at least 6 frames of silence before the next line.
+- **After boosting, check the peaks:** a louder word can clip. Run `qa_reel.sh` and add a limiter (`alimiter=limit=0.85`) if the peak goes above 0 dBFS.

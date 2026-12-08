@@ -17,21 +17,22 @@ import { colors, fonts } from '../brand/theme';
 import { DUR, EASE, SPRING } from '../brand/motionTokens';
 import { BetChip, CallIt, ChallengeCard, Cheer, HoverChip, CloseUp, EndCard, Fx, INK, Line, NativeHook, StaccatoHook, WheelMoment, lin, stroke } from './kit';
 
-type Persp = { k: 'A' | 'B' | 'C'; label: string; hook: { native?: string; staccato?: string[]; px?: number }; pile: string; except: string; guess: string; payoff: string; question: string; you?: 'Ava' | 'Leo' };
+type Persp = { k: 'A' | 'B' | 'C'; vo: string; label: string; hook: { native?: string; staccato?: string[]; px?: number }; pile: string; except: string; guess: string; payoff: string; question: string; you?: 'Ava' | 'Leo' };
 /** 3 perspectives x 2 hook styles. Same words in both styles of a perspective. */
 const P = {
   A: { label: 'Narrator', bar: 'she never loses trivia.', title: ['SHE NEVER', 'LOSES TRIVIA.'], px: 108, pile: 'Everyone backs *Maya*… 👀', except: '…except *Ava*. 😳', guess: 'who\'s closer? 👀', payoff: 'Ava called it! *Leo and Ava ×3 points* 🎉', question: 'Who\'s the know-it-all in your group?' },
   B: { label: 'Backer POV', bar: 'POV: you\'re the only one who bet on Leo', title: ['POV: YOU\'RE THE', 'ONLY ONE WHO', 'BET ON LEO.'], px: 92, pile: 'Everyone backs *Maya*… 👀', except: '…except *me*. 😬', guess: 'please be close, Leo 🙏', payoff: 'told you. *Leo and me ×3 points* 😌', question: 'Who would YOU have bet on? 👇', you: 'Ava' as const },
   C: { label: 'Underdog POV', bar: 'POV: nobody bet on you.', title: ['POV: NOBODY', 'BET ON YOU.'], px: 108, pile: 'Everyone backs *Maya*… 😶', except: '…except *Ava*. 🥹', guess: 'i just guessed 😅', payoff: 'me and my one believer: *×3 points* 🎉', question: 'Who in your group would nobody bet on? 👇', you: 'Leo' as const },
 };
-const mk = (k: keyof typeof P, style: 'Title' | 'Bar'): Persp => {
+// vo: day-1 cuts (posted 8 Dec) keep v1; day-2 cuts use v2 (owner 8 Dec: pauses + emphasis, e.g. '…or less? … Underdog! … Triple points.')
+const mk = (k: keyof typeof P, style: 'Title' | 'Bar', vo = `t12_${k}`): Persp => {
   const p = P[k];
-  return { k, label: `${p.label}, ${style === 'Title' ? 'big title' : 'native bar'}`, hook: style === 'Title' ? { staccato: p.title, px: p.px } : { native: p.bar }, pile: p.pile, except: p.except, guess: p.guess, payoff: p.payoff, question: p.question, you: 'you' in p ? p.you : undefined };
+  return { k, vo, label: `${p.label}, ${style === 'Title' ? 'big title' : 'native bar'}`, hook: style === 'Title' ? { staccato: p.title, px: p.px } : { native: p.bar }, pile: p.pile, except: p.except, guess: p.guess, payoff: p.payoff, question: p.question, you: 'you' in p ? p.you : undefined };
 };
 export const BLINK_VARIANTS: Record<string, Persp> = {
-  'T12A1-Narrator-Title': mk('A', 'Title'), 'T12A2-Narrator-Bar': mk('A', 'Bar'),
-  'T12B1-Backer-Title': mk('B', 'Title'), 'T12B2-Backer-Bar': mk('B', 'Bar'),
-  'T12C1-Underdog-Title': mk('C', 'Title'), 'T12C2-Underdog-Bar': mk('C', 'Bar'),
+  'T12A1-Narrator-Title': mk('A', 'Title'), 'T12A2-Narrator-Bar': mk('A', 'Bar', 't12_A_v2'),
+  'T12B1-Backer-Title': mk('B', 'Title', 't12_B_v2'), 'T12B2-Backer-Bar': mk('B', 'Bar'),
+  'T12C1-Underdog-Title': mk('C', 'Title', 't12_C_v2'), 'T12C2-Underdog-Bar': mk('C', 'Bar'),
 };
 
 export const B = {
@@ -44,8 +45,8 @@ export const B = {
   payoff: [1061, 1166] as const, end: 1166, total: 1316,
 };
 // voice-over line spans (frames), from public/vo/t12_*.json — music ducks under these
-const VO_SPANS: Record<'A' | 'B' | 'C', number[][]> = {"A": [[6, 47], [70, 150], [154, 197], [250, 331], [379, 414], [445, 480], [520, 554], [580, 605], [640, 733], [749, 784], [835, 859], [905, 979], [1013, 1044], [1063, 1143], [1170, 1259]], "B": [[6, 56], [70, 150], [154, 197], [250, 331], [379, 414], [445, 480], [520, 554], [580, 603], [640, 733], [749, 784], [835, 871], [905, 979], [1013, 1044], [1063, 1130], [1170, 1244]], "C": [[6, 36], [70, 150], [154, 197], [250, 331], [379, 414], [445, 480], [520, 554], [580, 605], [640, 733], [749, 784], [835, 859], [905, 979], [1013, 1044], [1063, 1127], [1170, 1268]]};
-const duckedMusic = (k: 'A' | 'B' | 'C') => (f: number) => (VO_SPANS[k].some(([a, b]) => f >= a - 4 && f <= b + 6) ? 0.075 : 0.17);
+const VO_SPANS: Record<string, number[][]> = {"t12_A": [[6, 47], [70, 150], [154, 197], [250, 331], [379, 414], [445, 480], [520, 554], [580, 605], [640, 733], [749, 784], [835, 859], [905, 979], [1013, 1044], [1063, 1143], [1170, 1259]], "t12_B": [[6, 56], [70, 150], [154, 197], [250, 331], [379, 414], [445, 480], [520, 554], [580, 603], [640, 733], [749, 784], [835, 871], [905, 979], [1013, 1044], [1063, 1130], [1170, 1244]], "t12_C": [[6, 36], [70, 150], [154, 197], [250, 331], [379, 414], [445, 480], [520, 554], [580, 605], [640, 733], [749, 784], [835, 859], [905, 979], [1013, 1044], [1063, 1127], [1170, 1268]], "t12_A_v2": [[6, 51], [66, 107], [113, 158], [165, 207], [250, 331], [379, 420], [445, 480], [520, 555], [590, 616], [635, 679], [693, 717], [730, 757], [770, 805], [835, 859], [903, 978], [1013, 1048], [1063, 1088], [1100, 1151], [1170, 1214], [1236, 1278]], "t12_B_v2": [[6, 56], [66, 107], [113, 158], [165, 207], [250, 331], [379, 420], [445, 480], [520, 555], [590, 615], [635, 679], [693, 717], [730, 757], [770, 805], [835, 873], [903, 978], [1013, 1048], [1063, 1083], [1093, 1142], [1170, 1206], [1236, 1278]], "t12_C_v2": [[6, 40], [66, 107], [113, 158], [165, 207], [250, 331], [379, 420], [445, 480], [520, 555], [590, 619], [635, 679], [693, 717], [730, 757], [770, 805], [835, 860], [903, 978], [1013, 1048], [1063, 1106], [1114, 1141], [1170, 1223], [1236, 1278]]};
+const duckedMusic = (vo: string) => (f: number) => (VO_SPANS[vo].some(([a, b]) => f >= a - 4 && f <= b + 6) ? 0.075 : 0.17);
 
 export const BLINK_DURATION = B.total;
 
@@ -248,8 +249,8 @@ export const BlinkGuess: React.FC<{ variant: string }> = ({ variant }) => {
       <EndCard at={B.end} question={v.question} seed="blink-end" glow="#9e1a5a" />
 
       {/* Sound */}
-      <Audio src={staticFile('music/blink_bed.wav')} volume={duckedMusic(v.k)} name="score" />
-      <Audio src={staticFile(`vo/t12_${v.k}.wav`)} volume={1} name="voice-over" />
+      <Audio src={staticFile('music/blink_bed.wav')} volume={duckedMusic(v.vo)} name="score" />
+      <Audio src={staticFile(`vo/${v.vo}.wav`)} volume={1} name="voice-over" />
       <Sfx name="pop" at={0} volume={0.5} />
       {v.hook.staccato && <Sfx name="pop" at={20} volume={0.6} />}
       {v.hook.staccato?.length === 3 && <Sfx name="pop" at={31} volume={0.6} />}

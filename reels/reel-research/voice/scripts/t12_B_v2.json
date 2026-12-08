@@ -1,0 +1,128 @@
+{
+ "voice": "kokoro:af_heart",
+ "speed": 1.05,
+ "fps": 30,
+ "total": 1316,
+ "lines": [
+  {
+   "id": "hook",
+   "at": 6,
+   "text": "You're the only one who bet on Leo.",
+   "speed": 1.0
+  },
+  {
+   "id": "labels1",
+   "at": 66,
+   "text": "Maya knows every fact."
+  },
+  {
+   "id": "labels2",
+   "at": 113,
+   "text": "And Leo… just guesses.",
+   "speed": 0.95
+  },
+  {
+   "id": "wheel",
+   "at": 165,
+   "text": "Game night! The app spins…"
+  },
+  {
+   "id": "card",
+   "at": 250,
+   "text": "How many times does the average person blink in a day?"
+  },
+  {
+   "id": "ask",
+   "at": 379,
+   "text": "So… which friend wins this?"
+  },
+  {
+   "id": "decide",
+   "at": 445,
+   "text": "You decide who you back.",
+   "speed": 1.0
+  },
+  {
+   "id": "pile",
+   "at": 520,
+   "text": "Everyone backs Maya…",
+   "speed": 1.0
+  },
+  {
+   "id": "except",
+   "at": 590,
+   "text": "…except me.",
+   "speed": 0.9
+  },
+  {
+   "id": "rule1",
+   "at": 635,
+   "text": "A third of the vote or less?",
+   "speed": 1.0
+  },
+  {
+   "id": "rule2",
+   "at": 693,
+   "text": "Underdog!",
+   "speed": 0.85,
+   "gain_db": 2.5
+  },
+  {
+   "id": "rule3",
+   "at": 730,
+   "text": "Triple points.",
+   "speed": 0.95,
+   "gain_db": 1
+  },
+  {
+   "id": "closest",
+   "at": 770,
+   "text": "Closest number wins!"
+  },
+  {
+   "id": "guess",
+   "at": 835,
+   "text": "Please be close, Leo…",
+   "speed": 0.95
+  },
+  {
+   "id": "reveal",
+   "at": 903,
+   "text": "The answer? About fifteen to twenty thousand.",
+   "speed": 1.0
+  },
+  {
+   "id": "burst",
+   "at": 1013,
+   "text": "The underdog wins!",
+   "speed": 0.9,
+   "gain_db": 2.5
+  },
+  {
+   "id": "payoff1",
+   "at": 1063,
+   "text": "Told you.",
+   "speed": 0.95,
+   "gain_db": 1
+  },
+  {
+   "id": "payoff2",
+   "at": 1093,
+   "text": "Leo and me… triple points!",
+   "gain_db": 1
+  },
+  {
+   "id": "end1",
+   "at": 1170,
+   "text": "Who would you have bet on?",
+   "speed": 1.0
+  },
+  {
+   "id": "end2",
+   "at": 1236,
+   "text": "Underdog! Free to play.",
+   "speed": 0.95,
+   "gain_db": 1.5
+  }
+ ]
+}

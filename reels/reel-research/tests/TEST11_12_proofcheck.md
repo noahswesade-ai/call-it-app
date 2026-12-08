@@ -194,3 +194,11 @@ The opening shows emotion in all of them (smug favourite, nervous underdog).
 - Music ducks to 0.075 under each line (from 0.17).
 - QA: all six at −14.0 LUFS, peak ≤ 0 dBFS, no black frames, 43.9 s. Whisper (small) on the clean A track is word-accurate ("know-it-all" heard as "no-it-all", which is a homophone).
 - Schedule: the 8 Dec 14:30 slot had passed, so B2 moved to 17:30. 8 Dec = Tuesday and 9 Dec = Wednesday (weekday labels fixed in the guides).
+
+## v2.5 (8 Dec): voice-over v2 for the day-2 cuts
+
+- Owner: the v1 voice was fine for day 1 (posted 8 Dec) but too fast on the rule; change the rest. Day-2 cuts (C1, B1, A2) use `public/vo/t12_{C,B,A}_v2.wav` (scripts `*_v2.json`): lines split, pauses before and after "Underdog!", key words slower and louder (rules in `voice/VOICE.md`).
+- Whisper word timings on B1: "…or less" 22.2 s → "Underdog" 23.1 s → "Triple points" 24.1 s.
+- QA after the limiter: −14.0 LUFS; peaks −0.4 / −1.0 / −0.4 dBFS; 43.9 s; no black frames.
+- **Test caveat:** voice v1 = day 1 and v2 = day 2, so the hook-style comparison inside each perspective is mixed with the voice change. The perspective comparison stays fair because each perspective gets one cut on each day. The tracker should note this when it closes Test 12.
+- Naming: Drive day folders are now "2026-12-08 (Tue, today)" and "2026-12-09 (Wed)", and the guides are "Posting guide · Tue 8 Dec / Wed 9 Dec". The Mac POST FIRST folder now has one subfolder per day.
