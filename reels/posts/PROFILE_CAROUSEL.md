@@ -6,6 +6,8 @@
 - answers the four doubts: the name, is it free, which phones, does everyone need it
 - ends with one social ask
 
+**References:** ChatGPT reads them from the owner's `Underdog` folder (`Reels Characters/ChatGPT Cast/` + `UndergodLogoTrans.png`). It must ignore `Reels Characters/Higgsfield/`, which holds photoreal versions.
+
 **Built from:**
 - DESIRE_PLAYBOOK D1–D9 and §5
 - PARTY_POSITIONING (dual positioning; drinking implied, never named)
@@ -36,12 +38,28 @@
 
 ---
 
-## Step 0: setup message (paste first, with the 7 files attached)
-
-Files: `reels/reel-research/avatars/assets/` style_lock.png, cast_lineup.png, sam/priya/leo/maya_master.png, plus `call-it-app/assets/brand/logo.png`.
+## Step 0: setup message (paste first; ChatGPT has access to the Underdog folder, no attachments)
 
 ```
-I'm making a 10-image Instagram carousel for my party game Underdog, using the exact cartoon style and characters in the images I've uploaded (style_lock.png, cast_lineup.png, sam_master.png, priya_master.png, leo_master.png, maya_master.png, and our logo, logo.png). Match that style and those faces exactly in every image. Two friends are new: JORDAN (man, about 30, short black fade, dark-brown skin, tall, round glasses, purple overshirt #7A4FD0) and AVA (woman, about 30, dark-brown hair in a messy bun, East Asian features, magenta cardigan #E04FB0 over a white tee). Draw them in the same style. I'll send one image prompt at a time. Draw exactly one image per message, portrait 4:5. Reply "Ready" to start.
+I'm making a 10-image Instagram carousel for my party game Underdog. You have access to my folder called "Underdog". Before drawing anything, open these files from it and use them as your references:
+
+STYLE AND CAST (folder: Underdog → Reels Characters → ChatGPT Cast):
+- style_lock.png: the art style. Match it exactly in every image.
+- cast_lineup.png: the cast together.
+- sam_master.png, priya_master.png, leo_master.png, maya_master.png: the exact look of each character.
+- If you need more expressions, the same folder has files like sam_smug.png, priya_happy.png, leo_jump.png and maya_laughing.png.
+
+LOGO (top level of the Underdog folder): UndergodLogoTrans.png (yes, the file name has a typo; it is the Underdog logo, transparent background). Only use it when I ask for it, and place it exactly as it is, never redrawn.
+
+IGNORE everything else in the folder:
+- Reels Characters → Higgsfield: photoreal versions, the wrong style.
+- The other images loose in Reels Characters (marcus, yuna, jonah, tess, maya.png): a different cast.
+- Files like Character1-Happy.png and Accessories1.png: the in-game animal avatars.
+- App Store Screenshots and agent-repo.
+
+Two friends are new and have no file: JORDAN (man, about 30, short black fade, dark-brown skin, tall, round glasses, purple overshirt #7A4FD0) and AVA (woman, about 30, dark-brown hair in a messy bun, East Asian features, magenta cardigan #E04FB0 over a white tee). Draw them in exactly the same style as style_lock.png.
+
+Tell me which files you found and opened. If you can't find style_lock.png or the four master files, say so and stop. Then reply "Ready". After that I'll send one image prompt at a time: draw exactly one image per message, portrait 4:5, and keep every character looking the same in all 10 images.
 ```
 
 ## Image prompts (one per message)
