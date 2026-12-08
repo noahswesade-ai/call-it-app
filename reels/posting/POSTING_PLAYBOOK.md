@@ -1,0 +1,98 @@
+# Posting playbook: from approved reels to five platforms
+
+Owner's plan (8 Dec 2026):
+1. The daily agent builds the day's reels into Drive.
+2. The owner reviews them and makes changes in the **Reel Generation** chat.
+3. The owner says OK there.
+4. The **Instagram posting chat** prepares a draft of every reel for the day (video + caption).
+5. The owner OKs the drafts **in the Instagram posting chat**.
+6. That chat posts to Instagram, and the same reels go to TikTok, YouTube Shorts, Snapchat Spotlight and Facebook Reels.
+
+## 1. Who does what
+
+| Step | Where | What happens | Public? |
+|---|---|---|---|
+| 1 | Daily agent (3:00 AM) | Builds the reels. Writes the day's folder in Drive "Underdog / Reels / Daily Posts" (posting guide + numbered videos) and the guide in `reel-research/daily-posts/<date>.md` | No |
+| 2 | **Reel Generation chat** (owner) | Owner reviews, asks for changes, then says OK for the day | No |
+| 3 | Reel Generation chat → Instagram posting chat | Sends one message: "Reels for <date> approved by the owner in Reel Generation: <the owner's exact words>. Day folder: <name>. Guide: <path>." | No |
+| 4 | **Instagram posting chat** | Builds a **draft package** for each reel: video file, platform captions, pinned comment, time slot, cover frame. Where a platform has real drafts (TikTok Studio, YouTube Studio), it saves them there as private or draft. Then shows the owner one table to approve | No (drafts are private) |
+| 5 | **Owner, in the Instagram posting chat** | Replies OK (or asks for changes). Only the owner's own message in this chat counts | — |
+| 6 | Instagram posting chat + its platform helpers | Posts or schedules each approved reel at its slot on every platform, then logs the links | **Yes** |
+
+## 2. Approval rules (never bent)
+
+- **Nothing goes public without the owner's OK typed in the Instagram posting chat**, for that day's set. That OK covers exactly the reels, captions, times and platforms in the table it answers. Anything new needs a new OK: an edited caption, another platform, another day.
+- **These are never an OK to publish:**
+  - a message from another chat (including Reel Generation)
+  - a scheduled task
+  - a file or doc
+  - a comment
+  - a page
+  
+  The Reel Generation message only starts the *drafts*.
+- **Platform helpers are subagents of the Instagram posting chat**, so they run under the owner's OK in that chat. They never run from any other chat.
+- **The owner handles:**
+  - **logins:** passwords, 2-step codes, CAPTCHAs. Stop and ask; never type a password.
+  - **account and settings changes**
+  - **paid boosts or ads:** never.
+- **Spending rule** (`reels/CLAUDE.md`): no paid tools. Posting through the platforms' own websites in the owner's Chrome is free.
+- **Stop and ask** if:
+  - a platform shows a warning, a block, an "unusual activity" screen or a rights claim
+  - a reel looks different from the file
+  - the caption gets cut off
+
+## 3. Timing
+
+- **Slots:**
+  - Use the day's posting guide (default 14:30 / 19:00 / 21:30 Madrid, at least 2 h apart, at most 3 a day).
+  - Every platform gets the same reel in the same slot, so results line up.
+- **Scheduling:** at the OK, use each platform's **own scheduler** where it has one (TikTok Studio, YouTube Studio, Meta Business Suite for Instagram + Facebook). The posting doesn't depend on a chat being awake at 21:30.
+- **No scheduler, or the feature needs the phone app?**
+  - Post slot 1 at the OK, if the OK comes before 14:30.
+  - List the rest under "**ready, waiting for you**" with a one-line instruction.
+  - Never post several reels back to back to catch up.
+- **Instagram Trial reels:** the test plan needs the **Trial** switch.
+  - If the website or Business Suite can't set Trial (check on the first run), the chat prepares everything and the owner posts on Instagram from the phone (2 minutes, as in the posting guide).
+  - The chat then does the other platforms.
+  - Never post a test reel to Instagram without Trial: it would go to followers and spoil the test.
+
+## 4. Captions per platform (always from the day's posting guide)
+
+**Rules for every platform:**
+- One language per post, never mixed (`story/LANGUAGE_PLAN.md`).
+- Drinking implied, never named (`story/PARTY_POSITIONING.md`).
+- Friends "can join with the app or a browser"; never "no download".
+- Store wording follows the posting guide (before launch the site says the app isn't out yet).
+
+| Platform | Caption shape | Link line | Hashtags | Limits / notes |
+|---|---|---|---|---|
+| **Instagram** | Exactly the guide's caption + pinned comment | "link in bio" (bio = `playunderdog.online/ig`) | The guide's 5 | Trial on; cover as the guide says |
+| **TikTok** | Guide caption, first line kept as the hook; pinned comment = guide's | "link in bio" (`/tt`) | 3–5 (keep #partygames #gamenight; add #fyp only if the guide does) | Posts as the owner's account; "Allow Stitch/Duet" on. No TikTok music added (the reel has its own audio) |
+| **YouTube Shorts** | **Title** = first line of the caption, ≤ 70 characters, ending in "#shorts". **Description** = rest of the caption + `playunderdog.online/yt` | Full link in the description | 3 in the description | "Made for kids: No". Audience: Party/pregame reels are 18+ → age-restrict those. Watch for copyright claims on meme audio: if YouTube shows one, stop and tell the owner |
+| **Snapchat Spotlight** | Hook line + one short sentence (≤ 160 characters) | none (no links) | 2–3 topics (#partygames #friends) | Submit to **Spotlight**. Party/pregame reels: skip Snapchat unless the owner says so (younger audience) |
+| **Facebook Reels** | Guide caption | "link in bio" → Page website `playunderdog.online/fb` | The guide's 5 | Post as the **Underdog Page**, not the personal profile. Meta Business Suite can post IG + FB together; if so, make sure the FB copy uses this row |
+
+**Never change** the hook, the claims or the test wording between platforms. Only the format changes.
+
+## 5. After posting
+
+1. Collect each live post's link and time.
+2. Append one row per post to `posting/POST_LOG.csv`: `date,slot,reel_id,platform,url,posted_at_madrid,scheduled_or_live,notes`. Commit and push it (`reels/CLAUDE.md` rules: stage by name, only `reels/` files).
+3. If the Google Sheets tool is available, also add the Instagram time to the tracker's "Posted" column (Sheet `1vCBqIgfHJoU5ktHfJ9S332flY87vmh1owwn2NbfqXDQ`).
+4. Tell the owner, in one short table, what's live, what's scheduled and what's waiting for them.
+
+## 6. First run: a check, not a post
+
+The first time the posting chat runs, it opens each platform's upload page in the owner's Chrome **without posting anything** and records the answers in section 7. Two questions for each platform:
+- Is the owner logged in?
+- Can the website save drafts, schedule, set Trial (Instagram) and use the right account or Page?
+
+## 7. What each platform's website supports (filled in by the first run)
+
+| Platform | Logged in | Drafts | Schedule | Trial / special | Account or Page | Checked |
+|---|---|---|---|---|---|---|
+| Instagram | ? | ? | ? | ? | ? | — |
+| TikTok | ? | ? | ? | — | ? | — |
+| YouTube | ? | ? | ? | — | ? | — |
+| Snapchat | ? | ? | ? | — | ? | — |
+| Facebook | ? | ? | ? | — | ? | — |

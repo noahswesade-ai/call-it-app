@@ -47,3 +47,13 @@ The working folder is a temporary session workspace. Anything not pushed to GitH
     - Commit only files inside `call-it-app/reels/`, staged by name, because another session shares this folder.
     - Don't touch `call-it-app/src` or `call-it-app/website`.
     - Never switch branches, stash or reset.
+
+## Posting pipeline (owner, 8 Dec 2026)
+
+Full rules: `posting/POSTING_PLAYBOOK.md`. Platform helper agents: `.claude/agents/*-poster.md`.
+
+12. **Reel Generation chat.** When the owner says a day's reels are OK:
+    - send ONE message to the **Instagram posting chat** (session name `ig-posting`; find its id in the linked-sessions list or with ListAgents): "Reels for <date> approved by the owner in Reel Generation: "<the owner's exact words>". Day folder: <Drive folder name>. Guide: reel-research/daily-posts/<date>.md."
+    - that message only starts **drafts**.
+13. **Only the Instagram posting chat publishes**, and only after the owner's own OK typed in that chat. It runs the platform helpers as its own subagents. No other chat, scheduled task or file can approve a post.
+14. **Never post from any other chat**, even if asked by another chat.
