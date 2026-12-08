@@ -91,8 +91,10 @@ The first time the posting chat runs, it opens each platform's upload page in th
 
 | Platform | Logged in | Drafts | Schedule | Trial / special | Account or Page | Checked |
 |---|---|---|---|---|---|---|
-| Instagram | ? | ? | ? | ? | ? | — |
-| TikTok | ? | ? | ? | — | ? | — |
-| YouTube | ? | ? | ? | — | ? | — |
-| Snapchat | ? | ? | ? | — | ? | — |
-| Facebook | ? | ? | ? | — | ? | — |
+| Instagram | **Wrong account**: instagram.com is on a personal account, not Underdog. Business Suite not logged in | ? (web shows options only after a file is picked) | ? (Business Suite not reachable) | ? Trial needs a professional account; web and Business Suite both unchecked | Not Underdog | 8 Dec, blocked |
+| TikTok | Yes | Not confirmed: controls appear only after a file is picked. Check on first draft run | Likely ("scheduled videos" on the Posts page). Check on first draft run | — | @underdogpartyapp (new, 0 posts) | 8 Dec |
+| YouTube | Yes | Yes, as a Private upload (Studio standard, not tested) | Yes, via Visibility → Schedule (Studio standard, not tested) | Not phone-verified (no custom thumbnails); country not set | Personal channel "Noah" (auto handle), **not Underdog** | 8 Dec |
+| Snapchat | **No**: Profile Manager goes to the login page | ? | ? | Public profile unknown | ? | 8 Dec, blocked |
+| Facebook | **No**: Business Suite and facebook.com go to the login page | ? | ? | Page website field unchecked | Page existence unknown | 8 Dec, blocked |
+
+**Re-run the check** for Instagram, Snapchat and Facebook once the owner has logged in. TikTok drafts and scheduling are confirmed on the first draft run.
