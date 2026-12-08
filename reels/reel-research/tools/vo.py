@@ -1,4 +1,12 @@
-"""Voice-over for Underdog reels, using free local Piper text-to-speech (owner, 8 Dec 2026).
+"""Voice-over for Underdog reels, using free local text-to-speech (owner, 8 Dec 2026).
+
+Engines:
+  - "kokoro:<voice>" (DEFAULT, chosen 8 Dec): Kokoro-82M (Apache-2.0, commercial use OK), run through
+    VoiceStudio's own Python environment with mlx-audio. Voice ids: English af_heart, am_michael, am_puck...
+    (lang a), Spanish ef_dora, em_alex (lang e). Example: "voice": "kokoro:af_heart".
+  - a Piper model name (e.g. "en_US-ryan-high"), if Piper voices are installed.
+  - NEVER VoiceStudio's default OmniVoice model or its ready-made presets: their weights are non-commercial
+    (CC-BY-NC), and reels promote the app.
 
 Usage (run with ~/.local/reeltools/bin/python):
   vo.py check                      lists the voices it can find and whether Piper works
@@ -21,6 +29,8 @@ from pathlib import Path
 import numpy as np
 
 SR = 48000
+VS_PY = Path.home() / "Library/Application Support/VoiceStudio/runtime/project/.venv/bin/python3"
+KOKORO = "mlx-community/Kokoro-82M-bf16"
 SEARCH = [
     os.environ.get("UNDERDOG_VOICES", ""),
     str(Path.home() / "Downloads/Underdog/voices"),
@@ -60,7 +70,15 @@ def synth(text, voice, speed=1.0):
     """Returns mono float audio at 48 kHz for one line."""
     models = find_models()
     tmp = Path(tempfile.mkdtemp()) / "line.wav"
-    if voice in models:
+    if voice.startswith("kokoro:"):
+        vid = voice.split(":", 1)[1]
+        lang = {"a": "a", "b": "b", "e": "e"}.get(vid[0], "a")
+        subprocess.run([str(VS_PY), "-m", "mlx_audio.tts.generate", "--model", KOKORO, "--text", text,
+                        "--voice", vid, "--lang_code", lang, "--speed", str(speed), "--output_path", str(tmp.parent),
+                        "--file_prefix", "line", "--join_audio", "--audio_format", "wav"],
+                       check=True, capture_output=True)
+        tmp = sorted(tmp.parent.glob("line*.wav"))[0]
+    elif voice in models:
         from piper import PiperVoice  # pip install piper-tts
         v = PiperVoice.load(str(models[voice]))
         with wave.open(str(tmp), "wb") as wf:
@@ -112,6 +130,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
     if cmd == "check":
         ms = find_models()
+        print("Kokoro (via VoiceStudio):", "ready" if VS_PY.exists() else "VoiceStudio runtime not found")
         print("Piper voices found:", ", ".join(sorted(ms)) or "none")
         try:
             import piper  # noqa: F401

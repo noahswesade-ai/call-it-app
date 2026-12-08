@@ -1,24 +1,25 @@
 # Voice-over voices (owner, 8 Dec 2026: every reel gets a voice-over)
 
-**Status: waiting for the voices to be downloaded.** The tool is `reel-research/tools/vo.py`. Run `vo.py check` to see which voices it finds.
+**Status: ready.** The engine is **Kokoro-82M**, run through VoiceStudio (installed 8 Dec, Apple-chip version 0.5.10). The tool is `reel-research/tools/vo.py`; set `"voice": "kokoro:<id>"` in the script.
 
-## Chosen voices (free, Piper, run locally)
+## Defaults (the owner can change them after hearing the samples)
 
-| Use | Piper voice | Why |
+| Use | Voice id | Notes |
 |---|---|---|
-| **English, main** | `en_US-ryan-high` (male, US) | The most natural male Piper voice, with an upbeat, narrator-style read that suits reels. |
-| **English, second** | `en_US-lessac-high` (female, US) | The clearest Piper voice. Male vs female becomes a test variable later. |
-| **Spanish, main** | `es_ES-davefx-medium` (male, Spain) | Spain accent (not Latin American), and the best of the Spain voices. |
-| **Spanish, second** | `es_ES-sharvard-medium` (Spain, male and female speakers) | A backup Spain voice, and a female option. |
+| **English** | `kokoro:af_heart` | Kokoro's highest-rated voice: warm and clear. Whisper transcribed the test line word for word. |
+| **Spanish** | `kokoro:em_alex` | A male Spanish voice. The test line was clear ("ganáis" said correctly). |
+| Alternatives | `am_michael`, `am_puck` (English, male); `ef_dora` (Spanish, female) | Use them as a test variable (male vs female voice), not at random. |
 
-**Default:** Ryan for English, davefx for Spanish, at speed 1.08. Use the second voices only as a test variable.
+- **Speed:** 1.05. Never go above about 1.15; move the beats instead.
+- **Samples:** `~/Downloads/Underdog/voices/samples/` (the same test line in each voice).
 
-**Fallback:** if a Piper voice can't be loaded, the agent builds without a voice-over and says so. It never uses macOS `say` voices in a finished reel (too robotic), and never paid voices without a yes.
+## Rules
 
-## Where the voices live
+- **Licence:** Kokoro's weights are Apache-2.0, so commercial use is allowed. **Never use VoiceStudio's default OmniVoice model or its ready-made presets** (The Librarian, Spanish Narrator, etc.). Their weights are CC-BY-NC (non-commercial), and our reels promote a commercial app.
+- **No cloning** of real people's voices.
+- **If the VoiceStudio runtime is missing:** `vo.py check` says so. Build without a voice-over and say so at the top of the summary. Never fall back to paid voices.
+- **Possible upgrade (test later):** Qwen3-TTS VoiceDesign (MLX) can design a voice from a description, for example "energetic young Spanish (Spain) presenter". Check its licence and whether it fits in 8 GB of memory first.
 
-`vo.py` looks for `.onnx` voice files in:
-1. `~/Downloads/Underdog/voices/`
-2. the Piper app's data folder
+## How it runs (for agents)
 
-Every voice is a pair of files: `<name>.onnx` and `<name>.onnx.json`.
+`vo.py` calls VoiceStudio's Python environment (`~/Library/Application Support/VoiceStudio/runtime/project/.venv/bin/python3`) with `mlx_audio.tts.generate --model mlx-community/Kokoro-82M-bf16`. The VoiceStudio app doesn't need to be open.
