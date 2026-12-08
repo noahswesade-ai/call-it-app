@@ -2,7 +2,7 @@
 
 **Status: ready.** The engine is **Kokoro-82M**, run through VoiceStudio (installed 8 Dec, Apple-chip version 0.5.10). The tool is `reel-research/tools/vo.py`; set `"voice": "kokoro:<id>"` in the script.
 
-## Defaults (the owner can change them after hearing the samples)
+## Defaults (confirmed by the owner, 8 Dec 2026)
 
 | Use | Voice id | Notes |
 |---|---|---|
