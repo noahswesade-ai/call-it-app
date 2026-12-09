@@ -81,7 +81,7 @@ Every morning, build **one new reel concept with its variants**, fully proof-che
     - **two English variants** of today's concept (the tested variable)
     - **a Spanish version** of yesterday's concept's predicted-best variant: Spain Spanish (*vosotros*, móvil, previa, sorbos), the app's own Spanish terms, `EndCard lang="es"`, a Spanish voice, and a Spanish caption, hashtags and pinned comment
   - **Spanish IDs:** end in `-ES` (e.g. `T12B2-Backer-Bar-ES`). Add a `lang` prop to the reel's component rather than copying the file.
-  - **First run (for 10 Dec):** yesterday's concept is Test 12, so build `T12B2-Backer-Bar-ES` (from B2, the predicted best) if time allows.
+  - **First run (Test 12 now runs 9–10 Dec and Test 13 on 11 Dec, so the first standard day is 12 Dec):** yesterday's concept is Test 12, so build `T12B2-Backer-Bar-ES` (from B2, the predicted best) if time allows.
 - **Voice-over on every reel (owner, 8 Dec; research: 18 of 19 animated hits, REEL_PLAYBOOK A4).**
   - **What:** the voice starts at 0.0 s and says the on-screen words, timed so each spoken line starts with its text.
   - **Tool:** `reel-research/tools/vo.py`. It builds the voice track from a script and reports any line that runs into the next beat. Fix those by moving the beats, not by speeding past 1.15. It also ducks the music about 9 dB under the voice.
@@ -154,14 +154,14 @@ Every morning, build **one new reel concept with its variants**, fully proof-che
     - what the variants test
     - the recommended posting order
     - any open issue
-13. **Schedule it in Drive Daily Posts** (owner, 7 Dec). The owner posts from Drive on their phone. Rules and format: `reel-research/daily-posts/README.md` (read it every run); a finished example is `reel-research/daily-posts/2026-12-08.md`.
+13. **Schedule it in Drive Daily Posts** (owner, 7 Dec). The owner posts from Drive on their phone. Rules and format: `reel-research/daily-posts/README.md` (read it every run); a finished example is `reel-research/daily-posts/2026-12-09.md`.
     - **Folder:** Google Drive "Underdog / Reels / Daily Posts", id `1wcC_x7QDEcFe8YHnci-5FYPSMCmsmUqc`. List its day folders (`'1wcC_x7QDEcFe8YHnci-5FYPSMCmsmUqc' in parents`). The new reel starts on the **first day after the last scheduled day**, and never earlier than tomorrow.
     - **The standard day** (LANGUAGE_PLAN §2): English variant A, the Spanish post (yesterday's concept) and English variant B, spread over 14:30 / 19:00 / 21:30. Rotate the Spanish slot each day. Never more than 3 posts a day, and never the same visuals twice on one day.
     - If a concept has more variants than fit, spread them with the README's rollout table (4–6 → two days). If a backlog of more than 3 days builds up, say so in the summary.
     - **Phone copies:** Drive uploads are capped at about 7 MB. For each MP4: `ffmpeg -i out/<ID>.mp4 -c:v libx264 -preset slower -tune animation -crf 29 -c:a aac -b:a 128k -movflags +faststart <tmp>/<ID>.mp4`. If it's still over 7,000,000 bytes, raise the CRF by 2 and retry. Look at one frame of the result before uploading.
     - **Per posting day**, create a folder named `YYYY-MM-DD (Ddd) · Test <n> <short name> · day x of y`. In it, upload:
       - the videos, named `<order> · <HH.MM> · <ID>.mp4`
-      - a Google Doc "Posting guide · <Ddd> <d> <Mon>", uploaded as `text/markdown`. Write it in the format of `2026-12-08.md`: the schedule table, a one-time checklist only if it's still relevant, the caption, the pinned comment, how to post, success tips specific to this reel, what the test answers, and when the 72-hour screenshots are due.
+      - a Google Doc "Posting guide · <Ddd> <d> <Mon>", uploaded as `text/markdown`. Write it in the format of `2026-12-09.md`: the schedule table, a one-time checklist only if it's still relevant, the caption, the pinned comment, how to post, success tips specific to this reel, what the test answers, and when the 72-hour screenshots are due.
       - Save each guide in the repo as `reel-research/daily-posts/<YYYY-MM-DD>.md` too.
     - **Tracker:** put the planned date and time in the "Planned post" column (AS) of each variant's Reel log row.
     - **No Drive tool?** Skip this step, leave the Mac copy only, and start the summary with "Drive missing: Daily Posts not scheduled".

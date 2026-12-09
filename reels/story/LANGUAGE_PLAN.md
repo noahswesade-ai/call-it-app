@@ -15,7 +15,7 @@
 
 ## 2. How a day looks
 
-| Slot | What | Example (from 10 Dec) |
+| Slot | What | Example (from 12 Dec) |
 |---|---|---|
 | 14:30 | English, today's concept, variant A | Test 13 EN-A |
 | 19:00 | **Spanish**, yesterday's concept, its predicted-best variant | Test 12 ES (from B2) |
@@ -23,7 +23,7 @@
 
 - **Rotate the Spanish slot** day by day (19:00 → 21:30 → 14:30), so Spanish doesn't always get the same hour.
 - **One concept a day.** The daily agent builds **two English variants** (the tested variable) plus the **Spanish version of yesterday's predicted-best variant**. That's 3 posts a day, the daily cap.
-- **Test 12** (8–9 Dec) stays English-only: it's already scheduled. Its Spanish version (from B2, the predicted best) is the first Spanish post, on 10 Dec, if the agent can build it in time. If not, 10 Dec has two posts.
+- **Test 12** (moved to 9–10 Dec, because the owner started posting on 9 Dec) stays English-only: it's already scheduled. Test 13 is on 11 Dec. Its Spanish version (from B2, the predicted best) is the first Spanish post, on 12 Dec, if the agent can build it in time. If not, 10 Dec has two posts.
 
 ## 3. Spanish done right
 
