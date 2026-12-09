@@ -162,4 +162,6 @@ For each overlay (hook, wheel, challenge card, bet avatars, underdog reveal, ×3
 
 **Audio rights (owner, 3 Dec):** use the **real, recognisable** viral and meme sounds, because familiarity matters more than safety. If Instagram mutes a reel that's performing, re-upload it with a copyright-free version. Before a reel becomes a **paid ad**, swap in licensed audio, because ads can't use copyrighted clips.
 
+**Phone screens (owner, 9 Dec):** any phone screen on camera must show a **real app screenshot** fitted to the phone (REEL_PLAYBOOK A17). A drawn imitation of the app inside a phone fails the proof-check.
+
 **Sound rule:** this replaces the strategy's old rule "game sounds only". Background music, game sounds and human/meme sounds are all allowed (section 6).

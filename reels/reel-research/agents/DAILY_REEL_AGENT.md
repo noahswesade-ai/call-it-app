@@ -175,3 +175,7 @@ The run's last message is a short summary for the owner:
 - anything that needs their decision
 
 Do not ask questions mid-run. Make the research-best choice, log it, and mention it in the summary.
+
+## Phone screens = real app screenshots (owner rule, 9 Dec 2026)
+
+Any phone screen on camera shows a real Underdog screenshot from `public/app-screens/`, fitted to the phone (cover, top-aligned, rounded corners), using `AppPhone` in `src/reels/kit.tsx`. Never draw the app inside a phone. If the exact screen is missing, use the closest real one. Details: REEL_PLAYBOOK A17.

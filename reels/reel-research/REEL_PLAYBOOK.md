@@ -189,6 +189,15 @@ Production methods: **[P]** = clips you generate on a paid platform, assembled b
 - **Rule.**
   - This is exactly Strategy Test 1. Keep it, and add a native-bar variant (see C1). Reposting a winner with a new hook is legitimate.
 
+### A17. Phone screens show the REAL app (owner rule, 9 Dec 2026)
+
+Whenever a phone screen is on camera, it shows a **real screenshot of the Underdog app**, fitted to that phone's screen. Never a drawn or code-built imitation of the app.
+- **Why (owner):** it makes the reel feel immersive, genuine and realistic. It connects the viewer to the actual app, and people who already play recognise their own screens.
+- **Files:** `public/app-screens/` (copied from `~/Downloads/Underdog/App Store Screenshots/Game screens`): the wheel, call it, betting on you, the upset, trivia, stunt, know your friends, your own questions, avatars, champion.
+- **Fit:** fill the screen (cover), top-aligned, never stretched, clipped to the phone's rounded corners. Use `AppPhone` in `src/reels/kit.tsx` with the phone-in-hand prop.
+- **A screen you don't have** (other names, another question)? Capture it from the real running app; don't draw it. Small overlays on a real screen (a tap ripple, a highlight ring) are fine.
+- Full-frame app graphics outside a phone (a big wheel or card as a title moment) are a separate thing and still allowed.
+
 ### Relatability rules for characters (any method)
 - **R1. Roles from our mechanic:** the favourite (Sam), the underdog (Priya), the believer (Leo), the host (Ava), the commentator (Maya).
 - **R2. One signature colour per character, always the same** (CAST.md).

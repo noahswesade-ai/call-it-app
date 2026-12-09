@@ -278,3 +278,26 @@ export const HoverChip: React.FC<{ who: string; from: number; land: number; xA: 
     </div>
   );
 };
+
+/**
+ * OWNER RULE (9 Dec): any phone screen shown in a reel uses a REAL APP SCREENSHOT (public/app-screens/), fitted to the
+ * phone's screen: cover-fit, top-aligned, never stretched, clipped to the screen's rounded corners. Never a code-drawn
+ * mock-up of the app inside a phone. Screens: f1_bet-on-your-friends, f2_the-upset, f3_the-wheel, f4a_betting-on-you,
+ * f4b_call-it, f5a_know-your-friends, f5b_your-own-questions, f6a_stunt, f6b_trivia, f7_avatars, f8_champion.
+ * Need a screen that isn't there (other names, another prompt)? Capture it from the real app, don't draw it.
+ */
+export const APP_SCREEN = (name: string) => staticFile(`app-screens/${name}.png`);
+/** Phone-in-hand prop (cast/prop_hand_phone.png, 1024×1536) with its blank screen measured at x 277–760, y 189–1197. */
+export const HAND_PHONE_SCREEN = { x: 277, y: 189, w: 483, h: 1008, r: 46 } as const;
+export const AppPhone: React.FC<{ screen: string; k?: number; x0?: number; y0?: number; push?: number; children?: React.ReactNode }> = ({ screen, k = 1.6, x0 = -289, y0 = -142, push = 1, children }) => {
+  const s = HAND_PHONE_SCREEN;
+  return (
+    <>
+      <Img src={staticFile('cast/prop_hand_phone.png')} style={{ position: 'absolute', left: x0, top: y0, width: 1024 * k, height: 1536 * k }} />
+      <div style={{ position: 'absolute', left: x0 + s.x * k, top: y0 + s.y * k, width: s.w * k, height: s.h * k, borderRadius: s.r, overflow: 'hidden', background: '#1a0638' }}>
+        <Img src={APP_SCREEN(screen)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 0%', transform: `scale(${push})`, transformOrigin: '50% 30%' }} />
+        {children}
+      </div>
+    </>
+  );
+};
