@@ -37,7 +37,7 @@ who are you backing: Leo (never laughs) or Priya (laughs at everything)? 👇 an
 
 The end card asks for a tag ("Who's the giggler in your group? Tag them 👇"); the caption asks for a name. Two easy actions, one per surface.
 
-## Posting order and timing (Fri 11 Dec, Madrid time)
+## Posting order and timing (Sat 12 Dec, Madrid time)
 
 | # | Time | File | Tag |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Why: README rollout for 2 variants (14:30 + 21:30). The control took the late sl
 2. Turn on **Trial**. If Instagram offers to share it with followers automatically when it does well, **turn that off**.
 3. Post, then add and pin the comment.
 4. Write the date and time of each post into the tracker (Reel log → "Posted").
-5. **After 72 hours (Mon 14 Dec):** screenshot each reel's insights (all screens, especially **profile visits** and **link taps**) and the comments into **Drive → Underdog → Reel Insights → <reel ID>**, and copy the top 20 comments.
+5. **After 72 hours (Tue 15 Dec):** screenshot each reel's insights (all screens, especially **profile visits** and **link taps**) and the comments into **Drive → Underdog → Reel Insights → <reel ID>**, and copy the top 20 comments.
 
 ## Replies (first 48 hours)
 

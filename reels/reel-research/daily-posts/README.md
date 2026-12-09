@@ -19,7 +19,7 @@ At least **2 hours between posts**, and at most **3 trial reels a day** across a
 
 **These times are a starting guess, not a rule.** The studies disagree, and none of them measured Spanish students. Every post's time goes in the tracker. After about two weeks, the tracker compares the three slots and we move the schedule toward whatever works for *our* audience.
 
-## The standard day (from 10 Dec): two English posts, one Spanish
+## The standard day (from 12 Dec): two English posts, one Spanish
 
 | Slot | Post |
 |---|---|

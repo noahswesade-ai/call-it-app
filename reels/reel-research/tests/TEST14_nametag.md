@@ -73,7 +73,7 @@ Everything else (pictures, timing, voice, music, sounds, caption, pinned comment
 
 ## Posting protocol
 
-Two Instagram **trial** reels on **Fri 11 Dec**: **14:30 A**, **21:30 B** (README rollout: 2 variants → 14:30 + 21:30; the 19:00 slot is for the Spanish post when one is built). Same caption, hashtags, pinned comment and cover (the ~1.5 s frame, whole hook visible; the tag isn't on screen yet, so the covers are identical). After 72 h (Mon 14 Dec): insight screenshots (including **profile visits** and **link taps** if shown) + the top 20 comments, coded I/Q/S/R/E/O/N, and a count of name/free questions.
+Two Instagram **trial** reels on **Sat 12 Dec**: **14:30 A**, **21:30 B** (README rollout: 2 variants → 14:30 + 21:30; the 19:00 slot is for the Spanish post when one is built). Same caption, hashtags, pinned comment and cover (the ~1.5 s frame, whole hook visible; the tag isn't on screen yet, so the covers are identical). After 72 h (Tue 15 Dec): insight screenshots (including **profile visits** and **link taps** if shown) + the top 20 comments, coded I/Q/S/R/E/O/N, and a count of name/free questions.
 
 ## How we'll decide
 
@@ -83,7 +83,7 @@ Two Instagram **trial** reels on **Fri 11 Dec**: **14:30 A**, **21:30 B** (READM
 
 ## Not built tonight
 
-- **Spanish version of Test 13** (LANGUAGE_PLAN: each run also builds yesterday's predicted-best variant in Spanish). Skipped by the usage guard (weekly limit 86% > 85% → one concept, two variants). The T12B2-ES build from the first-run note was also not found in the repo. The 19:00 slot on Fri 11 Dec is left free for a Spanish post if one is built later.
+- **Spanish version of Test 13** (LANGUAGE_PLAN: each run also builds yesterday's predicted-best variant in Spanish). Skipped by the usage guard (weekly limit 86% > 85% → one concept, two variants). The T12B2-ES build from the first-run note was also not found in the repo. The 19:00 slot on Sat 12 Dec is left free for a Spanish post if one is built later.
 
 ## Scoreboard (fill in after 72 h)
 
