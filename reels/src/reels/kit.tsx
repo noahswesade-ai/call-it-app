@@ -23,7 +23,7 @@ export const Fx: React.FC<{ n: string; at: number; v?: number }> = ({ n, at, v =
 export const ANIMAL: Record<string, Animal> = { Sam: 'bear', Priya: 'fox', Leo: 'dog', Maya: 'flamingo', Jordan: 'owl', Ava: 'panda' };
 
 // Head centres in the art (measured 4 Dec).
-const HEAD: Record<CastName, [number, number]> = { sam: [406, 320], priya: [476, 390], leo: [470, 375], maya: [465, 380] };
+const HEAD: Record<CastName, [number, number]> = { sam: [406, 320], priya: [476, 390], leo: [470, 375], maya: [465, 380], ava: [450, 330], jordan: [420, 300] };
 
 /** A cast puppet framed as a head-and-shoulders close-up inside a box (art head centre → box point). */
 export const CloseUp: React.FC<{ name: CastName; w: number; h: number; s: number; cx: number; cy: number; cues: Cue[]; talk?: R[]; seed: number; flip?: boolean }> = ({ name, w, h, s, cx, cy, cues, talk, seed, flip }) => {

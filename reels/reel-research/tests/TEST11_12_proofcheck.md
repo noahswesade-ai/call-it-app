@@ -202,3 +202,10 @@ The opening shows emotion in all of them (smug favourite, nervous underdog).
 - QA after the limiter: −14.0 LUFS; peaks −0.4 / −1.0 / −0.4 dBFS; 43.9 s; no black frames.
 - **Test caveat:** voice v1 = day 1 and v2 = day 2, so the hook-style comparison inside each perspective is mixed with the voice change. The perspective comparison stays fair because each perspective gets one cut on each day. The tracker should note this when it closes Test 12.
 - Naming: Drive day folders are now "2026-12-08 (Tue, today)" and "2026-12-09 (Wed)", and the guides are "Posting guide · Tue 8 Dec / Wed 9 Dec". The Mac POST FIRST folder now has one subfolder per day.
+
+## v2.6 (9 Dec): day-2 cuts rebuilt in the SCENES look
+
+- Owner, 9 Dec: "every reel looks practically identical… a single color screen with two heads in two boxes… not engaging". Day-2 cuts are now `T12C1-Underdog-Title-Scenes`, `T12B1-Backer-Title-Scenes`, `T12A2-Narrator-Bar-Scenes` (`src/reels/BlinkScenes.tsx`): same timeline `B`, same v2 voice-over, same hook text.
+- 13 shots: kitchen two-shot → CU Maya → Leo shrug → POV phone (wheel, question) → living room (who wins?) → CU Sam / Priya / Jordan bets → CU Ava (except…) → CU Leo glow (UNDERDOG ×3) → kitchen countdown + guesses → POV phone (answer) → CU Maya shocked → living room payoff (Maya facepalm, Leo + Ava jump). Slow push-in on every shot, whoosh on cuts, end card unchanged.
+- New art from the owner's ChatGPT (9 Dec): Ava + Jordan puppet kits, kitchen back + counter, phone-in-hand, Leo shrug, Maya facepalm.
+- **Test caveat (bigger):** day 1 = old look + voice v1, day 2 = scene look + voice v2. Perspective comparison stays fair (each perspective once per day); day 1 vs day 2 now reads as "old vs new look" (look and voice together). Log it in LEARNINGS when Test 12 closes.

@@ -36,7 +36,7 @@ const stroke = (px: number) => ({ WebkitTextStroke: `${px}px ${colors.ink}`, pai
 const Fx: React.FC<{ n: string; at: number; v?: number }> = ({ n, at, v = 0.8 }) => <Audio src={staticFile(`reelsfx/${n}.wav`)} from={at} volume={v} name={`fx: ${n}`} />;
 
 // Head centres in the art (measured from the alpha bounding boxes above the neck line, 4 Dec).
-const HEAD: Record<CastName, [number, number]> = { sam: [406, 320], priya: [476, 390], leo: [470, 375], maya: [465, 380] };
+const HEAD: Record<CastName, [number, number]> = { sam: [406, 320], priya: [476, 390], leo: [470, 375], maya: [465, 380], ava: [450, 330], jordan: [420, 300] };
 const PANEL = { top: 580, h: 640, w: 430, left: { sam: 60, priya: 500 } as Record<'sam' | 'priya', number> };
 
 /** A cast puppet framed as a head-and-shoulders close-up inside a box (art head centre → box point). */

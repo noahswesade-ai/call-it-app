@@ -19,6 +19,7 @@ import { PARTY_DURATION, PARTY_VARIANTS, PartyFlip } from './reels/PartyFlip';
 import { STARE_VARIANTS, StareDown } from './reels/StareDown';
 import { ALPHA_DURATION, ALPHA_VARIANTS, AlphabetRace } from './reels/AlphabetRace';
 import { BLINK_DURATION, BLINK_VARIANTS, BlinkGuess } from './reels/BlinkGuess';
+import { BLINK_SCENE_IDS, BlinkScenes } from './reels/BlinkScenes';
 import { SNACK_DURATION, SNACK_VARIANTS, SnackGuess } from './reels/SnackGuess';
 import { STRAIGHT_DURATION, STRAIGHT_VARIANTS, StraightFace } from './reels/StraightFace';
 
@@ -54,6 +55,12 @@ export const Root: React.FC = () => (
     <Folder name="Test12-Perspective">
       {Object.keys(BLINK_VARIANTS).map((id) => (
         <Composition key={id} id={id} component={BlinkGuess} durationInFrames={BLINK_DURATION} {...v} defaultProps={{ variant: id }} />
+      ))}
+    </Folder>
+    {/* ── Test 12 day 2, SCENES look (owner, 9 Dec): same story/voice, real places + shot changes ── */}
+    <Folder name="Test12-Scenes">
+      {Object.keys(BLINK_SCENE_IDS).map((id) => (
+        <Composition key={id} id={id} component={BlinkScenes} durationInFrames={BLINK_DURATION} {...v} defaultProps={{ variant: id }} />
       ))}
     </Folder>
     {/* ── Test 11 (viewer invite, cast): alphabet-backwards race; none / play along / place a bet. Plan: reel-research/tests/TEST11_invite.md ── */}

@@ -5,16 +5,16 @@
 import { AbsoluteFill, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { CHARACTER, EASE, SPRING } from '../brand/motionTokens';
 
-export type CastName = 'sam' | 'priya' | 'leo' | 'maya';
+export type CastName = 'sam' | 'priya' | 'leo' | 'maya' | 'ava' | 'jordan';
 export type Face = 'master' | 'happy' | 'laughing' | 'shocked' | 'smug' | 'sad';
 /** Full-body pose files (replace the whole puppet while active). */
-export type Pose = 'popcorn' | 'jump' | 'point';
+export type Pose = 'popcorn' | 'jump' | 'point' | 'shrug' | 'facepalm';
 
 /** Source art is 1024×1536. Neck line (y) where the head layer meets the body layer, measured per character. */
 export const CAST_ART = { w: 1024, h: 1536 } as const;
-const NECK: Record<CastName, number> = { sam: 570, priya: 620, leo: 620, maya: 620 };
+const NECK: Record<CastName, number> = { sam: 570, priya: 620, leo: 620, maya: 620, ava: 590, jordan: 525 }; // ava/jordan measured 9 Dec
 /** Head centre x in the art (for the squash/tilt pivot). */
-const HEAD_X: Record<CastName, number> = { sam: 432, priya: 494, leo: 472, maya: 470 };
+const HEAD_X: Record<CastName, number> = { sam: 432, priya: 494, leo: 472, maya: 470, ava: 450, jordan: 420 };
 const FEATHER = 36;
 /** Pose files drawn at a different size: scale `s` and map pose point `p` (neck) onto master point `m` (measured 4 Dec). */
 const POSE_FIT: Partial<Record<string, { s: number; p: [number, number]; m: [number, number] }>> = {
