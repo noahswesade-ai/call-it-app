@@ -20,6 +20,7 @@ import { STARE_VARIANTS, StareDown } from './reels/StareDown';
 import { ALPHA_DURATION, ALPHA_VARIANTS, AlphabetRace } from './reels/AlphabetRace';
 import { BLINK_DURATION, BLINK_VARIANTS, BlinkGuess } from './reels/BlinkGuess';
 import { SNACK_DURATION, SNACK_VARIANTS, SnackGuess } from './reels/SnackGuess';
+import { STRAIGHT_DURATION, STRAIGHT_VARIANTS, StraightFace } from './reels/StraightFace';
 
 loadBrandFonts();
 
@@ -35,6 +36,12 @@ export const Root: React.FC = () => (
     <Folder name="Test1-Hooks">
       {Object.keys(FILMU_CAST_VARIANTS).map((id) => (
         <Composition key={id} id={id} component={FilmUCast} durationInFrames={FILMU_CAST_DURATION} {...v} defaultProps={{ variant: id }} />
+      ))}
+    </Folder>
+    {/* ── Test 14 (name tag, cast, party-led pregame): straight-face duel; no tag vs "Underdog · free app" tag from 5 s. Plan: reel-research/tests/TEST14_nametag.md ── */}
+    <Folder name="Test14-StraightFace">
+      {Object.keys(STRAIGHT_VARIANTS).map((id) => (
+        <Composition key={id} id={id} component={StraightFace} durationInFrames={STRAIGHT_DURATION} {...v} defaultProps={{ variant: id }} />
       ))}
     </Folder>
     {/* ── Test 13 (opener, cast): Know Your Friends "who knows Sam better?"; story hook / "In this game…" / story hook + promise. Plan: reel-research/tests/TEST13_opener.md ── */}

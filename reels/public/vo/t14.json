@@ -1,0 +1,138 @@
+[
+ {
+  "id": "hook1",
+  "at": 0,
+  "frames": 29,
+  "ends": 29,
+  "room": 40,
+  "overlaps_next": false
+ },
+ {
+  "id": "hook2",
+  "at": 40,
+  "frames": 35,
+  "ends": 75,
+  "room": 95,
+  "overlaps_next": false
+ },
+ {
+  "id": "second",
+  "at": 135,
+  "frames": 43,
+  "ends": 178,
+  "room": 93,
+  "overlaps_next": false
+ },
+ {
+  "id": "wheel",
+  "at": 228,
+  "frames": 28,
+  "ends": 256,
+  "room": 85,
+  "overlaps_next": false
+ },
+ {
+  "id": "card",
+  "at": 313,
+  "frames": 128,
+  "ends": 441,
+  "room": 160,
+  "overlaps_next": false
+ },
+ {
+  "id": "ask",
+  "at": 473,
+  "frames": 35,
+  "ends": 508,
+  "room": 66,
+  "overlaps_next": false
+ },
+ {
+  "id": "decide",
+  "at": 539,
+  "frames": 35,
+  "ends": 574,
+  "room": 75,
+  "overlaps_next": false
+ },
+ {
+  "id": "pile",
+  "at": 614,
+  "frames": 35,
+  "ends": 649,
+  "room": 62,
+  "overlaps_next": false
+ },
+ {
+  "id": "except",
+  "at": 676,
+  "frames": 27,
+  "ends": 703,
+  "room": 58,
+  "overlaps_next": false
+ },
+ {
+  "id": "rule1",
+  "at": 734,
+  "frames": 42,
+  "ends": 776,
+  "room": 52,
+  "overlaps_next": false
+ },
+ {
+  "id": "rule2",
+  "at": 786,
+  "frames": 23,
+  "ends": 809,
+  "room": 32,
+  "overlaps_next": false
+ },
+ {
+  "id": "rule3",
+  "at": 818,
+  "frames": 55,
+  "ends": 873,
+  "room": 80,
+  "overlaps_next": false
+ },
+ {
+  "id": "joke",
+  "at": 898,
+  "frames": 66,
+  "ends": 964,
+  "room": 90,
+  "overlaps_next": false
+ },
+ {
+  "id": "reveal",
+  "at": 988,
+  "frames": 33,
+  "ends": 1021,
+  "room": 130,
+  "overlaps_next": false
+ },
+ {
+  "id": "win",
+  "at": 1118,
+  "frames": 50,
+  "ends": 1168,
+  "room": 62,
+  "overlaps_next": false
+ },
+ {
+  "id": "sips",
+  "at": 1180,
+  "frames": 44,
+  "ends": 1224,
+  "room": 60,
+  "overlaps_next": false
+ },
+ {
+  "id": "end",
+  "at": 1240,
+  "frames": 60,
+  "ends": 1300,
+  "room": 136,
+  "overlaps_next": false
+ }
+]

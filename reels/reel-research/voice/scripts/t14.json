@@ -1,0 +1,25 @@
+{
+ "voice": "kokoro:af_heart",
+ "speed": 1.05,
+ "fps": 30,
+ "total": 1376,
+ "lines": [
+  {"id": "hook1", "at": 0, "text": "The poker face…", "speed": 0.95},
+  {"id": "hook2", "at": 40, "text": "versus the giggler!", "speed": 0.95, "gain_db": 1.5},
+  {"id": "second", "at": 135, "text": "Pregame. Who cracks first?"},
+  {"id": "wheel", "at": 228, "text": "The app spins…"},
+  {"id": "card", "at": 313, "text": "Keep a straight face while the room tells terrible jokes. First to laugh loses."},
+  {"id": "ask", "at": 473, "text": "Which friend wins this?"},
+  {"id": "decide", "at": 539, "text": "You decide who you back.", "gain_db": 1},
+  {"id": "pile", "at": 614, "text": "Everyone backs Leo…"},
+  {"id": "except", "at": 676, "text": "except Maya.", "speed": 0.9, "gain_db": 1.5},
+  {"id": "rule1", "at": 734, "text": "A third of the vote or less?"},
+  {"id": "rule2", "at": 786, "text": "Underdog!", "speed": 0.88, "gain_db": 2.5},
+  {"id": "rule3", "at": 818, "text": "Triple points… or triple sips.", "speed": 0.92, "gain_db": 1.5},
+  {"id": "joke", "at": 898, "text": "Why can't eggs tell jokes? They'd crack up."},
+  {"id": "reveal", "at": 988, "text": "Who cracks first…?", "speed": 0.92},
+  {"id": "win", "at": 1118, "text": "Maya called it! Triple points.", "gain_db": 1.5},
+  {"id": "sips", "at": 1180, "text": "The doubters sip, times three."},
+  {"id": "end", "at": 1240, "text": "Who's the giggler in your group? Tag them!"}
+ ]
+}

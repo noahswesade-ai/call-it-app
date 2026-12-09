@@ -13,6 +13,7 @@
 | 11 | Does inviting the viewer in make them act? (none / play along / place a bet) | 3, alphabet race (cast) | waiting for results | — |
 | 12 | Whose story is it? × big title or native bar? (3×2 grid) | 6, blink trivia (cast) | waiting for results | — |
 | 13 | What should the first 7.5 s say? Story hook vs "In this game…" (text only, no voice yet) vs story + ×3 promise | 3, Know Your Friends "2am snack" (cast) | ready to post (Thu 10 Dec) | — |
+| 14 | Does a small "Underdog · free app" tag from 5 s raise profile visits / link taps and cut "what's it called?" comments? (D-T4) | 2, straight-face duel at a pregame (cast, Party mode 18+, voice-over) | ready to post (Fri 11 Dec) | — |
 
 ## Things every test so far holds constant (so we can compare across tests)
 
