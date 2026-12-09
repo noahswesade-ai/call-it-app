@@ -166,10 +166,14 @@ export const BLINK_SCENE_IDS: Record<string, string> = {
   'T12C1-Underdog-Title-Scenes': 'T12C1-Underdog-Title',
   'T12B1-Backer-Title-Scenes': 'T12B1-Backer-Title',
   'T12A2-Narrator-Bar-Scenes': 'T12A2-Narrator-Bar',
+  'T12A1-Narrator-Title-Scenes': 'T12A1-Narrator-Title',
+  'T12C2-Underdog-Bar-Scenes': 'T12C2-Underdog-Bar',
+  'T12B2-Backer-Bar-Scenes': 'T12B2-Backer-Bar',
 };
 
 export const BlinkScenes: React.FC<{ variant: string }> = ({ variant }) => {
-  const v: Persp = BLINK_VARIANTS[BLINK_SCENE_IDS[variant] ?? variant] ?? BLINK_VARIANTS['T12A2-Narrator-Bar'];
+  const base: Persp = BLINK_VARIANTS[BLINK_SCENE_IDS[variant] ?? variant] ?? BLINK_VARIANTS['T12A2-Narrator-Bar'];
+  const v: Persp = { ...base, vo: `t12_${base.k}_v2` }; // the scene look always uses the paced v2 voice
   const f = useCurrentFrame();
   const youAva = v.you === 'Ava';
   const youLeo = v.you === 'Leo';

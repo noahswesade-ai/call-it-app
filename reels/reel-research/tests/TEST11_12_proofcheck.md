@@ -209,3 +209,11 @@ The opening shows emotion in all of them (smug favourite, nervous underdog).
 - 13 shots: kitchen two-shot → CU Maya → Leo shrug → POV phone (wheel, question) → living room (who wins?) → CU Sam / Priya / Jordan bets → CU Ava (except…) → CU Leo glow (UNDERDOG ×3) → kitchen countdown + guesses → POV phone (answer) → CU Maya shocked → living room payoff (Maya facepalm, Leo + Ava jump). Slow push-in on every shot, whoosh on cuts, end card unchanged.
 - New art from the owner's ChatGPT (9 Dec): Ava + Jordan puppet kits, kitchen back + counter, phone-in-hand, Leo shrug, Maya facepalm.
 - **Test caveat (bigger):** day 1 = old look + voice v1, day 2 = scene look + voice v2. Perspective comparison stays fair (each perspective once per day); day 1 vs day 2 now reads as "old vs new look" (look and voice together). Log it in LEARNINGS when Test 12 closes.
+
+## v2.7 (9 Dec, afternoon): Test 12 becomes "old look vs new look"
+
+- Owner posted T12B2 (old look, v1 voice) at about 12:00. Instagram showed no Trial toggle for it, so it went out as a normal reel (followers too). ~130 views after 30 min. Left up: deleting loses the data, and a delete/repost can look spammy on a new account.
+- Owner saw the new look and chose to switch at once. 19:00 = T12A1-Narrator-Title-Scenes, 21:30 = T12C2-Underdog-Bar-Scenes (v2 voice, Trial on). Thursday unchanged: C1 / B1 / A2 Scenes. T12B2-Backer-Bar-Scenes rendered as a spare (not scheduled).
+- QA: all six Scenes cuts at −14.0 LUFS, peaks −1.1 to −1.5 dBFS, 43.9 s, 0 black frames.
+- **Reading the test:** 1 old-look reel (non-trial) vs 5 new-look trial reels. The perspective × hook-style grid stays complete within the new look except B2 (spare). The old reel isn't a clean comparison (non-trial, different audience, v1 voice), so treat it only as a rough baseline.
+- Owner asked why posts are so late. Answer (from daily-posts/README): first-hour engagement from whoever is online decides reach, and reels keep spreading for 2–3 days, so evening slots don't lose time. The slots are a starting guess, rotated per reel; the tracker compares them after about two weeks. Offered: test a late-morning slot (~11:30) for a week.
