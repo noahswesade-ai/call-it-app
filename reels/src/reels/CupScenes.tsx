@@ -202,13 +202,17 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
         <Pill text="🥤 PARTY MODE · 18+" at={t.c_party + 4} x={540} y={1430} bg="#B98CFF" px={78} rot={-3} />
         {/* "bet wrong = 3 sips" is in the caption now */}
       </Shot>
-      <Shot a={t.c_ava} b={t.c_spill} push={0.08} origin="50% 40%">
+      <Shot a={t.c_ava} b={t.c_spill} push={0.1} origin="50% 30%" shake={(x) => lin(x, t.wobble[0], t.c_spill, 0, 9)}>
         <Plate file="t15_ava_carry" />
         <Pill text="Ava · the favourite 😎" at={t.c_ava + 6} x={540} y={1400} bg="#7FE3FF" px={62} rot={3} />
       </Shot>
-      <Shot a={t.c_spill} b={t.c_leo} push={0.12} origin="45% 25%" shake={(x) => lin(x, t.c_spill, t.c_spill + 20, 22, 0)}>
+      <Shot a={t.c_spill} b={t.c_turn} push={0.12} origin="45% 25%" shake={(x) => lin(x, t.c_spill, t.c_spill + 20, 22, 0)}>
         <Plate file="t15_ava_spill" />
         <Pill text="HALF THE CUP. GONE." at={t.c_spill + 8} x={540} y={1410} bg={colors.red} px={70} rot={-4} />
+      </Shot>
+      <Shot a={t.c_turn} b={t.c_leo} push={0.1} origin="50% 25%" shake={(x) => 2 + 2 * Math.sin(x / 2)}>
+        <Plate file="t15_leo_carry" />
+        <Pill text="🐶 THE UNDERDOG" at={v.s10u + 4} x={540} y={1400} bg="#FFC23D" px={70} rot={-3} />
       </Shot>
       <Shot a={t.c_leo} b={t.c_win} push={0.05} origin="50% 60%" shake={(x) => (inR(x, t.freeze[0], t.freeze[1]) ? 0 : lin(x, t.c_leo, t.freeze[0], 2, 10))}>
         <CupCU beats={leoBeats} freeze={t.freeze as [number, number]} />
@@ -230,27 +234,30 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
       </Shot>
 
       {/* ── CAPTIONS (every voice line, word for word) ────────── */}
-      {cut === 'A' && <Say t={t} id="hook" text="don't… *spill*… it." px={84} top={252} hold={30} />}
+      {cut === 'A' && <Say t={t} id="hook" text="don't *spill* it." px={84} top={252} hold={60} />}
       <Say t={t} id="b1" text="*Pregame*…" px={96} />
       <Say t={t} id="b2" text="…or *grandma's 80th?*" px={88} />
       <Say t={t} id="b3" text="this *party game* causes chaos at both 😈" px={78} />
       <Say t={t} id="s2" text="Leo has never carried a drink… *without spilling it*" px={58} top={1170} />
       <Say t={t} id="s3" text="tonight's party game: *Leo vs Ava*" top={640} />
-      <Say t={t} id="s4" text="the whole room bet on *Ava*" top={640} />
-      <Say t={t} id="s5" text="except *Maya* 👀" px={88} top={262} />
+      <Say t={t} id="s4" text="so the whole room bets *against him*" top={640} />
+      <Say t={t} id="s5" text="except *Maya*. she backs the *underdog* 🐶" px={60} top={262} />
       <Say t={t} id="s6" text="back the one nobody picks… *triple points*" px={64} top={252} />
       <Say t={t} id="s7" text="*party mode:* bet wrong = *3 sips*" px={56} top={1240} />
-      <Say t={t} id="s8" text="Ava goes first." px={72} top={1250} />
+      <Say t={t} id="s8" text="Ava goes first." px={72} top={1250} hold={10} />
+      <Say t={t} id="s8b" text="*easy… easy…*" px={80} top={1250} hold={22} />
       <Say t={t} id="s9" text="*OH NO!*" px={110} top={1240} />
-      <Say t={t} id="s10a" text="Leo just has to beat…" px={72} top={252} hold={17} />
-      <Say t={t} id="s10b" text="*…that.*" px={96} top={252} />
-      <Say t={t} id="s11" text="*careful… careful…*" px={72} top={252} />
-      <Say t={t} id="s12" text="*HE DID IT!*" px={110} top={252} />
+      <Say t={t} id="s10" text="now it's *Leo's turn*" px={76} top={1170} hold={8} />
+      <Say t={t} id="s10u" text="the *underdog* steps up… only *Maya* believes in him" px={56} top={1170} />
+      <Say t={t} id="s11q" text="can he *prove them all wrong?*" px={64} top={252} hold={34} />
+      <Say t={t} id="s11" text="if he doesn't spill… *everyone who bet against him drinks* 🥤" px={50} top={252} hold={12} />
+      <Say t={t} id="s12" text="*HE DID IT!*" px={110} top={252} hold={4} />
+      <Say t={t} id="s12b" text="he *proved them all wrong!*" px={72} top={252} />
       <Say t={t} id="s13a" text="Maya *called it.*" px={84} top={252} hold={4} />
       <Say t={t} id="s13b" text="*triple points!*" px={84} top={252} />
-      <Say t={t} id="s14" text="everyone else? *3 sips*" px={76} top={360} />
+      <Say t={t} id="s14" text="everyone who bet against him? *3 sips*" px={64} top={360} />
 
-      <EndCard at={t.end} question="Who's the Leo in your group? 👇" seed="t15-end" glow="#5a1a9e" />
+      <EndCard at={t.end} question="Who's the underdog in your group? 👇" seed="t15-end" glow="#5a1a9e" />
 
       {/* ── SOUND ────────────────────────────────────────────── */}
       {/* The hook has no music: heartbeat + room tone only, so the tension is real. Music starts at the reveal. */}
@@ -266,6 +273,10 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Sfx name="land" at={t.maya_bet} volume={0.8} />
       <Sfx name="underdog" at={v.s6 + 20} volume={0.7} />
       <Sfx name="jackpot" at={v.s6 + Math.round(((t.dur as Record<string, number>).s6) * 0.7)} volume={0.6} />
+      {[0, 12, 22, 30, 36].map((d, i) => <Fx key={`aw${d}`} n="thunk" at={t.wobble[0] + d} v={0.35 + i * 0.06} />)}
+      <Fx n="slosh" at={t.wobble[0] + 14} v={0.5} />
+      <Sfx name="whoosh" at={t.c_turn} volume={0.32} />
+      <Sfx name="underdog" at={v.s10u + 4} volume={0.6} />
       <Fx n="splash" at={t.c_spill} v={0.9} />
       <Fx n="crack" at={t.c_spill + 2} v={0.4} />
       <Sfx name="lose" at={t.c_spill + 10} volume={0.5} />

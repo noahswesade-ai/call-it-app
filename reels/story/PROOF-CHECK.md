@@ -71,6 +71,9 @@ Watch as someone who has never heard of Underdog. Every beat must be shown *and*
 - [ ] **Phone screens FIT the phone:** the screenshot sits exactly inside the phone's glass (whole app width visible, nothing over the bezel, corners rounded with the phone), like a real phone with the app open. Check a FULL-SIZE still of every phone shot, all four edges.
 - [ ] **Captions and pills never cover a key visual:** faces of the main characters, the hero prop (e.g. the cup), or the key app info (e.g. the winner's row in the standings). Check stills with captions OFF first (`--props='{"noCap":true}'`), then place each caption per shot.
 - [ ] **Voice is natural first:** one even narrator delivery (VoiceStudio Kokoro `af_heart`); emotion only through punctuation where the moment needs it. No "acted" engines. If the engine can't do something (Kokoro doesn't rise on questions), rewrite the line instead of forcing it.
+- [ ] **Game stakes spelled out at every key moment (owner, 10 Dec):** once Underdog is introduced, every tension / high-stakes / emotional / resolution beat says outright what the game makes of it: whose turn it is, who's the underdog, what's at stake (×3 points, sips), the open question ("can he prove them all wrong?"). Assume the viewer remembers NOTHING. No build-up to a meaningless word.
+- [ ] **"Prove your friends wrong"** appears where it fits: one of the strongest reasons people want to play.
+- [ ] **Each stage has its micro-climax and a clear start** ("Now it's Leo's turn"), easy for any viewer to follow.
 
 ## 2. Hook (0–3 s)
 

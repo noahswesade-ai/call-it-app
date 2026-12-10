@@ -22,27 +22,30 @@ ENGINE = sys.argv[1] if len(sys.argv) > 1 else "turbo"
 # picked for being CLOSEST to the narrator's typical pitch and movement (uniform), not the most dramatic.
 N = "Natural, relaxed, conversational narration, like telling a friend a funny story. Even and warm, not dramatic, not whispering."
 # id, text, acting instruction, words speech-to-text must hear
-LINES = [
-    ("hook", "Don't... spill... it.", "Quiet, low and slow, calm and serious, natural speaking voice. Not whispering, not breathy.", "dont spill it"),
+LINES = [  # v5 (owner, 10 Dec): stakes spelled out at every key moment; "prove them all wrong"; natural, fluid read
+    ("hook", "Don't spill it.", N, "dont spill it"),
     ("b1", "Pregame...", N, "pregame"),
-    ("b2", "or grandma's eightieth?", N + " A light, amused question.", "or grandmas eightieth"),
+    ("b2", "or grandma's eightieth?", N, "or grandmas eightieth"),
     ("b3", "This party game causes chaos at both.", N, "this party game causes chaos at both"),
     ("s2", "Leo has never carried a drink without spilling it.", N, "leo has never carried a drink without spilling it"),
     ("s3", "Tonight's party game: steady hand. Leo versus Ava.", N, "tonights party game steady hand leo versus ava"),
-    ("s4", "And the whole room bet on Ava.", N, "and the whole room bet on ava"),
-    ("s5", "Except Maya.", N, "except maya"),
+    ("s4", "So the whole room bets against him.", N, "so the whole room bets against him"),
+    ("s5", "Except Maya. She backs the underdog.", N, "except maya she backs the underdog"),
     ("s6", "In Underdog, back the one nobody picks, and you win triple points.", N, "in underdog back the one nobody picks and you win triple points"),
     ("s7", "And in party mode, bet wrong and you take three sips.", N, "and in party mode bet wrong and you take three sips"),
     ("s8", "Ava goes first.", N, "ava goes first"),
-    ("s9", "Oh no!", "Naturally surprised, like a friend reacting to someone tripping. Not over the top.", "oh no"),
-    ("s10a", "Now Leo just has to beat...", N + " Slowing down at the end.", "now leo just has to beat"),
-    ("s10b", "That.", N, "that"),
-    ("s11", "Careful... careful...", N + " Quieter.", "careful careful"),
-    ("s12", "He did it!", "Genuinely happy and excited, natural, not screaming.", "he did it"),
+    ("s8b", "Easy... easy...", N, "easy easy"),
+    ("s9", "Oh no!", N, "oh no"),
+    ("s10", "Now it's Leo's turn.", N, "now its leos turn"),
+    ("s10u", "The underdog steps up, and only Maya believes in him.", N, "the underdog steps up and only maya believes in him"),
+    ("s11", "If he doesn't spill, everyone who bet against him drinks.", N, "if he doesnt spill everyone who bet against him drinks"),
+    ("s11q", "Can he prove them all wrong?", N, "can he prove them all wrong"),
+    ("s12", "He did it!", N, "he did it"),
+    ("s12b", "He proved them all wrong!", N, "he proved them all wrong"),
     ("s13a", "Maya called it.", N, "maya called it"),
-    ("s13b", "Triple points.", N, "triple points"),
-    ("s14", "Everyone else? Three sips.", N, "everyone else three sips"),
-    ("s15", "So, who's the Leo in your group?", N, "so whos the leo in your group"),
+    ("s13b", "Triple points!", N, "triple points"),
+    ("s14", "And everyone who bet against him? Three sips.", N, "and everyone who bet against him three sips"),
+    ("s15", "So, who's the underdog in your group?", N, "so whos the underdog in your group"),
 ]
 TAKES = 3
 FORCE = {}
@@ -82,15 +85,20 @@ def timeline(D, cut):
     e = say("s7", t["c_party"] + 6)
     t["c_ava"] = e + 6
     e = say("s8", t["c_ava"] + 6)
-    t["c_spill"] = e + 2
+    e = say("s8b", e + 10)
+    t["wobble"] = [t["vo"]["s8b"], e + 22]      # ~0.7 s of silent wobble after "easy… easy…", then the spill
+    t["c_spill"] = e + 22
     e = say("s9", t["c_spill"] + 2)
-    t["c_leo"] = e + 12
-    e = say("s10a", t["c_leo"] + 14)
-    e = say("s10b", e + 20)          # the hanging pause: "beat…  that."
-    e = say("s11", e + 14)
-    t["freeze"] = [t["vo"]["s11"] + 8, e + 10]
-    t["c_win"] = e + 18
+    t["c_turn"] = e + 14                          # "Now it's Leo's turn." on its own shot
+    e = say("s10", t["c_turn"] + 4)
+    e = say("s10u", e + 8)
+    t["c_leo"] = e + 8                            # the shaking cup, now WITH stakes
+    e = say("s11", t["c_leo"] + 12)
+    e = say("s11q", e + 12)
+    t["freeze"] = [e + 16, e + 50]                # a held breath: freeze, heartbeat, no voice
+    t["c_win"] = t["freeze"][1] + 8
     e = say("s12", t["c_win"] + 2)
+    e = say("s12b", e + 4)
     t["c_pay"] = e + 14
     e = say("s13a", t["c_pay"] + 6)
     e = say("s13b", e + 4)
@@ -121,9 +129,9 @@ def _gaps(a, sr, cap=0.45):
 # One even delivery; emotion only through punctuation and a slightly slower speed on the few key words.
 # Lines given as a list are said as separate words/parts and joined with the given pause (s), e.g. the hook.
 KOKORO = "kokoro:af_heart"
-K_SPEED = {"hook": 0.9, "s10a": 0.95, "s10b": 0.85, "s11": 0.9, "s15": 1.0}
-K_PARTS = {"hook": (["Don't...", "spill...", "it."], 0.38), "s11": (["Careful...", "careful..."], 0.3)}
-K_TEXT = {"s9": "Oh no!", "s12": "He did it!", "s13b": "Triple points!", "s10b": "that."}
+K_SPEED = {"hook": 0.95, "s8b": 0.9, "s11q": 1.0, "s15": 1.0}
+K_PARTS = {}  # 10 Dec: split words sounded unnatural ("espill"); whole lines only
+K_TEXT = {}
 
 
 def main_kokoro():

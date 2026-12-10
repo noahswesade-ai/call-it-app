@@ -54,6 +54,9 @@ Production methods: **[P]** = clips you generate on a paid platform, assembled b
 - **Images.** The owner's ChatGPT may be used for any scene the hook or story needs. It's free, and asking costs no money.
 - **First build:** Test 15 (`src/reels/CupScenes.tsx`, `reel-research/tests/TEST15_hookfirst.md`).
 
+### A0b. GAME STAKES AT EVERY KEY MOMENT (owner, 10 Dec 2026)
+Reel viewers scroll on autopilot and retain nothing. After Underdog is introduced, every key moment (tension, stakes, emotion, resolution) spells out its game meaning in voice and caption: whose turn, who's the underdog, what's at stake (×3 points / sips for everyone who bet against them), and an open question that needs the ending ("Can he prove them all wrong?"). That ties the reel's peak emotions to the app. "Prove your friends wrong" is a core desire: use it in concepts, captions, tone and mini-climaxes. Give each stage a beat of tension and a micro-climax, and make each turn's start explicit.
+
 ### A1. The hook names a situation your group has lived, or a risk to the friendship, on frame 0
 - **Evidence.**
   - Insight's identical animation: 874K and 12.2M with "POV: how to lose friends in 30 seconds?"; 3.4K with no hook text; 3.3K with "The best game for summer???" (a generic superlative).
