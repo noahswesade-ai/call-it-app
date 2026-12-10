@@ -91,7 +91,7 @@ The first time the posting chat runs, it opens each platform's upload page in th
 
 | Platform | Logged in | Drafts | Schedule | Trial / special | Account or Page | Checked |
 |---|---|---|---|---|---|---|
-| Instagram | **Wrong account**: instagram.com is on a personal account, not Underdog. Business Suite not logged in | ? (web shows options only after a file is picked) | ? (Business Suite not reachable) | ? Trial needs a professional account; web and Business Suite both unchecked | Not Underdog | 8 Dec, blocked |
+| Instagram | Yes, @underdogpartygame on instagram.com (10 Dec). Business Suite not logged in | **No**: the web only offers Share or Discard | Not on the web. Business Suite not reachable | **No Trial toggle on the web**, so Trial reels are posted from the phone. Cover upload from computer works | @underdogpartygame (professional) | 10 Dec |
 | TikTok | Yes | Not confirmed: controls appear only after a file is picked. Check on first draft run | Likely ("scheduled videos" on the Posts page). Check on first draft run | — | @underdogpartyapp (new, 0 posts) | 8 Dec |
 | YouTube | Yes | Yes, as a Private upload (Studio standard, not tested) | Yes, via Visibility → Schedule (Studio standard, not tested) | Not phone-verified (no custom thumbnails); country not set | Personal channel "Noah" (auto handle), **not Underdog** | 8 Dec |
 | Snapchat | **No**: Profile Manager goes to the login page | ? | ? | Public profile unknown | ? | 8 Dec, blocked |
