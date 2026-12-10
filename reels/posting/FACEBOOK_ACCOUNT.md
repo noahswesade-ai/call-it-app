@@ -163,3 +163,10 @@ Confidence: **Strong** = Meta's own pages or data. **Medium** = several independ
 - SocialRails, creating a Page without a personal account: https://socialrails.com/blog/create-facebook-page-without-personal-account
 - Meta, Accounts Center: https://about.fb.com/news/2022/09/accounts-center/
 - Publer, scheduling Facebook reels: https://publer.com/blog/en/how-to-schedule-facebook-reels/
+
+## Images (made 10 Dec 2026 in ChatGPT)
+
+- `posting/facebook/cover_1640x856.png`: Page cover photo. Headline and faces sit in the desktop-safe band (central 1640×624); sides are safe for the mobile crop.
+- `posting/facebook/pinned_intro_post.png`: picture for the pinned intro post ("Back the underdog. Win x3 points."). The phone shows the real app screen (F1, "Who wins? Call it!"), per playbook rule A17.
+- `posting/facebook/cover_chatgpt_original.png`: ChatGPT original (1536×1024) before sizing.
+- Mac copies: ~/Downloads/Underdog/Facebook/.
