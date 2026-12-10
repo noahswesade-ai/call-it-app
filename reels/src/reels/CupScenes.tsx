@@ -14,7 +14,8 @@ import { Puppet, type CastName, type Cue } from '../components/Puppet';
 import { Sfx } from '../components/Sfx';
 import { colors, fonts } from '../brand/theme';
 import { SPRING } from '../brand/motionTokens';
-import { AppPhone, ChallengeCard, EndCard, Fx, INK, WheelMoment, lin, stroke } from './kit';
+import { AppReveal } from './AppReveal';
+import { ANIMAL, AppPhone, ChallengeCard, EndCard, Fx, INK, WheelMoment, lin, stroke } from './kit';
 import TL from './t15_timeline.json';
 
 type Cut = 'A' | 'B';
@@ -195,10 +196,20 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
         <Puppet name="maya" x={540} y={1960} scale={1.05} seed={71} cues={[{ at: 0, face: 'smug' }]} />
         <Pill text="Maya → LEO 😏" at={t.maya_bet} x={540} y={1230} bg="#FFC23D" px={72} rot={-4} />
       </Shot>
-      <Shot a={t.c_rule} b={t.c_party} push={0.04}>
+      <Shot a={t.c_rule} b={t.c_reveal} push={0.04}>
         <Plate file="bg_night_back" blur={16} dim={0.25} />
-        <AppPhone screen="f1_bet-on-your-friends" push={lin(f, t.c_rule, t.c_party, 1, 1.06)} />
-        <Pill text="×3 POINTS 🏆" at={v.s6 + Math.round(((t.dur as Record<string, number>).s6) * 0.7)} x={540} y={1400} bg={colors.gold} px={84} rot={-5} />
+        <AppPhone screen="f1_bet-on-your-friends" push={lin(f, t.c_rule, t.c_reveal, 1, 1.04)} />
+      </Shot>
+      <Shot a={t.c_reveal} b={t.c_party} push={0.03}>
+        <Plate file="bg_night_back" blur={16} dim={0.25} />
+        {/* owner 10 Dec: the app's who-backs-who reveal + UNDERDOG takeover (shows the 33%-or-less rule), fast */}
+        <AppPhone screen="f1_bet-on-your-friends" push={lin(f, t.c_reveal, t.c_party, 1.04, 1.07)}>
+          <AppReveal at={t.c_reveal} alertAt={t.alert} width={(494 - 4) * 1.6}
+            a={{ name: 'Leo', animal: ANIMAL.Leo }} b={{ name: 'Ava', animal: ANIMAL.Ava }}
+            backA={[{ name: 'Maya', animal: ANIMAL.Maya }]}
+            backB={[{ name: 'Jordan', animal: ANIMAL.Jordan }, { name: 'Sam', animal: ANIMAL.Sam }, { name: 'Priya', animal: ANIMAL.Priya }]} />
+        </AppPhone>
+        {/* ×3 now shown by the app's own UNDERDOG takeover */}
       </Shot>
       <Shot a={t.c_party} b={t.c_ava} push={0.06}>
         <Plate file="t15_pregame" />
@@ -246,11 +257,13 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Say t={t} id="s3b" text="this round: *Leo vs Ava*" px={68} top={720} />
       <Say t={t} id="s4" text="so the whole room bets *against him*" px={64} top={720} />
       <Say t={t} id="s5" text="except *Maya*. she backs the *underdog* 🐶" px={60} top={262} />
-      <Say t={t} id="s6" text="back the one nobody picks… *triple points*" px={64} top={252} />
+      <Say t={t} id="s6a" text="in Underdog you *bet on your friends*" px={64} top={252} />
+      <Say t={t} id="s6" text="back the one *nobody picks*… *triple points*" px={64} top={252} />
       <Say t={t} id="s7" text="*party mode:* bet wrong = *3 sips*" px={56} top={1240} />
       <Say t={t} id="s8" text="Ava goes first." px={72} top={1250} hold={10} />
       <Say t={t} id="s8b" text="*easy… easy…*" px={80} top={1250} hold={22} />
-      <Say t={t} id="s9" text="*OH NO!*" px={110} top={1240} />
+      <Say t={t} id="s9" text="*OH NO!*" px={110} top={1240} hold={4} />
+      <Say t={t} id="s9b" text="and she was the *favourite!*" px={72} top={1240} />
       <Say t={t} id="s10" text="now it's *Leo's turn*" px={76} top={1170} hold={8} />
       <Say t={t} id="s10u" text="the *underdog* steps up… only *Maya* believes in him" px={56} top={1170} />
       <Say t={t} id="s11q" text="can he *prove them all wrong?*" px={64} top={252} hold={34} />
@@ -271,12 +284,13 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
       {cut === 'A' && <Fx n="slosh" at={100} v={0.8} />}
       {cut === 'A' && <Fx n="drip" at={hookBeats[3] + 50} v={0.6} />}
       {cut === 'B' && <><Sfx name="pop" at={4} volume={0.6} /><Fx n="scratch" at={t.c_gran!} v={0.6} /><Sfx name="whoosh" at={t.c_split!} volume={0.5} /></>}
-      {[t.c_carry, t.c_room, t.c_maya, t.c_rule, t.c_party, t.c_ava, t.c_leo, t.c_pay, t.c_sips].map((a) => <Sfx key={`w${a}`} name="whoosh" at={a} volume={0.32} />)}
+      {[t.c_carry, t.c_room, t.c_maya, t.c_rule, t.c_reveal, t.c_party, t.c_ava, t.c_leo, t.c_pay, t.c_sips].map((a) => <Sfx key={`w${a}`} name="whoosh" at={a} volume={0.32} />)}
       {t.bets.map((a: number) => <Sfx key={`c${a}`} name="coin" at={a} volume={0.6} />)}
       <Sfx name="drumroll" at={t.c_maya} volume={0.5} />
       <Sfx name="land" at={t.maya_bet} volume={0.8} />
-      <Sfx name="underdog" at={v.s6 + 20} volume={0.7} />
-      <Sfx name="jackpot" at={v.s6 + Math.round(((t.dur as Record<string, number>).s6) * 0.7)} volume={0.6} />
+      <Sfx name="drumroll" at={t.c_reveal} volume={0.45} />
+      <Sfx name="underdog" at={t.alert} volume={0.75} />
+      
       {[0, 12, 22, 30, 36].map((d, i) => <Fx key={`aw${d}`} n="thunk" at={t.wobble[0] + d} v={0.35 + i * 0.06} />)}
       <Fx n="slosh" at={t.wobble[0] + 14} v={0.5} />
       <Sfx name="whoosh" at={t.c_turn} volume={0.32} />

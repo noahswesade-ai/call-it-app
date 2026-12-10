@@ -32,11 +32,13 @@ LINES = [  # v5 (owner, 10 Dec): stakes spelled out at every key moment; "prove 
     ("s3b", "This round, it's Leo versus Ava.", N, "this round its leo versus ava"),
     ("s4", "So the whole room bets against him.", N, "so the whole room bets against him"),
     ("s5", "Except Maya. She backs the underdog.", N, "except maya she backs the underdog"),
-    ("s6", "In Underdog, back the one nobody picks, and you win triple points.", N, "in underdog back the one nobody picks and you win triple points"),
+    ("s6a", "In Underdog, you bet on your friends, and picking right matters.", N, "in underdog you bet on your friends and picking right matters"),
+    ("s6", "Back the one nobody picks, and you win triple points.", N, "back the one nobody picks and you win triple points"),
     ("s7", "And in party mode, bet wrong and you take three sips.", N, "and in party mode bet wrong and you take three sips"),
     ("s8", "Ava goes first.", N, "ava goes first"),
     ("s8b", "Easy... easy...", N, "easy easy"),
     ("s9", "Oh no!", N, "oh no"),
+    ("s9b", "And she was the favourite!", N, "and she was the favourite"),
     ("s10", "Now it's Leo's turn.", N, "now its leos turn"),
     ("s10u", "The underdog steps up, and only Maya believes in him.", N, "the underdog steps up and only maya believes in him"),
     ("s11", "If he doesn't spill, everyone who bet against him drinks.", N, "if he doesnt spill everyone who bet against him drinks"),
@@ -84,7 +86,10 @@ def timeline(D, cut):
     e = say("s5", t["c_maya"] + 4)
     t["maya_bet"] = e - 2
     t["c_rule"] = e + 14
-    e = say("s6", t["c_rule"] + 6)
+    e = say("s6a", t["c_rule"] + 6)          # over the real bet screen
+    t["c_reveal"] = e + 4                     # the app's bets reveal + UNDERDOG takeover, rebuilt from the app code
+    e = say("s6", t["c_reveal"] + 8)
+    t["alert"] = t["vo"]["s6"] + int(D["s6"] * 0.7)   # takeover lands on "triple points", after the 33% callout has been seen
     t["c_party"] = e + 6
     e = say("s7", t["c_party"] + 6)
     t["c_ava"] = e + 6
@@ -93,6 +98,7 @@ def timeline(D, cut):
     t["wobble"] = [t["vo"]["s8b"], e + 22]      # ~0.7 s of silent wobble after "easy… easy…", then the spill
     t["c_spill"] = e + 22
     e = say("s9", t["c_spill"] + 2)
+    e = say("s9b", e + 4)
     t["c_turn"] = e + 14                          # "Now it's Leo's turn." on its own shot
     e = say("s10", t["c_turn"] + 4)
     e = say("s10u", e + 8)
@@ -152,6 +158,13 @@ def main_kokoro():
                     segs.append(np.zeros(int(gap * vo.SR)))
                 segs.append(_gaps(vo.synth(w, KOKORO, sp), vo.SR, 0.1))
             a = np.concatenate(segs)
+        elif i == "s8b":
+            import librosa
+            full = vo.synth("Easy... easy...", KOKORO, sp)
+            iv = librosa.effects.split(full, top_db=35)
+            second = full[max(0, iv[-1][0] - 300): iv[-1][1] + 600]
+            first = _gaps(vo.synth("Easy.", KOKORO, 1.0), vo.SR, 0.1)
+            a = np.concatenate([first, np.zeros(int(0.35 * vo.SR)), second])
         else:
             a = _gaps(vo.synth(K_TEXT.get(i, t), KOKORO, sp), vo.SR, 0.45)
         tmp = Path("/private/tmp/claude-501/s/159494880458/scratchpad/vo/k_" + i + ".wav"); tmp.parent.mkdir(parents=True, exist_ok=True)
