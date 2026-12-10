@@ -1,0 +1,142 @@
+{
+ "hook": {
+  "take": 4,
+  "heard": "Don't spill it",
+  "match": true,
+  "rise": 4.8,
+  "sec": 3.03
+ },
+ "b1": {
+  "take": 2,
+  "heard": "pregame",
+  "match": true,
+  "rise": 0.2,
+  "sec": 0.87
+ },
+ "b2": {
+  "take": 3,
+  "heard": "Or Grandma's 80th?",
+  "match": false,
+  "rise": 17.4,
+  "sec": 1.75
+ },
+ "b3": {
+  "take": 1,
+  "heard": "This party game causes chaos at both.",
+  "match": true,
+  "rise": -7.4,
+  "sec": 2.74
+ },
+ "s2": {
+  "take": 1,
+  "heard": "Leo has never carried a drink without spilling it.",
+  "match": true,
+  "rise": 0.1,
+  "sec": 3.28
+ },
+ "s3": {
+  "take": 2,
+  "heard": "Tonight's party game, steady hand, Leo versus Ava.",
+  "match": true,
+  "rise": 0.4,
+  "sec": 3.06
+ },
+ "s4": {
+  "take": 1,
+  "heard": "And the whole room bet on Ava.",
+  "match": true,
+  "rise": 1.8,
+  "sec": 2.47
+ },
+ "s5": {
+  "take": 2,
+  "heard": "Except Maya.",
+  "match": true,
+  "rise": -4.6,
+  "sec": 1.78
+ },
+ "s6": {
+  "take": 2,
+  "heard": "In Underdog, back the one nobody picks and you win triple points.",
+  "match": true,
+  "rise": -12.6,
+  "sec": 5.66
+ },
+ "s7": {
+  "take": 2,
+  "heard": "And in party mode, bet wrong. And you take three sips.",
+  "match": true,
+  "rise": 17.3,
+  "sec": 4.78
+ },
+ "s8": {
+  "take": 1,
+  "heard": "Ava goes first. Easy, easy.",
+  "match": true,
+  "rise": -19.3,
+  "sec": 3.2
+ },
+ "s9": {
+  "take": 2,
+  "heard": "Oh no!",
+  "match": true,
+  "rise": 1.7,
+  "sec": 1.05
+ },
+ "s10a": {
+  "take": 3,
+  "heard": "Now, Leo just has to beat.",
+  "match": true,
+  "rise": -4.6,
+  "sec": 2.25
+ },
+ "s10b": {
+  "take": 4,
+  "heard": "That...",
+  "match": true,
+  "rise": -0.4,
+  "sec": 0.65
+ },
+ "s11": {
+  "take": 2,
+  "heard": "Careful, careful.",
+  "match": true,
+  "rise": -13.2,
+  "sec": 2.08
+ },
+ "s12": {
+  "take": 3,
+  "heard": "He did it!",
+  "match": true,
+  "rise": 4.8,
+  "sec": 0.86
+ },
+ "s13a": {
+  "take": 3,
+  "heard": "Maya?",
+  "match": true,
+  "rise": 0.8,
+  "sec": 0.57
+ },
+ "s13b": {
+  "take": 3,
+  "heard": "Triple points!",
+  "match": true,
+  "rise": 3.0,
+  "sec": 1.32
+ },
+ "s14": {
+  "take": 2,
+  "heard": "Everyone else, three sips.",
+  "match": true,
+  "rise": -8.2,
+  "sec": 2.66
+ },
+ "s15": {
+  "take": 1,
+  "heard": "So, who's the Leo in your group?",
+  "match": true,
+  "rise": 7.1,
+  "sec": 3.48
+ }
+}

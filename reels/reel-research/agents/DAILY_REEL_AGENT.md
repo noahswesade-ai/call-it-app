@@ -184,9 +184,10 @@ Any phone screen on camera shows a real Underdog screenshot from `public/app-scr
 
 Design each concept **starting from the first 4 seconds** (REEL_PLAYBOOK A0): what the viewer sees, hears and feels, and why they can't scroll. Then derive the story, with mini-climaxes and a resolution, and only after that the game explanation. Never write an app pitch first and add a caption on top.
 
-- Alternate family and party concepts. Check the last finished concept in `reel-research/tests/LEARNINGS.md`.
-- Test the two directions: (1) not an ad, app first mentioned at 5 s or later; (2) direct party-game hook.
-- Party concepts name **party mode** before the end card.
+- **Audience rotation:** each concept targets family OR party viewers, the opposite of the last finished concept (see `reel-research/tests/LEARNINGS.md`). This is NOT an A/B variable. Variations keep the earlier procedure: one specific caveat per test.
+- **Hook direction:** choose (1) not an ad (app first mentioned at 5 s or later) or (2) a direct party-game hook per concept.
+- **Party mode:** party-targeted concepts may name party mode before the end card. Decide from the research and log why.
+- **Captions:** always use a solid dark box behind them (readability).
 - Voice: Chatterbox via `vo.py` (`"voice": "chatterbox:turbo"`, `ref` = `reel-research/voice/t15_narrator_ref.wav`), acted per line with `exaggeration`. Not Kokoro.
 - Scenes: the owner's ChatGPT may be used for any image the hook or story needs. It's free.
 - PROOF-CHECK §2a is the first gate.

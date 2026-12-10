@@ -39,3 +39,15 @@ Owner, 10 Dec: "the user won't just give you attention, you have to give them a 
 - **Acting per line:** a whispered hook, shouted climaxes ("OH NO!", "HE DID IT!").
 - **Expressiveness measured on the short lines:** pitch movement of 4–6 semitones, against about 3 for the Kokoro reads.
 - **Hook music:** none, so the heartbeat carries it.
+
+## v2 (10 Dec, owner feedback on v1)
+- **Voice:** the hook, "OH NO!", "HE DID IT!" (it came out as "hedd id it"), "Maya?" (it came out as a statement) and "beat… that" (it came out as one sentence with a random gap) sounded robotic.
+  - Fix: Qwen3-TTS CustomVoice with a per-line acting instruction.
+  - Several takes per line, and each take is checked by speech-to-text and pitch: the question must rise, and the pause must be a real pause.
+  - "beat…" and "that." are now two separate lines with a deliberate gap.
+- **Captions:** v1 captions were hard to read on the art. They now sit on a solid dark box (`Caption`).
+- **Process correction:**
+  - Family/party is a rotation of concepts, not an A/B.
+  - Variations keep the earlier one-caveat procedure.
+  - Today: ONE base reel first (cut A, the tension hook). The day's variations get built after the owner's OK.
+- **Party mode stays named in this concept.** It's the pregame-targeted concept the owner asked for, the "3 sips" payoff is the story's resolution, and the drinking framing stays implied: plain cups, "any drink", 18+.

@@ -62,7 +62,10 @@ Watch as someone who has never heard of Underdog. Every beat must be shown *and*
 - [ ] There are at least two mini-climaxes before the resolution (twist, near-miss, freeze, reversal).
 - [ ] The voice acts: tension lines are quieter and slower, the climax lines are loud. No flat read.
 - [ ] Direction is stated: (1) not an ad, with the app first mentioned at 5 s or later; or (2) direct party-game hook.
-- [ ] Party/family alternation is respected. Party concepts name party mode before the end card.
+- [ ] The concept's target audience (family OR party) is the opposite of the last finished concept's. The variations test one specific caveat, as before.
+- [ ] Party mode named or not: the choice and the reason are logged.
+- [ ] EVERY piece of text is readable at phone size on its actual background. Check a still of each caption: solid box behind it, no bare white or yellow on busy art.
+- [ ] Every voice line, played alone, sounds human. Questions rise, pauses sound deliberate ("beat… that."), shouts are clear words. Speech-to-text gives back the exact script.
 
 ## 2. Hook (0–3 s)
 

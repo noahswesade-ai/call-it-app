@@ -38,11 +38,15 @@ Production methods: **[P]** = clips you generate on a paid platform, assembled b
   1. **Hook (0–4 s).** What does the viewer SEE, HEAR and FEEL? Why can't they leave? Write it as a shot, a sound and a line of voice.
   2. **Story.** It's derived from the hook and pays it off. Build tension with mini-climaxes (a twist, a near-miss, a freeze), each carried by plot, script, visuals and emotion, then a resolution at the end.
   3. **Then** the game explanation, the category and the end card. They serve the story, never the other way round.
-- **Two directions to test:**
+- **Two hook directions** (styles to choose per concept; either can also be a test variable):
   - **(1) Not an ad.** Pure intrigue. Nothing says "app" until at least 5 s.
   - **(2) Direct.** Says it's a party game and makes them WANT to watch one.
-- **Mix.** Regularly run clearly-pregame concepts that name **party mode** before the end card. Don't say it's premium.
-- **Alternate family / party** every time a concept and all its variations are finished.
+- **Audience rotation, not an A/B (owner correction, 10 Dec).**
+  - Each concept targets either **family viewers** or **party viewers**, alternating concept by concept.
+  - Within a concept, the variations keep the established procedure: one specific caveat per test (perspective, hook style, opener, name tag, answer timing…).
+- **Party mode.** Party-targeted concepts may name party mode before the end card, and often should. The research decides per concept. Never say it's premium.
+- **Day process.** Build ONE base reel first. After the owner's OK, build the day's variations.
+- **Readable text.** Every caption sits on a solid dark box (`Caption` in `CupScenes.tsx`). Never bare white or yellow text on busy art.
 - **Voice acts the emotion.**
   - Whisper the tension, shout the climax, let disbelief land.
   - Engine: Chatterbox (`chatterbox:turbo` in `reel-research/tools/vo.py`, one narrator via `ref`). Kokoro sounded "like reading after a xanax" (owner).

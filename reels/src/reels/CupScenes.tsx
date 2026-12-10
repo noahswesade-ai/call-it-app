@@ -14,7 +14,7 @@ import { Puppet, type CastName, type Cue } from '../components/Puppet';
 import { Sfx } from '../components/Sfx';
 import { colors, fonts } from '../brand/theme';
 import { SPRING } from '../brand/motionTokens';
-import { AppPhone, EndCard, Fx, INK, Line, lin, stroke } from './kit';
+import { AppPhone, EndCard, Fx, INK, lin, stroke } from './kit';
 import TL from './t15_timeline.json';
 
 type Cut = 'A' | 'B';
@@ -115,7 +115,26 @@ const Say: React.FC<{ t: T; id: string; text: string; px?: number; top?: number;
   const at = (t.vo as Record<string, number>)[id];
   const d = (t.dur as Record<string, number>)[id];
   if (at === undefined) return null;
-  return <Line text={text} from={at} to={at + d + hold} top={top} px={px} />;
+  return <Caption text={text} from={at} to={at + d + hold} top={top} px={px} />;
+};
+
+/** Readable caption (owner, 10 Dec: white/yellow text was hard to read on busy art). Solid dark box behind the
+ *  words, white text with a gold key word, thick outline: readable on ANY plate. PROOF-CHECK §3 contrast item. */
+const Caption: React.FC<{ text: string; from: number; to: number; top?: number; px?: number }> = ({ text, from, to, top = 300, px = 72 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < from || f >= to) return null;
+  const s = spring({ frame: f - from, fps, config: SPRING.pop });
+  const out = lin(f, to - 5, to, 1, 0);
+  return (
+    <div style={{ position: 'absolute', top, left: 60, width: 960, display: 'flex', justifyContent: 'center', transform: `scale(${s})`, opacity: out }}>
+      <div style={{ background: 'rgba(14,3,32,0.86)', border: `5px solid ${INK}`, borderRadius: 28, padding: '14px 30px 18px', boxShadow: '0 8px 0 rgba(0,0,0,.35)', textAlign: 'center', maxWidth: 940 }}>
+        <span style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: px, lineHeight: 1.12, color: '#fff', ...stroke(6) }}>
+          {text.split(/(\*[^*]+\*)/).map((p, i) => (p.startsWith('*') ? <span key={i} style={{ color: '#FFC23D' }}>{p.slice(1, -1)}</span> : p))}
+        </span>
+      </div>
+    </div>
+  );
 };
 
 const ducked = (t: T) => (f: number) => (t.spans.some(([a, b]) => f >= a - 4 && f <= b + 6) ? 0.06 : 0.15);
@@ -196,7 +215,7 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Shot a={t.c_pay} b={t.c_sips} push={0.05}>
         <Plate file="t15_leo_win" blur={16} dim={0.3} />
         <AppPhone screen="f2_the-upset" push={lin(f, t.c_pay, t.c_sips, 1, 1.05)} />
-        <Pill text="MAYA ×3 🏆" at={v.s13 + 6} x={540} y={1560} bg="#FFC23D" px={96} rot={-5} />
+        <Pill text="MAYA ×3 🏆" at={v.s13b} x={540} y={1560} bg="#FFC23D" px={96} rot={-5} />
       </Shot>
       <Shot a={t.c_sips} b={t.end} push={0.05} origin="50% 60%">
         <Living cues={{ maya: [{ at: 0, face: 'laughing' }], leo: [{ at: 0, pose: 'jump' }], ava: [{ at: 0, face: 'sad' }], jordan: [{ at: 0, face: 'sad' }], sam: [{ at: 0, face: 'shocked' }], priya: [{ at: 0, face: 'sad' }] }}>
@@ -217,10 +236,12 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Say t={t} id="s7" text="in *party mode*, bet wrong… *3 sips*" />
       <Say t={t} id="s8" text="Ava goes first. *easy… easy…*" />
       <Say t={t} id="s9" text="*OH NO!*" px={120} />
-      <Say t={t} id="s10" text="Leo just has to beat… *that*" />
+      <Say t={t} id="s10a" text="now Leo just has to beat…" hold={20} />
+      <Say t={t} id="s10b" text="*…that.*" px={110} top={420} />
       <Say t={t} id="s11" text="*careful… careful…*" px={84} />
       <Say t={t} id="s12" text="*HE DID IT!*" px={120} />
-      <Say t={t} id="s13" text="Maya? *triple points!*" px={84} />
+      <Say t={t} id="s13a" text="Maya?" px={96} hold={4} />
+      <Say t={t} id="s13b" text="*triple points!*" px={96} />
       <Say t={t} id="s14" text="everyone else? *3 sips* 🥤" px={84} />
 
       <EndCard at={t.end} question="Who's the Leo in your group? 👇" seed="t15-end" glow="#5a1a9e" />
@@ -248,7 +269,7 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Sfx name="fanfare" at={t.c_win} volume={0.7} />
       <Sfx name="jackpot" at={t.c_win + 2} volume={0.7} />
       <Sfx name="reveal" at={t.c_pay} volume={0.6} />
-      <Sfx name="coin" at={v.s13 + 6} volume={0.7} />
+      <Sfx name="coin" at={v.s13b} volume={0.7} />
       {[0, 1, 2, 3].map((i) => <Fx key={`g${i}`} n="gulp" at={v.s14 + 10 + i * 5} v={0.45} />)}
       <Sfx name="pop" at={t.end} volume={0.6} />
     </AbsoluteFill>
