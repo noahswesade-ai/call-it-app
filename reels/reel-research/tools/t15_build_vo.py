@@ -28,7 +28,8 @@ LINES = [  # v5 (owner, 10 Dec): stakes spelled out at every key moment; "prove 
     ("b2", "or grandma's eightieth?", N, "or grandmas eightieth"),
     ("b3", "This party game causes chaos at both.", N, "this party game causes chaos at both"),
     ("s2", "Leo has never carried a drink without spilling it.", N, "leo has never carried a drink without spilling it"),
-    ("s3", "Tonight's party game: steady hand. Leo versus Ava.", N, "tonights party game steady hand leo versus ava"),
+    ("s3", "Each round, two players go head to head.", N, "each round two players go head to head"),
+    ("s3b", "This round, it's Leo versus Ava.", N, "this round its leo versus ava"),
     ("s4", "So the whole room bets against him.", N, "so the whole room bets against him"),
     ("s5", "Except Maya. She backs the underdog.", N, "except maya she backs the underdog"),
     ("s6", "In Underdog, back the one nobody picks, and you win triple points.", N, "in underdog back the one nobody picks and you win triple points"),
@@ -73,8 +74,11 @@ def timeline(D, cut):
         t["c_carry"] = e + 8
     e = say("s2", t["c_carry"] + 6)
     t["c_room"] = e + 6
-    e = say("s3", t["c_room"] + 4)
-    e = say("s4", e + 6)
+    e = say("s3", t["c_room"] + 4)       # the in-game wheel spins + lands + question card pops UNDER this line (owner 10 Dec)
+    t["wheel"] = [t["c_room"], t["c_room"] + 72]
+    t["card"] = t["c_room"] + 68
+    e = say("s3b", max(e + 8, t["card"] + 10))
+    e = say("s4", e + 8)
     t["bets"] = [t["vo"]["s4"] + D["s4"] // 2 + k * 6 for k in range(3)]
     t["c_maya"] = e + 8
     e = say("s5", t["c_maya"] + 4)

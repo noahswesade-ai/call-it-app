@@ -14,7 +14,7 @@ import { Puppet, type CastName, type Cue } from '../components/Puppet';
 import { Sfx } from '../components/Sfx';
 import { colors, fonts } from '../brand/theme';
 import { SPRING } from '../brand/motionTokens';
-import { AppPhone, EndCard, Fx, INK, lin, stroke } from './kit';
+import { AppPhone, ChallengeCard, EndCard, Fx, INK, WheelMoment, lin, stroke } from './kit';
 import TL from './t15_timeline.json';
 
 type Cut = 'A' | 'B';
@@ -182,9 +182,12 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
       </Shot>
       <Shot a={t.c_room} b={t.c_maya} push={0.05} origin="50% 60%">
         <Living cues={{ ava: [{ at: 0, face: 'smug' }], leo: [{ at: 0, face: 'shocked' }], jordan: [{ at: 0, face: 'smug' }], sam: [{ at: 0, face: 'happy' }], priya: [{ at: 0, face: 'laughing' }], maya: [{ at: 0, face: 'master' }] }}>
-          {(['jordan', 'sam', 'priya'] as const).map((n, i) => <Pill key={n} text="→ AVA" at={t.bets[i]} x={n === 'jordan' ? 30 : SEATS.find((s) => s.n === n)!.x} y={n === 'jordan' ? 1120 : 1250} bg="#7FE3FF" px={50} rot={i % 2 ? 4 : -4} />)}
+          {(['jordan', 'sam', 'priya'] as const).map((n, i) => <Pill key={n} text="→ AVA" at={t.bets[i]} x={n === 'jordan' ? 110 : SEATS.find((s) => s.n === n)!.x} y={n === 'jordan' ? 1120 : 1250} bg="#7FE3FF" px={50} rot={i % 2 ? 4 : -4} />)}
         </Living>
-        <Pill text="🥤 STEADY HAND: least spilled wins" at={v.s3} x={540} y={520} bg="#fff" px={46} />
+        {/* owner 10 Dec: the in-game wheel spins and the real question card pops while the voice says "Each round, two players
+            go head to head" — no words about the wheel. Card text = the real question from the bank. */}
+        <WheelMoment r={[t.wheel[0], t.wheel[1]]} land="physical" text="" />
+        <ChallengeCard r={[t.card, t.c_maya]} cat="physical" prompt="Steady hand: carry a cup filled to the brim across the room and back. Least spilled wins." top={262} />
       </Shot>
       <Shot a={t.c_maya} b={t.c_rule} push={0.1} origin="50% 40%">
         <Plate file="bg_night_back" blur={14} dim={0.15} />
@@ -239,8 +242,9 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Say t={t} id="b2" text="…or *grandma's 80th?*" px={88} />
       <Say t={t} id="b3" text="this *party game* causes chaos at both 😈" px={78} />
       <Say t={t} id="s2" text="Leo has never carried a drink… *without spilling it*" px={58} top={1170} />
-      <Say t={t} id="s3" text="tonight's party game: *Leo vs Ava*" top={640} />
-      <Say t={t} id="s4" text="so the whole room bets *against him*" top={640} />
+      <Say t={t} id="s3" text="each round, *two players* go *head to head*" px={64} top={252} />
+      <Say t={t} id="s3b" text="this round: *Leo vs Ava*" px={68} top={720} />
+      <Say t={t} id="s4" text="so the whole room bets *against him*" px={64} top={720} />
       <Say t={t} id="s5" text="except *Maya*. she backs the *underdog* 🐶" px={60} top={262} />
       <Say t={t} id="s6" text="back the one nobody picks… *triple points*" px={64} top={252} />
       <Say t={t} id="s7" text="*party mode:* bet wrong = *3 sips*" px={56} top={1240} />
@@ -277,6 +281,9 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Fx n="slosh" at={t.wobble[0] + 14} v={0.5} />
       <Sfx name="whoosh" at={t.c_turn} volume={0.32} />
       <Sfx name="underdog" at={v.s10u + 4} volume={0.6} />
+      <Sfx name="whoosh" at={t.wheel[0]} volume={0.4} />
+      <Fx n="wheelticks" at={t.wheel[0] + 4} v={0.55} />
+      <Sfx name="reveal" at={t.card} volume={0.6} />
       <Fx n="splash" at={t.c_spill} v={0.9} />
       <Fx n="crack" at={t.c_spill + 2} v={0.4} />
       <Sfx name="lose" at={t.c_spill + 10} volume={0.5} />
