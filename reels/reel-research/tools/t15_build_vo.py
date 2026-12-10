@@ -24,6 +24,7 @@ N = "Natural, relaxed, conversational narration, like telling a friend a funny s
 # id, text, acting instruction, words speech-to-text must hear
 LINES = [  # v5 (owner, 10 Dec): stakes spelled out at every key moment; "prove them all wrong"; natural, fluid read
     ("hook", "Don't spill it.", N, "dont spill it"),
+    ("hookC", "If he spills this, everyone who bet on him drinks.", N, "if he spills this everyone who bet on him drinks"),
     ("b1", "Pregame...", N, "pregame"),
     ("b2", "or grandma's eightieth?", N, "or grandmas eightieth"),
     ("b3", "This party game causes chaos at both.", N, "this party game causes chaos at both"),
@@ -66,6 +67,9 @@ def timeline(D, cut):
     if cut == "A":
         say("hook", 14)
         t["c_carry"] = 120                       # 4 s of tension, then the reveal
+    elif cut == "C":                             # same cup picture as A; the hook states the stakes instead of a command
+        e = say("hookC", 12)
+        t["c_carry"] = max(120, e + 10)
     else:
         t["c_pre"] = 0
         e = say("b1", 4)
@@ -230,7 +234,7 @@ def main():
 
 def finish(A, D, picks):
     out = {}
-    for cut in ("A", "B"):
+    for cut in ("A", "B", "C"):
         t = timeline(D, cut)
         track = np.zeros(int(t["total"] / FPS * vo.SR) + vo.SR)
         for i, at in t["vo"].items():

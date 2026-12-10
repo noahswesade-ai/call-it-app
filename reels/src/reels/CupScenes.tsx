@@ -18,12 +18,12 @@ import { AppReveal } from './AppReveal';
 import { ANIMAL, AppPhone, ChallengeCard, EndCard, Fx, INK, WheelMoment, lin, stroke } from './kit';
 import TL from './t15_timeline.json';
 
-type Cut = 'A' | 'B';
+type Cut = 'A' | 'B' | 'C';
 type T = (typeof TL)['A'] & Partial<{ c_pre: number; c_gran: number; c_split: number }>;
 const cast = (f: string) => staticFile(`cast/${f}.png`);
 const inR = (f: number, a: number, b: number) => f >= a && f < b;
 
-export const CUP_IDS: Record<string, Cut> = { 'T15A-Tension': 'A', 'T15B-AnyParty': 'B' };
+export const CUP_IDS: Record<string, Cut> = { 'T15A-Tension': 'A', 'T15B-AnyParty': 'B', 'T15C-Stakes': 'C' };
 export const cupTotal = (id: string) => (TL[CUP_IDS[id] ?? 'A'] as T).total;
 
 /** ChatGPT plates are 1024×1536: cover the 1080×1920 frame. Source px → frame px: x*1.25-100, y*1.25. */
@@ -157,7 +157,7 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
   return (
     <AbsoluteFill style={{ background: '#120328', overflow: 'hidden' }}>
       {/* ── HOOK ─────────────────────────────────────────────── */}
-      {cut === 'A' && (
+      {cut !== 'B' && (
         <Shot a={0} b={t.c_carry} push={0.05} origin="50% 60%" shake={shakeHook}>
           <CupCU beats={hookBeats} slosh={100} />
         </Shot>
@@ -249,6 +249,7 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
 
       {/* ── CAPTIONS (every voice line, word for word) ────────── */}
       {cut === 'A' && <Say t={t} id="hook" text="don't *spill* it." px={84} top={252} hold={60} />}
+      {cut === 'C' && <Say t={t} id="hookC" text="if he spills this… *everyone who bet on him drinks* 🥤" px={64} top={252} hold={14} />}
       <Say t={t} id="b1" text="*Pregame*…" px={96} />
       <Say t={t} id="b2" text="…or *grandma's 80th?*" px={88} />
       <Say t={t} id="b3" text="this *party game* causes chaos at both 😈" px={78} />
@@ -280,9 +281,9 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
       {/* The hook has no music: heartbeat + room tone only, so the tension is real. Music starts at the reveal. */}
       <Audio src={staticFile('music/party_bed.wav')} volume={(x) => (x < t.c_carry ? 0 : ducked(t)(x))} name="score" />
       <Audio src={staticFile(`vo/t15_${cut}.wav`)} volume={1} name="voice-over" />
-      {cut === 'A' && hookBeats.map((b, i) => <Fx key={`hb${b}`} n="thunk" at={b} v={0.45 + i * 0.05} />)}
-      {cut === 'A' && <Fx n="slosh" at={100} v={0.8} />}
-      {cut === 'A' && <Fx n="drip" at={hookBeats[3] + 50} v={0.6} />}
+      {cut !== 'B' && hookBeats.map((b, i) => <Fx key={`hb${b}`} n="thunk" at={b} v={0.45 + i * 0.05} />)}
+      {cut !== 'B' && <Fx n="slosh" at={100} v={0.8} />}
+      {cut !== 'B' && <Fx n="drip" at={hookBeats[3] + 50} v={0.6} />}
       {cut === 'B' && <><Sfx name="pop" at={4} volume={0.6} /><Fx n="scratch" at={t.c_gran!} v={0.6} /><Sfx name="whoosh" at={t.c_split!} volume={0.5} /></>}
       {[t.c_carry, t.c_room, t.c_maya, t.c_rule, t.c_reveal, t.c_party, t.c_ava, t.c_leo, t.c_pay, t.c_sips].map((a) => <Sfx key={`w${a}`} name="whoosh" at={a} volume={0.32} />)}
       {t.bets.map((a: number) => <Sfx key={`c${a}`} name="coin" at={a} volume={0.6} />)}

@@ -1,142 +1,137 @@
 {
  "hook": {
-  "take": 4,
-  "heard": "Don't spill it",
+  "heard": "Don't spill it.",
   "match": true,
-  "rise": 4.8,
-  "sec": 3.03
- },
- "b1": {
-  "take": 2,
-  "heard": "pregame",
-  "match": true,
-  "rise": 0.2,
   "sec": 0.87
  },
- "b2": {
-  "take": 3,
-  "heard": "Or Grandma's 80th?",
-  "match": false,
-  "rise": 17.4,
-  "sec": 1.75
- },
- "b3": {
-  "take": 1,
-  "heard": "This party game causes chaos at both.",
+ "hookC": {
+  "heard": "If he spills this, everyone who bet on him drinks.",
   "match": true,
-  "rise": -7.4,
-  "sec": 2.74
- },
- "s2": {
-  "take": 1,
-  "heard": "Leo has never carried a drink without spilling it.",
-  "match": true,
-  "rise": 0.1,
-  "sec": 3.28
- },
- "s3": {
-  "take": 2,
-  "heard": "Tonight's party game, steady hand, Leo versus Ava.",
-  "match": true,
-  "rise": 0.4,
-  "sec": 3.06
- },
- "s4": {
-  "take": 1,
-  "heard": "And the whole room bet on Ava.",
-  "match": true,
-  "rise": 1.8,
-  "sec": 2.47
- },
- "s5": {
-  "take": 2,
-  "heard": "Except Maya.",
-  "match": true,
-  "rise": -4.6,
-  "sec": 1.78
- },
- "s6": {
-  "take": 2,
-  "heard": "In Underdog, back the one nobody picks and you win triple points.",
-  "match": true,
-  "rise": -12.6,
-  "sec": 5.66
- },
- "s7": {
-  "take": 2,
-  "heard": "And in party mode, bet wrong. And you take three sips.",
-  "match": true,
-  "rise": 17.3,
-  "sec": 4.78
- },
- "s8": {
-  "take": 1,
-  "heard": "Ava goes first. Easy, easy.",
-  "match": true,
-  "rise": -19.3,
-  "sec": 3.2
- },
- "s9": {
-  "take": 2,
-  "heard": "Oh no!",
-  "match": true,
-  "rise": 1.7,
-  "sec": 1.05
- },
- "s10a": {
-  "take": 3,
-  "heard": "Now, Leo just has to beat.",
-  "match": true,
-  "rise": -4.6,
-  "sec": 2.25
- },
- "s10b": {
-  "take": 4,
-  "heard": "That...",
-  "match": true,
-  "rise": -0.4,
-  "sec": 0.65
- },
- "s11": {
-  "take": 2,
-  "heard": "Careful, careful.",
-  "match": true,
-  "rise": -13.2,
-  "sec": 2.08
- },
- "s12": {
-  "take": 3,
-  "heard": "He did it!",
-  "match": true,
-  "rise": 4.8,
-  "sec": 0.86
- },
- "s13a": {
-  "take": 3,
-  "heard": "Maya?",
-  "match": true,
-  "rise": 0.8,
-  "sec": 0.57
- },
- "s13b": {
-  "take": 3,
-  "heard": "Triple points!",
-  "match": true,
-  "rise": 3.0,
-  "sec": 1.32
- },
- "s14": {
-  "take": 2,
-  "heard": "Everyone else, three sips.",
-  "match": true,
-  "rise": -8.2,
   "sec": 2.66
  },
- "s15": {
-  "take": 1,
-  "heard": "So, who's the Leo in your group?",
+ "b1": {
+  "heard": "Pre-game",
   "match": true,
-  "rise": 7.1,
-  "sec": 3.48
+  "sec": 0.62
+ },
+ "b2": {
+  "heard": "or grandma's 80th.",
+  "match": false,
+  "sec": 1.18
+ },
+ "b3": {
+  "heard": "This party game causes chaos at both.",
+  "match": true,
+  "sec": 2.02
+ },
+ "s2": {
+  "heard": "Leo has never carried a drink without spilling it.",
+  "match": true,
+  "sec": 2.52
+ },
+ "s3": {
+  "heard": "Each round, two players go head-to-head.",
+  "match": false,
+  "sec": 1.97
+ },
+ "s3b": {
+  "heard": "This round, it's Leo versus Ava.",
+  "match": true,
+  "sec": 1.88
+ },
+ "s4": {
+  "heard": "so the whole room bets against him.",
+  "match": true,
+  "sec": 1.65
+ },
+ "s5": {
+  "heard": "Except Maya, she backs the underdog.",
+  "match": true,
+  "sec": 2.09
+ },
+ "s6a": {
+  "heard": "In Underdog, you bet on your friends, and picking right matters.",
+  "match": true,
+  "sec": 3.21
+ },
+ "s6": {
+  "heard": "Back the one nobody picks, and you win triple points.",
+  "match": true,
+  "sec": 2.84
+ },
+ "s7": {
+  "heard": "And in party mode, bet wrong and you take three sips.",
+  "match": true,
+  "sec": 2.87
+ },
+ "s8": {
+  "heard": "Ava goes first.",
+  "match": true,
+  "sec": 1.0
+ },
+ "s8b": {
+  "heard": "Easy, easy.",
+  "match": true,
+  "sec": 1.46
+ },
+ "s9": {
+  "heard": "Oh no.",
+  "match": true,
+  "sec": 0.5
+ },
+ "s9b": {
+  "heard": "and she was the favorite.",
+  "match": false,
+  "sec": 1.22
+ },
+ "s10": {
+  "heard": "Now it's Leo's turn.",
+  "match": true,
+  "sec": 1.05
+ },
+ "s10u": {
+  "heard": "The underdog steps up, and only Maya believes in him.",
+  "match": true,
+  "sec": 2.97
+ },
+ "s11": {
+  "heard": "If he doesn't spill, everyone who bet against him drinks.",
+  "match": true,
+  "sec": 2.91
+ },
+ "s11q": {
+  "heard": "Can he prove them all wrong?",
+  "match": true,
+  "sec": 1.28
+ },
+ "s12": {
+  "heard": "He did it.",
+  "match": true,
+  "sec": 0.67
+ },
+ "s12b": {
+  "heard": "He proved them all wrong.",
+  "match": true,
+  "sec": 1.2
+ },
+ "s13a": {
+  "heard": "Maya called it.",
+  "match": true,
+  "sec": 0.83
+ },
+ "s13b": {
+  "heard": "Triple points.",
+  "match": true,
+  "sec": 0.83
+ },
+ "s14": {
+  "heard": "and everyone who bet against him, three sips.",
+  "match": true,
+  "sec": 2.33
+ },
+ "s15": {
+  "heard": "So, who's the underdog in your group?",
+  "match": true,
+  "sec": 1.88
  }
 }
