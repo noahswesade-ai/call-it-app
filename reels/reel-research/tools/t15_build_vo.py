@@ -17,35 +17,37 @@ ROOT = Path(__file__).resolve().parents[2]
 FPS = 30
 ENGINE = sys.argv[1] if len(sys.argv) > 1 else "turbo"
 
-# v2 (owner, 10 Dec): Qwen3-TTS CustomVoice "ryan" acted per line; 3 takes each, best picked by vo_score logic
-# (speech-to-text must give back the script; then the most pitch movement; questions must rise).
+# v3 (owner, 10 Dec, 3rd round): "the priority is that it sounds natural and not like AI". ONE even narrator
+# voice (the same instruction on almost every line), emotion only on the 4 moments that need it, and the take
+# picked for being CLOSEST to the narrator's typical pitch and movement (uniform), not the most dramatic.
+N = "Natural, relaxed, conversational narration, like telling a friend a funny story. Even and warm, not dramatic, not whispering."
 # id, text, acting instruction, words speech-to-text must hear
 LINES = [
-    ("hook", "Don't... spill... it.", "A tense, breathy whisper, very quiet and slow, like holding your breath in a scary movie.", "dont spill it"),
-    ("b1", "Pregame...", "Excited and loud, like hyping up a party, stretching the word.", "pregame"),
-    ("b2", "or grandma's eightieth?", "Amused and playful, the question rising, holding back a laugh.", "or grandmas eightieth"),
-    ("b3", "This party game causes chaos at both.", "Mischievous and grinning, a confident tease.", "this party game causes chaos at both"),
-    ("s2", "Leo has never carried a drink... without spilling it.", "A storyteller roasting a friend, dry and funny, slowing down at the end.", "leo has never carried a drink without spilling it"),
-    ("s3", "Tonight's party game? Steady hand. Leo versus Ava.", "Building excitement like a sports announcer introducing a showdown.", "tonights party game steady hand leo versus ava"),
-    ("s4", "And the whole room bet on Ava!", "Loud and amused, the punchline of a story.", "and the whole room bet on ava"),
-    ("s5", "Except Maya.", "Sly and conspiratorial, quiet, like revealing a secret.", "except maya"),
-    ("s6", "In Underdog, back the one nobody picks... and you win triple points!", "Enthusiastic and clear, slowing for the last two words.", "in underdog back the one nobody picks and you win triple points"),
-    ("s7", "And in party mode? Bet wrong... and you take three sips.", "Playful and cheeky, the question rising, then a teasing warning.", "and in party mode bet wrong and you take three sips"),
-    ("s8", "Ava goes first. Easy... easy...", "Relaxed and confident at first, then slow and tense.", "ava goes first easy easy"),
-    ("s9", "Oh no!", "A sudden shocked shout, loud and high, genuinely horrified.", "oh no"),
-    ("s10a", "Now Leo just has to beat...", "Tense and slow, the voice trailing off and hanging on the last word, suspense.", "now leo just has to beat"),
-    ("s10b", "that.", "One short, heavy, dramatic word, low and ominous.", "that"),
-    ("s11", "Careful... careful...", "A nervous whisper, holding your breath.", "careful careful"),
-    ("s12", "He did it!", "Screaming with joy and disbelief, like a fan whose team just scored.", "he did it"),
-    ("s13a", "Maya?", "Asking a teasing question with a strongly rising pitch.", "maya"),
-    ("s13b", "Triple points!", "Triumphant and loud, celebrating.", "triple points"),
-    ("s14", "Everyone else? Three sips.", "A rising teasing question, then a deadpan, cheeky answer.", "everyone else three sips"),
-    ("s15", "So... who's the Leo in your group?", "Warm and curious, asking the audience directly, rising at the end.", "so whos the leo in your group"),
+    ("hook", "Don't... spill... it.", "Quiet, low and slow, calm and serious, natural speaking voice. Not whispering, not breathy.", "dont spill it"),
+    ("b1", "Pregame...", N, "pregame"),
+    ("b2", "or grandma's eightieth?", N + " A light, amused question.", "or grandmas eightieth"),
+    ("b3", "This party game causes chaos at both.", N, "this party game causes chaos at both"),
+    ("s2", "Leo has never carried a drink without spilling it.", N, "leo has never carried a drink without spilling it"),
+    ("s3", "Tonight's party game: steady hand. Leo versus Ava.", N, "tonights party game steady hand leo versus ava"),
+    ("s4", "And the whole room bet on Ava.", N, "and the whole room bet on ava"),
+    ("s5", "Except Maya.", N, "except maya"),
+    ("s6", "In Underdog, back the one nobody picks, and you win triple points.", N, "in underdog back the one nobody picks and you win triple points"),
+    ("s7", "And in party mode, bet wrong and you take three sips.", N, "and in party mode bet wrong and you take three sips"),
+    ("s8", "Ava goes first.", N, "ava goes first"),
+    ("s9", "Oh no!", "Naturally surprised, like a friend reacting to someone tripping. Not over the top.", "oh no"),
+    ("s10a", "Now Leo just has to beat...", N + " Slowing down at the end.", "now leo just has to beat"),
+    ("s10b", "That.", N, "that"),
+    ("s11", "Careful... careful...", N + " Quieter.", "careful careful"),
+    ("s12", "He did it!", "Genuinely happy and excited, natural, not screaming.", "he did it"),
+    ("s13a", "Maya called it.", N, "maya called it"),
+    ("s13b", "Triple points.", N, "triple points"),
+    ("s14", "Everyone else? Three sips.", N, "everyone else three sips"),
+    ("s15", "So, who's the Leo in your group?", N, "so whos the leo in your group"),
 ]
 TAKES = 3
-FORCE = {"hook": 4, "s7": 2, "s10b": 4}            # take 3 cut to its three whispered words with 0.4–0.5 s gaps (hook_4; owner wanted that cadence)
-TEMPO = {"s6": 1.3, "s7": 1.25, "s2": 1.08, "s4": 1.15, "s8": 1.3, "s14": 1.1, "s3": 1.08}  # keep the reel near 45 s without rushing the acted lines
-GAP = {"hook": 0.42}           # max silence between words inside a take, per line (default 0.45 s)
+FORCE = {}
+TEMPO = {}
+GAP = {}
 QUESTION = {"s13a", "b2", "s15"}
 
 
@@ -115,8 +117,45 @@ def _gaps(a, sr, cap=0.45):
     return np.concatenate(out)
 
 
+# v4 (owner, 10 Dec): back to VoiceStudio's Kokoro "af_heart" (the voice the owner finds most natural).
+# One even delivery; emotion only through punctuation and a slightly slower speed on the few key words.
+# Lines given as a list are said as separate words/parts and joined with the given pause (s), e.g. the hook.
+KOKORO = "kokoro:af_heart"
+K_SPEED = {"hook": 0.9, "s10a": 0.95, "s10b": 0.85, "s11": 0.9, "s15": 1.0}
+K_PARTS = {"hook": (["Don't...", "spill...", "it."], 0.38), "s11": (["Careful...", "careful..."], 0.3)}
+K_TEXT = {"s9": "Oh no!", "s12": "He did it!", "s13b": "Triple points!", "s10b": "that."}
+
+
+def main_kokoro():
+    import mlx_whisper, re
+    norm = lambda x: re.sub(r"[^a-z ]", "", x.lower().replace("'", "")).split()
+    A, D, picks = {}, {}, {}
+    for i, t, ins, want in LINES:
+        sp = K_SPEED.get(i, 1.05)
+        if i in K_PARTS:
+            parts, gap = K_PARTS[i]
+            segs = []
+            for k, w in enumerate(parts):
+                if k:
+                    segs.append(np.zeros(int(gap * vo.SR)))
+                segs.append(_gaps(vo.synth(w, KOKORO, sp), vo.SR, 0.1))
+            a = np.concatenate(segs)
+        else:
+            a = _gaps(vo.synth(K_TEXT.get(i, t), KOKORO, sp), vo.SR, 0.45)
+        tmp = Path("/private/tmp/claude-501/s/159494880458/scratchpad/vo/k_" + i + ".wav"); tmp.parent.mkdir(parents=True, exist_ok=True)
+        vo._write_wav(tmp, a)
+        heard = mlx_whisper.transcribe(str(tmp), path_or_hf_repo="mlx-community/whisper-large-v3-turbo")["text"].strip()
+        A[i] = a; D[i] = int(np.ceil(len(a) / vo.SR * FPS))
+        picks[i] = {"heard": heard, "match": norm(heard) == want.split(), "sec": round(len(a) / vo.SR, 2)}
+        print(i, picks[i], flush=True)
+    return A, D, picks
+
+
 def main():
     import subprocess, tempfile, re, librosa, mlx_whisper
+    if ENGINE == "kokoro":
+        A, D, picks = main_kokoro()
+        return finish(A, D, picks)
     import os
     cached = os.environ.get("T15_TAKES")
     d = Path(cached) if cached else Path(tempfile.mkdtemp())
@@ -126,9 +165,8 @@ def main():
     if not cached:
         subprocess.run([str(vo.VS_PY), str(Path(__file__).with_name("qwen_batch.py")), str(d / "job.json")], check=True)
     norm = lambda x: re.sub(r"[^a-z ]", "", x.lower().replace("'", "")).split()
-    A, D, picks = {}, {}, {}
+    A, D, picks, feats = {}, {}, {}, {}
     for i, t, ins, want in LINES:
-        best = None
         for k in ([FORCE[i]] if i in FORCE else range(1, TAKES + 1)):
             src = d / f"{i}_{k}.wav"
             if i in TEMPO:
@@ -136,27 +174,43 @@ def main():
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", f"atempo={TEMPO[i]}", str(tmp)], check=True)
                 src = tmp
             a = _gaps(vo._read_wav(src), vo.SR, GAP.get(i, 0.45))
-            heard = mlx_whisper.transcribe(str(d / f"{i}_{k}.wav"), path_or_hf_repo="mlx-community/whisper-large-v3-turbo")["text"]
+            heard = mlx_whisper.transcribe(str(src), path_or_hf_repo="mlx-community/whisper-large-v3-turbo")["text"]
             y = librosa.resample(a, orig_sr=vo.SR, target_sr=22050)
             f0, _, _ = librosa.pyin(y, fmin=70, fmax=600, sr=22050)
             v = f0[~np.isnan(f0)]
-            st = 12 * np.log2(v / np.median(v)) if len(v) > 3 else np.zeros(1)
+            med = float(np.median(v)) if len(v) else 0.0
+            st = 12 * np.log2(v / med) if len(v) > 3 else np.zeros(1)
             tail = st[int(len(st) * 0.6):]
             rise = float(tail[-3:].mean() - tail[:3].mean()) if len(tail) > 6 else 0.0
-            ok = norm(heard) == want.split()
-            score = (100 if ok else 0) + float(np.std(st)) + (rise if i in QUESTION else 0) - max(0, len(a) / vo.SR - 1.6 * len(want.split()) / 2.5 - 1.0) * 3
+            feats[(i, k)] = dict(a=a, heard=heard.strip(), ok=norm(heard) == want.split(), med=med, sd=float(np.std(st)), rise=rise,
+                                 rate=len(a) / vo.SR / max(1, len(want.split())))
+    ok = [f for f in feats.values() if f["ok"] and f["med"] > 0]
+    M = float(np.median([f["med"] for f in ok])); SD = float(np.median([f["sd"] for f in ok])); RATE = float(np.median([f["rate"] for f in ok]))
+    print(f"narrator median pitch {M:.0f} Hz, movement {SD:.1f} st, {RATE:.2f} s/word", flush=True)
+    for i, t, ins, want in LINES:
+        best = None
+        for (j, k), f in feats.items():
+            if j != i:
+                continue
+            dev = abs(12 * np.log2(max(f["med"], 1) / M)) + abs(f["sd"] - SD) + 4 * abs(np.log2(max(f["rate"], 0.05) / RATE))
+            score = (100 if f["ok"] else 0) - dev + (min(f["rise"], 6) if i in QUESTION else 0)
             if best is None or score > best[0]:
-                best = (score, k, a, heard.strip(), ok, rise)
-        A[i] = best[2]; D[i] = int(np.ceil(len(best[2]) / vo.SR * FPS))
-        picks[i] = {"take": best[1], "heard": best[3], "match": best[4], "rise": round(best[5], 1), "sec": round(len(best[2]) / vo.SR, 2)}
+                best = (score, k, f)
+        f = best[2]
+        A[i] = f["a"]; D[i] = int(np.ceil(len(f["a"]) / vo.SR * FPS))
+        picks[i] = {"take": best[1], "heard": f["heard"], "match": f["ok"], "pitch_hz": round(f["med"]), "sd": round(f["sd"], 1), "rise": round(f["rise"], 1), "sec": round(len(f["a"]) / vo.SR, 2)}
         print(i, picks[i], flush=True)
+    return finish(A, D, picks)
+
+
+def finish(A, D, picks):
     out = {}
     for cut in ("A", "B"):
         t = timeline(D, cut)
         track = np.zeros(int(t["total"] / FPS * vo.SR) + vo.SR)
         for i, at in t["vo"].items():
             s0 = int(at / FPS * vo.SR)
-            a = A[i] / max(1e-6, np.abs(A[i]).max()) * (0.72 if i in ("hook", "s11") else 0.8)
+            a = A[i] / max(1e-6, np.abs(A[i]).max()) * 0.8
             track[s0:s0 + len(a)] += a[: len(track) - s0]
         vo._write_wav(ROOT / f"public/vo/t15_{cut}.wav", track[: int(t["total"] / FPS * vo.SR)])
         t["spans"] = [[at, at + D[i]] for i, at in sorted(t["vo"].items(), key=lambda x: x[1])]

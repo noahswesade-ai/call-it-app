@@ -67,6 +67,11 @@ Watch as someone who has never heard of Underdog. Every beat must be shown *and*
 - [ ] EVERY piece of text is readable at phone size on its actual background. Check a still of each caption: solid box behind it, no bare white or yellow on busy art.
 - [ ] Every voice line, played alone, sounds human. Questions rise, pauses sound deliberate ("beat… that."), shouts are clear words. Speech-to-text gives back the exact script.
 
+## 2b. Owner rules added 10 Dec (3rd round on Test 15)
+- [ ] **Phone screens FIT the phone:** the screenshot sits exactly inside the phone's glass (whole app width visible, nothing over the bezel, corners rounded with the phone), like a real phone with the app open. Check a FULL-SIZE still of every phone shot, all four edges.
+- [ ] **Captions and pills never cover a key visual:** faces of the main characters, the hero prop (e.g. the cup), or the key app info (e.g. the winner's row in the standings). Check stills with captions OFF first (`--props='{"noCap":true}'`), then place each caption per shot.
+- [ ] **Voice is natural first:** one even narrator delivery (VoiceStudio Kokoro `af_heart`); emotion only through punctuation where the moment needs it. No "acted" engines. If the engine can't do something (Kokoro doesn't rise on questions), rewrite the line instead of forcing it.
+
 ## 2. Hook (0–3 s)
 
 Why: the first 1–3 s decide whether the reel is shown to anyone else.

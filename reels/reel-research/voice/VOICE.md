@@ -32,3 +32,6 @@ The first Test 12 voice-over was "WAY too fast" on the rule. Write voice-over th
 - **Use punctuation for emotion:** "?" for set-ups, "!" for wins, "…" for suspense or a trailing beat ("And Leo… just guesses.").
 - **Time each line to what's on screen:** start it on the frame its text or event appears, never earlier, and leave at least 6 frames of silence before the next line.
 - **After boosting, check the peaks:** a louder word can clip. Run `qa_reel.sh` and add a limiter (`alimiter=limit=0.85`) if the peak goes above 0 dBFS.
+
+## Owner decision, 10 Dec 2026: stay on VoiceStudio Kokoro
+Tried "acted" engines for Test 15 (Chatterbox Turbo, Qwen3-TTS CustomVoice with per-line acting instructions). The owner rejected both: over-acted, emotion jumping line to line, "sounds like AI". **Use Kokoro `af_heart` with one even delivery**; emotion only via punctuation and a slightly slower speed on key words. Kokoro does NOT rise on questions (measured on 7 spellings), so avoid one-word questions ("Maya?") — rewrite them as statements ("Maya called it."). Split dramatic pauses into separate clips joined with 0.3–0.4 s gaps (e.g. "Don't… / spill… / it."). Builder: `tools/t15_build_vo.py kokoro`.

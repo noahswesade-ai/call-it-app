@@ -287,17 +287,25 @@ export const HoverChip: React.FC<{ who: string; from: number; land: number; xA: 
  * Need a screen that isn't there (other names, another prompt)? Capture it from the real app, don't draw it.
  */
 export const APP_SCREEN = (name: string) => staticFile(`app-screens/${name}.png`);
-/** Phone-in-hand prop (cast/prop_hand_phone.png, 1024×1536) with its blank screen measured at x 277–760, y 189–1197. */
-export const HAND_PHONE_SCREEN = { x: 277, y: 189, w: 483, h: 1008, r: 46 } as const;
+/** Phone-in-hand prop (cast/prop_hand_phone.png, 1024×1536): its dark glass measured pixel by pixel (10 Dec) at x 267–760, y 223–1164. */
+export const HAND_PHONE_SCREEN = { x: 267, y: 223, w: 494, h: 942, r: 40 } as const;
+/** Each screenshot's own background colour at its bottom edge: fills the strip under a width-fitted screenshot. */
+const SCREEN_BG: Record<string, string> = { 'f2_the-upset': '#0c3a2c', 'f5b_your-own-questions': '#3a1466' };
+/**
+ * OWNER RULE (10 Dec): the screenshot must FIT the phone's screen. Width-fit (the WHOLE app width shows, nothing cut at the
+ * sides), top-aligned, the strip below filled with the app's own background colour, corners rounded with the phone.
+ * `push` zooms the whole phone (hand + screen together), never the screenshot inside the screen.
+ */
 export const AppPhone: React.FC<{ screen: string; k?: number; x0?: number; y0?: number; push?: number; children?: React.ReactNode }> = ({ screen, k = 1.6, x0 = -289, y0 = -142, push = 1, children }) => {
   const s = HAND_PHONE_SCREEN;
+  const inset = 2; // a hair inside the glass edge so no screenshot pixel touches the bezel
   return (
-    <>
+    <div style={{ position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '50% 45%' }}>
       <Img src={staticFile('cast/prop_hand_phone.png')} style={{ position: 'absolute', left: x0, top: y0, width: 1024 * k, height: 1536 * k }} />
-      <div style={{ position: 'absolute', left: x0 + s.x * k, top: y0 + s.y * k, width: s.w * k, height: s.h * k, borderRadius: s.r, overflow: 'hidden', background: '#1a0638' }}>
-        <Img src={APP_SCREEN(screen)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 0%', transform: `scale(${push})`, transformOrigin: '50% 30%' }} />
+      <div style={{ position: 'absolute', left: x0 + (s.x + inset) * k, top: y0 + (s.y + inset) * k, width: (s.w - 2 * inset) * k, height: (s.h - 2 * inset) * k, borderRadius: (s.r - inset) * k, overflow: 'hidden', background: SCREEN_BG[screen] ?? '#2a0b4e' }}>
+        <Img src={APP_SCREEN(screen)} style={{ display: 'block', width: '100%', height: 'auto' }} />
         {children}
       </div>
-    </>
+    </div>
   );
 };

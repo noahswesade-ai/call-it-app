@@ -8,7 +8,7 @@
 // Challenge = the real bank prompt "Steady hand: carry a plastic cup filled to the brim across the room and back.
 // Least spilled wins." Scenes = ChatGPT art (owner allowed, free). Phone screens = REAL app screenshots (A17).
 // Timeline + voice come from reel-research/tools/t15_build_vo.py (expressive Chatterbox voice, one narrator).
-import { AbsoluteFill, Img, random, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, random, spring, staticFile, useCurrentFrame, useVideoConfig, getInputProps } from 'remotion';
 import { Audio } from '@remotion/media';
 import { Puppet, type CastName, type Cue } from '../components/Puppet';
 import { Sfx } from '../components/Sfx';
@@ -73,7 +73,11 @@ const CupCU: React.FC<{ beats: number[]; slosh?: number; freeze?: [number, numbe
   const cx = 537, cy = 400, rx = 430, ry = 80;
   return (
     <>
-      <Plate file="t15_cup_closeup" style={frozen ? { filter: 'saturate(0.35) brightness(0.85)' } : undefined} />
+      {/* owner (10 Dec): the cup must never sit under a caption. The cup is set lower and smaller (top of rim ≈ y 410) so
+          captions get the clear band y 250-390; a blurred copy of the plate fills the space above. */}
+      <Plate file="t15_cup_closeup" blur={28} style={{ filter: 'blur(28px) brightness(0.55)' }} />
+      <div style={{ position: 'absolute', inset: 0, transform: 'translateY(330px) scale(0.84)', transformOrigin: '50% 0%' }}>
+      <Plate file="t15_cup_closeup" style={{ WebkitMaskImage: 'linear-gradient(to bottom, transparent 0px, black 220px)', maskImage: 'linear-gradient(to bottom, transparent 0px, black 220px)', ...(frozen ? { filter: 'saturate(0.35) brightness(0.85)' } : {}) }} />
       <svg width={1080} height={1920} style={{ position: 'absolute', left: 0, top: 0 }}>
         <defs><clipPath id="water"><ellipse cx={cx} cy={cy} rx={rx} ry={ry} /></clipPath></defs>
         <g clipPath="url(#water)">
@@ -92,6 +96,7 @@ const CupCU: React.FC<{ beats: number[]; slosh?: number; freeze?: [number, numbe
       {beats.length > 3 && ff > beats[3] && (
         <div style={{ position: 'absolute', left: 945, top: lin(ff, beats[3], beats[3] + 60, 400, 760), width: 26, height: 36, borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', background: 'rgba(190,225,255,.9)', border: `3px solid ${INK}` }} />
       )}
+      </div>
       <AbsoluteFill style={{ background: 'radial-gradient(60% 45% at 50% 30%, rgba(0,0,0,0) 40%, rgba(8,0,20,.7) 100%)' }} />
       {frozen && <AbsoluteFill style={{ background: 'rgba(120,180,255,.12)' }} />}
     </>
@@ -121,6 +126,7 @@ const Say: React.FC<{ t: T; id: string; text: string; px?: number; top?: number;
 /** Readable caption (owner, 10 Dec: white/yellow text was hard to read on busy art). Solid dark box behind the
  *  words, white text with a gold key word, thick outline: readable on ANY plate. PROOF-CHECK §3 contrast item. */
 const Caption: React.FC<{ text: string; from: number; to: number; top?: number; px?: number }> = ({ text, from, to, top = 300, px = 72 }) => {
+  if ((getInputProps() as { noCap?: boolean }).noCap) return null;
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (f < from || f >= to) return null;
@@ -151,7 +157,7 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
     <AbsoluteFill style={{ background: '#120328', overflow: 'hidden' }}>
       {/* ── HOOK ─────────────────────────────────────────────── */}
       {cut === 'A' && (
-        <Shot a={0} b={t.c_carry} push={0.07} origin="50% 40%" shake={shakeHook}>
+        <Shot a={0} b={t.c_carry} push={0.05} origin="50% 60%" shake={shakeHook}>
           <CupCU beats={hookBeats} slosh={100} />
         </Shot>
       )}
@@ -172,7 +178,7 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
       {/* ── STORY (identical in both cuts from here) ─────────── */}
       <Shot a={t.c_carry} b={t.c_room} push={0.08} origin="50% 40%" shake={(x) => 3 + 2 * Math.sin(x / 2)}>
         <Plate file="t15_leo_carry" />
-        <Pill text="Leo · spills EVERYTHING 💦" at={t.c_carry + 10} x={540} y={1650} bg="#FF8FA3" px={62} rot={-3} />
+        <Pill text="Leo · spills EVERYTHING 💦" at={t.c_carry + 10} x={540} y={1400} bg="#FF8FA3" px={62} rot={-3} />
       </Shot>
       <Shot a={t.c_room} b={t.c_maya} push={0.05} origin="50% 60%">
         <Living cues={{ ava: [{ at: 0, face: 'smug' }], leo: [{ at: 0, face: 'shocked' }], jordan: [{ at: 0, face: 'smug' }], sam: [{ at: 0, face: 'happy' }], priya: [{ at: 0, face: 'laughing' }], maya: [{ at: 0, face: 'master' }] }}>
@@ -189,60 +195,60 @@ export const CupScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Shot a={t.c_rule} b={t.c_party} push={0.04}>
         <Plate file="bg_night_back" blur={16} dim={0.25} />
         <AppPhone screen="f1_bet-on-your-friends" push={lin(f, t.c_rule, t.c_party, 1, 1.06)} />
-        <Pill text="×3 POINTS 🏆" at={v.s6 + Math.round(((t.dur as Record<string, number>).s6) * 0.7)} x={540} y={1560} bg={colors.gold} px={96} rot={-5} />
+        <Pill text="×3 POINTS 🏆" at={v.s6 + Math.round(((t.dur as Record<string, number>).s6) * 0.7)} x={540} y={1400} bg={colors.gold} px={84} rot={-5} />
       </Shot>
       <Shot a={t.c_party} b={t.c_ava} push={0.06}>
         <Plate file="t15_pregame" />
-        <Pill text="🥤 PARTY MODE · 18+" at={t.c_party + 4} x={540} y={1440} bg="#B98CFF" px={78} rot={-3} />
-        <Pill text="bet wrong = 3 sips" at={v.s7 + Math.round(((t.dur as Record<string, number>).s7) * 0.5)} x={540} y={1570} bg="#fff" px={60} rot={2} />
+        <Pill text="🥤 PARTY MODE · 18+" at={t.c_party + 4} x={540} y={1430} bg="#B98CFF" px={78} rot={-3} />
+        {/* "bet wrong = 3 sips" is in the caption now */}
       </Shot>
       <Shot a={t.c_ava} b={t.c_spill} push={0.08} origin="50% 40%">
         <Plate file="t15_ava_carry" />
-        <Pill text="Ava · the favourite 😎" at={t.c_ava + 6} x={540} y={1650} bg="#7FE3FF" px={62} rot={3} />
+        <Pill text="Ava · the favourite 😎" at={t.c_ava + 6} x={540} y={1400} bg="#7FE3FF" px={62} rot={3} />
       </Shot>
       <Shot a={t.c_spill} b={t.c_leo} push={0.12} origin="45% 25%" shake={(x) => lin(x, t.c_spill, t.c_spill + 20, 22, 0)}>
         <Plate file="t15_ava_spill" />
-        <Pill text="HALF THE CUP. GONE." at={t.c_spill + 8} x={540} y={1650} bg={colors.red} px={70} rot={-4} />
+        <Pill text="HALF THE CUP. GONE." at={t.c_spill + 8} x={540} y={1410} bg={colors.red} px={70} rot={-4} />
       </Shot>
-      <Shot a={t.c_leo} b={t.c_win} push={0.08} origin="50% 40%" shake={(x) => (inR(x, t.freeze[0], t.freeze[1]) ? 0 : lin(x, t.c_leo, t.freeze[0], 2, 10))}>
+      <Shot a={t.c_leo} b={t.c_win} push={0.05} origin="50% 60%" shake={(x) => (inR(x, t.freeze[0], t.freeze[1]) ? 0 : lin(x, t.c_leo, t.freeze[0], 2, 10))}>
         <CupCU beats={leoBeats} freeze={t.freeze as [number, number]} />
-        <Pill text="Leo's turn 😰" at={t.c_leo + 4} x={540} y={1650} bg="#FF8FA3" px={66} rot={-3} />
+        {/* no pill: it covered the cup; the voice says "Now Leo…" */}
       </Shot>
       <Shot a={t.c_win} b={t.c_pay} push={0.1} origin="50% 35%" shake={(x) => lin(x, t.c_win, t.c_win + 16, 18, 0)}>
         <Plate file="t15_leo_win" />
-        <Pill text="NOT. ONE. DROP. 💧" at={t.c_win + 6} x={540} y={1650} bg={colors.gold} px={72} rot={-4} />
+        <Pill text="NOT. ONE. DROP. 💧" at={t.c_win + 6} x={540} y={1400} bg={colors.gold} px={72} rot={-4} />
       </Shot>
       <Shot a={t.c_pay} b={t.c_sips} push={0.05}>
         <Plate file="t15_leo_win" blur={16} dim={0.3} />
-        <AppPhone screen="f2_the-upset" push={lin(f, t.c_pay, t.c_sips, 1, 1.05)} />
-        <Pill text="MAYA ×3 🏆" at={v.s13b} x={540} y={1560} bg="#FFC23D" px={96} rot={-5} />
+        <AppPhone screen="f2_the-upset" y0={-50} push={lin(f, t.c_pay, t.c_sips, 1, 1.05)} />
+        {/* no "MAYA ×3" pill: it covered Maya's row in the real standings */}
       </Shot>
       <Shot a={t.c_sips} b={t.end} push={0.05} origin="50% 60%">
         <Living cues={{ maya: [{ at: 0, face: 'laughing' }], leo: [{ at: 0, pose: 'jump' }], ava: [{ at: 0, face: 'sad' }], jordan: [{ at: 0, face: 'sad' }], sam: [{ at: 0, face: 'shocked' }], priya: [{ at: 0, face: 'sad' }] }}>
-          {(['jordan', 'sam', 'priya', 'ava'] as const).map((n, i) => <Pill key={n} text="🥤 3 sips" at={v.s14 + 10 + i * 5} x={n === 'jordan' ? 30 : SEATS.find((s) => s.n === n)!.x + (n === 'ava' ? -50 : 0)} y={n === 'jordan' ? 1120 : 1250} bg="#fff" px={40} rot={i % 2 ? 4 : -4} />)}
+          {(['jordan', 'sam', 'priya', 'ava'] as const).map((n, i) => <Pill key={n} text="🥤 3 sips" at={v.s14 + 10 + i * 5} x={n === 'jordan' ? 110 : SEATS.find((s) => s.n === n)!.x + (n === 'ava' ? -50 : 0)} y={n === 'jordan' ? 1120 : 1250} bg="#fff" px={40} rot={i % 2 ? 4 : -4} />)}
         </Living>
       </Shot>
 
       {/* ── CAPTIONS (every voice line, word for word) ────────── */}
-      {cut === 'A' && <Say t={t} id="hook" text="don't… *spill*… it." px={92} top={1500} hold={30} />}
+      {cut === 'A' && <Say t={t} id="hook" text="don't… *spill*… it." px={84} top={252} hold={30} />}
       <Say t={t} id="b1" text="*Pregame*…" px={96} />
       <Say t={t} id="b2" text="…or *grandma's 80th?*" px={88} />
       <Say t={t} id="b3" text="this *party game* causes chaos at both 😈" px={78} />
-      <Say t={t} id="s2" text="Leo has never carried a drink… *without spilling it*" />
-      <Say t={t} id="s3" text="tonight's party game: *Leo vs Ava*" />
-      <Say t={t} id="s4" text="the whole room bet on *Ava*" />
-      <Say t={t} id="s5" text="except *Maya* 👀" px={88} />
-      <Say t={t} id="s6" text="back the one nobody picks… *triple points*" />
-      <Say t={t} id="s7" text="in *party mode*, bet wrong… *3 sips*" />
-      <Say t={t} id="s8" text="Ava goes first. *easy… easy…*" />
-      <Say t={t} id="s9" text="*OH NO!*" px={120} />
-      <Say t={t} id="s10a" text="now Leo just has to beat…" hold={20} />
-      <Say t={t} id="s10b" text="*…that.*" px={110} top={420} />
-      <Say t={t} id="s11" text="*careful… careful…*" px={84} />
-      <Say t={t} id="s12" text="*HE DID IT!*" px={120} />
-      <Say t={t} id="s13a" text="Maya?" px={96} hold={4} />
-      <Say t={t} id="s13b" text="*triple points!*" px={96} />
-      <Say t={t} id="s14" text="everyone else? *3 sips* 🥤" px={84} />
+      <Say t={t} id="s2" text="Leo has never carried a drink… *without spilling it*" px={58} top={1170} />
+      <Say t={t} id="s3" text="tonight's party game: *Leo vs Ava*" top={640} />
+      <Say t={t} id="s4" text="the whole room bet on *Ava*" top={640} />
+      <Say t={t} id="s5" text="except *Maya* 👀" px={88} top={262} />
+      <Say t={t} id="s6" text="back the one nobody picks… *triple points*" px={64} top={252} />
+      <Say t={t} id="s7" text="*party mode:* bet wrong = *3 sips*" px={56} top={1240} />
+      <Say t={t} id="s8" text="Ava goes first." px={72} top={1250} />
+      <Say t={t} id="s9" text="*OH NO!*" px={110} top={1240} />
+      <Say t={t} id="s10a" text="Leo just has to beat…" px={72} top={252} hold={17} />
+      <Say t={t} id="s10b" text="*…that.*" px={96} top={252} />
+      <Say t={t} id="s11" text="*careful… careful…*" px={72} top={252} />
+      <Say t={t} id="s12" text="*HE DID IT!*" px={110} top={252} />
+      <Say t={t} id="s13a" text="Maya *called it.*" px={84} top={252} hold={4} />
+      <Say t={t} id="s13b" text="*triple points!*" px={84} top={252} />
+      <Say t={t} id="s14" text="everyone else? *3 sips*" px={76} top={360} />
 
       <EndCard at={t.end} question="Who's the Leo in your group? 👇" seed="t15-end" glow="#5a1a9e" />
 
