@@ -8,6 +8,7 @@
 |---|---|---|---|---|
 | 1 | Which hook style and wording stops the scroll? | 5 hooks, Film U | waiting for results | — |
 | 8 | When should the viewer learn the answer? (6 s / end / never) | 3, water wall sit | waiting for results | — |
+| 15 | Hook direction: 4 s tension, not an ad (A) vs direct "Pregame… or grandma's 80th?" (B). First hook-first reel, acted voice | party, steady-hand cup | waiting for results | — |
 | 9 | Do drinking stakes beat points? Can a reel lead with drinking? | 3, bottle flip (organic, 18+) | waiting for results | — |
 | 10 | How long should a reel be? (22 / 29 / 38 s) | 3, stare-down (cast) | waiting for results | — |
 | 11 | Does inviting the viewer in make them act? (none / play along / place a bet) | 3, alphabet race (cast) | waiting for results | — |

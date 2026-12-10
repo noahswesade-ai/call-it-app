@@ -179,3 +179,14 @@ Do not ask questions mid-run. Make the research-best choice, log it, and mention
 ## Phone screens = real app screenshots (owner rule, 9 Dec 2026)
 
 Any phone screen on camera shows a real Underdog screenshot from `public/app-screens/`, fitted to the phone (cover, top-aligned, rounded corners), using `AppPhone` in `src/reels/kit.tsx`. Never draw the app inside a phone. If the exact screen is missing, use the closest real one. Details: REEL_PLAYBOOK A17.
+
+## Hook-first (owner rule, 10 Dec 2026; this comes BEFORE every other step)
+
+Design each concept **starting from the first 4 seconds** (REEL_PLAYBOOK A0): what the viewer sees, hears and feels, and why they can't scroll. Then derive the story, with mini-climaxes and a resolution, and only after that the game explanation. Never write an app pitch first and add a caption on top.
+
+- Alternate family and party concepts. Check the last finished concept in `reel-research/tests/LEARNINGS.md`.
+- Test the two directions: (1) not an ad, app first mentioned at 5 s or later; (2) direct party-game hook.
+- Party concepts name **party mode** before the end card.
+- Voice: Chatterbox via `vo.py` (`"voice": "chatterbox:turbo"`, `ref` = `reel-research/voice/t15_narrator_ref.wav`), acted per line with `exaggeration`. Not Kokoro.
+- Scenes: the owner's ChatGPT may be used for any image the hook or story needs. It's free.
+- PROOF-CHECK §2a is the first gate.

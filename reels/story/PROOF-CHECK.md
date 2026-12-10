@@ -55,6 +55,15 @@ Watch as someone who has never heard of Underdog. Every beat must be shown *and*
 - [ ] **What is this / how do I get it:** app name, free, iOS, and that friends can join with the app or a browser.
 - [ ] **No step relies on knowledge the viewer doesn't have.** If a beat needs explaining, explain it on screen and freeze the frame if needed.
 
+## 2a. Hook-first gate (owner, 10 Dec 2026; checked FIRST, before everything below)
+- [ ] The concept was designed starting from the first 4 s. The plan states the hook as a shot, a sound and a voice line, and how the story pays it off.
+- [ ] Mute it and watch 0–4 s: is there a reason to stay from the picture alone? Then play only the sound: is there a reason from the sound alone?
+- [ ] The hook is NOT just a caption on an otherwise ordinary shot.
+- [ ] There are at least two mini-climaxes before the resolution (twist, near-miss, freeze, reversal).
+- [ ] The voice acts: tension lines are quieter and slower, the climax lines are loud. No flat read.
+- [ ] Direction is stated: (1) not an ad, with the app first mentioned at 5 s or later; or (2) direct party-game hook.
+- [ ] Party/family alternation is respected. Party concepts name party mode before the end card.
+
 ## 2. Hook (0–3 s)
 
 Why: the first 1–3 s decide whether the reel is shown to anyone else.

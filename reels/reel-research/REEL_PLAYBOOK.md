@@ -26,6 +26,30 @@
 
 Production methods: **[P]** = clips you generate on a paid platform, assembled by Claude; **[F]** = your own footage, edited by Claude; **[C]** = built entirely by Claude in code (now with ChatGPT-drawn avatars).
 
+### A0. HOOK-FIRST: design the first 4 seconds before anything else (owner rule, 10 Dec 2026; overrides the old order)
+- **Why.** More than half of viewers scroll away in the first 4 s, in every reel posted so far. The old process was: write an app pitch → add an "attention-grabbing" caption → tweak the category and emotions to fit. That's backwards.
+- **What a hook is.** A REASON TO STAY, carried by everything at once: plot, emotion, visuals, sound and voice. It is not a caption. A caption only labels a hook that is already happening on screen.
+- **Forms that work:**
+  - a 4-second tension clip (a brim-full cup trembling to a heartbeat)
+  - a question the viewer genuinely needs answered
+  - an absurd or funny contrast ("Pregame… or grandma's eightieth?")
+  - a blunt, confident opener ("In this party game…", "With drinks or without them…")
+- **Process, in this order:**
+  1. **Hook (0–4 s).** What does the viewer SEE, HEAR and FEEL? Why can't they leave? Write it as a shot, a sound and a line of voice.
+  2. **Story.** It's derived from the hook and pays it off. Build tension with mini-climaxes (a twist, a near-miss, a freeze), each carried by plot, script, visuals and emotion, then a resolution at the end.
+  3. **Then** the game explanation, the category and the end card. They serve the story, never the other way round.
+- **Two directions to test:**
+  - **(1) Not an ad.** Pure intrigue. Nothing says "app" until at least 5 s.
+  - **(2) Direct.** Says it's a party game and makes them WANT to watch one.
+- **Mix.** Regularly run clearly-pregame concepts that name **party mode** before the end card. Don't say it's premium.
+- **Alternate family / party** every time a concept and all its variations are finished.
+- **Voice acts the emotion.**
+  - Whisper the tension, shout the climax, let disbelief land.
+  - Engine: Chatterbox (`chatterbox:turbo` in `reel-research/tools/vo.py`, one narrator via `ref`). Kokoro sounded "like reading after a xanax" (owner).
+  - Short lines, real pauses, per-line `exaggeration`.
+- **Images.** The owner's ChatGPT may be used for any scene the hook or story needs. It's free, and asking costs no money.
+- **First build:** Test 15 (`src/reels/CupScenes.tsx`, `reel-research/tests/TEST15_hookfirst.md`).
+
 ### A1. The hook names a situation your group has lived, or a risk to the friendship, on frame 0
 - **Evidence.**
   - Insight's identical animation: 874K and 12.2M with "POV: how to lose friends in 30 seconds?"; 3.4K with no hook text; 3.3K with "The best game for summer???" (a generic superlative).

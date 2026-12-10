@@ -99,14 +99,44 @@ def synth(text, voice, speed=1.0):
     return a[max(nz[0] - 480, 0): nz[-1] + 2400] if len(nz) else a
 
 
+CB_MODELS = {"turbo": "mlx-community/chatterbox-turbo-8bit", "full": "mlx-community/chatterbox-fp16"}
+
+
+def _chatterbox_batch(s, lines):
+    """Expressive engine (10 Dec): "voice": "chatterbox:turbo" or "chatterbox:full". Per line: "exaggeration"
+    (0.3 calm .. 1.0 wild; default from the script's "exaggeration"), "cfg" (lower = slower, more dramatic),
+    "temperature". Optional script "ref": a wav to keep one narrator timbre. Turbo also reads tags like [laugh]."""
+    d = Path(tempfile.mkdtemp())
+    job = {"model": CB_MODELS[s["voice"].split(":", 1)[1]], "ref": s.get("ref"), "lines": []}
+    for i, l in enumerate(lines):
+        job["lines"].append({"text": l["text"], "out": str(d / f"{i:03d}.wav"),
+                             "exaggeration": l.get("exaggeration", s.get("exaggeration", 0.6)),
+                             "cfg": l.get("cfg", s.get("cfg", 0.4)), "temperature": l.get("temperature", 0.8)})
+    (d / "job.json").write_text(json.dumps(job))
+    subprocess.run([str(VS_PY), str(Path(__file__).with_name("cb_batch.py")), str(d / "job.json")], check=True)
+    out = []
+    for i, l in enumerate(lines):
+        a = _read_wav(d / f"{i:03d}.wav")
+        sp = l.get("speed", s.get("speed", 1.0))
+        if abs(sp - 1) > 0.01:  # tempo change without pitch change
+            t = d / f"{i:03d}_s.wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(d / f"{i:03d}.wav"), "-af", f"atempo={sp}", str(t)], check=True)
+            a = _read_wav(t)
+        nz = np.nonzero(np.abs(a) > 0.01)[0]
+        out.append(a[max(nz[0] - 480, 0): nz[-1] + 2400] if len(nz) else a)
+    return out
+
+
 def build(script_path, out):
     s = json.loads(Path(script_path).read_text())
     fps, total = s.get("fps", 30), s["total"]
     track = np.zeros(int(total / fps * SR) + SR)
     lines = sorted(s["lines"], key=lambda l: l["at"])
     report = []
+    pre = _chatterbox_batch(s, lines) if s["voice"].startswith("chatterbox:") else None
     for i, l in enumerate(lines):
-        a = synth(l["text"], s["voice"], l.get("speed", s.get("speed", 1.0))) * 0.9 * 10 ** (l.get("gain_db", 0) / 20)
+        raw = pre[i] if pre is not None else synth(l["text"], s["voice"], l.get("speed", s.get("speed", 1.0)))
+        a = raw * 0.9 * 10 ** (l.get("gain_db", 0) / 20)
         start = int(l["at"] / fps * SR)
         track[start:start + len(a)] += a[: len(track) - start]
         frames = int(np.ceil(len(a) / SR * fps))
