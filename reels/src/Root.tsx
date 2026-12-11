@@ -21,6 +21,7 @@ import { ALPHA_DURATION, ALPHA_VARIANTS, AlphabetRace } from './reels/AlphabetRa
 import { BLINK_DURATION, BLINK_VARIANTS, BlinkGuess } from './reels/BlinkGuess';
 import { BLINK_SCENE_IDS, BlinkScenes } from './reels/BlinkScenes';
 import { CUP_IDS, CupScenes, cupTotal } from './reels/CupScenes';
+import { PIZZA_IDS, ColdPizza, PIZZA_TOTAL } from './reels/ColdPizza';
 import { SNACK_DURATION, SNACK_VARIANTS, SnackGuess } from './reels/SnackGuess';
 import { STRAIGHT_DURATION, STRAIGHT_VARIANTS, StraightFace } from './reels/StraightFace';
 
@@ -38,6 +39,12 @@ export const Root: React.FC = () => (
     <Folder name="Test1-Hooks">
       {Object.keys(FILMU_CAST_VARIANTS).map((id) => (
         <Composition key={id} id={id} component={FilmUCast} durationInFrames={FILMU_CAST_DURATION} {...v} defaultProps={{ variant: id }} />
+      ))}
+    </Folder>
+    {/* ── Test 16 (hook-first, family / game night, Classic): Turns round "Name breakfast foods", cold pizza; A = female narrator (af_heart), B = male narrator (am_michael). Plan: reel-research/tests/TEST16_coldpizza.md ── */}
+    <Folder name="Test16-ColdPizza">
+      {Object.keys(PIZZA_IDS).map((id) => (
+        <Composition key={id} id={id} component={ColdPizza} durationInFrames={PIZZA_TOTAL} {...v} defaultProps={{ variant: id }} />
       ))}
     </Folder>
     {/* ── Test 15 (HOOK-FIRST, owner 10 Dec): steady-hand cup, party; A = 4 s tension hook (not an ad), B = "Pregame… or grandma's 80th?" direct hook. Plan: reel-research/tests/TEST15_hookfirst.md ── */}

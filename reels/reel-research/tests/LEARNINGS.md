@@ -15,6 +15,7 @@
 | 12 | Whose story is it? × big title or native bar? (3×2 grid) | 6, blink trivia (cast) | waiting for results | — |
 | 13 | What should the first 7.5 s say? Story hook vs "In this game…" (text only, no voice yet) vs story + ×3 promise | 3, Know Your Friends "2am snack" (cast) | ready to post (Thu 10 Dec) | — |
 | 14 | Does a small "Underdog · free app" tag from 5 s raise profile visits / link taps and cut "what's it called?" comments? (D-T4) | 2, straight-face duel at a pregame (cast, Party mode 18+, voice-over) | ready to post (Sat 12 Dec) | — |
+| 16 | Does the narrator's voice matter? Female (Kokoro af_heart, our default) vs male (am_michael); everything else identical | 2, "cold pizza" Turns round (name breakfast foods), family / game night, Classic, hook-first | ready to post (Sun 13 Dec) | — |
 
 ## Things every test so far holds constant (so we can compare across tests)
 
@@ -26,6 +27,7 @@
 
 - Meme sounds vs our own synth sounds (needs the owner's picks).
 - Voiceover vs text only (Test 7, needs the owner's voice).
+- Male vs female narrator: Test 16 (first read on % past 3 s). Next: a second voice test on a party concept before changing the default.
 - Cast characters vs code-drawn figures (compare Tests 8/9 with 10–12 once results are in).
 - Physical vs trivia vs "know your friends" challenges.
 - Posting time and day.

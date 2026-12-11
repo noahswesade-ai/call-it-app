@@ -1,0 +1,166 @@
+{
+ "A": {
+  "h1": {
+   "heard": "5 seconds.",
+   "match": true,
+   "sec": 0.85
+  },
+  "h2": {
+   "heard": "Name a breakfast food.",
+   "match": true,
+   "sec": 1.13
+  },
+  "h3": {
+   "heard": "He eats breakfast every single day.",
+   "match": true,
+   "sec": 1.98
+  },
+  "s1n": {
+   "heard": "In Underdog, two friends go head-to-head.",
+   "match": true,
+   "sec": 2.05
+  },
+  "s2n": {
+   "heard": "Stall for 5 seconds and you lose.",
+   "match": true,
+   "sec": 1.96
+  },
+  "s3m": {
+   "heard": "This round, Sam versus Priya.",
+   "match": true,
+   "sec": 1.71
+  },
+  "s4": {
+   "heard": "Which friend wins this?",
+   "match": true,
+   "sec": 1.14
+  },
+  "s5": {
+   "heard": "You decide who you back.",
+   "match": true,
+   "sec": 1.15
+  },
+  "s6": {
+   "heard": "Everyone bets on Sam.",
+   "match": true,
+   "sec": 1.35
+  },
+  "s7": {
+   "heard": "Except Leo.",
+   "match": true,
+   "sec": 0.92
+  },
+  "s8m": {
+   "heard": "a third of the vote or less, underdog triple points.",
+   "match": true,
+   "sec": 3.16
+  },
+  "s13m": {
+   "heard": "Sam's turn. If he blanks, Leo scores triple points.",
+   "match": true,
+   "sec": 3.18
+  },
+  "s16m": {
+   "heard": "Priya wins, she proved them all wrong.",
+   "match": true,
+   "sec": 2.0
+  },
+  "s18m": {
+   "heard": "Leo called it, triple points.",
+   "match": true,
+   "sec": 1.63
+  },
+  "s21n": {
+   "heard": "Game night or grandma's 80th.",
+   "match": true,
+   "sec": 1.76
+  },
+  "s22": {
+   "heard": "So does cold pizza count.",
+   "match": true,
+   "sec": 1.48
+  }
+ },
+ "B": {
+  "h1": {
+   "heard": "5 seconds.",
+   "match": true,
+   "sec": 0.95
+  },
+  "h2": {
+   "heard": "Name a breakfast food.",
+   "match": true,
+   "sec": 1.2
+  },
+  "h3": {
+   "heard": "He eats breakfast every single day.",
+   "match": true,
+   "sec": 2.18
+  },
+  "s1n": {
+   "heard": "In Underdog, two friends go head to head.",
+   "match": true,
+   "sec": 2.24
+  },
+  "s2n": {
+   "heard": "Stall for 5 seconds and you lose.",
+   "match": true,
+   "sec": 2.01
+  },
+  "s3m": {
+   "heard": "This round, Sam vs. Priya.",
+   "match": true,
+   "sec": 1.88
+  },
+  "s4": {
+   "heard": "Which friend wins this?",
+   "match": true,
+   "sec": 1.33
+  },
+  "s5": {
+   "heard": "You decide who you back.",
+   "match": true,
+   "sec": 1.35
+  },
+  "s6": {
+   "heard": "Everyone bets on Sam.",
+   "match": true,
+   "sec": 1.47
+  },
+  "s7": {
+   "heard": "except Leo.",
+   "match": true,
+   "sec": 1.01
+  },
+  "s8m": {
+   "heard": "a third of the vote or less, underdog triple points.",
+   "match": true,
+   "sec": 3.32
+  },
+  "s13m": {
+   "heard": "Sam's turn. If he blanks, Leo scores triple points.",
+   "match": true,
+   "sec": 3.42
+  },
+  "s16m": {
+   "heard": "Priya wins. She proved them all wrong.",
+   "match": true,
+   "sec": 2.17
+  },
+  "s18m": {
+   "heard": "Leo called it triple points.",
+   "match": true,
+   "sec": 1.73
+  },
+  "s21n": {
+   "heard": "game night or grandma's 80th.",
+   "match": true,
+   "sec": 1.89
+  },
+  "s22": {
+   "heard": "So does cold pizza count?",
+   "match": true,
+   "sec": 1.57
+  }
+ }
+}

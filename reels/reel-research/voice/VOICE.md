@@ -35,3 +35,6 @@ The first Test 12 voice-over was "WAY too fast" on the rule. Write voice-over th
 
 ## Owner decision, 10 Dec 2026: stay on VoiceStudio Kokoro
 Tried "acted" engines for Test 15 (Chatterbox Turbo, Qwen3-TTS CustomVoice with per-line acting instructions). The owner rejected both: over-acted, emotion jumping line to line, "sounds like AI". **Use Kokoro `af_heart` with one even delivery**; emotion only via punctuation and a slightly slower speed on key words. Kokoro does NOT rise on questions (measured on 7 spellings), so avoid one-word questions ("Maya?") — rewrite them as statements ("Maya called it."). Split dramatic pauses into separate clips joined with 0.3–0.4 s gaps (e.g. "Don't… / spill… / it."). Builder: `tools/t15_build_vo.py kokoro`.
+
+## Test 16 (11 Dec 2026): female vs male narrator
+The first voice test: `T16A-ColdPizza-Her` (`af_heart`) vs `T16B-ColdPizza-Him` (`am_michael`), identical otherwise. Builder: `tools/t16_build_vo.py` (one timeline from the longer take of each line; every take checked by local Whisper, results in `voice/t16_picks.json`). Keep `af_heart` as the default unless B wins by 20% or more (TEST16_coldpizza.md).
