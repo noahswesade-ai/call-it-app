@@ -54,6 +54,11 @@ Production methods: **[P]** = clips you generate on a paid platform, assembled b
 - **Images.** The owner's ChatGPT may be used for any scene the hook or story needs. It's free, and asking costs no money.
 - **First build:** Test 15 (`src/reels/CupScenes.tsx`, `reel-research/tests/TEST15_hookfirst.md`).
 
+### A0c. Pick the challenge for the persona (owner rule, 11 Dec 2026)
+- **The prompt sells the app.** A well-known game (first to laugh loses) tells a party viewer "we can do this without an app". A prompt they have never tried ("text your ex 'hey', first reply wins") makes them think "the game could give us THAT".
+- **Ask two questions of every prompt:** how exciting is it, and who would it excite? Familiar + PG + simple suits the **Family Organizer**. New + a bit risky or revealing + fun for the whole room to watch suits the **Pregame Crew**. Think as the persona: why would I play a party app at my next pregame, and what would I tell my friends to convince them?
+- **Checked in `story/PROOF-CHECK.md` §1b.** Familiar party games are parked for family reels (e.g. the poker-face duel, `reel-research/IDEAS.md`).
+
 ### A0b. GAME STAKES AT EVERY KEY MOMENT (owner, 10 Dec 2026)
 Reel viewers scroll on autopilot and retain nothing. After Underdog is introduced, every key moment (tension, stakes, emotion, resolution) spells out its game meaning in voice and caption: whose turn, who's the underdog, what's at stake (×3 points / sips for everyone who bet against them), and an open question that needs the ending ("Can he prove them all wrong?"). That ties the reel's peak emotions to the app. "Prove your friends wrong" is a core desire: use it in concepts, captions, tone and mini-climaxes. Give each stage a beat of tension and a micro-climax, and make each turn's start explicit.
 - **Game framing:** never "tonight's party game" (sounds like the whole app). Say "Each round, two players go head to head". Show the in-game wheel spin (tick sound), the category landing and the real question card under that duller line as a visual mini-climax, without saying the wheel picks the category. Prefer in-game visuals (wheel, question card, real screenshots) everywhere: they're brand-authentic.

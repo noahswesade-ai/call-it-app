@@ -55,6 +55,18 @@ Watch as someone who has never heard of Underdog. Every beat must be shown *and*
 - [ ] **What is this / how do I get it:** app name, free, iOS, and that friends can join with the app or a browser.
 - [ ] **No step relies on knowledge the viewer doesn't have.** If a beat needs explaining, explain it on screen and freeze the frame if needed.
 
+## 1b. Challenge and question choice: persona fit (owner, 11 Dec 2026; checked with the hook gate)
+
+The game question or challenge we show is part of the pitch. A viewer only wants Underdog if it hands their group something they would NOT come up with on their own.
+
+- [ ] **Persona named first.** Who is this reel for (Pregame Crew / Host / Family Organizer)? Every choice below is judged as that person, using `research/sources/customer-research/REPORT.md` §2.
+- [ ] **"Would we ever play this without the app?"** If the challenge is a game everyone already plays (first to laugh loses, rock-paper-scissors, flip cup, a basic trivia fact), it gives no reason to download. It is allowed only in **family** reels, where familiar, PG and simple is the point, and only if the reel's other hook carries the excitement.
+- [ ] **How exciting, and for whom?** Write one line: "This would excite <persona> because …". Party reels need prompts that are new, a little risky or revealing, and fun for the WHOLE room to watch (phones out, secrets, exes, confessions, bluffing), not just the two players. Family reels need prompts that are quirky, PG and easy to play with any age.
+- [ ] **The pitch test.** As that persona, finish: "We have to play this at our next <pregame / family party>, there's one where …". If the sentence doesn't make you want to tell friends, pick another prompt.
+- [ ] **Underdog-specific.** The betting must make the prompt better (everyone has a stake in whose ex replies, whose search history is worse). Prefer prompts where the room's bet creates suspense.
+- [ ] **Real bank prompt.** The prompt exists in `src/content/bank.generated.ts` (party / spicy for Party mode). Quote it word for word on the card.
+- [ ] **Safe for the platform.** Party prompts stay suggestive, never explicit: no body counts or sex lists on screen. Nothing that targets or embarrasses a real person.
+
 ## 2a. Hook-first gate (owner, 10 Dec 2026; checked FIRST, before everything below)
 - [ ] The concept was designed starting from the first 4 s. The plan states the hook as a shot, a sound and a voice line, and how the story pays it off.
 - [ ] Mute it and watch 0–4 s: is there a reason to stay from the picture alone? Then play only the sound: is there a reason from the sound alone?
