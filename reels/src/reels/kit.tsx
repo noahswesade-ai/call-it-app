@@ -126,7 +126,7 @@ export const WheelMoment: React.FC<{ r: R; land: CategoryId; text?: string }> = 
 };
 
 /** The app's challenge card for the landed category. */
-export const ChallengeCard: React.FC<{ r: R; cat: CategoryId; prompt: string; top?: number }> = ({ r, cat, prompt, top = 262 }) => {
+export const ChallengeCard: React.FC<{ r: R; cat: CategoryId; prompt: string; top?: number; label?: string }> = ({ r, cat, prompt, top = 262, label }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (f < r[0] || f >= r[1]) return null;
@@ -137,7 +137,7 @@ export const ChallengeCard: React.FC<{ r: R; cat: CategoryId; prompt: string; to
     <div style={{ position: 'absolute', left: 70, top, width: 850, transform: `scale(${s})`, opacity: out, background: '#fff', borderRadius: 34, border: `8px solid ${info.color}`, padding: '18px 28px', boxShadow: `0 12px 0 ${INK}`, display: 'flex', gap: 20, alignItems: 'center' }}>
       <Img src={art.category(cat)} style={{ width: 104, height: 104, flexShrink: 0 }} />
       <div>
-        <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 34, color: info.color, letterSpacing: '0.12em', filter: 'brightness(0.8)' }}>{info.label.toUpperCase()}</div>
+        <div style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 34, color: info.color, letterSpacing: '0.12em', filter: 'brightness(0.8)' }}>{(label ?? info.label).toUpperCase()}</div>
         <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 58, color: colors.ink, lineHeight: 1.05 }}>{prompt}</div>
       </div>
     </div>

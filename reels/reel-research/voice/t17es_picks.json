@@ -1,0 +1,117 @@
+{
+ "hook": {
+  "heard": "10 a\u00f1os de amistad en juego.",
+  "match": false,
+  "sec": 1.92
+ },
+ "s2": {
+  "heard": "Maya es la mejor amiga de Sam desde hace 10 a\u00f1os.",
+  "match": false,
+  "sec": 2.99
+ },
+ "s2b": {
+  "heard": "Prilla lo conoci\u00f3 hace tres meses.",
+  "match": false,
+  "sec": 2.11
+ },
+ "s3": {
+  "heard": "En cada ronda, dos jugadores se enfrentan.",
+  "match": false,
+  "sec": 2.51
+ },
+ "s3b": {
+  "heard": "Esta ronda, \u00bfqui\u00e9n conoce mejor a Sam?",
+  "match": false,
+  "sec": 2.24
+ },
+ "s3c": {
+  "heard": "Sam elige en secreto la respuesta real.",
+  "match": false,
+  "sec": 2.4
+ },
+ "s4": {
+  "heard": "As\u00ed que todo el grupo apuesta por Maya.",
+  "match": false,
+  "sec": 2.32
+ },
+ "s5": {
+  "heard": "Menos Leo, \u00e9l apuesta por el underdog.",
+  "match": false,
+  "sec": 2.11
+ },
+ "s6a": {
+  "heard": "En Underdog apuestas por tus amigos y acertar importa.",
+  "match": false,
+  "sec": 3.19
+ },
+ "s6": {
+  "heard": "Apuesta por quien nadie elige y ganas el triple de puntos.",
+  "match": false,
+  "sec": 3.33
+ },
+ "s7": {
+  "heard": "Empieza Maya.",
+  "match": false,
+  "sec": 0.98
+ },
+ "s7b": {
+  "heard": "Pizza, obviamente.",
+  "match": false,
+  "sec": 1.22
+ },
+ "s8": {
+  "heard": "Ahora le toca a Prilla.",
+  "match": false,
+  "sec": 1.33
+ },
+ "s8b": {
+  "heard": "Es el underdog y solo Leo cree en ella.",
+  "match": false,
+  "sec": 2.2
+ },
+ "s9": {
+  "heard": "Si acierta, ella y Leo ganan el triple de puntos.",
+  "match": false,
+  "sec": 2.9
+ },
+ "s9b": {
+  "heard": "Ella dice cereales secos directamente de la caja.",
+  "match": false,
+  "sec": 2.98
+ },
+ "s10": {
+  "heard": "Y la respuesta real de Sam es...",
+  "match": false,
+  "sec": 1.99
+ },
+ "s11": {
+  "heard": "cereales secos.",
+  "match": false,
+  "sec": 0.97
+ },
+ "s11b": {
+  "heard": "Tres meses ganan a 10 a\u00f1os.",
+  "match": false,
+  "sec": 1.99
+ },
+ "s12": {
+  "heard": "Les demostr\u00f3 a todos que se equivocaban.",
+  "match": false,
+  "sec": 2.29
+ },
+ "s12b": {
+  "heard": "Y Leo lo vio venir triple de puntos.",
+  "match": false,
+  "sec": 1.99
+ },
+ "s13": {
+  "heard": "Y Maya todav\u00eda no lo supera.",
+  "match": false,
+  "sec": 1.79
+ },
+ "s14": {
+  "heard": "Y a ti, quien te conoce mejor, etiqu\u00e9talo.",
+  "match": false,
+  "sec": 2.56
+ }
+}

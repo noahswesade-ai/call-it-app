@@ -15,12 +15,12 @@ import { AppReveal } from './AppReveal';
 import { ANIMAL, AppPhone, ChallengeCard, EndCard, Fx, INK, WheelMoment, lin, stroke } from './kit';
 import TL from './t17_timeline.json';
 
-type Cut = 'A' | 'B';
+type Cut = 'A' | 'B' | 'C'; // C = Spanish version of A (never mix languages)
 type T = (typeof TL)['A'];
 const cast = (f: string) => staticFile(`cast/${f}.png`);
 const inR = (f: number, a: number, b: number) => f >= a && f < b;
 
-export const SAM_IDS: Record<string, Cut> = { 'T17A-Tag': 'A', 'T17B-HowTo': 'B' };
+export const SAM_IDS: Record<string, Cut> = { 'T17A-Tag': 'A', 'T17B-HowTo': 'B', 'T17C-ES': 'C' };
 export const samTotal = (id: string) => (TL[SAM_IDS[id] ?? 'A'] as T).total;
 
 /** ChatGPT plates are 1024×1536: cover the 1080×1920 frame. Source px → frame px: x*1.25-100, y*1.25. */
@@ -122,6 +122,8 @@ const GlowCU: React.FC<{ beats: number[]; freeze?: [number, number] }> = ({ beat
 
 export const SamScenes: React.FC<{ variant: string }> = ({ variant }) => {
   const cut: Cut = SAM_IDS[variant] ?? 'A';
+  const es = cut === 'C';
+  const L = (en: string, sp: string) => (es ? sp : en);
   const t = TL[cut] as T;
   const f = useCurrentFrame();
   const v = t.vo as Record<string, number>;
@@ -137,18 +139,22 @@ export const SamScenes: React.FC<{ variant: string }> = ({ variant }) => {
       {/* ── STORY ─────────────────────────────────────────────── */}
       <Shot a={t.c_intro} b={t.c_room} push={0.06} origin="50% 40%">
         <Plate file="t17_faceoff" />
-        <Pill text="MAYA · 10 YEARS 👯" at={v.s2 + 6} x={300} y={1420} bg="#FFC23D" px={54} rot={-4} />
-        <Pill text="PRIYA · 3 MONTHS 🤷‍♀️" at={v.s2b + 4} x={780} y={1520} bg="#7FE3FF" px={54} rot={3} />
+        <Pill text={L("MAYA · 10 YEARS 👯", "MAYA · 10 AÑOS 👯")} at={v.s2 + 6} x={300} y={1420} bg="#FFC23D" px={54} rot={-4} />
+        <Pill text={L("PRIYA · 3 MONTHS 🤷‍♀️", "PRIYA · 3 MESES 🤷‍♀️")} at={v.s2b + 4} x={780} y={1520} bg="#7FE3FF" px={54} rot={3} />
       </Shot>
       <Shot a={t.c_room} b={t.c_lock} push={0.04} origin="50% 60%">
         <Living cues={{ maya: [{ at: 0, face: 'smug' }], priya: [{ at: 0, face: 'shocked' }], sam: [{ at: 0, face: 'smug' }], leo: [{ at: 0, face: 'happy' }], ava: [{ at: 0, face: 'happy' }], jordan: [{ at: 0, face: 'happy' }] }} />
         {/* the logo wheel spins and the real question card pops under "Each round, two players go head to head" */}
         <WheelMoment r={[t.wheel[0], t.wheel[1]]} land="kyf" text="" />
-        <ChallengeCard r={[t.card, t.c_lock]} cat="kyf" prompt="What's Sam's go-to snack at 2am?" top={262} />
+        <ChallengeCard r={[t.card, t.c_lock]} cat="kyf" prompt={L("What's Sam's go-to snack at 2am?", "¿Cuál es el snack favorito de Sam a las 2 de la madrugada?")} label={es ? '¿Conoces a tus amigos?' : undefined} top={262} />
       </Shot>
       <Shot a={t.c_lock} b={t.c_bets} push={0.04}>
         <Plate file="t17_hook" blur={16} dim={0.35} />
-        <AppPhone screen="f5a_know-your-friends" push={lin(f, t.c_lock, t.c_bets, 1, 1.05)} />
+        {es ? (
+          <><GlowCU beats={[t.c_lock + 6, t.c_lock + 30]} /><Pill text="🤫 RESPUESTA SECRETA" at={t.c_lock + 8} x={540} y={1380} bg="#fff" px={64} rot={-3} /></>
+        ) : (
+          <AppPhone screen="f5a_know-your-friends" push={lin(f, t.c_lock, t.c_bets, 1, 1.05)} />
+        )}
       </Shot>
       <Shot a={t.c_bets} b={t.c_leo} push={0.05} origin="50% 60%">
         <Living cues={{ maya: [{ at: 0, face: 'master' }], priya: [{ at: 0, face: 'sad' }], sam: [{ at: 0, face: 'smug' }], leo: [{ at: 0, face: 'happy' }], ava: [{ at: 0, face: 'smug' }], jordan: [{ at: 0, face: 'smug' }] }}>
@@ -163,12 +169,16 @@ export const SamScenes: React.FC<{ variant: string }> = ({ variant }) => {
       </Shot>
       <Shot a={t.c_rule} b={t.c_reveal} push={0.04}>
         <Plate file="bg_night_back" blur={16} dim={0.25} />
-        <AppPhone screen="f1_bet-on-your-friends" push={lin(f, t.c_rule, t.c_reveal, 1, 1.04)} />
+        {es ? (
+          <><Plate file="t17_faceoff" blur={10} dim={0.35} /><Pill text="🎲 APUESTA POR TUS AMIGOS" at={t.c_rule + 6} x={540} y={1150} bg={colors.gold} px={62} rot={-3} /><Pill text="🐶 EL UNDERDOG = ×3 PUNTOS" at={v.s6 - 30} x={540} y={1320} bg="#7FE3FF" px={58} rot={3} /></>
+        ) : (
+          <AppPhone screen="f1_bet-on-your-friends" push={lin(f, t.c_rule, t.c_reveal, 1, 1.04)} />
+        )}
       </Shot>
       <Shot a={t.c_reveal} b={t.c_maya} push={0.03}>
         <Plate file="bg_night_back" blur={16} dim={0.25} />
         <AppPhone screen="f1_bet-on-your-friends" push={lin(f, t.c_reveal, t.c_maya, 1.04, 1.07)}>
-          <AppReveal at={t.c_reveal} alertAt={t.alert} width={(494 - 4) * 1.6} party={false}
+          <AppReveal at={t.c_reveal} alertAt={t.alert} width={(494 - 4) * 1.6} party={false} lang={es ? 'es' : 'en'}
             a={{ name: 'Priya', animal: ANIMAL.Priya }} b={{ name: 'Maya', animal: ANIMAL.Maya }}
             backA={[{ name: 'Leo', animal: ANIMAL.Leo }]}
             backB={[{ name: 'Ava', animal: ANIMAL.Ava }, { name: 'Jordan', animal: ANIMAL.Jordan }]} />
@@ -180,19 +190,23 @@ export const SamScenes: React.FC<{ variant: string }> = ({ variant }) => {
       </Shot>
       <Shot a={t.c_priya} b={t.c_sam} push={0.08} origin="50% 35%">
         <Plate file="t17_priya" />
-        <Pill text="🐶 THE UNDERDOG" at={v.s8b + 4} x={540} y={1400} bg="#7FE3FF" px={70} rot={-3} />
-        {f >= t.cereal && <Pill text="🥣 DRY CEREAL" at={t.cereal} x={540} y={1520} bg="#fff" px={78} rot={3} />}
+        <Pill text={L("🐶 THE UNDERDOG", "🐶 EL UNDERDOG")} at={v.s8b + 4} x={540} y={1400} bg="#7FE3FF" px={70} rot={-3} />
+        {f >= t.cereal && <Pill text={L("🥣 DRY CEREAL", "🥣 CEREALES SECOS")} at={t.cereal} x={540} y={1520} bg="#fff" px={78} rot={3} />}
       </Shot>
       <Shot a={t.c_sam} b={t.c_win} push={0.12} origin="52% 45%" shake={(x) => (inR(x, t.freeze[0], t.freeze[1]) ? 0 : 2)}>
         <GlowCU beats={samBeats} freeze={t.freeze as [number, number]} />
       </Shot>
       <Shot a={t.c_win} b={t.c_pay} push={0.1} origin="50% 35%" shake={(x) => lin(x, t.c_win, t.c_win + 16, 18, 0)}>
         <Plate file="t17_reveal" />
-        <Pill text="🥣 DRY CEREAL ✅" at={t.c_win + 4} x={540} y={1400} bg={colors.gold} px={78} rot={-4} />
+        <Pill text={L("🥣 DRY CEREAL ✅", "🥣 CEREALES SECOS ✅")} at={t.c_win + 4} x={540} y={1400} bg={colors.gold} px={78} rot={-4} />
       </Shot>
       <Shot a={t.c_pay} b={t.c_maya2} push={0.05}>
         <Plate file="t17_reveal" blur={16} dim={0.3} />
-        <AppPhone screen="f2_the-upset" y0={-50} push={lin(f, t.c_pay, t.c_maya2, 1, 1.05)} />
+        {es ? (
+          <Pill text="🎉 PRIYA Y LEO: ×3 PUNTOS" at={t.c_pay + 6} x={540} y={1250} bg={colors.gold} px={64} rot={-3} />
+        ) : (
+          <AppPhone screen="f2_the-upset" y0={-50} push={lin(f, t.c_pay, t.c_maya2, 1, 1.05)} />
+        )}
       </Shot>
       <Shot a={t.c_maya2} b={t.end} push={0.08} origin="50% 40%">
         {/* close on Maya (top-left of the reveal art): jaw dropped, hands on her head */}
@@ -200,31 +214,31 @@ export const SamScenes: React.FC<{ variant: string }> = ({ variant }) => {
       </Shot>
 
       {/* ── CAPTIONS (every voice line, word for word) ────────── */}
-      <Caption text="ten years of friendship… *on the line.*" from={4} to={t.c_intro} px={72} top={252} />
-      <Say t={t} id="s2" text="*Maya* has been Sam's best friend for *10 years*" px={56} top={252} />
-      <Say t={t} id="s2b" text="*Priya* met him *3 months ago*" px={64} top={252} />
-      <Say t={t} id="s3" text="each round, *two players* go *head to head*" px={64} top={252} />
-      <Say t={t} id="s3b" text="this round: *who knows Sam better?*" px={64} top={720} />
-      <Say t={t} id="s3c" text="Sam *secretly locks in* the real answer 🤫" px={56} top={252} />
-      <Say t={t} id="s4" text="so the whole room bets on *Maya*" px={64} top={720} />
-      <Say t={t} id="s5" text="except *Leo*. he backs the *underdog* 🐶" px={60} top={262} />
-      <Say t={t} id="s6a" text="in Underdog, you *bet on your friends*… and picking right *matters*" px={54} top={252} />
-      <Say t={t} id="s6" text="back the one *nobody picks*, and you win *triple points*" px={58} top={252} />
-      <Say t={t} id="s7" text="Maya goes first." px={72} top={252} hold={6} />
-      <Say t={t} id="s7b" text="*pizza.* obviously. 😎" px={80} top={252} />
-      <Say t={t} id="s8" text="now it's *Priya's turn*" px={72} top={252} hold={4} />
-      <Say t={t} id="s8b" text="the *underdog*… and only *Leo* believes in her" px={58} top={252} />
-      <Say t={t} id="s9" text="if she's right… she and Leo win *triple points*" px={58} top={252} />
-      <Say t={t} id="s9b" text="she says… *dry cereal.* straight from the box 🥣" px={58} top={252} />
-      <Say t={t} id="s10" text="and Sam's *real answer* is…" px={76} top={252} hold={30} />
-      <Say t={t} id="s11" text="*DRY CEREAL!*" px={110} top={252} hold={4} />
-      <Say t={t} id="s11b" text="*3 months* beat *10 years!*" px={84} top={252} />
-      <Say t={t} id="s12" text="she *proved them all wrong.*" px={72} top={252} />
-      <Say t={t} id="s12b" text="and Leo *called it.* *triple points!*" px={68} top={252} />
-      <Say t={t} id="s13" text="and Maya? she's *still not over it* 😅" px={64} top={252} />
+      <Caption text={L("ten years of friendship… *on the line.*", "diez años de amistad… *en juego.*")} from={4} to={t.c_intro} px={72} top={252} />
+      <Say t={t} id="s2" text={L("*Maya* has been Sam's best friend for *10 years*", "*Maya* es la mejor amiga de Sam desde hace *10 años*")} px={56} top={252} />
+      <Say t={t} id="s2b" text={L("*Priya* met him *3 months ago*", "*Priya* lo conoció hace *3 meses*")} px={64} top={252} />
+      <Say t={t} id="s3" text={L("each round, *two players* go *head to head*", "en cada ronda, *dos jugadores* se *enfrentan*")} px={64} top={252} />
+      <Say t={t} id="s3b" text={L("this round: *who knows Sam better?*", "esta ronda: *¿quién conoce mejor a Sam?*")} px={64} top={720} />
+      <Say t={t} id="s3c" text={L("Sam *secretly locks in* the real answer 🤫", "Sam elige *en secreto* la respuesta real 🤫")} px={56} top={252} />
+      <Say t={t} id="s4" text={L("so the whole room bets on *Maya*", "así que todo el grupo apuesta por *Maya*")} px={64} top={720} />
+      <Say t={t} id="s5" text={L("except *Leo*. he backs the *underdog* 🐶", "menos *Leo*. él apuesta por el *underdog* 🐶")} px={60} top={262} />
+      <Say t={t} id="s6a" text={L("in Underdog, you *bet on your friends*… and picking right *matters*", "en Underdog *apuestas por tus amigos*… y acertar *importa*")} px={54} top={252} />
+      <Say t={t} id="s6" text={L("back the one *nobody picks*, and you win *triple points*", "apuesta por quien *nadie elige*, y ganas el *triple de puntos*")} px={58} top={252} />
+      <Say t={t} id="s7" text={L("Maya goes first.", "empieza Maya.")} px={72} top={252} hold={6} />
+      <Say t={t} id="s7b" text={L("*pizza.* obviously. 😎", "*pizza.* obviamente. 😎")} px={80} top={252} />
+      <Say t={t} id="s8" text={L("now it's *Priya's turn*", "ahora le toca a *Priya*")} px={72} top={252} hold={4} />
+      <Say t={t} id="s8b" text={L("the *underdog*… and only *Leo* believes in her", "es el *underdog*… y solo *Leo* cree en ella")} px={58} top={252} />
+      <Say t={t} id="s9" text={L("if she's right… she and Leo win *triple points*", "si acierta… ella y Leo ganan el *triple de puntos*")} px={58} top={252} />
+      <Say t={t} id="s9b" text={L("she says… *dry cereal.* straight from the box 🥣", "ella dice… *cereales secos.* directamente de la caja 🥣")} px={58} top={252} />
+      <Say t={t} id="s10" text={L("and Sam's *real answer* is…", "y la *respuesta real* de Sam es…")} px={76} top={252} hold={30} />
+      <Say t={t} id="s11" text={L("*DRY CEREAL!*", "*¡CEREALES SECOS!*")} px={110} top={252} hold={4} />
+      <Say t={t} id="s11b" text={L("*3 months* beat *10 years!*", "*¡3 meses* ganan a *10 años!*")} px={84} top={252} />
+      <Say t={t} id="s12" text={L("she *proved them all wrong.*", "les demostró a todos *que se equivocaban.*")} px={72} top={252} />
+      <Say t={t} id="s12b" text={L("and Leo *called it.* *triple points!*", "y Leo *lo vio venir.* *¡triple de puntos!*")} px={68} top={252} />
+      <Say t={t} id="s13" text={L("and Maya? she's *still not over it* 😅", "¿y Maya? *todavía no lo supera* 😅")} px={64} top={252} />
       {cut === 'B' && <Say t={t} id="e2" text="it's *free*. one phone hosts, friends join with the *app or a browser*" px={52} top={262} hold={60} />}
 
-      <EndCard at={t.end} question={cut === 'A' ? 'Who knows YOU best? Tag them 👇' : 'Free on the App Store & Google Play 📲'} seed="t17-end" glow="#5a1a9e" audience="family" />
+      <EndCard at={t.end} question={es ? '¿Quién te conoce MEJOR? Etiquétalo 👇' : cut === 'A' ? 'Who knows YOU best? Tag them 👇' : 'Free on the App Store & Google Play 📲'} seed="t17-end" glow="#5a1a9e" audience="family" lang={es ? 'es' : 'en'} />
 
       {/* ── SOUND ────────────────────────────────────────────── */}
       <Audio src={staticFile('music/snack_bed.wav')} volume={(x) => (x < t.c_intro ? 0 : inR(x, t.freeze[0], t.freeze[1]) ? 0 : ducked(t)(x))} name="score" />
