@@ -1,0 +1,122 @@
+{
+ "hook": {
+  "heard": "10 years of friendship on the line.",
+  "match": false,
+  "sec": 2.14
+ },
+ "s2": {
+  "heard": "Maya has been Sam's best friend for 10 years.",
+  "match": false,
+  "sec": 2.38
+ },
+ "s2b": {
+  "heard": "Priya met him three months ago.",
+  "match": true,
+  "sec": 1.43
+ },
+ "s3": {
+  "heard": "Each round, two players go head-to-head.",
+  "match": false,
+  "sec": 1.99
+ },
+ "s3b": {
+  "heard": "This round, who knows Sam better?",
+  "match": true,
+  "sec": 1.7
+ },
+ "s3c": {
+  "heard": "Sam secretly locks in the real answer.",
+  "match": true,
+  "sec": 1.98
+ },
+ "s4": {
+  "heard": "So the whole room bets on Maya.",
+  "match": true,
+  "sec": 1.5
+ },
+ "s5": {
+  "heard": "Except Leo. He backs the underdog.",
+  "match": true,
+  "sec": 2.03
+ },
+ "s6a": {
+  "heard": "In Underdog, you bet on your friends, and picking right matters.",
+  "match": true,
+  "sec": 3.21
+ },
+ "s6": {
+  "heard": "Back the one nobody picks, and you win triple points.",
+  "match": true,
+  "sec": 2.83
+ },
+ "s7": {
+  "heard": "Maya goes first.",
+  "match": true,
+  "sec": 0.93
+ },
+ "s7b": {
+  "heard": "Pizza, obviously.",
+  "match": true,
+  "sec": 1.26
+ },
+ "s8": {
+  "heard": "Now it's Priya's turn.",
+  "match": true,
+  "sec": 1.18
+ },
+ "s8b": {
+  "heard": "the underdog, and only Leo believes in her.",
+  "match": true,
+  "sec": 2.37
+ },
+ "s9": {
+  "heard": "If she's right, she and Leo win triple points.",
+  "match": true,
+  "sec": 2.27
+ },
+ "s9b": {
+  "heard": "She says, dry cereal, straight from the box.",
+  "match": true,
+  "sec": 2.64
+ },
+ "s10": {
+  "heard": "And Sam's real answer is,",
+  "match": true,
+  "sec": 1.58
+ },
+ "s11": {
+  "heard": "Dry cereal.",
+  "match": true,
+  "sec": 0.77
+ },
+ "s11b": {
+  "heard": "3 months beat 10 years.",
+  "match": false,
+  "sec": 1.41
+ },
+ "s12": {
+  "heard": "She proved them all wrong.",
+  "match": true,
+  "sec": 1.24
+ },
+ "s12b": {
+  "heard": "and Leo called it, triple points.",
+  "match": true,
+  "sec": 1.86
+ },
+ "s13": {
+  "heard": "And Maya, she's still not over it.",
+  "match": true,
+  "sec": 1.68
+ },
+ "s14": {
+  "heard": "So who knows you best? Tag them.",
+  "match": true,
+  "sec": 1.89
+ },
+ "e2": {
+  "heard": "It's free, one phone hosts, and friends join with the app or a browser.",
+  "match": true,
+  "sec": 3.97
+ }
+}
