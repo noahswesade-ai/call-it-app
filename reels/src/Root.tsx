@@ -22,6 +22,7 @@ import { BLINK_DURATION, BLINK_VARIANTS, BlinkGuess } from './reels/BlinkGuess';
 import { BLINK_SCENE_IDS, BlinkScenes } from './reels/BlinkScenes';
 import { CUP_IDS, CupScenes, cupTotal } from './reels/CupScenes';
 import { PIZZA_IDS, ColdPizza, PIZZA_TOTAL } from './reels/ColdPizza';
+import { ExScenes, EX_IDS, exTotal } from './reels/ExScenes';
 import { SAM_IDS, SamScenes, samTotal } from './reels/SamScenes';
 import { SNACK_DURATION, SNACK_VARIANTS, SnackGuess } from './reels/SnackGuess';
 import { STRAIGHT_DURATION, STRAIGHT_VARIANTS, StraightFace } from './reels/StraightFace';
@@ -49,6 +50,12 @@ export const Root: React.FC = () => (
       ))}
     </Folder>
     {/* ── Test 17 (11 Dec): "who knows Sam?" hook-first rebuild of Test 13; A = tag ending, B = "how to get it" ending ── */}
+    {/* ── Test 18 (party, owner OK 11 Dec): "text your ex"; the HOOK is the variable (A card / B bet / C shock). Plan: reel-research/tests/TEST18_textyourex.md ── */}
+    <Folder name="Test18-TextYourEx">
+      {Object.keys(EX_IDS).map((id) => (
+        <Composition key={id} id={id} component={ExScenes} durationInFrames={exTotal(id)} {...v} defaultProps={{ variant: id }} />
+      ))}
+    </Folder>
     <Folder name="Test17-WhoKnowsSam">
       {Object.keys(SAM_IDS).map((id) => (
         <Composition key={id} id={id} component={SamScenes} durationInFrames={samTotal(id)} {...v} defaultProps={{ variant: id }} />

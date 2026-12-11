@@ -1,0 +1,122 @@
+{
+ "hookA": {
+  "heard": "Text your ex, hey, first reply wins.",
+  "match": true,
+  "sec": 2.54
+ },
+ "hookB": {
+  "heard": "Everyone better X would text back first.",
+  "match": false,
+  "sec": 2.32
+ },
+ "hookC": {
+  "heard": "We made two friends text their ex.",
+  "match": true,
+  "sec": 1.87
+ },
+ "s2": {
+  "heard": "This is a real challenge in Underdog, the party game where you bet on your friends.",
+  "match": true,
+  "sec": 4.14
+ },
+ "s3": {
+  "heard": "Each round, two players go head-to-head. Tonight, Maya versus Leo.",
+  "match": false,
+  "sec": 3.69
+ },
+ "s3b": {
+  "heard": "Maya got dumped two weeks ago. Her ex still texts her every weekend.",
+  "match": true,
+  "sec": 3.94
+ },
+ "s3c": {
+  "heard": "Leo hasn't spoken to his ex in two years.",
+  "match": true,
+  "sec": 2.21
+ },
+ "s4": {
+  "heard": "so the whole room bets on Maya.",
+  "match": true,
+  "sec": 1.5
+ },
+ "s5": {
+  "heard": "Except Ava, she backs the underdog.",
+  "match": true,
+  "sec": 1.99
+ },
+ "s6": {
+  "heard": "Back the one nobody picks, and you win triple points.",
+  "match": true,
+  "sec": 2.84
+ },
+ "s6b": {
+  "heard": "And in party mode, if Leo wins, everyone who bet on Maya drinks three sips.",
+  "match": true,
+  "sec": 4.47
+ },
+ "s7": {
+  "heard": "Both of them send it.",
+  "match": true,
+  "sec": 1.03
+ },
+ "s7b": {
+  "heard": "Hey!",
+  "match": true,
+  "sec": 0.4
+ },
+ "s8": {
+  "heard": "nothing",
+  "match": true,
+  "sec": 0.67
+ },
+ "s8b": {
+  "heard": "Then Maya's phone, she's typing.",
+  "match": true,
+  "sec": 1.86
+ },
+ "s9": {
+  "heard": "And she stopped.",
+  "match": true,
+  "sec": 0.85
+ },
+ "s10": {
+  "heard": "And then,",
+  "match": true,
+  "sec": 0.63
+ },
+ "s11": {
+  "heard": "Leo's Phone.",
+  "match": true,
+  "sec": 0.74
+ },
+ "s11b": {
+  "heard": "Hey stranger.",
+  "match": true,
+  "sec": 0.82
+ },
+ "s12": {
+  "heard": "Two years of silence, and he proved them all wrong.",
+  "match": true,
+  "sec": 2.55
+ },
+ "s12b": {
+  "heard": "Ava called it triple points.",
+  "match": true,
+  "sec": 1.65
+ },
+ "s12c": {
+  "heard": "and everyone who bet on Maya, three sips each.",
+  "match": true,
+  "sec": 2.59
+ },
+ "s13": {
+  "heard": "Maya still waiting.",
+  "match": true,
+  "sec": 1.13
+ },
+ "s14": {
+  "heard": "Who in your group would get a reply first? Tag them.",
+  "match": true,
+  "sec": 2.64
+ }
+}

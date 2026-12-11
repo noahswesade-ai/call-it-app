@@ -133,7 +133,7 @@ def _gaps(a, sr, cap=0.45):
 KOKORO = "kokoro:af_heart"
 K_SPEED = {"hookA": 0.95, "hookB": 0.95, "hookC": 0.95, "s8": 0.9, "s10": 0.95, "s14": 1.0}
 K_PARTS = {}  # 10 Dec: split words sounded unnatural ("espill"); whole lines only
-K_TEXT = {}
+K_TEXT = {"hookA": "Text your ex. Hey! First reply wins.", "s6b": "And in Party mode, if Lee-oh wins, everyone who bet on Maya drinks three sips."}
 
 
 def main_kokoro():
