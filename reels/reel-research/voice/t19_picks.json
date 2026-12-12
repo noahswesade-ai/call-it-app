@@ -1,0 +1,117 @@
+{
+ "hA1": {
+  "heard": "He has never laughed at a joke.",
+  "match": true,
+  "sec": 1.48
+ },
+ "hA2": {
+  "heard": "Not once.",
+  "match": true,
+  "sec": 0.76
+ },
+ "hA3": {
+  "heard": "Tonight, everyone's betting on it.",
+  "match": true,
+  "sec": 1.8
+ },
+ "hB1": {
+  "heard": "In this game, you bet on which friend wins.",
+  "match": true,
+  "sec": 2.04
+ },
+ "hB2": {
+  "heard": "Back the one nobody picks.",
+  "match": true,
+  "sec": 1.47
+ },
+ "hB3": {
+  "heard": "Triple points.",
+  "match": true,
+  "sec": 0.83
+ },
+ "s1n": {
+  "heard": "In Underdog, two friends go head-to-head.",
+  "match": true,
+  "sec": 2.05
+ },
+ "s2n": {
+  "heard": "first to smile or laugh loses.",
+  "match": true,
+  "sec": 1.71
+ },
+ "s3a": {
+  "heard": "Leo never laughs.",
+  "match": true,
+  "sec": 0.99
+ },
+ "s3b": {
+  "heard": "Priya laughs at everything.",
+  "match": true,
+  "sec": 1.31
+ },
+ "s4": {
+  "heard": "Which friend wins this?",
+  "match": true,
+  "sec": 1.15
+ },
+ "s5": {
+  "heard": "You decide who you back.",
+  "match": true,
+  "sec": 1.16
+ },
+ "s6": {
+  "heard": "Everyone bets on Leo.",
+  "match": true,
+  "sec": 1.31
+ },
+ "s7": {
+  "heard": "Except Maya.",
+  "match": true,
+  "sec": 0.87
+ },
+ "s8m": {
+  "heard": "a third of the vote or less, underdog triple points.",
+  "match": true,
+  "sec": 3.16
+ },
+ "j1": {
+  "heard": "Why can't eggs tell jokes?",
+  "match": true,
+  "sec": 1.39
+ },
+ "j2": {
+  "heard": "They'd crack each other up.",
+  "match": true,
+  "sec": 1.16
+ },
+ "s10": {
+  "heard": "If Priya laughs first, Maya loses.",
+  "match": true,
+  "sec": 2.21
+ },
+ "s11": {
+  "heard": "Leo never laughs until now.",
+  "match": true,
+  "sec": 1.63
+ },
+ "s12": {
+  "heard": "Priya wins, she proved them all wrong.",
+  "match": true,
+  "sec": 2.0
+ },
+ "s13": {
+  "heard": "Maya called it triple points.",
+  "match": true,
+  "sec": 1.73
+ },
+ "s14": {
+  "heard": "Game night or grandma's 80th.",
+  "match": true,
+  "sec": 1.76
+ },
+ "s15": {
+  "heard": "So who in your family never laughs?",
+  "match": true,
+  "sec": 1.75
+ }
+}

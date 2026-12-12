@@ -16,6 +16,7 @@
 | 13 | What should the first 7.5 s say? Story hook vs "In this game…" (text only, no voice yet) vs story + ×3 promise | 3, Know Your Friends "2am snack" (cast) | ready to post (Thu 10 Dec) | — |
 | 14 | Does a small "Underdog · free app" tag from 5 s raise profile visits / link taps and cut "what's it called?" comments? (D-T4) | 2, straight-face duel at a pregame (cast, Party mode 18+, voice-over) | ready to post (Sat 12 Dec) | — |
 | 16 | Does the narrator's voice matter? Female (Kokoro af_heart, our default) vs male (am_michael); everything else identical | 2, "cold pizza" Turns round (name breakfast foods), family / game night, Classic, hook-first | ready to post (Sun 13 Dec) | — |
+| 19 | Does a VOICED "In this game…" opener beat a story hook? (follow-up to Test 13 B, which was text only) | 2, "poker face" no-laugh stare-down, family / game night, Classic, hook-first | ready to post (Mon 14 Dec) | — |
 
 ## Things every test so far holds constant (so we can compare across tests)
 
