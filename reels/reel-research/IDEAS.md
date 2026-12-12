@@ -8,4 +8,5 @@
 
 ## Spicy prompts as hooks (owner note, 11 Dec 2026)
 - Spicy / cheeky prompts (bank category "spicy") make the game feel new and worth playing for party viewers, and "shocking" lines grab attention, so build hooks around them. Always within Instagram's guidelines: suggestive, never explicit (no body counts, sex lists or explicit words on screen).
+- **Limit (owner, 12 Dec 2026): spicy is a moment, never the theme.** Never pitch or label "spicy" as a feature in the voice (rejected: "could be harmless… or spicy", "the challenges? spicy"). It makes the game sound too freaky to bring to a friend group. Show the range of challenges; the spicy prompt is just tonight's round.
 - First test: Test 18 cut C ("We made two friends text their ex."). Future tests: spicy hook vs a non-spicy hook on the same reel; several spicy prompts head to head (e.g. "Show the 5th most recent photo in your camera roll", "Let the room read your last 3 Google searches", "Read your last sent text out loud").

@@ -4,11 +4,6 @@
   "match": true,
   "sec": 2.54
  },
- "hookB": {
-  "heard": "Everyone better X would text back first.",
-  "match": false,
-  "sec": 2.32
- },
  "hookC": {
   "heard": "We made two friends text their ex.",
   "match": true,
@@ -118,5 +113,75 @@
   "heard": "Who in your group would get a reply first? Tag them.",
   "match": true,
   "sec": 2.64
+ },
+ "b1": {
+  "heard": "In this game, you bet on your friends.",
+  "match": true,
+  "sec": 1.91
+ },
+ "b2": {
+  "heard": "Every round, two of them face off in a challenge.",
+  "match": true,
+  "sec": 2.47
+ },
+ "b3": {
+  "heard": "It could be a quiz question, a physical duel, a party dare.",
+  "match": true,
+  "sec": 3.16
+ },
+ "b4": {
+  "heard": "like hold an ice cube in your open palm. First to drop it loses.",
+  "match": true,
+  "sec": 3.7
+ },
+ "b5": {
+  "heard": "Tonight, Maya and Leo got this one.",
+  "match": true,
+  "sec": 1.78
+ },
+ "b7": {
+  "heard": "Maya's ex still texts her every weekend.",
+  "match": true,
+  "sec": 2.18
+ },
+ "b9": {
+  "heard": "Think about it. Who would you bet on?",
+  "match": true,
+  "sec": 1.69
+ },
+ "b11": {
+  "heard": "And here's where it gets dangerous.",
+  "match": true,
+  "sec": 1.6
+ },
+ "b12": {
+  "heard": "If a third of the room or less backs you, you're the underdog and your backers win triple points.",
+  "match": true,
+  "sec": 5.08
+ },
+ "b13": {
+  "heard": "And in party mode, everyone who bet wrong, Sips.",
+  "match": true,
+  "sec": 2.96
+ },
+ "b15": {
+  "heard": "Ava gets triple points.",
+  "match": true,
+  "sec": 1.35
+ },
+ "b16": {
+  "heard": "Everyone else, three sips each.",
+  "match": true,
+  "sec": 1.72
+ },
+ "b17": {
+  "heard": "Every round, a new challenge, and a new chance to prove your friends wrong.",
+  "match": true,
+  "sec": 3.8
+ },
+ "b18": {
+  "heard": "This game is called Underdog, free on the App Store and Google Play.",
+  "match": true,
+  "sec": 3.6
  }
 }

@@ -25,7 +25,6 @@ N = "Natural, relaxed, conversational narration, like telling a friend a funny s
 # id, text, acting instruction, words speech-to-text must hear
 LINES = [  # Test 18 "text your ex": party (Party mode 18+, sips); 3 hooks, identical after the hook
     ("hookA", "Text your ex, hey. First reply wins.", N, "text your ex hey first reply wins"),
-    ("hookB", "Everyone bet her ex would text back first.", N, "everyone bet her ex would text back first"),
     ("hookC", "We made two friends text their ex.", N, "we made two friends text their ex"),
     ("s2", "This is a real challenge in Underdog, the party game where you bet on your friends.", N, "this is a real challenge in underdog the party game where you bet on your friends"),
     ("s3", "Each round, two players go head to head. Tonight, Maya versus Leo.", N, "each round two players go head to head tonight maya versus leo"),
@@ -48,6 +47,22 @@ LINES = [  # Test 18 "text your ex": party (Party mode 18+, sips); 3 hooks, iden
     ("s12c", "And everyone who bet on Maya? Three sips each.", N, "and everyone who bet on maya three sips each"),
     ("s13", "Maya? Still waiting.", N, "maya still waiting"),
     ("s14", "Who in your group would get a reply first? Tag them.", N, "who in your group would get a reply first tag them"),
+    # Cut B v3 (owner OK 12 Dec): "In this game..." walkthrough modelled on Insight (5.6-12.2M) + NextRound party hits.
+    # Spicy is a moment, never the theme (owner, 12 Dec): the voice never says "spicy".
+    ("b1", "In this game, you bet on your friends.", N, "in this game you bet on your friends"),
+    ("b2", "Every round, two of them face off in a challenge.", N, "every round two of them face off in a challenge"),
+    ("b3", "It could be a quiz question, a physical duel, a party dare...", N, "it could be a quiz question a physical duel a party dare"),
+    ("b4", "Like, hold an ice cube in your open palm. First to drop it loses.", N, "like hold an ice cube in your open palm first to drop it loses"),
+    ("b5", "Tonight, Maya and Leo got this one.", N, "tonight maya and leo got this one"),
+    ("b7", "Maya's ex still texts her every weekend.", N, "mayas ex still texts her every weekend"),
+    ("b9", "Think about it... who would you bet on?", N, "think about it who would you bet on"),
+    ("b11", "And here's where it gets dangerous.", N, "and heres where it gets dangerous"),
+    ("b12", "If a third of the room or less backs you, you're the underdog, and your backers win triple points.", N, "if a third of the room or less backs you youre the underdog and your backers win triple points"),
+    ("b13", "And in Party mode, everyone who bet wrong... sips.", N, "and in party mode everyone who bet wrong sips"),
+    ("b15", "Ava gets triple points.", N, "ava gets triple points"),
+    ("b16", "Everyone else? Three sips each.", N, "everyone else three sips each"),
+    ("b17", "Every round, a new challenge, and a new chance to prove your friends wrong.", N, "every round a new challenge and a new chance to prove your friends wrong"),
+    ("b18", "This game is called Underdog, free on the App Store and Google Play.", N, "this game is called underdog free on the app store and google play"),
 ]
 TAKES = 3
 FORCE = {}
@@ -58,13 +73,15 @@ CUTS = ("A", "B", "C")
 
 
 def timeline(D, cut):
+    if cut == "B":
+        return timeline_b(D)
     """D = frames per line. The cuts differ ONLY in the hook line (hookA/B/C); c_intro is the same for all."""
     t = {"vo": {}}
     def say(i, at):
         t["vo"][i] = at
         return at + D[i]
     say("hook" + cut, 10)
-    t["c_intro"] = max(120, 10 + max(D["hookA"], D["hookB"], D["hookC"]) + 30)
+    t["c_intro"] = max(120, 10 + max(D["hookA"], D["hookC"]) + 30)
     t["wheel"] = [t["c_intro"], t["c_intro"] + 66]
     t["card"] = t["c_intro"] + 62
     e = say("s2", t["c_intro"] + 4)
@@ -113,6 +130,73 @@ def timeline(D, cut):
     return t
 
 
+def timeline_b(D):
+    """Cut B: the "In this game..." walkthrough (its own order; reuses the story's suspense lines s7-s11b, s3c, s4, s5, s12)."""
+    t = {"vo": {}}
+    def say(i, at):
+        t["vo"][i] = at
+        return at + D[i]
+    e = say("b1", 8)
+    t["bets0"] = [t["vo"]["b1"] + int(D["b1"] * 0.55) + k * 7 for k in range(3)]
+    t["c_round"] = e + 8
+    e = say("b2", t["c_round"] + 2)
+    t["c_quiz"] = e + 8
+    b3 = say("b3", t["c_quiz"] + 2)
+    t["c_phys"] = t["c_quiz"] + int(D["b3"] * 0.36)
+    t["c_dare"] = t["c_quiz"] + int(D["b3"] * 0.68)
+    t["c_ice"] = b3 + 6
+    e = say("b4", t["c_ice"] + 2)
+    t["c_tonight"] = e + 10
+    e = say("b5", t["c_tonight"] + 2)
+    t["card"] = e + 2
+    e = say("hookA", e + 8)
+    t["c_duel"] = e + 14
+    e = say("b7", t["c_duel"] + 4)
+    e = say("s3c", e + 8)
+    t["c_think"] = e + 10
+    e = say("b9", t["c_think"] + 2)
+    t["c_bets"] = e + 30                      # 1 s for the viewer to pick (NextRound "Think about it")
+    e = say("s4", t["c_bets"] + 4)
+    t["bets"] = [t["vo"]["s4"] + D["s4"] // 3 + k * 6 for k in range(3)]
+    t["c_ava"] = e + 8
+    e = say("s5", t["c_ava"] + 4)
+    t["ava_bet"] = e - 2
+    t["c_reveal"] = e + 12
+    e = say("b11", t["c_reveal"] + 40)
+    e = say("b12", e + 8)
+    t["alert"] = t["vo"]["b12"] + int(D["b12"] * 0.45)
+    e = say("b13", e + 10)
+    t["c_send"] = e + 10
+    e = say("s7", t["c_send"] + 4)
+    e = say("s7b", e + 6)
+    t["sent"] = t["vo"]["s7b"]
+    t["c_wait"] = e + 14
+    e = say("s8", t["c_wait"] + 20)
+    e = say("s8b", e + 16)
+    t["typing"] = [t["vo"]["s8b"] + D["s8b"] // 2, 0]
+    e = say("s9", e + 24)
+    t["typing"][1] = t["vo"]["s9"]
+    e = say("s10", e + 14)
+    t["freeze"] = [e + 4, e + 34]
+    t["c_win"] = t["freeze"][1]
+    t["buzz"] = t["c_win"]
+    e = say("s11", t["c_win"] + 2)
+    e = say("s11b", e + 4)
+    t["c_party"] = e + 10
+    e = say("s12", t["c_party"] + 4)
+    t["c_pay"] = e + 8
+    e = say("b15", t["c_pay"] + 4)
+    t["c_sips"] = e + 8
+    e = say("b16", t["c_sips"] + 4)
+    t["c_close"] = e + 10
+    e = say("b17", t["c_close"] + 4)
+    t["end"] = e + 10
+    e = say("b18", t["end"] + 6)
+    t["total"] = max(t["end"] + 150, e + 50)
+    t["dur"] = D
+    return t
+
+
 def _gaps(a, sr, cap=0.45):
     """Shorten silences inside a take to at most `cap` s (the model sometimes waits 2-3 s between words)."""
     import librosa
@@ -131,7 +215,7 @@ def _gaps(a, sr, cap=0.45):
 # One even delivery; emotion only through punctuation and a slightly slower speed on the few key words.
 # Lines given as a list are said as separate words/parts and joined with the given pause (s), e.g. the hook.
 KOKORO = "kokoro:af_heart"
-K_SPEED = {"hookA": 0.95, "hookB": 0.95, "hookC": 0.95, "s8": 0.9, "s10": 0.95, "s14": 1.0}
+K_SPEED = {"hookA": 0.95, "b1": 0.95, "b9": 0.95, "hookC": 0.95, "s8": 0.9, "s10": 0.95, "s14": 1.0}
 K_PARTS = {}  # 10 Dec: split words sounded unnatural ("espill"); whole lines only
 K_TEXT = {"hookA": "Text your ex. Hey! First reply wins.", "s6b": "And in Party mode, if Lee-oh wins, everyone who bet on Maya drinks three sips."}
 

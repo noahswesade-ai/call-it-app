@@ -67,6 +67,8 @@ The game question or challenge we show is part of the pitch. A viewer only wants
 - [ ] **Real bank prompt.** The prompt exists in `src/content/bank.generated.ts` (party / spicy for Party mode). Quote it word for word on the card.
 - [ ] **Safe for the platform.** Party prompts stay suggestive, never explicit: no body counts or sex lists on screen. Nothing that targets or embarrasses a real person.
 
+- **Spicy is a moment, never the theme (owner, 12 Dec 2026).** If the round is a spicy prompt, the script still never pitches or labels "spicy" as what the game is. Show the range (quiz, physical, party). FAIL if the voice frames the game as spicy.
+
 ## 2a. Hook-first gate (owner, 10 Dec 2026; checked FIRST, before everything below)
 - [ ] The concept was designed starting from the first 4 s. The plan states the hook as a shot, a sound and a voice line, and how the story pays it off.
 - [ ] Mute it and watch 0–4 s: is there a reason to stay from the picture alone? Then play only the sound: is there a reason from the sound alone?
