@@ -1,0 +1,397 @@
+// Test 21 "cup tower" (13 Dec 2026): party reel (Party mode 18+, sips, plain cups). Persona: Pregame Crew.
+// Owner, 13 Dec: we still lose 40%+ of viewers in the first 2 seconds. The variable is the FIRST 2 SECONDS.
+// Reel 1 (T21A-AgainstYou): a POV hook that is IN MOTION FROM FRAME 0 — native white POV bar (Insight's 257× pair),
+// four big friend faces already on screen, each stamped "→ LEO" every 0.23 s with a slam, the voice from 0.07 s:
+// "Every single friend… bet against you." → "Except one." (Ava) → "Now prove them all wrong."
+// Real bank prompt (party, HOST_JUDGED): "Who can stack empty cups or cans the highest in 30 seconds?"
+// You (the viewer, POV) vs Leo (never lost a party game). Everyone backs Leo except Ava. Leo hits 8, goes for 9, the
+// tower crashes; you finish on 7 → you win, Ava ×3 points, Leo's backers 3 sips. Plan: reel-research/tests/TEST21_firsttwo.md.
+// Faces = the ChatGPT cast puppets (free). Phones = real app screenshots. Cups, timer and table drawn in code.
+import { AbsoluteFill, Img, random, spring, staticFile, useCurrentFrame, useVideoConfig, getInputProps } from 'remotion';
+import { Audio } from '@remotion/media';
+import { Puppet, type CastName, type Cue } from '../components/Puppet';
+import { Sfx } from '../components/Sfx';
+import { colors, fonts } from '../brand/theme';
+import { SPRING } from '../brand/motionTokens';
+import { AppReveal } from './AppReveal';
+import { ANIMAL, AppPhone, BetChip, CloseUp, EndCard, Fx, HoverChip, INK, lin, stroke } from './kit';
+import TL from './t21_timeline.json';
+
+type T = typeof TL;
+const t = TL as T;
+const v = t.vo as Record<string, number>;
+const D = t.dur as Record<string, number>;
+const cast = (f: string) => staticFile(`cast/${f}.png`);
+const inR = (f: number, a: number, b: number) => f >= a && f < b;
+
+export const TOWER_IDS: Record<string, 'A'> = { 'T21A-AgainstYou': 'A' };
+export const TOWER_TOTAL = t.total;
+
+const PARTY = '#FF4D4D'; // the app's Party category colour (src/content/categories.ts)
+const PROMPT = 'Who can stack empty cups or cans the highest in 30 seconds?'; // bank, party, word for word
+const LEO_C = '#4CC9F0';
+
+const Plate: React.FC<{ file: string; blur?: number; dim?: number }> = ({ file, blur = 0, dim = 0 }) => (
+  <>
+    <Img src={cast(file)} style={{ position: 'absolute', left: -100, top: 0, width: 1280, height: 1920, filter: blur ? `blur(${blur}px)` : undefined }} />
+    {dim > 0 && <AbsoluteFill style={{ background: `rgba(16,4,36,${dim})` }} />}
+  </>
+);
+
+const Shot: React.FC<{ a: number; b: number; push?: number; origin?: string; shake?: (f: number) => number; children: React.ReactNode }> = ({ a, b, push = 0.05, origin = '50% 45%', shake, children }) => {
+  const f = useCurrentFrame();
+  if (!inR(f, a, b)) return null;
+  const s = lin(f, a, b, 1, 1 + push);
+  const k = shake ? shake(f) : 0;
+  const dx = k * (random(`x${f}`) - 0.5) * 2, dy = k * (random(`y${f}`) - 0.5) * 2;
+  return <AbsoluteFill style={{ overflow: 'hidden', transform: `translate(${dx}px,${dy}px) scale(${s})`, transformOrigin: origin }}>{children}</AbsoluteFill>;
+};
+
+const Pill: React.FC<{ text: string; at: number; to?: number; x: number; y: number; bg?: string; px?: number; rot?: number }> = ({ text, at, to = 1e9, x, y, bg = '#fff', px = 60, rot = 0 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < at || f >= to) return null;
+  const s = spring({ frame: f - at, fps, config: SPRING.pop });
+  return (
+    <div style={{ position: 'absolute', left: x - 450, top: y, width: 900, textAlign: 'center', transform: `scale(${s}) rotate(${rot}deg)` }}>
+      <span style={{ background: bg, border: `5px solid ${INK}`, borderRadius: 18, padding: '2px 22px', fontFamily: fonts.display, fontWeight: 800, fontSize: px, color: INK, whiteSpace: 'nowrap', boxShadow: '0 6px 0 rgba(0,0,0,.35)' }}>{text}</span>
+    </div>
+  );
+};
+
+/** Readable caption on a solid dark box (owner, 10 Dec). *word* = gold. */
+const Caption: React.FC<{ text: string; from: number; to: number; top?: number; px?: number }> = ({ text, from, to, top = 262, px = 72 }) => {
+  if ((getInputProps() as { noCap?: boolean }).noCap) return null;
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < from || f >= to) return null;
+  const s = spring({ frame: f - from, fps, config: SPRING.pop });
+  const out = lin(f, to - 5, to, 1, 0);
+  return (
+    <div style={{ position: 'absolute', top, left: 70, width: 850, display: 'flex', justifyContent: 'center', transform: `scale(${s})`, opacity: out }}>
+      <div style={{ background: 'rgba(14,3,32,0.88)', border: `5px solid ${INK}`, borderRadius: 28, padding: '14px 30px 18px', boxShadow: '0 8px 0 rgba(0,0,0,.35)', textAlign: 'center', maxWidth: 850 }}>
+        <span style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: px, lineHeight: 1.12, color: '#fff', ...stroke(6) }}>
+          {text.split(/(\*[^*]+\*)/).map((p, i) => (p.startsWith('*') ? <span key={i} style={{ color: '#FFC23D' }}>{p.slice(1, -1)}</span> : p))}
+        </span>
+      </div>
+    </div>
+  );
+};
+
+/** Caption for a voice line, word for word: from its first word until the next shot (or its end + hold). */
+const Say: React.FC<{ id: string; text: string; px?: number; top?: number; hold?: number; until?: number }> = ({ id, text, px = 72, top = 262, hold = 10, until }) => {
+  const at = v[id];
+  if (at === undefined) return null;
+  return <Caption text={text} from={at} to={until ?? at + D[id] + hold} top={top} px={px} />;
+};
+
+/** A head-and-shoulders card (the friends' faces). */
+const FaceCard: React.FC<{ name: CastName; label: string; x: number; y: number; w?: number; h?: number; s?: number; color: string; cues: Cue[]; seed: number; flip?: boolean; px?: number }> = ({ name, label, x, y, w = 400, h = 420, s = 0.56, color, cues, seed, flip, px = 52 }) => (
+  <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 34, border: `8px solid ${INK}`, background: color, overflow: 'hidden', boxShadow: `0 12px 0 ${INK}` }}>
+    <CloseUp name={name} w={w} h={h} s={s} cx={w / 2} cy={h * 0.47} cues={cues} seed={seed} flip={flip} />
+    <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: INK, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: px, color: '#fff', padding: '0 0 6px' }}>{label}</div>
+  </div>
+);
+
+/** A bet stamp slamming onto a card (scale 2.4 → 1). Visible from its first frame, so frame 0 already moves. */
+const Stamp: React.FC<{ text: string; at: number; x: number; y: number; bg: string; px?: number; rot?: number }> = ({ text, at, x, y, bg, px = 54, rot = -10 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < at) return null;
+  const s = spring({ frame: f - at, fps, config: { stiffness: 420, damping: 18, mass: 0.6 } });
+  const k = 2.4 - 1.4 * s;
+  return (
+    <div style={{ position: 'absolute', left: x - 200, top: y, width: 400, textAlign: 'center', transform: `scale(${k}) rotate(${rot}deg)`, opacity: Math.min(1, 0.5 + s) }}>
+      <span style={{ background: bg, border: `6px solid ${INK}`, borderRadius: 16, padding: '0 18px', fontFamily: fonts.display, fontWeight: 800, fontSize: px, color: INK, whiteSpace: 'nowrap', boxShadow: '0 6px 0 rgba(0,0,0,.4)' }}>{text}</span>
+    </div>
+  );
+};
+
+/** The party card in the app's Party colours (🎉 instead of the app's 🍻, PARTY_POSITIONING §3; as in Test 18). */
+const PartyCard: React.FC<{ r: [number, number]; top?: number }> = ({ r, top = 700 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < r[0] || f >= r[1]) return null;
+  const s = spring({ frame: f - r[0], fps, config: SPRING.pop });
+  const out = lin(f, r[1] - 5, r[1], 1, 0);
+  return (
+    <div style={{ position: 'absolute', left: 70, top, width: 850, transform: `scale(${s})`, opacity: out, background: '#fff', borderRadius: 34, border: `8px solid ${PARTY}`, padding: '22px 30px', boxShadow: `0 12px 0 ${INK}` }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <span style={{ fontSize: 70 }}>🎉</span>
+        <span style={{ fontFamily: fonts.body, fontWeight: 800, fontSize: 36, color: PARTY, letterSpacing: '0.12em' }}>PARTY · PARTY MODE 18+</span>
+      </div>
+      <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 66, color: colors.ink, lineHeight: 1.08, marginTop: 8 }}>{PROMPT}</div>
+    </div>
+  );
+};
+
+/** One plain red party cup, upside down (no logo, no drink). */
+const CUP_W = 118, CUP_H = 74, STEP = 60;
+const Cup: React.FC<{ x: number; y: number; rot?: number }> = ({ x, y, rot = 0 }) => (
+  <svg width={CUP_W} height={CUP_H} viewBox="0 0 118 74" style={{ position: 'absolute', left: x - CUP_W / 2, top: y - CUP_H, transform: `rotate(${rot}deg)`, transformOrigin: '50% 60%', overflow: 'visible' }}>
+    <path d="M22 2 H96 L113 66 H5 Z" fill="#E23B3B" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+    <path d="M5 66 H113 L115 72 H3 Z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+    <path d="M30 10 L22 58" stroke="#ff8a8a" strokeWidth="6" strokeLinecap="round" />
+  </svg>
+);
+
+/** A tower of cups. `times[i]` = when cup i lands. Optional wobble from `wobble`, crash at `crash`. */
+const TABLE = 1430;
+const Tower: React.FC<{ x: number; times: number[]; wobble?: number; crash?: number; seed: string }> = ({ x, times, wobble, crash, seed }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const shown = times.filter((a) => f >= a);
+  const crashed = crash !== undefined && f >= crash;
+  const amp = wobble !== undefined && crash !== undefined && f >= wobble && !crashed ? lin(f, wobble, crash, 1.5, 10) : 0;
+  const ang = amp * Math.sin((f - (wobble ?? 0)) * 0.55);
+  if (crashed) {
+    const tc = (f - crash!) / fps;
+    return (
+      <>
+        {shown.map((_, i) => {
+          const dir = random(`${seed}d${i}`) > 0.5 ? 1 : -1;
+          const y0 = TABLE - i * STEP;
+          const fall = Math.min(TABLE + 18, y0 + 0.5 * 3600 * tc * tc);
+          const dx = dir * (30 + i * 22 + random(`${seed}x${i}`) * 40) * Math.min(1, tc * 2.2);
+          const r = dir * (70 + random(`${seed}r${i}`) * 50) * Math.min(1, tc * 2.6);
+          return <Cup key={i} x={x + dx} y={fall} rot={r} />;
+        })}
+      </>
+    );
+  }
+  return (
+    <div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `rotate(${ang}deg)`, transformOrigin: `${x}px ${TABLE}px` }}>
+      {shown.map((a, i) => {
+        const s = spring({ frame: f - a, fps, config: SPRING.land });
+        return <Cup key={i} x={x} y={TABLE - i * STEP - (1 - s) * 70} />;
+      })}
+    </div>
+  );
+};
+
+/** The 30-second timer: 30 → 6 while they stack, frozen on 6 for the stakes, 6 → 3, then 3·2·1 on the words, 0 at the buzzer. */
+const timerVal = (f: number) => {
+  if (f < t.go) return 30;
+  if (f < t.c_freeze) return Math.round(lin(f, t.go, t.c_freeze, 30, 6));
+  if (f < t.c_unfreeze) return 6;
+  const s14 = v.s14;
+  if (f < s14) return Math.round(lin(f, t.c_unfreeze, s14, 6, 3));
+  if (f < t.buzz) return 3 - Math.min(2, Math.floor(((f - s14) / D.s14) * 3));
+  return 0;
+};
+
+const SEATS: { n: CastName; x: number }[] = [{ n: 'jordan', x: 70 }, { n: 'maya', x: 262 }, { n: 'sam', x: 446 }, { n: 'priya', x: 632 }, { n: 'leo', x: 820 }, { n: 'ava', x: 1010 }];
+const Living: React.FC<{ cues?: Partial<Record<CastName, Cue[]>> }> = ({ cues = {} }) => (
+  <>
+    <Plate file="bg_night_back" />
+    <Plate file="bg_night_sofa" />
+    {SEATS.map((s, i) => <Puppet key={s.n} name={s.n} x={s.x} y={1640} scale={0.5} seed={200 + i} flip={s.x > 540} cues={cues[s.n] ?? [{ at: 0 }]} />)}
+    <div style={{ position: 'absolute', left: 0, top: 1560, width: 1080, height: 360, background: 'linear-gradient(180deg, rgba(18,3,40,0) 0%, #120328 45%)' }} />
+  </>
+);
+
+/** The viewer's own card (POV): no face, a pointing hand. */
+const YouCard: React.FC<{ x: number; y: number; w?: number; h?: number; glow?: boolean }> = ({ x, y, w = 400, h = 420, glow }) => (
+  <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 34, border: `8px solid ${INK}`, background: 'radial-gradient(80% 70% at 50% 40%, #ff8fc7 0%, #a8326e 80%)', overflow: 'hidden', boxShadow: glow ? '0 0 60px rgba(255,194,61,.9)' : `0 12px 0 ${INK}` }}>
+    <div style={{ position: 'absolute', top: h * 0.12, left: 0, right: 0, textAlign: 'center', fontSize: h * 0.45, lineHeight: 1 }}>🫵</div>
+    <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: INK, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: 52, color: '#fff', padding: '0 0 6px' }}>YOU</div>
+  </div>
+);
+
+/** Native white POV bar (REEL_PLAYBOOK A2, the Insight 3.4K → 874K pair), on screen from frame 0. 90 px so it passes
+ *  the hook-size rule (PROOF-CHECK §3); held through the hook like the Insight hit holds its bar. */
+const PovBar: React.FC<{ text: string; end: number }> = ({ text, end }) => {
+  const f = useCurrentFrame();
+  if (f >= end) return null;
+  const out = lin(f, end - 5, end, 1, 0);
+  return (
+    <div style={{ position: 'absolute', top: 262, left: 70, width: 850, textAlign: 'center', opacity: out }}>
+      <span style={{ background: '#fff', color: '#000', fontFamily: fonts.body, fontWeight: 800, fontSize: 90, lineHeight: 1.32, padding: '4px 22px', borderRadius: 18, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' }}>{text}</span>
+    </div>
+  );
+};
+
+const HOOK_FRIENDS: { n: CastName; label: string; x: number; y: number; color: string; face: 'laughing' | 'smug' }[] = [
+  { n: 'maya', label: 'MAYA', x: 90, y: 560, color: '#ffb347', face: 'laughing' },
+  { n: 'sam', label: 'SAM', x: 590, y: 560, color: '#7ed957', face: 'smug' },
+  { n: 'jordan', label: 'JORDAN', x: 90, y: 1010, color: '#9b8cff', face: 'smug' },
+  { n: 'priya', label: 'PRIYA', x: 590, y: 1010, color: '#ff7aa8', face: 'laughing' },
+];
+
+export const TowerScenes: React.FC<{ variant: string }> = () => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const ducked = (x: number) => ((t.spans as number[][]).some(([a, b]) => x >= a - 4 && x <= b + 6) ? 0.06 : 0.15);
+  const frozen = inR(f, t.c_freeze, t.c_unfreeze);
+  const slam = (x: number) => (t.stamps.some((s) => x >= s && x < s + 4) || (x >= t.ava_in && x < t.ava_in + 5) ? 7 : 0);
+  const avaIn = spring({ frame: f - t.ava_in, fps, config: SPRING.pop });
+  return (
+    <AbsoluteFill style={{ background: '#120328', overflow: 'hidden' }}>
+      {/* ── HOOK (0 → c_intro): every friend bets against you… except one ── */}
+      <Shot a={0} b={t.c_intro} push={0.06} origin="50% 55%" shake={slam}>
+        <AbsoluteFill style={{ background: 'radial-gradient(80% 60% at 50% 55%, #3a1466 0%, #120328 80%)' }} />
+        {HOOK_FRIENDS.map((p, i) => (
+          <FaceCard key={p.n} name={p.n} label={p.label} x={p.x} y={p.y} color={p.color} seed={210 + i} flip={p.x > 500}
+            cues={[{ at: 0, face: 'master' }, { at: t.stamps[i], face: p.face }]} />
+        ))}
+        {HOOK_FRIENDS.map((p, i) => <Stamp key={`s${p.n}`} text="→ LEO 🐶" at={t.stamps[i]} x={p.x + 200} y={p.y - 30} bg={LEO_C} rot={i % 2 ? 8 : -9} />)}
+        {f >= t.ava_in && (
+          <>
+            <AbsoluteFill style={{ background: `rgba(10,3,24,${0.72 * Math.min(1, avaIn)})` }} />
+            <div style={{ position: 'absolute', inset: 0, transform: `scale(${0.4 + 0.6 * avaIn})`, transformOrigin: '540px 900px' }}>
+              <FaceCard name="ava" label="AVA" x={250} y={560} w={580} h={640} s={0.84} color="#ffd25e" seed={215} cues={[{ at: 0, face: 'happy' }]} px={64} />
+              <Stamp text="→ YOU 🤞" at={t.ava_in + 6} x={540} y={515} bg={colors.gold} px={68} rot={-7} />
+            </div>
+          </>
+        )}
+      </Shot>
+      <PovBar text="POV: every friend bet against you 😤" end={t.c_intro} />
+
+      {/* ── THE GAME in one line, on the real wheel screen ── */}
+      <Shot a={t.c_intro} b={t.c_card} push={0.03}>
+        <Plate file="bg_night_back" blur={16} dim={0.3} />
+        <AppPhone screen="f3_the-wheel" push={lin(f, t.c_intro, t.c_card, 1.0, 1.04)} />
+      </Shot>
+
+      {/* ── the real bank card ── */}
+      <Shot a={t.c_card} b={t.c_face} push={0.04}>
+        <Plate file="bg_night_back" blur={16} dim={0.4} />
+        <PartyCard r={[t.c_card + 1, t.c_face]} top={640} />
+      </Shot>
+
+      {/* ── Leo, the favourite ── */}
+      <Shot a={t.c_face} b={t.c_bets} push={0.1} origin="50% 40%">
+        <AbsoluteFill style={{ background: 'radial-gradient(70% 50% at 50% 42%, #24406a 0%, #0e0526 75%)' }} />
+        <CloseUp name="leo" w={1080} h={1920} s={1.25} cx={540} cy={1150} seed={216} cues={[{ at: 0, face: 'smug' }]} />
+        <Pill text="LEO · never lost a party game 🏆" at={v.s3b + 4} x={540} y={1390} bg={LEO_C} px={50} rot={-3} />
+      </Shot>
+
+      {/* ── the backing beat: the room piles onto Leo, Ava hovers, lands on you ── */}
+      <Shot a={t.c_bets} b={t.c_rule} push={0.03}>
+        <Plate file="bg_night_back" blur={14} dim={0.3} />
+        <FaceCard name="leo" label="LEO" x={90} y={560} color="#245f86" seed={217} cues={[{ at: 0, face: 'smug' }]} />
+        <YouCard x={590} y={560} glow={f >= t.land} />
+        <div style={{ position: 'absolute', left: 80, top: 1020, width: 420, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 40, rowGap: 6 }}>
+          {(['Maya', 'Sam', 'Jordan', 'Priya'] as const).map((w, i) => <BetChip key={w} who={w} at={t.bets[i]} i={i} size={68} />)}
+        </div>
+        <div style={{ position: 'absolute', left: 590, top: 1060, width: 400, display: 'flex', justifyContent: 'center' }}>
+          <BetChip who="Ava" at={t.land} size={72} cheer />
+        </div>
+        <HoverChip who="Ava" from={t.hover} land={t.land} xA={440} xB={640} xTo={790} top={1060} size={72} />
+      </Shot>
+
+      {/* ── the rule on the real app: who backs who + the UNDERDOG takeover ── */}
+      <Shot a={t.c_rule} b={t.c_race} push={0.03}>
+        <Plate file="bg_night_back" blur={16} dim={0.25} />
+        <AppPhone screen="f1_bet-on-your-friends" push={lin(f, t.c_rule, t.c_race, 1.02, 1.06)}>
+          <AppReveal at={t.c_rule + 4} alertAt={t.alert} width={(494 - 4) * 1.6} party
+            a={{ name: 'You', animal: 'cat' }} b={{ name: 'Leo', animal: ANIMAL.Leo }}
+            backA={[{ name: 'Ava', animal: ANIMAL.Ava }]}
+            backB={[{ name: 'Maya', animal: ANIMAL.Maya }, { name: 'Sam', animal: ANIMAL.Sam }, { name: 'Jordan', animal: ANIMAL.Jordan }, { name: 'Priya', animal: ANIMAL.Priya }]} />
+        </AppPhone>
+      </Shot>
+
+      {/* ── THE RACE: two towers, a 30-second clock, a freeze on the stakes, Leo's crash ── */}
+      <Shot a={t.c_race} b={t.c_win} push={0.04} origin="50% 60%" shake={(x) => (x >= t.crash && x < t.crash + 14 ? 14 : x >= t.buzz && x < t.buzz + 8 ? 6 : 0)}>
+        <div style={{ position: 'absolute', inset: 0, filter: frozen ? 'saturate(0.3) brightness(0.8)' : undefined }}>
+          <Plate file="bg_night_back" blur={10} dim={0.35} />
+          <div style={{ position: 'absolute', left: 0, top: TABLE, width: 1080, height: 1920 - TABLE, background: 'linear-gradient(180deg, #8a5a33 0%, #5c3a20 30%, #2a1730 100%)', borderTop: `8px solid ${INK}` }} />
+          <FaceCard name="leo" label="LEO" x={70} y={480} w={350} h={360} s={0.5} color="#245f86" seed={218}
+            cues={[{ at: 0, face: 'smug' }, { at: t.crash, face: 'shocked' }]} />
+          <FaceCard name="ava" label="AVA 🤞" x={660} y={480} w={350} h={360} s={0.5} color="#ffd25e" seed={219} flip
+            cues={[{ at: 0, face: 'master' }, { at: t.c_freeze, face: 'sad' }, { at: t.crash, face: 'shocked' }, { at: t.buzz, face: 'laughing' }]} />
+          <Tower x={250} times={t.leo} wobble={t.wobble} crash={t.crash} seed="leo" />
+          <Tower x={790} times={t.you} seed="you" />
+          <div style={{ position: 'absolute', left: 440, top: 560, width: 200, textAlign: 'center' }}>
+            <span style={{ display: 'inline-block', background: timerVal(f) <= 6 && f >= t.go ? '#ff4d4d' : '#fff', border: `6px solid ${INK}`, borderRadius: 24, padding: '0 16px', fontFamily: fonts.display, fontWeight: 800, fontSize: 84, color: INK, boxShadow: '0 8px 0 rgba(0,0,0,.4)' }}>{`0:${String(timerVal(f)).padStart(2, '0')}`}</span>
+          </div>
+          <div style={{ position: 'absolute', left: 90, top: TABLE + 14, width: 320, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: 52, color: '#fff', ...stroke(6) }}>
+            LEO · {f >= t.crash ? 0 : t.leo.filter((a) => f >= a).length}
+          </div>
+          <div style={{ position: 'absolute', left: 630, top: TABLE + 14, width: 320, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: 52, color: colors.gold, ...stroke(6) }}>
+            YOU · {t.you.filter((a) => f >= a).length}
+          </div>
+        </div>
+        {f >= t.buzz && (
+          <div style={{ position: 'absolute', left: 140, top: 960, width: 220, textAlign: 'center', transform: `scale(${spring({ frame: f - t.buzz, fps, config: SPRING.pop })}) rotate(-8deg)`, fontSize: 170, lineHeight: 1 }}>❌</div>
+        )}
+      </Shot>
+
+      {/* ── WIN: the room loses it, Ava celebrates ── */}
+      <Shot a={t.c_win} b={t.c_pay} push={0.06} origin="50% 60%" shake={(x) => lin(x, t.c_win, t.c_win + 14, 14, 0)}>
+        <Living cues={{ ava: [{ at: 0, face: 'laughing' }], leo: [{ at: 0, face: 'shocked' }, { at: t.c_win + 30, face: 'sad' }], maya: [{ at: 0, face: 'shocked' }], sam: [{ at: 0, face: 'shocked' }, { at: t.c_win + 26, face: 'laughing' }], jordan: [{ at: 0, face: 'shocked' }], priya: [{ at: 0, face: 'shocked' }, { at: t.c_win + 34, face: 'laughing' }] }} />
+      </Shot>
+
+      {/* ── PAYOFF on the real app ── */}
+      <Shot a={t.c_pay} b={t.c_sips} push={0.05}>
+        <Plate file="bg_night_back" blur={16} dim={0.3} />
+        <AppPhone screen="f2_the-upset" y0={-50} push={lin(f, t.c_pay, t.c_sips, 1, 1.05)} />
+      </Shot>
+      <Shot a={t.c_sips} b={t.end} push={0.06}>
+        <Living cues={{ ava: [{ at: 0, face: 'laughing' }], leo: [{ at: 0, face: 'sad' }], maya: [{ at: 0, face: 'sad' }], sam: [{ at: 0, face: 'laughing' }], jordan: [{ at: 0, face: 'sad' }], priya: [{ at: 0, face: 'laughing' }] }} />
+        <AbsoluteFill style={{ background: 'rgba(16,4,36,.35)' }} />
+        <Pill text="🎉 AVA: ×3 POINTS" at={t.c_sips + 2} x={495} y={1060} bg={colors.gold} px={64} rot={-3} />
+        <Pill text="🥤 Leo's backers: 3 sips each" at={v.s17 + Math.round(D.s17 * 0.5)} x={495} y={1220} bg="#fff" px={50} rot={3} />
+      </Shot>
+
+      {/* ── CAPTIONS: every voice line, word for word ── */}
+      <Say id="h2" text="except *one.*" px={84} top={1330} until={v.h3} />
+      <Say id="h3" text="now prove them *all wrong.*" px={80} top={1330} until={t.c_intro} />
+      <Say id="s1" text="in *Underdog*, you *bet on which friend wins* the challenge" px={58} top={262} until={t.c_card} />
+      <Say id="s2" text="tonight: who can *stack cups the highest* in *30 seconds?*" px={58} top={262} until={t.c_face} />
+      <Say id="s3" text="you're up against *Leo*" px={72} top={262} until={v.s3b} />
+      <Say id="s3b" text="he has *never lost* a party game" px={72} top={262} until={t.c_bets} />
+      <Say id="s4" text="so the whole room *backs Leo*" px={68} top={1340} until={v.s5} />
+      <Say id="s5" text="except *Ava.*" px={84} top={1340} until={t.c_rule} />
+      <Say id="s6" text="a third of the vote or less? you're the *underdog*" px={58} top={262} until={v.s6b} />
+      <Say id="s6b" text="if you win, Ava gets *triple points*" px={66} top={262} until={v.s7} />
+      <Say id="s7" text="and in *Party mode*, everyone who bet on Leo… *sips* 🥤" px={56} top={262} until={t.c_race} />
+      <Say id="s8" text="*30 seconds.* go!" px={84} top={262} until={v.s9} />
+      <Say id="s9" text="Leo's flying. *six! seven! eight!*" px={70} top={262} until={v.s10} />
+      <Say id="s10" text="you? *only five.*" px={84} top={262} until={t.c_freeze} />
+      <Say id="s11" text="if you lose, *Ava loses too*" px={74} top={262} until={t.c_unfreeze} />
+      <Say id="s12" text="Leo goes for *nine…*" px={80} top={262} until={t.crash} />
+      <Say id="s13" text="it's *all on the floor!*" px={80} top={262} until={v.s14} />
+      <Say id="s14" text="*3… 2… 1!*" px={100} top={262} until={t.c_win} />
+      <Say id="s15" text="7 cups to 0. you *proved them all wrong!*" px={66} top={262} until={t.c_pay} />
+      <Say id="s16" text="Ava *called it.* *triple points!*" px={76} top={262} until={t.c_sips} />
+      <Say id="s17" text="everyone else? *3 sips each* 🥤" px={70} top={262} until={t.end} />
+
+      <EndCard at={t.end} question="Who'd bet against YOU? Tag them 👇" seed="t21-end" glow="#7a0f3a" />
+
+      {/* ── SOUND ── */}
+      <Audio src={staticFile('music/party_bed.wav')} volume={(x) => (inR(x, t.c_freeze, t.c_unfreeze) ? 0.02 : inR(x, t.crash, t.crash + 20) ? 0.03 : ducked(x))} name="score" />
+      <Audio src={staticFile('vo/t21_A.wav')} volume={1} name="voice-over" />
+      <Fx n="boom" at={0} v={0.55} />
+      {t.stamps.map((a: number, i: number) => <Fx key={`st${a}`} n="thunk" at={a} v={0.7 + i * 0.05} />)}
+      {t.stamps.map((a: number, i: number) => <Sfx key={`sc${a}`} name="coin" at={a + 1} volume={0.35 + i * 0.05} />)}
+      <Sfx name="land" at={t.ava_in} volume={0.8} />
+      <Sfx name="ding" at={t.ava_in + 6} volume={0.7} />
+      <Sfx name="riser" at={v.h3} volume={0.35} />
+      {[t.c_intro, t.c_card, t.c_face, t.c_bets, t.c_rule, t.c_race, t.c_pay, t.c_sips].map((a: number) => <Sfx key={`w${a}`} name="whoosh" at={a} volume={0.3} />)}
+      <Fx n="wheelticks" at={t.c_intro + 4} v={0.5} />
+      <Sfx name="reveal" at={t.c_card + 1} volume={0.6} />
+      <Sfx name="pop" at={v.s3b + 4} volume={0.5} />
+      {t.bets.map((a: number, i: number) => <Sfx key={`b${a}`} name="ding" at={a} volume={0.4 + i * 0.08} />)}
+      <Sfx name="drumroll" at={t.hover} volume={0.4} />
+      <Fx n="scratch" at={t.land} v={0.6} />
+      <Sfx name="land" at={t.land} volume={0.7} />
+      <Sfx name="drumroll" at={t.c_rule + 4} volume={0.4} />
+      <Sfx name="underdog" at={t.alert} volume={0.75} />
+      <Fx n="beep_hi" at={t.go} v={0.7} />
+      {t.leo.map((a: number) => <Sfx key={`l${a}`} name="pop" at={a} volume={0.3} />)}
+      {t.you.map((a: number) => <Sfx key={`y${a}`} name="pop" at={a} volume={0.4} />)}
+      <Fx n="freeze" at={t.c_freeze} v={0.7} />
+      {Array.from({ length: Math.max(0, Math.floor((t.crash - t.c_unfreeze) / 12)) }, (_, k) => t.c_unfreeze + k * 12).map((a) => <Fx key={`tk${a}`} n="tick2" at={a} v={0.45} />)}
+      <Fx n="clatter" at={t.crash} v={0.9} />
+      <Fx n="boom" at={t.crash} v={0.5} />
+      {[0, 1, 2].map((k) => <Fx key={`cd${k}`} n="beep_lo" at={v.s14 + Math.round((k * D.s14) / 3)} v={0.6} />)}
+      <Fx n="buzzer" at={t.buzz} v={0.75} />
+      <Sfx name="fanfare" at={t.c_win} volume={0.7} />
+      <Sfx name="jackpot" at={t.c_win + 2} volume={0.6} />
+      <Sfx name="reveal" at={t.c_pay} volume={0.6} />
+      <Sfx name="coin" at={v.s16 + Math.round(D.s16 * 0.6)} volume={0.7} />
+      <Sfx name="pop" at={t.end} volume={0.6} />
+    </AbsoluteFill>
+  );
+};

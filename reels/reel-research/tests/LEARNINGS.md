@@ -18,6 +18,7 @@
 | 16 | Does the narrator's voice matter? Female (Kokoro af_heart, our default) vs male (am_michael); everything else identical | 2, "cold pizza" Turns round (name breakfast foods), family / game night, Classic, hook-first | ready to post (Sun 13 Dec) | — |
 | 18 | Party hook (challenge card vs spicy shock line, A vs C) + format ("In this game…" walkthrough vs story, B) | 3, "text your ex" (Party mode 18+, spicy prompt as the round) | ready to post (Sat 12 Dec) | — |
 | 19 | Does a VOICED "In this game…" opener beat a story hook? (follow-up to Test 13 B, which was text only) | 2, "poker face" no-laugh stare-down, family / game night, Classic, hook-first | ready to post (Mon 14 Dec) | — |
+| 21 | **The first 2 seconds** (owner: 40%+ lost in 0–2 s). A: POV "every friend bet against you" with 4 big faces stamped "→ LEO" from frame 0 vs B: the crash as a flash-forward on frame 0 | 2 (+ Spanish of A), "cup tower" party race (Party mode 18+) | A ready to post (Sun 13 Dec) | — |
 
 ## Things every test so far holds constant (so we can compare across tests)
 
