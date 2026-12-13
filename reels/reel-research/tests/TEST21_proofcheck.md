@@ -1,0 +1,28 @@
+# Test 21 proof-check · T21A-AgainstYou (13 Dec 2026)
+
+| Gate | Result |
+|---|---|
+| Research gate | PASS: RESEARCH_INDEX, REEL_PLAYBOOK A0–A6, breakdowns/_observations.md (hit/flop pairs), LEARNINGS read first; decision logged (13 Dec) |
+| §0 Ideal customer (Pregame Crew): understand + want it | PASS: you vs the room, a fast party race, bets + sips, "prove them all wrong" |
+| §1 Cold viewer learns the game | PASS: "bet on which friend wins" (wheel) → card → favourite → bets → 33% / underdog / ×3 → Party-mode sips → race → payoff |
+| §1b Persona fit | PASS: real party bank prompt word for word; a race, not a familiar named game; spicy not used |
+| §2a Hook-first: muted 0–4 s | PASS: 4 big faces turn to laugh / smirk as stamps slam on them every 0.23 s, then Ava's card slams in |
+| §2a Hook-first: sound only | PASS: boom + 4 thunk/coin slams + voice from 0.07 s |
+| §2a Not just a caption on an ordinary shot | PASS |
+| §2a ≥ 2 mini-climaxes | PASS: "except one" twist, freeze on 0:06 ("if you lose, Ava loses too"), the crash |
+| §2a Direction | (1) not an ad: Underdog first named at 6.2 s |
+| §2a Audience rotation | PASS: party (last finished concept, Test 19, is family). Party mode named; sips only in Party mode |
+| §2 Hook on screen by 0.2 s, sound from frame 0, faces showing emotion | PASS (bar and faces at frame 0) |
+| §2 Hook text ≥ 90 px | PASS after fix (white POV bar raised from the kit's 64 px to 90 px) |
+| §2b Phone screens fit the phone (f3 wheel, f1 + AppReveal, f2) | PASS: real screenshots via AppPhone |
+| §2b Captions / pills off faces and key visuals | PASS after fixes (bet stamps moved from the mouths to each card's top edge; Ava's stamp too) |
+| §2b Stakes at every key moment; "prove them all wrong" | PASS: at the hook, the rule, the freeze and the win |
+| §3 Reading time (1 s + 0.3 s / word) | PASS: built into the timeline (t21_build_vo.py HOLD) |
+| §3 One text block at a time | EXCEPTION (research): the POV bar stays for the whole 6 s hook, like the Insight hit that holds its bar, while "except one" / "now prove them all wrong" appear lower down |
+| §3 Safe zones (y 250–1500, right 160 px clear) | PASS on stills (right card edges reach x 990, but labels and text stay inside x 920) |
+| §5 Something new every ~2 s | PASS |
+| §6 Audio | PASS: −14.0 LUFS, peak −1.5 dBFS (master), −1.4 (phone copy), no black frames, 69.2 s |
+| Voice | PASS: every one of the 23 lines matched by Whisper; "six! seven! eight!" re-recorded with pauses after the first take ran together |
+| Transcript (phone copy) = script | PASS ("loses too" is written "loses 2" by the speech-to-text, the audio says "too") |
+| Compliance | PASS: adults, 18+ on the card, plain unbranded cups, no drinks shown, "×3 points", no competitor names, browser-join wording on the end card |
+| Length | NOTE: 69 s, longer than Test 18 A/C (61 s); the reading-time rule plus the full loop set it |
