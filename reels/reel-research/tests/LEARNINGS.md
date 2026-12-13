@@ -18,6 +18,7 @@
 | 16 | Does the narrator's voice matter? Female (Kokoro af_heart, our default) vs male (am_michael); everything else identical | 2, "cold pizza" Turns round (name breakfast foods), family / game night, Classic, hook-first | ready to post (Sun 13 Dec) | — |
 | 18 | Party hook (challenge card vs spicy shock line, A vs C) + format ("In this game…" walkthrough vs story, B) | 3, "text your ex" (Party mode 18+, spicy prompt as the round) | ready to post (Sat 12 Dec) | — |
 | 19 | Does a VOICED "In this game…" opener beat a story hook? (follow-up to Test 13 B, which was text only) | 2, "poker face" no-laugh stare-down, family / game night, Classic, hook-first | ready to post (Mon 14 Dec) | — |
+| 20 | Which end ask drives action: a comment question (A) or a "send them this" ask (B)? (DESIRE D-T5; main metric shares / 1K) | 2, "search history" (room reads your last 3 searches), party / pregame, Party mode 18+, hook-first | ready to post (Tue 15 Dec) | — |
 
 ## Things every test so far holds constant (so we can compare across tests)
 

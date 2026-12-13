@@ -23,6 +23,7 @@ import { BLINK_SCENE_IDS, BlinkScenes } from './reels/BlinkScenes';
 import { CUP_IDS, CupScenes, cupTotal } from './reels/CupScenes';
 import { PIZZA_IDS, ColdPizza, PIZZA_TOTAL } from './reels/ColdPizza';
 import { POKER_IDS, PokerFace, POKER_TOTAL } from './reels/PokerFace';
+import { SEARCH_IDS, SearchHistory, SEARCH_TOTAL } from './reels/SearchHistory';
 import { ExScenes, EX_IDS, exTotal } from './reels/ExScenes';
 import { SAM_IDS, SamScenes, samTotal } from './reels/SamScenes';
 import { SNACK_DURATION, SNACK_VARIANTS, SnackGuess } from './reels/SnackGuess';
@@ -45,6 +46,12 @@ export const Root: React.FC = () => (
       ))}
     </Folder>
     {/* ── Test 16 (hook-first, family / game night, Classic): Turns round "Name breakfast foods", cold pizza; A = female narrator (af_heart), B = male narrator (am_michael). Plan: reel-research/tests/TEST16_coldpizza.md ── */}
+    {/* ── Test 20 (13 Dec): "search history" party / pregame reel; A = comment ask, B = send ask (DESIRE D-T5) ── */}
+    <Folder name="Test20-SearchHistory">
+      {Object.keys(SEARCH_IDS).map((id) => (
+        <Composition key={id} id={id} component={SearchHistory} durationInFrames={SEARCH_TOTAL} {...v} defaultProps={{ variant: id }} />
+      ))}
+    </Folder>
     {/* ── Test 19 (12 Dec): "poker face" family reel; A = story hook, B = "In this game…" opener (voiced) ── */}
     <Folder name="Test19-PokerFace">
       {Object.keys(POKER_IDS).map((id) => (

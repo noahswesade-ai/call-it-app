@@ -201,7 +201,7 @@ export const END_COPY = {
  *   `audience="family"` only for reels aimed at families with kids, with the reason in the test plan.
  * - `lang`: 'en' (default) or 'es'.
  */
-export const EndCard: React.FC<{ at: number; question: string; seed: string; glow?: string; lang?: 'en' | 'es'; audience?: 'dual' | 'family' }> = ({ at, question, seed, glow = '#5a1a9e', lang = 'en', audience = 'dual' }) => {
+export const EndCard: React.FC<{ at: number; question: string; seed: string; glow?: string; lang?: 'en' | 'es'; audience?: 'dual' | 'family'; qpx?: number }> = ({ at, question, seed, glow = '#5a1a9e', lang = 'en', audience = 'dual', qpx = 76 }) => {
   const f = useCurrentFrame() - at;
   const { fps } = useVideoConfig();
   if (f < 0) return null;
@@ -213,7 +213,7 @@ export const EndCard: React.FC<{ at: number; question: string; seed: string; glo
       <Background glow={glow} seed={seed} />
       <Rays size={1700} opacity={0.12} />
       <div style={{ position: 'absolute', top: 260, left: 70, width: 850, textAlign: 'center', transform: `scale(${p(0, SPRING.snap)})` }}>
-        <span style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 76, lineHeight: 1.08, color: colors.gold, ...stroke(8) }}>{question}</span>
+        <span style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: qpx, lineHeight: 1.08, color: colors.gold, ...stroke(8) }}>{question}</span>
       </div>
       <div style={{ position: 'absolute', top: 450, left: 70, width: 850, display: 'flex', justifyContent: 'center', gap: 8 }}>
         {cast.map((a, i) => <div key={a} style={{ transform: `scale(${p(8 + i * DUR.staggerGroup)})` }}><Avatar animal={a} size={104} mood="happy" offset={i * 0.6} bobAmount={8} swayDegrees={3} /></div>)}

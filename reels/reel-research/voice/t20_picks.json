@@ -1,0 +1,132 @@
+{
+ "h1": {
+  "heard": "Your friends are about to read your search history.",
+  "match": true,
+  "sec": 2.31
+ },
+ "h2": {
+  "heard": "out loud.",
+  "match": true,
+  "sec": 0.71
+ },
+ "h3": {
+  "heard": "and they're betting on it.",
+  "match": true,
+  "sec": 1.11
+ },
+ "s1": {
+  "heard": "In Underdog, two friends go head-to-head.",
+  "match": true,
+  "sec": 2.05
+ },
+ "s2": {
+  "heard": "The room reads your last three searches. Most embarrassing wins.",
+  "match": true,
+  "sec": 3.42
+ },
+ "s3a": {
+  "heard": "Sam is pure chaos.",
+  "match": true,
+  "sec": 1.2
+ },
+ "s3b": {
+  "heard": "Priya is the quiet one.",
+  "match": true,
+  "sec": 1.24
+ },
+ "s4": {
+  "heard": "Which friend wins this?",
+  "match": true,
+  "sec": 1.14
+ },
+ "s5": {
+  "heard": "You decide who you back.",
+  "match": true,
+  "sec": 1.15
+ },
+ "s6": {
+  "heard": "Everyone bets on Sam.",
+  "match": true,
+  "sec": 1.31
+ },
+ "s7": {
+  "heard": "Except Maya.",
+  "match": true,
+  "sec": 0.87
+ },
+ "s8m": {
+  "heard": "a third of the vote or less, underdog triple points.",
+  "match": true,
+  "sec": 3.16
+ },
+ "r1": {
+  "heard": "Protein pancakes.",
+  "match": true,
+  "sec": 1.12
+ },
+ "r2": {
+  "heard": "Weather tomorrow.",
+  "match": true,
+  "sec": 0.86
+ },
+ "r3": {
+  "heard": "How to fold a fitted sheet.",
+  "match": true,
+  "sec": 1.23
+ },
+ "s10": {
+  "heard": "the most boring searches ever.",
+  "match": true,
+  "sec": 1.51
+ },
+ "s11": {
+  "heard": "Priya's turn. If hers are worse, Maya wins triple.",
+  "match": true,
+  "sec": 2.76
+ },
+ "p1": {
+  "heard": "How to tell if a pigeon likes you.",
+  "match": true,
+  "sec": 1.55
+ },
+ "p2": {
+  "heard": "Can dogs tell when you're lying?",
+  "match": true,
+  "sec": 1.43
+ },
+ "s12": {
+  "heard": "One search left.",
+  "match": true,
+  "sec": 1.07
+ },
+ "p3": {
+  "heard": "How to delete your search history.",
+  "match": true,
+  "sec": 1.7
+ },
+ "s13": {
+  "heard": "Priya wins, the Quiet One proved them all wrong.",
+  "match": true,
+  "sec": 2.58
+ },
+ "s14": {
+  "heard": "Maya called it, triple points.",
+  "match": true,
+  "sec": 1.73
+ },
+ "s15": {
+  "heard": "Everyone who bet on Sam sips.",
+  "match": true,
+  "sec": 1.64
+ },
+ "eA": {
+  "heard": "So, who in your group has the worst search history?",
+  "match": true,
+  "sec": 2.36
+ },
+ "eB": {
+  "heard": "So whose searches would you read first? Send them this.",
+  "match": true,
+  "sec": 2.63
+ }
+}
