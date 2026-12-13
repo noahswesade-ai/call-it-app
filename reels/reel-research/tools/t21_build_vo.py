@@ -34,8 +34,8 @@ LINES = [
     ("s4", "So the whole room backs Leo.", "so the whole room backs leo"),
     ("s5", "Except Ava.", "except ava"),
     ("s6", "A third of the vote or less? You're the underdog.", "a third of the vote or less youre the underdog"),
-    ("s6b", "If you win, Ava gets triple points.", "if you win ava gets triple points"),
-    ("s7", "And in Party mode, everyone who bet on Leo… sips.", "and in party mode everyone who bet on leo sips"),
+    ("s6b", "If you win, you AND Ava get triple points.", "if you win you and ava get triple points"),
+    ("s7", "And in Party mode, because you're the underdog, everyone who bet on Leo… sips three times.", "and in party mode because youre the underdog everyone who bet on leo sips three times"),
     ("s8", "Thirty seconds. Go!", "thirty seconds go"),
     ("s9", "Leo's flying. Six! Seven! Eight!", "leos flying six seven eight"),
     ("s10", "You? Only five.", "you only five"),
@@ -44,8 +44,8 @@ LINES = [
     ("s13", "It's all on the floor!", "its all on the floor"),
     ("s14", "Three… two… one!", "three two one"),
     ("s15", "Seven cups to zero. You proved them all wrong!", "seven cups to zero you proved them all wrong"),
-    ("s16", "Ava called it. Triple points!", "ava called it triple points"),
-    ("s17", "Everyone else? Three sips each.", "everyone else three sips each"),
+    ("s16", "Triple points for you AND Ava!", "triple points for you and ava"),
+    ("s17", "Everyone who backed Leo? Three sips each!", "everyone who backed leo three sips each"),
     ("s18", "So… who in your group would bet against you?", "so who in your group would bet against you"),
 ]
 SPEED = {"h1": 1.08, "h2": 1.0, "h3": 1.05, "s5": 0.95, "s9": 1.0, "s11": 1.0, "s12": 0.95, "s14": 0.95, "s13": 1.1}
@@ -69,7 +69,7 @@ def timeline(D):
     t["c_intro"] = max(e + 10, v["h3"] + HOLD(5), HOLD(7))
     # ── THE GAME in one line, over the real wheel screen ──
     e = say("s1", t["c_intro"] + 4)
-    t["c_card"] = max(e + 6, v["s1"] + HOLD(10))
+    t["c_card"] = max(e + 14, v["s1"] + HOLD(10))  # +14: the wheel lands on Party after the line
     # ── the real bank card ──
     e = say("s2", t["c_card"] + 6)
     t["c_face"] = max(e + 10, v["s2"] + HOLD(10), t["c_card"] + HOLD(13))
@@ -88,8 +88,8 @@ def timeline(D):
     e = say("s6", t["c_rule"] + 22)
     t["alert"] = v["s6"] + int(D["s6"] * 0.75)
     e = say("s6b", max(e + 8, v["s6"] + HOLD(9)))
-    e = say("s7", max(e + 8, v["s6b"] + HOLD(7)))
-    t["c_race"] = max(e + 10, v["s7"] + HOLD(10))
+    e = say("s7", max(e + 8, v["s6b"] + HOLD(9)))
+    t["c_race"] = max(e + 10, v["s7"] + HOLD(17))
     # ── the race ──
     e = say("s8", t["c_race"] + 6)
     t["go"] = v["s8"] + int(D["s8"] * 0.75)
@@ -112,9 +112,10 @@ def timeline(D):
     e = say("s15", t["c_win"] + 4)
     t["c_pay"] = max(e + 8, v["s15"] + HOLD(9))
     e = say("s16", t["c_pay"] + 4)
-    t["c_sips"] = max(e + 6, v["s16"] + HOLD(5))
+    t["c_sips"] = max(e + 6, v["s16"] + HOLD(6))
     e = say("s17", t["c_sips"] + 4)
-    t["end"] = max(e + 10, v["s17"] + HOLD(5), t["c_sips"] + HOLD(10))
+    # owner 13 Dec: the last clip lingered ~1 s too long before the end card, so cut on the last caption's minimum hold
+    t["end"] = max(e + 6, v["s17"] + HOLD(7))
     e = say("s18", t["end"] + 8)
     t["total"] = max(t["end"] + 150, e + 60)
     t["dur"] = D

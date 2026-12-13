@@ -50,14 +50,14 @@
   "sec": 2.43
  },
  "s6b": {
-  "heard": "If you win, Ava gets triple points.",
+  "heard": "If you win, you and Ava get triple points.",
   "match": true,
-  "sec": 2.14
+  "sec": 2.38
  },
  "s7": {
-  "heard": "and in party mode, everyone who bet on Leo sips.",
+  "heard": "And in party mode, because you're the underdog, everyone who bet on Leo sips three times.",
   "match": true,
-  "sec": 2.89
+  "sec": 4.97
  },
  "s8": {
   "heard": "30 seconds, go.",
@@ -100,14 +100,14 @@
   "sec": 2.58
  },
  "s16": {
-  "heard": "Ava called it triple points.",
+  "heard": "Triple points for you and Ava.",
   "match": true,
-  "sec": 1.65
+  "sec": 1.52
  },
  "s17": {
-  "heard": "Everyone else, three sips each.",
+  "heard": "Everyone who backed Leo. Three sips each.",
   "match": true,
-  "sec": 1.7
+  "sec": 2.34
  },
  "s18": {
   "heard": "So, who in your group would bet against you?",

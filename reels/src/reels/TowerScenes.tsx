@@ -14,6 +14,8 @@ import { Sfx } from '../components/Sfx';
 import { colors, fonts } from '../brand/theme';
 import { SPRING } from '../brand/motionTokens';
 import { AppReveal } from './AppReveal';
+import { Avatar } from '../components/Avatar';
+import { Wheel, wheelTickFrames } from '../components/Wheel';
 import { ANIMAL, AppPhone, BetChip, CloseUp, EndCard, Fx, HoverChip, INK, lin, stroke } from './kit';
 import TL from './t21_timeline.json';
 
@@ -137,7 +139,7 @@ const Cup: React.FC<{ x: number; y: number; rot?: number }> = ({ x, y, rot = 0 }
 
 /** A tower of cups. `times[i]` = when cup i lands. Optional wobble from `wobble`, crash at `crash`. */
 const TABLE = 1430;
-const Tower: React.FC<{ x: number; times: number[]; wobble?: number; crash?: number; seed: string }> = ({ x, times, wobble, crash, seed }) => {
+const Tower: React.FC<{ x: number; times: number[]; wobble?: number; crash?: number; seed: string; base?: number }> = ({ x, times, wobble, crash, seed, base = TABLE }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const shown = times.filter((a) => f >= a);
@@ -150,8 +152,8 @@ const Tower: React.FC<{ x: number; times: number[]; wobble?: number; crash?: num
       <>
         {shown.map((_, i) => {
           const dir = random(`${seed}d${i}`) > 0.5 ? 1 : -1;
-          const y0 = TABLE - i * STEP;
-          const fall = Math.min(TABLE + 18, y0 + 0.5 * 3600 * tc * tc);
+          const y0 = base - i * STEP;
+          const fall = Math.min(base + 18, y0 + 0.5 * 3600 * tc * tc);
           const dx = dir * (30 + i * 22 + random(`${seed}x${i}`) * 40) * Math.min(1, tc * 2.2);
           const r = dir * (70 + random(`${seed}r${i}`) * 50) * Math.min(1, tc * 2.6);
           return <Cup key={i} x={x + dx} y={fall} rot={r} />;
@@ -160,10 +162,10 @@ const Tower: React.FC<{ x: number; times: number[]; wobble?: number; crash?: num
     );
   }
   return (
-    <div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `rotate(${ang}deg)`, transformOrigin: `${x}px ${TABLE}px` }}>
+    <div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `rotate(${ang}deg)`, transformOrigin: `${x}px ${base}px` }}>
       {shown.map((a, i) => {
         const s = spring({ frame: f - a, fps, config: SPRING.land });
-        return <Cup key={i} x={x} y={TABLE - i * STEP - (1 - s) * 70} />;
+        return <Cup key={i} x={x} y={base - i * STEP - (1 - s) * 70} />;
       })}
     </div>
   );
@@ -211,12 +213,198 @@ const PovBar: React.FC<{ text: string; end: number }> = ({ text, end }) => {
   );
 };
 
-const HOOK_FRIENDS: { n: CastName; label: string; x: number; y: number; color: string; face: 'laughing' | 'smug' }[] = [
-  { n: 'maya', label: 'MAYA', x: 90, y: 560, color: '#ffb347', face: 'laughing' },
-  { n: 'sam', label: 'SAM', x: 590, y: 560, color: '#7ed957', face: 'smug' },
-  { n: 'jordan', label: 'JORDAN', x: 90, y: 1010, color: '#9b8cff', face: 'smug' },
-  { n: 'priya', label: 'PRIYA', x: 590, y: 1010, color: '#ff7aa8', face: 'laughing' },
+/* ── HOOK pieces (owner, 13 Dec: "literally show your friends betting against you"; "the ENTIRE screen must be
+   engaging, with many different attention-grabbing elements"). Every zone moves from frame 0: spinning rays, LEO vs YOU,
+   bet chips flying from each friend into Leo's pile, a live vote meter, laughing-emoji bursts, then Ava's chip to YOU,
+   the meter tipping under 33% and the 🐶 UNDERDOG ×3 badge (the game's mechanic, inside the hook). ── */
+const HOOK_FRIENDS: { n: CastName; who: string; face: 'laughing' | 'smug' }[] = [
+  { n: 'maya', who: 'Maya', face: 'laughing' },
+  { n: 'sam', who: 'Sam', face: 'smug' },
+  { n: 'jordan', who: 'Jordan', face: 'smug' },
+  { n: 'priya', who: 'Priya', face: 'laughing' },
+  { n: 'ava', who: 'Ava', face: 'laughing' },
 ];
+const FR_W = 160, FR_H = 220, FR_Y = 1140, FR_X = (i: number) => 58 + i * (FR_W + 16);
+const FR_COL = ['#ffb347', '#7ed957', '#9b8cff', '#ff7aa8', '#ffd25e'];
+const PL_Y = 530, PL_W = 360, PL_H = 365, LEO_X = 60, YOU_X = 540;
+const PILE_Y = 905;
+
+const Rays: React.FC<{ tint?: string }> = ({ tint = 'rgba(255,255,255,.055)' }) => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{ background: `repeating-conic-gradient(from ${f * 1.4}deg at 50% 46%, ${tint} 0deg 9deg, rgba(0,0,0,0) 9deg 18deg)` }} />;
+};
+
+/** A friend's bet chip (their in-app animal) thrown in an arc from (x0,y0) to (x1,y1), landing at `at + 11`. */
+const FlyChip: React.FC<{ who: string; at: number; x0: number; y0: number; x1: number; y1: number; size?: number }> = ({ who, at, x0, y0, x1, y1, size = 78 }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const k = Math.min(1, (f - at) / 11);
+  const e = 1 - (1 - k) * (1 - k);
+  const x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e - Math.sin(Math.PI * k) * 220;
+  const land = f >= at + 11 ? Math.max(0, 1 - (f - at - 11) / 6) : 0;
+  return (
+    <div style={{ position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size, transform: `rotate(${(1 - k) * 360}deg) scale(${1 + 0.25 * land})` }}>
+      <div style={{ width: size, height: size, borderRadius: '50%', background: '#fff', border: `5px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 5px 0 rgba(0,0,0,.4)', overflow: 'hidden' }}>
+        <Avatar animal={ANIMAL[who]} size={size * 0.92} bobAmount={0} swayDegrees={0} flat mood="happy" />
+      </div>
+    </div>
+  );
+};
+
+/** Laughing emojis bubbling up from a friend after they bet. */
+const Bubbles: React.FC<{ x: number; y: number; from: number; to: number; set: string[]; seed: string }> = ({ x, y, from, to, set, seed }) => {
+  const f = useCurrentFrame();
+  if (f < from || f >= to) return null;
+  return (
+    <>
+      {Array.from({ length: 6 }, (_, k) => {
+        const life = 34, born = from + k * 9;
+        const age = (f - born) % (life * 2);
+        if (f < born || age >= life) return null;
+        const p = age / life;
+        const dx = (random(`${seed}${k}`) - 0.5) * 120 + Math.sin(p * 6 + k) * 14;
+        return <div key={k} style={{ position: 'absolute', left: x + dx - 30, top: y - p * 190, fontSize: 56, opacity: p < 0.15 ? p / 0.15 : 1 - Math.max(0, (p - 0.6) / 0.4), transform: `scale(${0.6 + 0.5 * p})` }}>{set[k % set.length]}</div>;
+      })}
+    </>
+  );
+};
+
+/** Live vote meter: LEO share vs YOU share, sliding as chips land. */
+const Meter: React.FC<{ leo: number; you: number; tipAt: number }> = ({ leo, you, tipAt }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const tot = Math.max(1, leo + you);
+  const share = leo + you === 0 ? 0.5 : leo / tot;
+  const tip = f >= tipAt ? spring({ frame: f - tipAt, fps, config: SPRING.pop }) : 0;
+  return (
+    <div style={{ position: 'absolute', left: 70, top: 1015, width: 830, height: 66, borderRadius: 33, border: `6px solid ${INK}`, overflow: 'hidden', background: colors.gold, boxShadow: '0 6px 0 rgba(0,0,0,.4)' }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${share * 100}%`, background: LEO_C, borderRight: `5px solid ${INK}` }} />
+      <div style={{ position: 'absolute', left: 22, top: 2, fontFamily: fonts.display, fontWeight: 800, fontSize: 44, color: INK }}>LEO {leo}</div>
+      <div style={{ position: 'absolute', right: 22, top: 2, fontFamily: fonts.display, fontWeight: 800, fontSize: 44, color: INK }}>YOU {you}</div>
+      {tip > 0.01 && <div style={{ position: 'absolute', left: 0, right: 0, top: 2, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: 40, color: '#fff', ...stroke(5), transform: `scale(${tip})` }}>20% · under 33%!</div>}
+    </div>
+  );
+};
+
+/** Mini face card for the friends' row. */
+const MiniFace: React.FC<{ n: CastName; label: string; x: number; y: number; color: string; cues: Cue[]; seed: number; glow?: number; flip?: boolean }> = ({ n, label, x, y, color, cues, seed, glow = 0, flip }) => (
+  <div style={{ position: 'absolute', left: x, top: y, width: FR_W, height: FR_H, borderRadius: 24, border: `6px solid ${glow > 0 ? colors.gold : INK}`, background: color, overflow: 'hidden', boxShadow: glow > 0 ? `0 0 ${50 * glow}px rgba(255,194,61,.95)` : `0 8px 0 ${INK}`, transform: `scale(${1 + 0.12 * glow})` }}>
+    <CloseUp name={n} w={FR_W} h={FR_H} s={0.27} cx={FR_W / 2} cy={FR_H * 0.47} cues={cues} seed={seed} flip={flip} />
+    <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: INK, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: 32, color: '#fff', padding: '0 0 4px' }}>{label}</div>
+  </div>
+);
+
+const HookScene: React.FC = () => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const LAND = 11;
+  const leoN = t.stamps.filter((a) => f >= a + LAND).length;
+  const youN = f >= t.ava_in + LAND ? 1 : 0;
+  const badge = t.ava_in + 16;
+  const avaG = f >= t.ava_in ? Math.min(1, spring({ frame: f - t.ava_in, fps, config: SPRING.pop })) : 0;
+  const prove = f >= v.h3 ? 0.5 + 0.5 * Math.sin((f - v.h3) / 3) : 0;
+  const vs = 1 + 0.08 * Math.sin(f / 4);
+  return (
+    <>
+      <AbsoluteFill style={{ background: 'radial-gradient(80% 60% at 50% 46%, #4a1a7e 0%, #120328 80%)' }} />
+      <Rays />
+      {/* the two players */}
+      <FaceCard name="leo" label="LEO 🐶" x={LEO_X} y={PL_Y} w={PL_W} h={PL_H} s={0.52} color="#245f86" seed={211}
+        cues={[{ at: 0, face: 'smug' }, { at: 30, face: 'laughing' }, { at: t.ava_in + 4, face: 'shocked' }, { at: v.h3 + 10, face: 'smug' }]} px={48} />
+      <div style={{ position: 'absolute', left: 0, top: 0, transform: `scale(${1 + 0.06 * prove})`, transformOrigin: `${YOU_X + PL_W / 2}px ${PL_Y + PL_H / 2}px`, width: 1080, height: 1920 }}>
+        <YouCard x={YOU_X} y={PL_Y} w={PL_W} h={PL_H} glow={f >= t.ava_in + LAND} />
+      </div>
+      <div style={{ position: 'absolute', left: 370, top: 660, width: 200, textAlign: 'center', transform: `scale(${vs}) rotate(-6deg)`, fontFamily: fonts.display, fontWeight: 800, fontSize: 86, color: colors.gold, ...stroke(8) }}>VS</div>
+      {/* the friends' row, each betting */}
+      {HOOK_FRIENDS.map((p, i) => {
+        const at = i < 4 ? t.stamps[i] : t.ava_in;
+        const cues: Cue[] = i < 4 ? [{ at: 0, face: 'master' }, { at, face: p.face }] : [{ at: 0, face: 'master' }, { at, face: 'happy' }];
+        return <MiniFace key={p.n} n={p.n} label={p.who.toUpperCase()} x={FR_X(i)} y={FR_Y} color={FR_COL[i]} cues={cues} seed={230 + i} glow={i === 4 ? avaG : 0} flip={i >= 3} />;
+      })}
+      {/* Ava, still deciding */}
+      {f < t.ava_in && (
+        <div style={{ position: 'absolute', left: FR_X(4) + FR_W - 60, top: FR_Y - 70, fontSize: 70, transform: `scale(${1 + 0.15 * Math.sin(f / 3)})` }}>🤔</div>
+      )}
+      {HOOK_FRIENDS.slice(0, 4).map((p, i) => (
+        <Bubbles key={`b${p.n}`} x={FR_X(i) + FR_W / 2} y={FR_Y - 10} from={t.stamps[i] + 8} to={t.c_intro} set={i % 2 ? ['😂', '🐶'] : ['🤣', '😂']} seed={`hb${i}`} />
+      ))}
+      {/* chips fly into the piles */}
+      {HOOK_FRIENDS.slice(0, 4).map((p, i) => (
+        <FlyChip key={`c${p.n}`} who={p.who} at={t.stamps[i]} x0={FR_X(i) + FR_W / 2} y0={FR_Y + 60} x1={LEO_X + 50 + i * 87} y1={PILE_Y + 40} />
+      ))}
+      <FlyChip who="Ava" at={t.ava_in} x0={FR_X(4) + FR_W / 2} y0={FR_Y + 60} x1={YOU_X + PL_W / 2} y1={PILE_Y + 40} size={86} />
+      <Meter leo={leoN} you={youN} tipAt={t.ava_in + LAND + 2} />
+      {/* stamps on the friends (kept from cut 1: the owner liked the slam + sound) */}
+      {HOOK_FRIENDS.slice(0, 4).map((p, i) => <Stamp key={`s${p.n}`} text="→ LEO" at={t.stamps[i]} x={FR_X(i) + FR_W / 2} y={FR_Y - 34} bg={LEO_C} px={36} rot={i % 2 ? 8 : -8} />)}
+      <Stamp text="→ YOU 🤞" at={t.ava_in} x={FR_X(4) + FR_W / 2 - 40} y={FR_Y - 44} bg={colors.gold} px={38} rot={7} />
+      {/* the underdog badge: the game's ×3 rule, visible inside the hook */}
+      {f >= badge && (
+        <div style={{ position: 'absolute', left: YOU_X - 40, top: PL_Y + 14, width: PL_W + 80, textAlign: 'center', transform: `scale(${spring({ frame: f - badge, fps, config: { stiffness: 420, damping: 14, mass: 0.6 } }) * (1 + 0.05 * Math.sin(f / 3))}) rotate(-7deg)` }}>
+          <span style={{ background: colors.magenta, border: `6px solid ${INK}`, borderRadius: 18, padding: '2px 16px', fontFamily: fonts.display, fontWeight: 800, fontSize: 50, color: '#fff', whiteSpace: 'nowrap', boxShadow: '0 6px 0 rgba(0,0,0,.45)', ...stroke(4) }}>🐶 UNDERDOG ×3</span>
+        </div>
+      )}
+      {/* flash on "now prove them all wrong" */}
+      {f >= v.h3 && f < v.h3 + 6 && <AbsoluteFill style={{ background: `rgba(255,236,170,${0.45 * (1 - (f - v.h3) / 6)})` }} />}
+    </>
+  );
+};
+
+/** The wheel screen: the app's wheel really spins while the voice explains the game, and lands on Party. */
+const WHEEL_SIZE = 640, WHEEL_X = 220, WHEEL_Y = 520;
+const wheelProps = () => ({ size: WHEEL_SIZE, land: 'random' as const, spinStart: t.c_intro + 2, spinEnd: t.c_card - 16, turns: 5 });
+
+const WheelScene: React.FC = () => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const wp = wheelProps();
+  const landed = f >= wp.spinEnd;
+  const lab = landed ? spring({ frame: f - wp.spinEnd, fps, config: SPRING.pop }) : 0;
+  const R0 = WHEEL_SIZE / 2;
+  const sIn = spring({ frame: f - t.c_intro, fps, config: SPRING.pop });
+  return (
+    <>
+      <Plate file="bg_night_back" blur={16} dim={0.35} />
+      <Rays tint="rgba(255,77,77,.07)" />
+      <div style={{ position: 'absolute', left: WHEEL_X, top: WHEEL_Y, width: WHEEL_SIZE, height: WHEEL_SIZE, transform: `scale(${sIn})` }}>
+        <Wheel {...wp} />
+        {/* in Party mode the red slice is the app's Party slice (🍻 in the app, 🎉 in reels: PARTY_POSITIONING §3) */}
+        {landed && (
+          <div style={{ position: 'absolute', left: R0 - 58, top: R0 - R0 * 0.71 - 58, width: 116, height: 116, borderRadius: '50%', background: '#fff', border: `5px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 70, transform: `scale(${lab})` }}>🎉</div>
+        )}
+      </div>
+      {/* the friends around the table, each about to bet */}
+      <div style={{ position: 'absolute', left: 60, top: 1250, width: 860, display: 'flex', justifyContent: 'space-between' }}>
+        {(['Leo', 'Maya', 'Sam', 'Jordan', 'Priya', 'Ava'] as const).map((w, i) => <BetChip key={w} who={w} at={v.s1 + 20 + i * 5} i={i} size={96} cheer={landed} />)}
+      </div>
+      {lab > 0.01 && (
+        <div style={{ position: 'absolute', top: 1170, left: 70, width: 850, textAlign: 'center', transform: `scale(${lab}) rotate(-3deg)` }}>
+          <span style={{ background: PARTY, border: `6px solid ${INK}`, borderRadius: 22, padding: '4px 30px', fontFamily: fonts.display, fontWeight: 800, fontSize: 70, color: '#fff', ...stroke(5) }}>🎉 PARTY</span>
+        </div>
+      )}
+    </>
+  );
+};
+
+/** The challenge screen: the card over the living room, a demo tower going up and a 30-second clock. */
+const DEMO_BASE = 1520;
+const CardScene: React.FC = () => {
+  const f = useCurrentFrame();
+  const a0 = t.c_card + 24;
+  const demo = Array.from({ length: 6 }, (_, k) => a0 + k * 13);
+  const sec = Math.max(24, 30 - Math.floor(Math.max(0, f - a0) / 18));
+  return (
+    <>
+      <Living cues={{ ava: [{ at: 0, face: 'happy' }], leo: [{ at: 0, face: 'smug' }], maya: [{ at: 0, face: 'laughing' }], sam: [{ at: 0, face: 'happy' }], jordan: [{ at: 0, face: 'shocked' }], priya: [{ at: 0, face: 'laughing' }] }} />
+      <AbsoluteFill style={{ background: 'rgba(16,4,36,.28)' }} />
+      <div style={{ position: 'absolute', left: 300, top: DEMO_BASE, width: 480, height: 26, borderRadius: 13, background: '#8a5a33', border: `6px solid ${INK}` }} />
+      <Tower x={540} times={demo} seed="demo" base={DEMO_BASE} />
+      <div style={{ position: 'absolute', left: 90, top: 1060, transform: `rotate(-6deg) scale(${1 + 0.05 * Math.sin(f / 2.5)})` }}>
+        <span style={{ display: 'inline-block', background: '#fff', border: `6px solid ${INK}`, borderRadius: 24, padding: '0 16px', fontFamily: fonts.display, fontWeight: 800, fontSize: 76, color: INK, boxShadow: '0 8px 0 rgba(0,0,0,.4)' }}>{`⏱ 0:${String(sec).padStart(2, '0')}`}</span>
+      </div>
+      <Bubbles x={700} y={1250} from={a0 + 10} to={t.c_face} set={['🔥', '🥤', '😱']} seed="cardb" />
+    </>
+  );
+};
 
 export const TowerScenes: React.FC<{ variant: string }> = () => {
   const f = useCurrentFrame();
@@ -224,39 +412,23 @@ export const TowerScenes: React.FC<{ variant: string }> = () => {
   const ducked = (x: number) => ((t.spans as number[][]).some(([a, b]) => x >= a - 4 && x <= b + 6) ? 0.06 : 0.15);
   const frozen = inR(f, t.c_freeze, t.c_unfreeze);
   const slam = (x: number) => (t.stamps.some((s) => x >= s && x < s + 4) || (x >= t.ava_in && x < t.ava_in + 5) ? 7 : 0);
-  const avaIn = spring({ frame: f - t.ava_in, fps, config: SPRING.pop });
   return (
     <AbsoluteFill style={{ background: '#120328', overflow: 'hidden' }}>
       {/* ── HOOK (0 → c_intro): every friend bets against you… except one ── */}
-      <Shot a={0} b={t.c_intro} push={0.06} origin="50% 55%" shake={slam}>
-        <AbsoluteFill style={{ background: 'radial-gradient(80% 60% at 50% 55%, #3a1466 0%, #120328 80%)' }} />
-        {HOOK_FRIENDS.map((p, i) => (
-          <FaceCard key={p.n} name={p.n} label={p.label} x={p.x} y={p.y} color={p.color} seed={210 + i} flip={p.x > 500}
-            cues={[{ at: 0, face: 'master' }, { at: t.stamps[i], face: p.face }]} />
-        ))}
-        {HOOK_FRIENDS.map((p, i) => <Stamp key={`s${p.n}`} text="→ LEO 🐶" at={t.stamps[i]} x={p.x + 200} y={p.y - 30} bg={LEO_C} rot={i % 2 ? 8 : -9} />)}
-        {f >= t.ava_in && (
-          <>
-            <AbsoluteFill style={{ background: `rgba(10,3,24,${0.72 * Math.min(1, avaIn)})` }} />
-            <div style={{ position: 'absolute', inset: 0, transform: `scale(${0.4 + 0.6 * avaIn})`, transformOrigin: '540px 900px' }}>
-              <FaceCard name="ava" label="AVA" x={250} y={560} w={580} h={640} s={0.84} color="#ffd25e" seed={215} cues={[{ at: 0, face: 'happy' }]} px={64} />
-              <Stamp text="→ YOU 🤞" at={t.ava_in + 6} x={540} y={515} bg={colors.gold} px={68} rot={-7} />
-            </div>
-          </>
-        )}
+      <Shot a={0} b={t.c_intro} push={0.05} origin="50% 55%" shake={slam}>
+        <HookScene />
       </Shot>
       <PovBar text="POV: every friend bet against you 😤" end={t.c_intro} />
 
-      {/* ── THE GAME in one line, on the real wheel screen ── */}
+      {/* ── THE GAME in one line, while the app's wheel really spins (owner, 13 Dec: the visual must match the sound) ── */}
       <Shot a={t.c_intro} b={t.c_card} push={0.03}>
-        <Plate file="bg_night_back" blur={16} dim={0.3} />
-        <AppPhone screen="f3_the-wheel" push={lin(f, t.c_intro, t.c_card, 1.0, 1.04)} />
+        <WheelScene />
       </Shot>
 
       {/* ── the real bank card ── */}
       <Shot a={t.c_card} b={t.c_face} push={0.04}>
-        <Plate file="bg_night_back" blur={16} dim={0.4} />
-        <PartyCard r={[t.c_card + 1, t.c_face]} top={640} />
+        <CardScene />
+        <PartyCard r={[t.c_card + 1, t.c_face]} top={470} />
       </Shot>
 
       {/* ── Leo, the favourite ── */}
@@ -289,6 +461,8 @@ export const TowerScenes: React.FC<{ variant: string }> = () => {
             backA={[{ name: 'Ava', animal: ANIMAL.Ava }]}
             backB={[{ name: 'Maya', animal: ANIMAL.Maya }, { name: 'Sam', animal: ANIMAL.Sam }, { name: 'Jordan', animal: ANIMAL.Jordan }, { name: 'Priya', animal: ANIMAL.Priya }]} />
         </AppPhone>
+        <Pill text="🫵 YOU + 🐼 AVA: ×3 POINTS" at={v.s6b + Math.round(D.s6b * 0.35)} x={495} y={1330} bg={colors.gold} px={54} rot={-3} />
+        <Pill text="🐶 underdog = 3 sips each 🥤" at={v.s7 + Math.round(D.s7 * 0.45)} x={495} y={1430} bg="#fff" px={50} rot={3} />
       </Shot>
 
       {/* ── THE RACE: two towers, a 30-second clock, a freeze on the stakes, Leo's crash ── */}
@@ -330,13 +504,13 @@ export const TowerScenes: React.FC<{ variant: string }> = () => {
       <Shot a={t.c_sips} b={t.end} push={0.06}>
         <Living cues={{ ava: [{ at: 0, face: 'laughing' }], leo: [{ at: 0, face: 'sad' }], maya: [{ at: 0, face: 'sad' }], sam: [{ at: 0, face: 'laughing' }], jordan: [{ at: 0, face: 'sad' }], priya: [{ at: 0, face: 'laughing' }] }} />
         <AbsoluteFill style={{ background: 'rgba(16,4,36,.35)' }} />
-        <Pill text="🎉 AVA: ×3 POINTS" at={t.c_sips + 2} x={495} y={1060} bg={colors.gold} px={64} rot={-3} />
-        <Pill text="🥤 Leo's backers: 3 sips each" at={v.s17 + Math.round(D.s17 * 0.5)} x={495} y={1220} bg="#fff" px={50} rot={3} />
+        <Pill text="🎉 YOU + AVA: ×3 POINTS" at={t.c_sips + 2} x={495} y={1060} bg={colors.gold} px={64} rot={-3} />
+        <Pill text="🥤 Leo's backers: 3 sips each" at={v.s17 + Math.round(D.s17 * 0.4)} x={495} y={1220} bg="#fff" px={50} rot={3} />
       </Shot>
 
       {/* ── CAPTIONS: every voice line, word for word ── */}
-      <Say id="h2" text="except *one.*" px={84} top={1330} until={v.h3} />
-      <Say id="h3" text="now prove them *all wrong.*" px={80} top={1330} until={t.c_intro} />
+      <Say id="h2" text="except *one.*" px={84} top={1395} until={v.h3} />
+      <Say id="h3" text="now prove them *all wrong.*" px={74} top={1395} until={t.c_intro} />
       <Say id="s1" text="in *Underdog*, you *bet on which friend wins* the challenge" px={58} top={262} until={t.c_card} />
       <Say id="s2" text="tonight: who can *stack cups the highest* in *30 seconds?*" px={58} top={262} until={t.c_face} />
       <Say id="s3" text="you're up against *Leo*" px={72} top={262} until={v.s3b} />
@@ -344,8 +518,8 @@ export const TowerScenes: React.FC<{ variant: string }> = () => {
       <Say id="s4" text="so the whole room *backs Leo*" px={68} top={1340} until={v.s5} />
       <Say id="s5" text="except *Ava.*" px={84} top={1340} until={t.c_rule} />
       <Say id="s6" text="a third of the vote or less? you're the *underdog*" px={58} top={262} until={v.s6b} />
-      <Say id="s6b" text="if you win, Ava gets *triple points*" px={66} top={262} until={v.s7} />
-      <Say id="s7" text="and in *Party mode*, everyone who bet on Leo… *sips* 🥤" px={56} top={262} until={t.c_race} />
+      <Say id="s6b" text="if you win, *you AND Ava* get *triple points*" px={62} top={262} until={v.s7} />
+      <Say id="s7" text="and in *Party mode*, because you're the *underdog*, everyone who bet on Leo… sips *3 times* 🥤" px={52} top={262} until={t.c_race} />
       <Say id="s8" text="*30 seconds.* go!" px={84} top={262} until={v.s9} />
       <Say id="s9" text="Leo's flying. *six! seven! eight!*" px={70} top={262} until={v.s10} />
       <Say id="s10" text="you? *only five.*" px={84} top={262} until={t.c_freeze} />
@@ -354,8 +528,8 @@ export const TowerScenes: React.FC<{ variant: string }> = () => {
       <Say id="s13" text="it's *all on the floor!*" px={80} top={262} until={v.s14} />
       <Say id="s14" text="*3… 2… 1!*" px={100} top={262} until={t.c_win} />
       <Say id="s15" text="7 cups to 0. you *proved them all wrong!*" px={66} top={262} until={t.c_pay} />
-      <Say id="s16" text="Ava *called it.* *triple points!*" px={76} top={262} until={t.c_sips} />
-      <Say id="s17" text="everyone else? *3 sips each* 🥤" px={70} top={262} until={t.end} />
+      <Say id="s16" text="*triple points* for *you AND Ava!*" px={70} top={262} until={t.c_sips} />
+      <Say id="s17" text="everyone who backed Leo? *3 sips each* 🥤" px={64} top={262} until={t.end} />
 
       <EndCard at={t.end} question="Who'd bet against YOU? Tag them 👇" seed="t21-end" glow="#7a0f3a" />
 
@@ -364,12 +538,16 @@ export const TowerScenes: React.FC<{ variant: string }> = () => {
       <Audio src={staticFile('vo/t21_A.wav')} volume={1} name="voice-over" />
       <Fx n="boom" at={0} v={0.55} />
       {t.stamps.map((a: number, i: number) => <Fx key={`st${a}`} n="thunk" at={a} v={0.7 + i * 0.05} />)}
-      {t.stamps.map((a: number, i: number) => <Sfx key={`sc${a}`} name="coin" at={a + 1} volume={0.35 + i * 0.05} />)}
+      {t.stamps.map((a: number, i: number) => <Sfx key={`sc${a}`} name="coin" at={a + 11} volume={0.35 + i * 0.05} />)}
+      <Sfx name="coin" at={t.ava_in + 11} volume={0.6} />
+      <Sfx name="underdog" at={t.ava_in + 16} volume={0.6} />
       <Sfx name="land" at={t.ava_in} volume={0.8} />
       <Sfx name="ding" at={t.ava_in + 6} volume={0.7} />
       <Sfx name="riser" at={v.h3} volume={0.35} />
       {[t.c_intro, t.c_card, t.c_face, t.c_bets, t.c_rule, t.c_race, t.c_pay, t.c_sips].map((a: number) => <Sfx key={`w${a}`} name="whoosh" at={a} volume={0.3} />)}
-      <Fx n="wheelticks" at={t.c_intro + 4} v={0.5} />
+      {wheelTickFrames(wheelProps(), 3).map((a) => <Sfx key={`wt${a}`} name="tick" at={a} volume={0.45} />)}
+      <Sfx name="land" at={wheelProps().spinEnd} volume={0.7} />
+      {Array.from({ length: 6 }, (_, k) => t.c_card + 24 + k * 13).map((a) => <Sfx key={`dc${a}`} name="pop" at={a} volume={0.3} />)}
       <Sfx name="reveal" at={t.c_card + 1} volume={0.6} />
       <Sfx name="pop" at={v.s3b + 4} volume={0.5} />
       {t.bets.map((a: number, i: number) => <Sfx key={`b${a}`} name="ding" at={a} volume={0.4 + i * 0.08} />)}

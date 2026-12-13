@@ -26,3 +26,12 @@
 | Transcript (phone copy) = script | PASS ("loses too" is written "loses 2" by the speech-to-text, the audio says "too") |
 | Compliance | PASS: adults, 18+ on the card, plain unbranded cups, no drinks shown, "×3 points", no competitor names, browser-join wording on the end card |
 | Length | NOTE: 69 s, longer than Test 18 A/C (61 s); the reading-time rule plus the full loop set it |
+
+
+## v2 (13 Dec, owner edits) — re-checked
+- Hook rebuilt: LEO vs YOU + five friends; chips fly to Leo's pile, live vote meter, emoji bursts, Ava's chip to YOU, meter "20% · under 33%!", 🐶 UNDERDOG ×3 badge (mechanic inside the hook). Every zone moves from frame 0. PASS
+- Wheel screen: the app's logo wheel spins under the wheel-tick sounds (ticks placed on real slice crossings) and lands on the red Party slice (🎉) with a "🎉 PARTY" label; six bettor avatars drop in. PASS (sound = picture)
+- Challenge screen: living room with the cast, a demo cup tower going up with pops, a ticking 0:30 clock, emoji bursts. PASS
+- VO: "If you win, you AND Ava get triple points." / "And in Party mode, because you're the underdog, everyone who bet on Leo… sips three times." / "Triple points for you AND Ava!" / "Everyone who backed Leo? Three sips each!" Pills on the rule screen and payoff match. Whisper: 0 mismatches. PASS
+- End: cut to the end card 22 frames after the last line (was 64). PASS
+- QA: master + phone copy -14.0 LUFS, peak -1.4 dBFS, black 0, 71.4 s. Phone copy re-encoded at CRF 35 (6.5 MB) so Drive accepts the upload.
