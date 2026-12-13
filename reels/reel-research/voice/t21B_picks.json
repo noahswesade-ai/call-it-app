@@ -1,0 +1,112 @@
+{
+ "hb1": {
+  "heard": "Eight cups and he lost it all.",
+  "match": true,
+  "sec": 1.53
+ },
+ "hb2": {
+  "heard": "Here's how.",
+  "match": true,
+  "sec": 0.63
+ },
+ "s1": {
+  "heard": "In Underdog, you bet on which friend wins the challenge.",
+  "match": true,
+  "sec": 2.77
+ },
+ "s2": {
+  "heard": "Tonight, who can stack cups the highest in 30 seconds?",
+  "match": true,
+  "sec": 2.96
+ },
+ "s3": {
+  "heard": "You're up against Leo.",
+  "match": true,
+  "sec": 1.1
+ },
+ "s3b": {
+  "heard": "He has never lost a party game.",
+  "match": true,
+  "sec": 1.62
+ },
+ "s4": {
+  "heard": "So the whole room backs Leo.",
+  "match": true,
+  "sec": 1.36
+ },
+ "s5": {
+  "heard": "except AVA.",
+  "match": true,
+  "sec": 0.82
+ },
+ "s6": {
+  "heard": "a third of the vote or less, you're the underdog.",
+  "match": true,
+  "sec": 2.43
+ },
+ "s6b": {
+  "heard": "If you win, you and Ava get triple points.",
+  "match": true,
+  "sec": 2.38
+ },
+ "s7": {
+  "heard": "And in party mode, because you're the underdog, everyone who bet on Leo sips three times.",
+  "match": true,
+  "sec": 4.97
+ },
+ "s8": {
+  "heard": "30 seconds, go.",
+  "match": true,
+  "sec": 1.31
+ },
+ "s9": {
+  "heard": "Leo's flying. Six. Seven. Eight.",
+  "match": true,
+  "sec": 3.14
+ },
+ "s10": {
+  "heard": "You only five.",
+  "match": true,
+  "sec": 1.14
+ },
+ "s11": {
+  "heard": "If you lose, Ava loses too.",
+  "match": true,
+  "sec": 1.78
+ },
+ "s12": {
+  "heard": "Leo goes for nine.",
+  "match": true,
+  "sec": 1.16
+ },
+ "s13": {
+  "heard": "It's all on the floor.",
+  "match": true,
+  "sec": 0.94
+ },
+ "s14": {
+  "heard": "Three, two, one.",
+  "match": true,
+  "sec": 1.17
+ },
+ "s15": {
+  "heard": "Seven cups to zero, you proved them all wrong.",
+  "match": true,
+  "sec": 2.58
+ },
+ "s16": {
+  "heard": "Triple points for you and Ava.",
+  "match": true,
+  "sec": 1.52
+ },
+ "s17": {
+  "heard": "Everyone who backed Leo. Three sips each.",
+  "match": true,
+  "sec": 2.34
+ },
+ "s18": {
+  "heard": "So, who in your group would bet against you?",
+  "match": true,
+  "sec": 1.97
+ }
+}

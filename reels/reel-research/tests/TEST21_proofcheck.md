@@ -35,3 +35,8 @@
 - VO: "If you win, you AND Ava get triple points." / "And in Party mode, because you're the underdog, everyone who bet on Leo… sips three times." / "Triple points for you AND Ava!" / "Everyone who backed Leo? Three sips each!" Pills on the rule screen and payoff match. Whisper: 0 mismatches. PASS
 - End: cut to the end card 22 frames after the last line (was 64). PASS
 - QA: master + phone copy -14.0 LUFS, peak -1.4 dBFS, black 0, 71.4 s. Phone copy re-encoded at CRF 35 (6.5 MB) so Drive accepts the upload.
+
+## Reels 2 and 3 (13 Dec, built on the owner's "Yes, build both")
+- **T21A-ES** (Spanish, 75.7 s): every visible word and the voice are Spanish (app words from src/i18n/game/es.ts, the bank's Spanish prompt). No English anywhere: the English upset-screen screenshot is replaced by the living room + "🐶 UNDERDOG ×3" pill; AppReveal in `lang="es"` (its "MULTIPLICADOR 3×" title shrunk for es so it fits the phone). POV bar shortened to "POV: todos contra ti 😤" so it stays 2 lines. Whisper: all lines match except "Ava" heard as "Abba" (normal Spanish /b/) and "por qué" spelled "porque" (spelling only). "¿Tú? Solo cinco." lost its "¿Tú?" in synthesis → re-recorded as "¿Y tú? Solo cinco." PASS
+- **T21B-Crash** (68.5 s): frame 0 = Leo's tower mid-fall, shocked face, LEO · 0, ❌ (moved off his face), five friends reacting with emoji bursts, native white bar + voice from 0.07 s; "here's how" with the crash rewinding (scanlines, ⏪ 30 s) into the wheel at 3.2 s. After that identical to T21A v2. Whisper: 0 mismatches. PASS
+- QA: both masters and phone copies -14.0 LUFS, peak ≤ -1.3 dBFS, black 0.

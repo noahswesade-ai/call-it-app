@@ -25,7 +25,7 @@ import { PIZZA_IDS, ColdPizza, PIZZA_TOTAL } from './reels/ColdPizza';
 import { POKER_IDS, PokerFace, POKER_TOTAL } from './reels/PokerFace';
 import { SEARCH_IDS, SearchHistory, SEARCH_TOTAL } from './reels/SearchHistory';
 import { ExScenes, EX_IDS, exTotal } from './reels/ExScenes';
-import { TOWER_IDS, TowerScenes, TOWER_TOTAL } from './reels/TowerScenes';
+import { TOWER_IDS, TowerScenes, TOWER_TOTALS } from './reels/TowerScenes';
 import { SAM_IDS, SamScenes, samTotal } from './reels/SamScenes';
 import { SNACK_DURATION, SNACK_VARIANTS, SnackGuess } from './reels/SnackGuess';
 import { STRAIGHT_DURATION, STRAIGHT_VARIANTS, StraightFace } from './reels/StraightFace';
@@ -69,7 +69,7 @@ export const Root: React.FC = () => (
     {/* ── Test 21 (party, 13 Dec): "cup tower"; the FIRST 2 SECONDS are the variable. Plan: reel-research/tests/TEST21_firsttwo.md ── */}
     <Folder name="Test21-CupTower">
       {Object.keys(TOWER_IDS).map((id) => (
-        <Composition key={id} id={id} component={TowerScenes} durationInFrames={TOWER_TOTAL} {...v} defaultProps={{ variant: id }} />
+        <Composition key={id} id={id} component={TowerScenes} durationInFrames={TOWER_TOTALS[id]} {...v} defaultProps={{ variant: id }} />
       ))}
     </Folder>
     <Folder name="Test18-TextYourEx">
