@@ -1,0 +1,67 @@
+{
+ "h1": {
+  "heard": "How many bones does a shark have?",
+  "match": true,
+  "sec": 1.55
+ },
+ "h2": {
+  "heard": "Quick guess.",
+  "match": true,
+  "sec": 0.73
+ },
+ "d1": {
+  "heard": "Dad says, easily 200.",
+  "match": true,
+  "sec": 1.79
+ },
+ "g1": {
+  "heard": "Grandma says zero.",
+  "match": true,
+  "sec": 1.11
+ },
+ "f1": {
+  "heard": "Everyone laughed and bet on dad.",
+  "match": true,
+  "sec": 1.76
+ },
+ "f2": {
+  "heard": "except you.",
+  "match": true,
+  "sec": 0.82
+ },
+ "x1": {
+  "heard": "Nobody believed her, so if she's right, you win triple points.",
+  "match": true,
+  "sec": 3.47
+ },
+ "r1": {
+  "heard": "The answer is...",
+  "match": true,
+  "sec": 0.91
+ },
+ "r2": {
+  "heard": "zero.",
+  "match": true,
+  "sec": 0.53
+ },
+ "r3": {
+  "heard": "Sharks don't have a single bone. It's all cartilage.",
+  "match": true,
+  "sec": 2.76
+ },
+ "w1": {
+  "heard": "Grandma wins, and you triple points.",
+  "match": true,
+  "sec": 2.47
+ },
+ "e1": {
+  "heard": "Never bet against grandma.",
+  "match": true,
+  "sec": 1.52
+ },
+ "e2": {
+  "heard": "So what did you guess?",
+  "match": true,
+  "sec": 1.18
+ }
+}

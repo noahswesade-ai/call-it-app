@@ -1,0 +1,121 @@
+"""Test 23 "shark bones" (14 Dec 2026): guess-along, family (Classic, points). Plan: reel-research/tests/TEST23_playalong.md.
+Real bank question basic-0bpi9g1 (SPOKEN_CLOSEST): "How many bones does a shark have?" -> 0 (cartilage).
+Dad (favourite) says 200, Grandma (underdog) says zero; everyone bets on Dad except YOU -> Grandma wins, you x3.
+
+Usage: ~/.local/reeltools/bin/python reel-research/tools/t23_build_vo.py <tmpdir> [A|LA]
+Writes public/vo/t23_<cut>.wav, src/reels/t23<cut>_timeline.json, reel-research/voice/t23<cut>_picks.json.
+"""
+import json, re, sys, unicodedata
+from pathlib import Path
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent))
+import vo  # noqa: E402
+from t21_build_vo import _gaps  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+FPS = 30
+LINES = {
+    "A": [
+        ("h1", "How many bones does a shark have?", "how many bones does a shark have"),
+        ("h2", "Quick. Guess.", "quick guess"),
+        ("d1", "Dad says… easily two hundred.", "dad says easily two hundred"),
+        ("g1", "Grandma says… zero?", "grandma says zero"),
+        ("f1", "Everyone laughed… and bet on Dad.", "everyone laughed and bet on dad"),
+        ("f2", "Except… you.", "except you"),
+        ("x1", "Nobody believed her. So if she's right… you win triple points.", "nobody believed her so if shes right you win triple points"),
+        ("r1", "The answer is…", "the answer is"),
+        ("r2", "Zero.", "zero"),
+        ("r3", "Sharks don't have a single bone. It's all cartilage.", "sharks dont have a single bone its all cartilage"),
+        ("w1", "Grandma wins. And you? Triple points.", "grandma wins and you triple points"),
+        ("e1", "Never bet against Grandma.", "never bet against grandma"),
+        ("e2", "So… what did you guess?", "so what did you guess"),
+    ],
+}
+VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora"}
+SPEED = {"h1": 1.05, "h2": 1.1, "r1": 0.95, "r2": 0.9}
+
+
+def timeline(D):
+    HOLD = lambda n: int(round(30 * (1 + 0.3 * n)))
+    t = {"vo": {}}
+    v = t["vo"]
+    def say(i, at):
+        v[i] = at
+        return at + D[i]
+    e = say("h1", 3)
+    e = say("h2", e + 4)
+    t["c_dad"] = max(e + 6, v["h1"] + HOLD(7))
+    e = say("d1", t["c_dad"] + 4)
+    t["c_gma"] = e + 6
+    e = say("g1", t["c_gma"] + 8)
+    t["laugh"] = e + 2
+    t["c_fam"] = e + 16
+    e = say("f1", t["c_fam"] + 4)
+    t["chips"] = v["f1"] + int(D["f1"] * 0.55)
+    e = say("f2", e + 4)
+    t["you_chip"] = v["f2"] + 4
+    t["c_app"] = max(e + 10, v["f1"] + HOLD(6))
+    e = say("x1", t["c_app"] + 4)
+    t["alert"] = v["x1"] + int(D["x1"] * 0.4)
+    t["c_count"] = e + 8
+    e = say("r1", t["c_count"] + 4)
+    t["zero"] = e + 30
+    e = say("r2", t["zero"] + 2)
+    t["c_xray"] = e + 6
+    e = say("r3", t["c_xray"] + 2)
+    t["c_win"] = max(e + 8, v["r3"] + HOLD(9))
+    e = say("w1", t["c_win"] + 4)
+    t["end"] = max(e + 10, v["w1"] + HOLD(6))
+    e = say("e1", t["end"] + 6)
+    e = say("e2", e + 6)
+    t["total"] = max(t["end"] + 150, e + 60)
+    t["dur"] = D
+    return t
+
+
+def main():
+    import mlx_whisper
+    deacc = lambda x: "".join(c for c in unicodedata.normalize("NFD", x) if unicodedata.category(c) != "Mn")
+    alias = {"200": ["two", "hundred"], "0": ["zero"]}
+    def norm(x):
+        out = []
+        for w in re.sub(r"[^a-z0-9' ]", " ", deacc(x.lower()).replace("-", " ")).replace("'", "").split():
+            out += alias.get(w, [w])
+        return out
+    tmpdir = Path(sys.argv[1])
+    cut = sys.argv[2] if len(sys.argv) > 2 else "A"
+    lines = LINES[cut]
+    tmpdir.mkdir(parents=True, exist_ok=True)
+    A, D, picks = {}, {}, {}
+    for i, text, want in lines:
+        p = tmpdir / f"{i}.wav"
+        if p.exists():
+            a = vo._read_wav(p)
+        else:
+            a = _gaps(vo.synth(text, VOICE[cut], SPEED.get(i, 1.05)), vo.SR, 0.4)
+            if i == "h1":
+                nz = np.flatnonzero(np.abs(a) > 0.02 * np.abs(a).max())
+                a = a[max(0, nz[0] - int(0.04 * vo.SR)):] if len(nz) else a
+            vo._write_wav(p, a)
+        heard = mlx_whisper.transcribe(str(p), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", **({"language": "es"} if cut == "LA" else {"language": "en"}))["text"].strip()
+        A[i] = a
+        D[i] = int(np.ceil(len(a) / vo.SR * FPS))
+        picks[i] = {"heard": heard, "match": norm(heard) == want.split(), "sec": round(len(a) / vo.SR, 2)}
+        print(i, picks[i], flush=True)
+    t = timeline(D)
+    t["spans"] = sorted([[t["vo"][i], t["vo"][i] + D[i]] for i, _, _ in lines])
+    track = np.zeros(int(t["total"] / FPS * vo.SR) + vo.SR)
+    for i, _, _ in lines:
+        s0 = int(t["vo"][i] / FPS * vo.SR)
+        a = A[i] / max(1e-6, np.abs(A[i]).max()) * 0.8
+        track[s0:s0 + len(a)] += a[: len(track) - s0]
+    vo._write_wav(ROOT / f"public/vo/t23_{cut}.wav", track[: int(t["total"] / FPS * vo.SR)])
+    (ROOT / f"src/reels/t23{cut}_timeline.json").write_text(json.dumps(t, indent=1))
+    (ROOT / f"reel-research/voice/t23{cut}_picks.json").write_text(json.dumps(picks, indent=1))
+    print("total", t["total"], "frames =", round(t["total"] / FPS, 1), "s;", {k: t[k] for k in t if k not in ("vo", "dur", "spans")})
+    print("MISMATCHES:", [i for i in picks if not picks[i]["match"]])
+
+
+if __name__ == "__main__":
+    main()

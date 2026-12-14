@@ -128,3 +128,18 @@ Everything else is Remotion, plus the real app screenshots we already have. **No
 - **Some viewers already know that sharks have no bones.** They'll feel smart and comment, which is fine.
 - **Posting at 01:30 vs tomorrow 13:00:** the owner decides.
 - **T25 needs the owner's footage.**
+
+## 7. Build log (14 Dec, 23:30): T23A-SharkBones
+
+- **Pictures:** 6 ChatGPT images in the cast style (free tier, owner OK), in one chat with `t15_grandma.png` as the style reference. Dad smug, Grandma "…zero?", family laughing, reveal (Grandma sips tea, Dad shocked), shark, x-ray shark (same pose, so a scanner sweep turns one into the other). Saved in `public/cast/t23_*.png` and `~/Downloads/Underdog/chatgpt-t23/`.
+- **Voice:** Kokoro af_heart, 13 lines (`reel-research/tools/t23_build_vo.py`). "Except you." was heard as "Accept you", so it was re-recorded as "Except… you." Speech-to-text on the final mix gives back the exact script.
+- **Reel:** `src/reels/SharkScenes.tsx`, 29.2 s. QA: −14.0 LUFS, peak −1.5 dBFS, 0 black frames.
+- **Fixes after review:** "→ DAD" stamps moved off faces; the face crops in the counter scene re-centred; "GRANDMA WINS" moved below the caption; the app overlay now covers the raw screenshot from the first frame (2 frames had shown placeholder names); the white flash on "ZERO" softened.
+- **Proof-check:**
+  - ✅ Hook-first: question + shark + timer bar at 0 s; the voice asks at 0.1 s; two mini-climaxes (the laugh plus "except you", then the counter falling to ZERO).
+  - ✅ Text readable on solid boxes; captions off faces; IG safe zone kept.
+  - ✅ Real bank question, word for word. Family persona; trivia is allowed in family reels.
+  - ✅ ×3 always "points"; adults only; no drinks; one language; voice-over from 0 s.
+  - ✅ Phone screen fits the glass (full-size still checked). End card unchanged.
+  - ⚖️ Section 1 (teach the whole game: wheel, head-to-head names, the 33% rule) is **deliberately not met**. Per the tracker review (§1–2), explanation-first reels lose people at 2–4 s. This reel shows only the payoff idea: everyone backs the favourite, you back the underdog, the app shows "Only 17% believe in her" and you get ×3 points. The end card covers how to get it. The decision is logged in RESEARCH_INDEX and told to the owner.
+  - ⚠️ Nobody has listened to it by ear yet.
