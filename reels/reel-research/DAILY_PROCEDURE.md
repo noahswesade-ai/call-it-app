@@ -5,7 +5,7 @@ When the owner starts the day's reels ("let's generate the reels for today" or s
 | Step | What happens | Then |
 |---|---|---|
 | **1. Proposal** | Write the day's plan (checklist below) to `reel-research/tests/TEST<N>_<name>.md`, send it to the owner, and summarise it in chat. No VO, no renders, no uploads. | **Wait for the owner's OK on the ideas.** Apply any changes and re-send if asked. |
-| **2. First reel** | Build ONE reel only: the base/variant A, fully finished (VO, render, QA, proof-check, phone copy). Show it to the owner. | **Wait for the owner's OK on the first reel.** Fix what they ask, re-show. |
+| **2. First reel** | Build ONE reel only: the base/variant A, fully finished (VO, render, QA, proof-check, phone copy). Show it to the owner. | **Wait for the owner's OK on the first reel.** Fix what they ask, re-show. **The moment they OK it, send the posting guide FIRST** (Drive day folder + the copy-paste caption and pinned comment in chat): their next step is posting it. Only then start building the rest. |
 | **3. The rest** | Build the other variants and the Spanish reel from the approved first reel, then QA, proof-check, upload, tracker, posting guide, commit. | Ask whether to send the day to the Instagram posting chat for drafts (CLAUDE.md rule 12). |
 
 Research gate still applies before step 1: read `research/RESEARCH_INDEX.md`, `tests/LEARNINGS.md` and the files they point to.
@@ -21,7 +21,7 @@ Research gate still applies before step 1: read `research/RESEARCH_INDEX.md`, `t
 7. **Scene-by-scene storyboard**: time, picture, on-screen text, voice-over line, sound, for every variant (shared parts written once).
 8. **The Spanish reel**: what it is, which Spanish-series variable it tests (see `tests/SPANISH_SERIES.md`), and the matched comparison.
 9. **Schedule**: posting slot per reel (Madrid time) and how it fits the trial-reel cap.
-10. **Caption, hashtags and end-card question** per reel (draft).
+10. **Caption, hashtags and end-card question** per reel (draft). The final posting guide opens with copy-paste blocks: one caption and one pinned comment per language used that day.
 11. **Assets and cost**: what exists, what is new, and whether anything costs money (anything paid needs a separate spending yes).
 12. **Rule check**: persona fit, adults only, sips/drinks rules, "×3 points", browser-join wording, no competitor names, safe zones, length estimate (reading-time rule).
 13. **Risks and open questions** for the owner.

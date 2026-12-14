@@ -3,7 +3,7 @@
 Every posting day gets its own folder in Drive: **Underdog / Reels / Daily Posts / `YYYY-MM-DD (Day) · Test N name · day x of y`**. Each day folder has:
 
 - **The videos, numbered in posting order.** The file name says when to post: `1 · 14.30 · T12B2-Backer-Bar.mp4` means post first, at 14:30.
-- **Posting guide:** the schedule, the caption, the pinned comment, step by step how to post, what to do afterwards, and what the reel is testing.
+- **Posting guide:** it **opens with copy-and-paste blocks** (owner, 14 Dec): one caption and one pinned comment per language posted that day (English, Spanish). Then the schedule, the caption, the pinned comment, step by step how to post, what to do afterwards, and what the reel is testing.
 
 The videos in Drive are **phone copies** (about 7 MB each, so they upload). They look the same as the originals, and Instagram re-compresses every upload anyway. The full-quality originals are on the Mac in `~/Downloads/Underdog/Reels/`.
 
