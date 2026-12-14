@@ -1,0 +1,45 @@
+# Spanish test series (owner, 14 Dec 2026)
+
+**Why:** the Spanish reels are among the owner's most-viewed every time. Their viewers are spread across Spain, Argentina, Chile and the rest of South America, a much more diverse base than the English reels, which reach mostly European countries.
+
+**Rule:**
+- English stays the majority: 2 English posts a day.
+- At least **one Spanish reel every day**, and each one tests **one deliberate variable** from the list below.
+- One variable at a time. Everything else matches the baseline.
+
+## Why Spanish may be over-performing (hypotheses)
+
+1. **A bigger, emptier pool.** Instagram sorts reels by language (voice, on-screen text, caption). A Spanish reel competes in a pool of 20+ countries with far fewer party-game creators. Our English reels compete with large US/UK creators.
+2. **Location plus language.** The account is in Spain. English reels from a Spanish account seem to be tested on European English-speakers. Spanish reels are tested on Spanish speakers everywhere, including Latin America, where evenings are 4–6 hours behind Madrid.
+3. **"La previa" is native culture** in Argentina, Uruguay and Chile (the pregame). Our party positioning may simply fit them better.
+
+## Questions to answer before we lean in
+
+- **Is Underdog on the App Store and Google Play in Argentina, Chile, Mexico and Colombia at launch?** If not, Latin American views can't become downloads. This is the most important point.
+- **The app's Spanish is Spain Spanish** (vosotros). That's fine for now. If Latin America wins, a neutral-Spanish pass on the app is worth considering (call-it-app/src is not ours to change; it would be a note for the app chat).
+
+## The series (one variable per day; baseline = T21A-ES: Spain Spanish, Kokoro ef_dora, 19:00 Madrid, Spain hashtags)
+
+| # | Variable | Variant vs baseline | Why it matters | Feasible free? |
+|---|---|---|---|---|
+| S1 | **Accent and wording** | Neutral Latin-American Spanish: "ustedes" not "vosotros", the same voice re-phonemized as es-419 (seseo: "sinco", not "thinco"), "la previa", no Spain-only words | Tells us whether to speak to Latin America or Spain | ✅ same Kokoro voice, only the accent changes (checked: es-419 phonemes work) |
+| S2 | **Posting time** | 01:30 Madrid (= 21:30 Buenos Aires / Santiago, 18:30 Mexico City) vs 19:00 Madrid | If Latin America drives views, their evening may beat ours | ✅ |
+| S3 | **Same-day twin** | The Spanish version of *today's* concept, posted the same day as its English twin | The cleanest EN vs ES comparison (same story, same day) | ✅ |
+| S4 | **Native hook** | A hook written in Spanish first (idioms, rhythm), not a translation | Tells us whether translated hooks lose punch | ✅ |
+| S5 | **Voice** | Male em_alex vs female ef_dora | Narrator effect in Spanish (Test 16 is the English version of this) | ✅ |
+| S6 | **Hashtags** | Pan-regional (#previa #juntada #juegosparafiestas #nochedejuegos) vs Spain-leaning | Which audience Instagram seeds the reel to | ✅ |
+| S7 | **Persona** | Spanish family reel vs Spanish party reel | Family gatherings are big in Latin America; is the party angle what wins? | ✅ |
+| S8 | **Ratio** | Two Spanish posts on one day (replacing one English) | Whether Spanish deserves more slots (LANGUAGE_PLAN §4) | ✅ |
+| S9 | **End ask** | "Etiqueta a quien…" vs "¿Quién…? 👇" | The comment/tag culture may differ | ✅ |
+
+**How to read each one:**
+- Look at views, % past 3 s, % at 5 s and 10 s, follows per 1K and shares per 1K.
+- Look at **top countries** (Insights → audience on the reel). This is key for S1, S2 and S6.
+- About 20% counts as a gap. Repeat a surprising result once before trusting it.
+
+## Log
+
+| Date | Reel | Variable | Result |
+|---|---|---|---|
+| 13 Dec | T21A-ES | baseline (Spain, 19:00) | — |
+| 14 Dec (proposed) | T21A-LA | S1: Latin-American accent and wording; same picture, voice timbre and time as T21A-ES | — |

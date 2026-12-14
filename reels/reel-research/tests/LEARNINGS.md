@@ -20,6 +20,7 @@
 | 19 | Does a VOICED "In this game…" opener beat a story hook? (follow-up to Test 13 B, which was text only) | 2, "poker face" no-laugh stare-down, family / game night, Classic, hook-first | ready to post (Mon 14 Dec) | — |
 | 20 | Which end ask drives action: a comment question (A) or a "send them this" ask (B)? (DESIRE D-T5; main metric shares / 1K) | 2, "search history" (room reads your last 3 searches), party / pregame, Party mode 18+, hook-first | ready to post (Tue 15 Dec) | — |
 | 21 | **The first 2 seconds** (owner: 40%+ lost in 0–2 s). A: POV "every friend bet against you" with 4 big faces stamped "→ LEO" from frame 0 vs B: the crash as a flash-forward on frame 0 | 2 (+ Spanish of A), "cup tower" party race (Party mode 18+) | A ready to post (Sun 13 Dec) | — |
+| 22 | **What happens at second 4?** (owner: ~80% gone by 4 s, at the app reveal) A: story never stops, app only on phones in the scene vs B: app reveal kept at 4 s as a fast second hook; hook identical | 2 + Spanish S1 (T21A-LA), "popcorn catch" family / game night, Classic | proposed 14 Dec (waiting for OK) | — |
 
 ## Things every test so far holds constant (so we can compare across tests)
 
