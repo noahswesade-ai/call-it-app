@@ -1,0 +1,117 @@
+{
+ "h1": {
+  "heard": "Todos tus amigos apostaron contra ti.",
+  "match": true,
+  "sec": 2.16
+ },
+ "h2": {
+  "heard": "Menos una.",
+  "match": true,
+  "sec": 0.79
+ },
+ "h3": {
+  "heard": "Ahora demu\u00e9strales que se equivocan.",
+  "match": true,
+  "sec": 1.96
+ },
+ "s1": {
+  "heard": "En Underdog, apuestas porque amigo gana el reto.",
+  "match": false,
+  "sec": 2.67
+ },
+ "s2": {
+  "heard": "Esta noche, \u00bfqui\u00e9n apila m\u00e1s alto vasos o latas vac\u00edas en 30 segundos?",
+  "match": true,
+  "sec": 4.44
+ },
+ "s3": {
+  "heard": "te enfrentas a Leo.",
+  "match": true,
+  "sec": 1.23
+ },
+ "s3b": {
+  "heard": "Nunca ha perdido un juego de fiesta.",
+  "match": true,
+  "sec": 2.04
+ },
+ "s4": {
+  "heard": "As\u00ed que todo el grupo apuesta por Leo.",
+  "match": true,
+  "sec": 2.22
+ },
+ "s5": {
+  "heard": "menos Abad.",
+  "match": false,
+  "sec": 0.84
+ },
+ "s6": {
+  "heard": "Un tercio de los votos o menos, eres el underdog.",
+  "match": true,
+  "sec": 2.7
+ },
+ "s6b": {
+  "heard": "Ciganas, t\u00fa y Abba ganan el triple de puntos.",
+  "match": false,
+  "sec": 2.51
+ },
+ "s7": {
+  "heard": "Y en modo party, como eres el underdog, todos los que apostaron por Leo beben tres sorbos.",
+  "match": true,
+  "sec": 4.97
+ },
+ "s8": {
+  "heard": "30 segundos ya.",
+  "match": true,
+  "sec": 1.34
+ },
+ "s9": {
+  "heard": "Leo va volando. 6, 7, 8.",
+  "match": true,
+  "sec": 3.26
+ },
+ "s10": {
+  "heard": "Y t\u00fa solo cinco.",
+  "match": true,
+  "sec": 1.18
+ },
+ "s11": {
+  "heard": "Si pierdes, Abba pierde tambi\u00e9n.",
+  "match": false,
+  "sec": 1.86
+ },
+ "s12": {
+  "heard": "Leo va por el 9.",
+  "match": true,
+  "sec": 1.22
+ },
+ "s13": {
+  "heard": "Todo al suelo.",
+  "match": true,
+  "sec": 0.89
+ },
+ "s14": {
+  "heard": "3, 2, 1.",
+  "match": true,
+  "sec": 1.2
+ },
+ "s15": {
+  "heard": "Siete vasos acero, les demostraste que estaban equivocados.",
+  "match": false,
+  "sec": 3.6
+ },
+ "s16": {
+  "heard": "Triple de puntos para ti y para ABBA.",
+  "match": false,
+  "sec": 2.06
+ },
+ "s17": {
+  "heard": "Los que apostaron por Leo, tres sorbos cada uno.",
+  "match": true,
+  "sec": 2.63
+ },
+ "s18": {
+  "heard": "Entonces, \u00bfqui\u00e9n de tu grupo apostar\u00eda contra ti?",
+  "match": true,
+  "sec": 2.72
+ }
+}

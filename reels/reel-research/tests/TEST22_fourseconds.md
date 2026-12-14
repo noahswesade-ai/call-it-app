@@ -186,3 +186,5 @@ You bet on which friend wins the challenge. Back the one 33% or less believe in 
   - The hook runs 0–5.9 s. A has no cut at second 4 by design: the camera pulls back into the room.
   - The phones show real screenshots (bet screen, wheel screen, payoff). The logo wheel pops out of Ava's phone.
   - Drive: day folder `1KiuAp_930vtszgf8-5uDlMxRBr8msN9p`, file `1FK5Qi6XN18sHhPAgBWsmwa91OhWyEzPr`.
+
+- **14 Dec, after the owner OKed reel A:** posting guide sent first (owner rule). Then built T22B-SecondHook (45.9 s; bridge = fast logo wheel with orbiting faces → bank card → "WHO WOULD YOU BET ON?" board + tap on Priya → real bet screen with the UNDERDOG takeover; b1 reworded to "Here's tonight's challenge." because Kokoro clipped "challenge") and T21A-LA (75.3 s). Both −14 LUFS, no black frames, transcripts match the script.

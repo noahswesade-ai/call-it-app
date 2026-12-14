@@ -43,3 +43,4 @@
 |---|---|---|---|
 | 13 Dec | T21A-ES | baseline (Spain, 19:00) | — |
 | 14 Dec (proposed) | T21A-LA | S1: Latin-American accent and wording; same picture, voice timbre and time as T21A-ES | — |
+- 14 Dec build note: T21A-LA voiced with `kokoro-la:ef_dora` (Kokoro with espeak es-419 phonemes → seseo, "sinco" not "thinco"). Wording: "ganan", "va por", "les demostraste que estaban equivocados"; end card "celular", "Jueguen". Whisper's only differences were names/spelling ("Abba" for Ava).

@@ -81,6 +81,13 @@ LINES_ES = [  # Spain Spanish, "tú"; never mixed with English (owner, 8 Dec)
     ("s17", "¿Los que apostaron por Leo? ¡Tres sorbos cada uno!", "los que apostaron por leo tres sorbos cada uno"),
     ("s18", "Entonces… ¿quién de tu grupo apostaría contra ti?", "entonces quien de tu grupo apostaria contra ti"),
 ]
+# Reel 4 (T21A-LA, 14 Dec, Spanish series S1): neutral Latin-American Spanish. Same picture, voice timbre (ef_dora) and
+# slot as T21A-ES; only the accent (es-419 phonemes: seseo) and the Spain-only wording change ("ganáis" → "ganan",
+# "va a por" → "va por", "has demostrado" → "demostraste").
+_LA = {"s6b": ("Si ganas, tú y Ava ganan el triple de puntos.", "si ganas tu y ava ganan el triple de puntos"),
+       "s12": ("Leo va por el nueve…", "leo va por el nueve"),
+       "s15": ("Siete vasos a cero. ¡Les demostraste que estaban equivocados!", "siete vasos a cero les demostraste que estaban equivocados")}
+LINES_LA = [(i, *_LA[i]) if i in _LA else (i, a, b) for i, a, b in LINES_ES]
 # s9 is said as separate parts with short pauses so each number lands on its cup (the EN take was rebuilt the same way)
 PARTS_ES = {"s9": (["Leo va volando.", "¡Seis!", "¡Siete!", "¡Ocho!"], 0.22)}
 SPEED = {"h1": 1.08, "h2": 1.0, "h3": 1.05, "s5": 0.95, "s9": 1.0, "s11": 1.0, "s12": 0.95, "s14": 0.95, "s13": 1.1}
@@ -190,9 +197,9 @@ def main():
     import unicodedata
     tmpdir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/t21_vo")
     cut = sys.argv[2] if len(sys.argv) > 2 else "A"
-    es = cut == "ES"
-    lines = {"A": LINES, "B": LINES_B, "ES": LINES_ES}[cut]
-    voice = "kokoro:ef_dora" if es else VOICE
+    es = cut in ("ES", "LA")
+    lines = {"A": LINES, "B": LINES_B, "ES": LINES_ES, "LA": LINES_LA}[cut]
+    voice = ("kokoro-la:ef_dora" if cut == "LA" else "kokoro:ef_dora") if es else VOICE
     alias = ALIAS_ES if es else ALIAS
     deacc = lambda x: "".join(c for c in unicodedata.normalize("NFD", x) if unicodedata.category(c) != "Mn")
     if es:

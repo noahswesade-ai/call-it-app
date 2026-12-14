@@ -33,7 +33,7 @@ BRIDGE_A = [
     ("a4", "The app picked tonight's challenge: first to catch one wins.", "the app picked tonights challenge first to catch one wins"),
 ]
 BRIDGE_B = [
-    ("b1", "Tonight's challenge…", "tonights challenge"),
+    ("b1", "Here's tonight's challenge.", "heres tonights challenge"),
     ("b2", "first to catch one wins.", "first to catch one wins"),
     ("b3", "Who would you bet on?", "who would you bet on"),
     ("b4", "Under a third of the votes? If Priya catches it… Maya wins triple points.", "under a third of the votes if priya catches it maya wins triple points"),
@@ -49,7 +49,7 @@ REST = [
     ("s8", "Never bet against the underdog.", "never bet against the underdog"),
     ("s9", "So… who in your family would you never bet on?", "so who in your family would you never bet on"),
 ]
-SPEED = {"h1": 1.0, "h2": 1.05, "h3": 1.0, "s2": 1.0, "s3": 0.95, "s5": 0.95, "s6": 1.1}
+SPEED = {"b1": 0.95, "h1": 1.0, "h2": 1.05, "h3": 1.0, "s2": 1.0, "s3": 0.95, "s5": 0.95, "s6": 1.1}
 
 
 def timeline(D, cut="A"):

@@ -18,18 +18,20 @@ import { Avatar } from '../components/Avatar';
 import { Wheel, wheelTickFrames } from '../components/Wheel';
 import { ANIMAL, AppPhone, ChallengeCard, CloseUp, EndCard, Fx, INK, lin, stroke } from './kit';
 import TL_A from './t22A_timeline.json';
+import TL_B from './t22B_timeline.json';
 
 type T = typeof TL_A & Record<string, unknown>;
-type Cut = 'A';
-const TLS: Record<Cut, T> = { A: TL_A as T };
+type Cut = 'A' | 'B';
+const TLS: Record<Cut, T> = { A: TL_A as T, B: TL_B as unknown as T };
+let cut: Cut = 'A';
 let t: T = TLS.A;
 let v = t.vo as Record<string, number>;
 let D = t.dur as Record<string, number>;
-const useCut = (c: Cut) => { t = TLS[c]; v = t.vo as Record<string, number>; D = t.dur as Record<string, number>; };
+const useCut = (c: Cut) => { cut = c; t = TLS[c]; v = t.vo as Record<string, number>; D = t.dur as Record<string, number>; };
 const inR = (f: number, a: number, b: number) => f >= a && f < b;
 const cast = (f: string) => staticFile(`cast/${f}.png`);
 
-export const POPCORN_IDS: Record<string, Cut> = { 'T22A-StoryNeverStops': 'A' };
+export const POPCORN_IDS: Record<string, Cut> = { 'T22A-StoryNeverStops': 'A', 'T22B-SecondHook': 'B' };
 export const POPCORN_TOTALS: Record<string, number> = Object.fromEntries(Object.entries(POPCORN_IDS).map(([id, c]) => [id, TLS[c].total]));
 
 // bank physical-?, word for word (src/content/bank.generated.ts)
@@ -336,6 +338,107 @@ const RoomWheel: React.FC = () => {
   );
 };
 
+
+/* ── BRIDGE B (T22B-SecondHook): the app reveal stays at ~4 s, but as a fast event with a new question every ~1.5 s:
+   the logo wheel spins in 1.3 s with the friends' faces orbiting it → the bank card → "WHO WOULD YOU BET ON?" with the
+   board filling live and a finger tapping Priya → the real bet screen with the UNDERDOG takeover. ── */
+const ORBIT: { n: CastName; c: string }[] = [{ n: 'leo', c: '#7ed957' }, { n: 'jordan', c: '#9b8cff' }, { n: 'ava', c: '#ffd25e' }, { n: 'maya', c: '#ffb347' }, { n: 'sam', c: SAM_C }, { n: 'priya', c: PRI_C }];
+const B_WHEEL = 600;
+const bWheelProps = () => {
+  const s = t.spin as number[];
+  return { size: B_WHEEL, land: 'physical' as const, spinStart: s[0], spinEnd: s[1], turns: 4 };
+};
+const SpinFast: React.FC = () => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const wp = bWheelProps();
+  const c0 = t.c_bridge as number;
+  const landed = f >= wp.spinEnd;
+  const pop = spring({ frame: f - c0, fps, config: SPRING.pop });
+  const cx = 540, cy = 860;
+  return (
+    <>
+      <Plate file="bg_night_back" blur={18} dim={0.4} />
+      <Rays tint="rgba(46,209,139,.08)" />
+      <Lights y={120} />
+      <div style={{ position: 'absolute', left: cx - B_WHEEL / 2, top: cy - B_WHEEL / 2, width: B_WHEEL, height: B_WHEEL, transform: `scale(${pop})` }}>
+        <Wheel {...wp} />
+      </div>
+      {ORBIT.map((o, i) => {
+        const a = (i / ORBIT.length) * Math.PI * 2 + f / 9;
+        const r = 400;
+        const x = cx + Math.cos(a) * r - 80, y = cy + Math.sin(a) * r * 0.9 - 90;
+        return <Card key={o.n} name={o.n} label="" x={x} y={y} w={160} h={170} s={0.24} color={o.c} seed={360 + i} px={1}
+          cues={[{ at: 0, face: 'shocked' }, { at: wp.spinEnd, face: 'laughing' }]} />;
+      })}
+      {landed && <Pill text="🍿 PHYSICAL!" at={wp.spinEnd} x={540} y={1350} bg="#2ED18B" px={72} rot={-4} />}
+      {landed && f < wp.spinEnd + 10 && <AbsoluteFill style={{ background: `rgba(255,255,255,${0.5 * (1 - (f - wp.spinEnd) / 10)})` }} />}
+    </>
+  );
+};
+const CardFast: React.FC = () => {
+  const f = useCurrentFrame();
+  const c0 = t.c_card as number;
+  const k = ((f - c0) % 40) / 40;
+  return (
+    <>
+      <Plate file="bg_night_back" blur={18} dim={0.4} />
+      <Rays tint="rgba(46,209,139,.08)" />
+      <Lights y={120} />
+      <ChallengeCard r={[c0, t.c_vote as number]} cat="physical" prompt={PROMPT} top={560} />
+      <Kernel x={160 + k * 760} y={1180 - Math.abs(Math.sin(k * Math.PI * 3)) * 220} size={110} rot={k * 720} />
+      <Card name="sam" label="SAM 🐻" x={140} y={1240} w={320} h={300} s={0.36} color={SAM_C} seed={371} px={38} cues={[{ at: 0, face: 'smug' }]} />
+      <Card name="priya" label="PRIYA 🦊" x={620} y={1240} w={320} h={300} s={0.36} color={PRI_C} seed={372} px={38} cy={300 * 0.62} cues={[{ at: 0, pose: 'popcorn' }]} />
+      <div style={{ position: 'absolute', left: 470, top: 1330, width: 140, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: 80, color: colors.gold, ...stroke(8), transform: `scale(${1 + 0.08 * Math.sin(f / 4)}) rotate(-6deg)` }}>VS</div>
+    </>
+  );
+};
+const VoteFast: React.FC = () => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const c0 = t.c_vote as number, tap = t.tap as number;
+  const ins = [c0 + 6, c0 + 12, c0 + 18];
+  const samN = ins.filter((a) => f >= a).length, priN = f >= tap ? 1 : 0;
+  const press = f >= tap ? spring({ frame: f - tap, fps, config: SPRING.pop }) : 0;
+  const Btn: React.FC<{ n: CastName; label: string; x: number; color: string; chips: string[]; pressed?: number }> = ({ n, label, x, color, chips, pressed = 0 }) => (
+    <div style={{ position: 'absolute', left: x, top: 640, width: 420, height: 520, borderRadius: 34, background: color, border: `8px solid ${pressed > 0 ? colors.gold : INK}`, boxShadow: pressed > 0 ? `0 0 ${70 * pressed}px rgba(255,194,61,.95)` : `0 12px 0 ${INK}`, overflow: 'hidden', transform: `scale(${1 - 0.06 * Math.max(0, 1 - Math.abs(f - tap) / 4) * (pressed > 0 ? 1 : 0)})` }}>
+      <CloseUp name={n} w={420} h={400} s={0.48} cx={210} cy={n === 'priya' ? 248 : 190} seed={380 + x} cues={n === 'priya' ? [{ at: 0, pose: 'popcorn' }] : [{ at: 0, face: 'smug' }]} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 400, height: 120, background: INK, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+        <span style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 52, color: '#fff' }}>{label}</span>
+        {chips.map((w, i) => <div key={w} style={{ transform: `scale(${spring({ frame: f - (w === 'Maya' ? tap : ins[i]), fps, config: SPRING.pop })})` }}><Avatar animal={ANIMAL[w]} size={58} bobAmount={0} swayDegrees={0} flat mood="happy" /></div>)}
+      </div>
+    </div>
+  );
+  return (
+    <>
+      <AbsoluteFill style={{ background: 'radial-gradient(80% 60% at 50% 45%, #3a1466 0%, #120328 80%)' }} />
+      <Rays />
+      <Lights y={120} />
+      <div style={{ position: 'absolute', top: 300, left: 70, width: 850, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: 96, color: '#fff', ...stroke(8), transform: `scale(${1 + 0.04 * Math.sin(f / 3)})` }}>WHO WOULD <span style={{ color: colors.gold }}>YOU</span> BET ON?</div>
+      <Btn n="sam" label="SAM" x={70} color={SAM_C} chips={['Leo', 'Jordan', 'Ava'].filter((_, i) => f >= ins[i])} />
+      <Btn n="priya" label="PRIYA" x={550} color={PRI_C} chips={priN ? ['Maya'] : []} pressed={press} />
+      <Meter sam={samN} pri={priN} tipAt={tap + 4} top={1200} />
+      {f >= tap - 10 && f < tap + 20 && <div style={{ position: 'absolute', left: lin(f, tap - 10, tap, 980, 760), top: lin(f, tap - 10, tap, 1500, 900), fontSize: 150, transform: `scale(${f >= tap && f < tap + 4 ? 0.85 : 1})` }}>👆</div>}
+    </>
+  );
+};
+const RuleFast: React.FC = () => {
+  const f = useCurrentFrame();
+  const c0 = t.c_rule as number;
+  return (
+    <>
+      <Plate file="bg_night_back" blur={16} dim={0.25} />
+      <AppPhone screen="f1_bet-on-your-friends" push={lin(f, c0, t.c_sam as number, 1.02, 1.06)}>
+        <AppReveal at={c0 + 2} alertAt={t.alert as number} width={(494 - 4) * 1.6} party={false}
+          a={{ name: 'Priya', animal: ANIMAL.Priya }} b={{ name: 'Sam', animal: ANIMAL.Sam }}
+          backA={[{ name: 'Maya', animal: ANIMAL.Maya }]}
+          backB={[{ name: 'Leo', animal: ANIMAL.Leo }, { name: 'Jordan', animal: ANIMAL.Jordan }, { name: 'Ava', animal: ANIMAL.Ava }]} />
+      </AppPhone>
+      <Card name="maya" label="MAYA ×3 🤞" x={640} y={1180} w={300} h={300} s={0.36} color="#ffb347" seed={390} px={34} cues={[{ at: 0, face: 'shocked' }, { at: v.b4 + Math.round(D.b4 * 0.6), face: 'laughing' }]} glow={f >= v.b4 + Math.round(D.b4 * 0.6) ? 0.8 : 0} />
+    </>
+  );
+};
+
 /** Close-up of a thrower (popcorn pose) with a kernel flight drawn in the same frame. */
 const ThrowShot: React.FC<{ who: CastName; color: string; seed: number; label: string; children?: React.ReactNode }> = ({ who, color, seed, label, children }) => (
   <>
@@ -368,13 +471,33 @@ export const PopcornScenes: React.FC<{ variant: string }> = ({ variant }) => {
       </Shot>
       <PovBar text="POV: she's never caught one 🍿" end={n('c_bridge')} />
 
-      {/* ── BRIDGE A: never leave the room ── */}
-      <Shot a={n('c_bridge')} b={n('c_app')} from={1.12} push={-0.1} origin="70% 35%">
-        <RoomBets />
-      </Shot>
-      <Shot a={n('c_app')} b={n('c_sam')} push={0.03}>
-        <RoomWheel />
-      </Shot>
+      {cut === 'A' ? (
+        <>
+          {/* ── BRIDGE A: never leave the room ── */}
+          <Shot a={n('c_bridge')} b={n('c_app')} from={1.12} push={-0.1} origin="70% 35%">
+            <RoomBets />
+          </Shot>
+          <Shot a={n('c_app')} b={n('c_sam')} push={0.03}>
+            <RoomWheel />
+          </Shot>
+        </>
+      ) : (
+        <>
+          {/* ── BRIDGE B: the app at ~4 s, as a fast second hook ── */}
+          <Shot a={n('c_bridge')} b={n('c_card')} push={0.06} shake={(x) => (x >= n('c_card') - 6 && x < n('c_card') - 2 ? 8 : 0)}>
+            <SpinFast />
+          </Shot>
+          <Shot a={n('c_card')} b={n('c_vote')} push={0.05}>
+            <CardFast />
+          </Shot>
+          <Shot a={n('c_vote')} b={n('c_rule')} push={0.04} shake={(x) => (x >= n('tap') && x < n('tap') + 4 ? 6 : 0)}>
+            <VoteFast />
+          </Shot>
+          <Shot a={n('c_rule')} b={n('c_sam')} push={0.03}>
+            <RuleFast />
+          </Shot>
+        </>
+      )}
 
       {/* ── Sam, the favourite ── */}
       <Shot a={n('c_sam')} b={n('c_t1')} push={0.08} origin="50% 40%">
@@ -451,6 +574,10 @@ export const PopcornScenes: React.FC<{ variant: string }> = ({ variant }) => {
         { id: 'a2', text: "under a third of the votes? she's the *underdog*", px: 58, top: 262, until: v.a3 },
         { id: 'a3', text: 'if she catches it… *Maya wins triple points*', px: 60, top: 262, until: n('c_app') },
         { id: 'a4', text: "the app picked tonight's challenge: *first to catch one wins*", px: 56, top: 262, until: n('c_sam') },
+        { id: 'b1', text: "here's tonight's *challenge…*", px: 80, top: 262, until: n('c_card') },
+        { id: 'b2', text: '…*first to catch one wins*', px: 74, top: 262, until: n('c_vote') },
+        // b3 has no caption box: the voice's words ARE the big on-screen title (WHO WOULD YOU BET ON?)
+        { id: 'b4', text: 'under a third of the votes? if Priya catches it… *Maya wins triple points*', px: 54, top: 262, until: n('c_sam') },
         { id: 's1', text: 'and Sam… *never misses*', px: 80, top: 262, until: n('c_t1') },
         { id: 's2', text: '…or *does he?*', px: 90, top: 262, until: n('c_t2') },
         { id: 's3', text: 'Priya. *miss.*', px: 90, top: 262, until: n('c_t3') },
@@ -468,21 +595,39 @@ export const PopcornScenes: React.FC<{ variant: string }> = ({ variant }) => {
       {/* ── SOUND ── */}
       <Audio src={staticFile('music/t19_bed.wav')} volume={(x) => (slowmo ? 0.02 : ducked(x))} name="score" />
       <Audio src={staticFile('music/t19_heart.wav')} volume={(x) => (x < n('c_bridge') ? 0.35 : slowmo ? 0.5 : 0)} name="heartbeat" />
-      <Audio src={staticFile('vo/t22_A.wav')} volume={1} name="voice-over" />
+      <Audio src={staticFile(`vo/t22_${cut}.wav`)} volume={1} name="voice-over" />
       <Fx n="boom" at={0} v={0.5} />
       {stamps.map((a, i) => <Fx key={`st${a}`} n="thunk" at={a} v={0.7 + i * 0.05} />)}
       {stamps.map((a, i) => <Sfx key={`sc${a}`} name="coin" at={a + 11} volume={0.35 + i * 0.05} />)}
       <Sfx name="land" at={n('maya_in')} volume={0.8} />
       <Sfx name="ding" at={n('maya_in') + 6} volume={0.7} />
       <Sfx name="coin" at={n('maya_in') + 11} volume={0.6} />
-      <Sfx name="drumroll" at={n('c_bridge') + 2} volume={0.3} />
       <Sfx name="underdog" at={n('alert')} volume={0.75} />
       <Fx n="thunk" at={n('alert')} v={0.7} />
-      <Sfx name="coin" at={v.a3 + Math.round(D.a3 * 0.55)} volume={0.6} />
-      <Sfx name="pop" at={n('c_app')} volume={0.5} />
-      {wheelTickFrames(wheelProps(), 3).map((a) => <Sfx key={`wt${a}`} name="tick" at={a} volume={0.4} />)}
-      <Sfx name="land" at={wheelProps().spinEnd} volume={0.7} />
-      <Sfx name="reveal" at={wheelProps().spinEnd + 6} volume={0.5} />
+      {cut === 'A' ? (
+        <>
+          <Sfx name="drumroll" at={n('c_bridge') + 2} volume={0.3} />
+          <Sfx name="coin" at={v.a3 + Math.round(D.a3 * 0.55)} volume={0.6} />
+          <Sfx name="pop" at={n('c_app')} volume={0.5} />
+          {wheelTickFrames(wheelProps(), 3).map((a) => <Sfx key={`wt${a}`} name="tick" at={a} volume={0.4} />)}
+          <Sfx name="land" at={wheelProps().spinEnd} volume={0.7} />
+          <Sfx name="reveal" at={wheelProps().spinEnd + 6} volume={0.5} />
+        </>
+      ) : (
+        <>
+          <Sfx name="whoosh" at={n('c_bridge')} volume={0.5} />
+          {wheelTickFrames(bWheelProps(), 2).map((a) => <Sfx key={`bt${a}`} name="tick" at={a} volume={0.45} />)}
+          <Sfx name="land" at={bWheelProps().spinEnd} volume={0.8} />
+          <Fx n="boom" at={bWheelProps().spinEnd} v={0.45} />
+          <Sfx name="reveal" at={n('c_card')} volume={0.6} />
+          <Sfx name="whoosh" at={n('c_vote')} volume={0.4} />
+          {[0, 6, 12].map((k) => <Sfx key={`vb${k}`} name="ding" at={n('c_vote') + 6 + k} volume={0.4 + k * 0.02} />)}
+          <Fx n="thunk" at={n('tap')} v={0.7} />
+          <Sfx name="coin" at={n('tap') + 2} volume={0.6} />
+          <Sfx name="whoosh" at={n('c_rule')} volume={0.4} />
+          <Sfx name="coin" at={v.b4 + Math.round(D.b4 * 0.6)} volume={0.6} />
+        </>
+      )}
       {[n('c_sam'), n('c_t1'), n('c_t2'), n('c_t3'), n('c_t4'), n('c_pay'), n('c_warm')].map((a) => <Sfx key={`w${a}`} name="whoosh" at={a} volume={0.3} />)}
       <Sfx name="pop" at={v.s1 + 8} volume={0.5} />
       {[n('throw1'), n('throw2'), n('throw3'), n('throw4')].map((a) => <Fx key={`sw${a}`} n="swoosh2" at={a} v={0.4} />)}

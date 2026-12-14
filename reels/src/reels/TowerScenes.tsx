@@ -20,10 +20,11 @@ import { ANIMAL, AppPhone, BetChip, CloseUp, EndCard, Fx, HoverChip, INK, lin, s
 import TL_A from './t21_timeline.json';
 import TL_B from './t21B_timeline.json';
 import TL_ES from './t21ES_timeline.json';
+import TL_LA from './t21LA_timeline.json';
 
 type T = typeof TL_A & { rewind?: number[] };
-type Cut = 'A' | 'B' | 'ES';
-const TLS: Record<Cut, T> = { A: TL_A as T, B: TL_B as unknown as T, ES: TL_ES as unknown as T };
+type Cut = 'A' | 'B' | 'ES' | 'LA';
+const TLS: Record<Cut, T> = { A: TL_A as T, B: TL_B as unknown as T, ES: TL_ES as unknown as T, LA: TL_LA as unknown as T };
 // The three cuts share every scene; the active cut's timeline/language is set at the top of TowerScenes before its
 // children render (one composition renders per page, so this is safe).
 let cut: Cut = 'A';
@@ -31,13 +32,14 @@ let t: T = TLS.A;
 let v = t.vo as Record<string, number>;
 let D = t.dur as Record<string, number>;
 let es = false;
-const useCut = (c: Cut) => { cut = c; t = TLS[c]; v = t.vo as Record<string, number>; D = t.dur as Record<string, number>; es = c === 'ES'; };
+let la = false; // Latin-American Spanish (T21A-LA, Spanish series S1)
+const useCut = (c: Cut) => { cut = c; t = TLS[c]; v = t.vo as Record<string, number>; D = t.dur as Record<string, number>; es = c === 'ES' || c === 'LA'; la = c === 'LA'; };
 /** English / Spanish (never mixed in one reel, owner 8 Dec). Spanish = the app's own words (src/i18n/game/es.ts). */
 const L = (en: string, sp: string) => (es ? sp : en);
 const cast = (f: string) => staticFile(`cast/${f}.png`);
 const inR = (f: number, a: number, b: number) => f >= a && f < b;
 
-export const TOWER_IDS: Record<string, Cut> = { 'T21A-AgainstYou': 'A', 'T21A-ES': 'ES', 'T21B-Crash': 'B' };
+export const TOWER_IDS: Record<string, Cut> = { 'T21A-AgainstYou': 'A', 'T21A-ES': 'ES', 'T21B-Crash': 'B', 'T21A-LA': 'LA' };
 export const TOWER_TOTALS: Record<string, number> = Object.fromEntries(Object.entries(TOWER_IDS).map(([id, c]) => [id, TLS[c].total]));
 
 const PARTY = '#FF4D4D'; // the app's Party category colour (src/content/categories.ts)
@@ -602,23 +604,23 @@ export const TowerScenes: React.FC<{ variant: string }> = ({ variant }) => {
         { id: 's4', en: 'so the whole room *backs Leo*', es: 'así que todo el grupo *apuesta por Leo*', px: 68, pxEs: 62, top: 1340, until: v.s5 },
         { id: 's5', en: 'except *Ava.*', es: 'menos *Ava.*', px: 84, pxEs: 84, top: 1340, until: t.c_rule },
         { id: 's6', en: "a third of the vote or less? you're the *underdog*", es: '¿un tercio de los votos o menos? eres el *underdog*', px: 58, pxEs: 58, top: 262, until: v.s6b },
-        { id: 's6b', en: 'if you win, *you AND Ava* get *triple points*', es: 'si ganas, *tú y Ava* ganáis el *triple de puntos*', px: 62, pxEs: 58, top: 262, until: v.s7 },
+        { id: 's6b', en: 'if you win, *you AND Ava* get *triple points*', es: 'si ganas, *tú y Ava* ganáis el *triple de puntos*', la: 'si ganas, *tú y Ava* ganan el *triple de puntos*', px: 62, pxEs: 58, top: 262, until: v.s7 },
         { id: 's7', en: "and in *Party mode*, because you're the *underdog*, everyone who bet on Leo… sips *3 times* 🥤", es: 'y en *modo Party*, como eres el *underdog*, todos los que apostaron por Leo… beben *tres sorbos* 🥤', px: 52, pxEs: 48, top: 262, until: t.c_race },
         { id: 's8', en: '*30 seconds.* go!', es: '*30 segundos.* ¡ya!', px: 84, pxEs: 84, top: 262, until: v.s9 },
         { id: 's9', en: "Leo's flying. *six! seven! eight!*", es: 'Leo va volando. *¡seis! ¡siete! ¡ocho!*', px: 70, pxEs: 70, top: 262, until: v.s10 },
         { id: 's10', en: 'you? *only five.*', es: '¿y tú? *solo cinco.*', px: 84, pxEs: 84, top: 262, until: t.c_freeze },
         { id: 's11', en: 'if you lose, *Ava loses too*', es: 'si pierdes, *Ava pierde también*', px: 74, pxEs: 74, top: 262, until: t.c_unfreeze },
-        { id: 's12', en: 'Leo goes for *nine…*', es: 'Leo va a por *el nueve…*', px: 80, pxEs: 74, top: 262, until: t.crash },
+        { id: 's12', en: 'Leo goes for *nine…*', es: 'Leo va a por *el nueve…*', la: 'Leo va por *el nueve…*', px: 80, pxEs: 74, top: 262, until: t.crash },
         { id: 's13', en: "it's *all on the floor!*", es: '*¡todo al suelo!*', px: 80, pxEs: 80, top: 262, until: v.s14 },
         { id: 's14', en: '*3… 2… 1!*', es: '*3… 2… 1.*', px: 100, pxEs: 100, top: 262, until: t.c_win },
-        { id: 's15', en: '7 cups to 0. you *proved them all wrong!*', es: '7 vasos a 0. *¡les has demostrado que se equivocaban!*', px: 66, pxEs: 58, top: 262, until: t.c_pay },
+        { id: 's15', en: '7 cups to 0. you *proved them all wrong!*', es: '7 vasos a 0. *¡les has demostrado que se equivocaban!*', la: '7 vasos a 0. *¡les demostraste que estaban equivocados!*', px: 66, pxEs: 58, top: 262, until: t.c_pay },
         { id: 's16', en: '*triple points* for *you AND Ava!*', es: '¡*triple de puntos* para *ti y para Ava!*', px: 70, pxEs: 64, top: 262, until: t.c_sips },
         { id: 's17', en: 'everyone who backed Leo? *3 sips each* 🥤', es: '¿los que apostaron por Leo? *¡3 sorbos cada uno!* 🥤', px: 64, pxEs: 58, top: 262, until: t.end },
-      ] as { id: string; en: string; es: string; px: number; pxEs: number; top: number; until: number }[]).map((c) => (
-        <Say key={c.id} id={c.id} text={es ? c.es : c.en} px={es ? c.pxEs : c.px} top={c.top} until={c.until} />
+      ] as { id: string; en: string; es: string; la?: string; px: number; pxEs: number; top: number; until: number }[]).map((c) => (
+        <Say key={c.id} id={c.id} text={la && c.la ? c.la : es ? c.es : c.en} px={es ? c.pxEs : c.px} top={c.top} until={c.until} />
       ))}
 
-      <EndCard at={t.end} question={L("Who'd bet against YOU? Tag them 👇", '¿Quién apostaría contra TI? Etiquétalos 👇')} seed="t21-end" glow="#7a0f3a" lang={es ? 'es' : 'en'} />
+      <EndCard at={t.end} question={L("Who'd bet against YOU? Tag them 👇", '¿Quién apostaría contra TI? Etiquétalos 👇')} seed="t21-end" glow="#7a0f3a" lang={la ? 'la' : es ? 'es' : 'en'} />
 
       {/* ── SOUND ── */}
       <Audio src={staticFile('music/party_bed.wav')} volume={(x) => (inR(x, t.c_freeze, t.c_unfreeze) ? 0.02 : inR(x, t.crash, t.crash + 20) ? 0.03 : ducked(x))} name="score" />

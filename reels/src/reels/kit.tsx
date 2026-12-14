@@ -192,6 +192,14 @@ export const END_COPY = {
     pregame: '¿Previa? Jugad por sorbos 🥤 · Modo Party +18',
     badges: [['Descárgalo en el', 'App Store'], ['DISPONIBLE EN', 'Google Play']] as [string, string][],
   },
+  // Latin-American Spanish (Spanish series S1, 14 Dec): no vosotros, "celular" not "móvil"
+  la: {
+    promise: <>Apuesta por el Underdog.<br />Gana ×3 puntos.</>,
+    free: 'Gratis',
+    join: <>Un celular crea la partida. Tus amigos<br />pueden unirse por app o navegador.</>,
+    pregame: '¿Previa? Jueguen por sorbos 🥤 · Modo Party +18',
+    badges: [['Descárgalo en el', 'App Store'], ['DISPONIBLE EN', 'Google Play']] as [string, string][],
+  },
 };
 
 /**
@@ -201,7 +209,7 @@ export const END_COPY = {
  *   `audience="family"` only for reels aimed at families with kids, with the reason in the test plan.
  * - `lang`: 'en' (default) or 'es'.
  */
-export const EndCard: React.FC<{ at: number; question: string; seed: string; glow?: string; lang?: 'en' | 'es'; audience?: 'dual' | 'family'; qpx?: number }> = ({ at, question, seed, glow = '#5a1a9e', lang = 'en', audience = 'dual', qpx = 76 }) => {
+export const EndCard: React.FC<{ at: number; question: string; seed: string; glow?: string; lang?: 'en' | 'es' | 'la'; audience?: 'dual' | 'family'; qpx?: number }> = ({ at, question, seed, glow = '#5a1a9e', lang = 'en', audience = 'dual', qpx = 76 }) => {
   const f = useCurrentFrame() - at;
   const { fps } = useVideoConfig();
   if (f < 0) return null;

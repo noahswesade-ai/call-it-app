@@ -73,10 +73,12 @@ def synth(text, voice, speed=1.0):
     """Returns mono float audio at 48 kHz for one line."""
     models = find_models()
     tmp = Path(tempfile.mkdtemp()) / "line.wav"
-    if voice.startswith("kokoro:"):
+    if voice.startswith("kokoro:") or voice.startswith("kokoro-la:"):
         vid = voice.split(":", 1)[1]
         lang = {"a": "a", "b": "b", "e": "e"}.get(vid[0], "a")
-        subprocess.run([str(VS_PY), "-m", "mlx_audio.tts.generate", "--model", KOKORO, "--text", text,
+        # "kokoro-la:" = the same Spanish voice with a Latin-American accent (es-419 phonemes), see kokoro_la.py
+        runner = [str(Path(__file__).with_name("kokoro_la.py"))] if voice.startswith("kokoro-la:") else ["-m", "mlx_audio.tts.generate"]
+        subprocess.run([str(VS_PY), *runner, "--model", KOKORO, "--text", text,
                         "--voice", vid, "--lang_code", lang, "--speed", str(speed), "--output_path", str(tmp.parent),
                         "--file_prefix", "line", "--join_audio", "--audio_format", "wav"],
                        check=True, capture_output=True)
