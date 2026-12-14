@@ -15,7 +15,7 @@
 
 ## Questions to answer before we lean in
 
-- **Is Underdog on the App Store and Google Play in Argentina, Chile, Mexico and Colombia at launch?** If not, Latin American views can't become downloads. This is the most important point.
+- **Store pages aren't live yet (owner, 14 Dec):** the owner tracks website clicks in Google Analytics before paying the store fees. So the conversion signal for every Spanish test is **website clicks by country** (GA) next to the reel's top countries. When the stores go live, check that Latin-American countries are included.
 - **The app's Spanish is Spain Spanish** (vosotros). That's fine for now. If Latin America wins, a neutral-Spanish pass on the app is worth considering (call-it-app/src is not ours to change; it would be a note for the app chat).
 
 ## The series (one variable per day; baseline = T21A-ES: Spain Spanish, Kokoro ef_dora, 19:00 Madrid, Spain hashtags)

@@ -26,6 +26,7 @@ import { POKER_IDS, PokerFace, POKER_TOTAL } from './reels/PokerFace';
 import { SEARCH_IDS, SearchHistory, SEARCH_TOTAL } from './reels/SearchHistory';
 import { ExScenes, EX_IDS, exTotal } from './reels/ExScenes';
 import { TOWER_IDS, TowerScenes, TOWER_TOTALS } from './reels/TowerScenes';
+import { POPCORN_IDS, PopcornScenes, POPCORN_TOTALS } from './reels/PopcornScenes';
 import { SAM_IDS, SamScenes, samTotal } from './reels/SamScenes';
 import { SNACK_DURATION, SNACK_VARIANTS, SnackGuess } from './reels/SnackGuess';
 import { STRAIGHT_DURATION, STRAIGHT_VARIANTS, StraightFace } from './reels/StraightFace';
@@ -70,6 +71,12 @@ export const Root: React.FC = () => (
     <Folder name="Test21-CupTower">
       {Object.keys(TOWER_IDS).map((id) => (
         <Composition key={id} id={id} component={TowerScenes} durationInFrames={TOWER_TOTALS[id]} {...v} defaultProps={{ variant: id }} />
+      ))}
+    </Folder>
+    {/* ── Test 22 (family, 14 Dec): "popcorn catch"; WHAT HAPPENS AT SECOND 4 is the variable. Plan: reel-research/tests/TEST22_fourseconds.md ── */}
+    <Folder name="Test22-PopcornCatch">
+      {Object.keys(POPCORN_IDS).map((id) => (
+        <Composition key={id} id={id} component={PopcornScenes} durationInFrames={POPCORN_TOTALS[id]} {...v} defaultProps={{ variant: id }} />
       ))}
     </Folder>
     <Folder name="Test18-TextYourEx">

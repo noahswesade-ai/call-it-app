@@ -1,6 +1,6 @@
 # Test 22 · "Popcorn catch" · What happens at second 4? (PROPOSAL, waiting for the owner's OK)
 
-Status: **step 1 of the daily procedure** (`reel-research/DAILY_PROCEDURE.md`). Nothing is built yet.
+Status: **ideas approved by the owner 14 Dec ("Generate the first one")**. Step 2: building version A only. Tracker columns AT–AV (% at 5 s, % at 10 s, GA website clicks) added 14 Dec.
 
 ## 1. The problem (owner, 14 Dec)
 
@@ -45,7 +45,7 @@ The baseline is every reel we've posted (roughly 20% left at 4 s). Both variants
 - % still watching at **5 s** and **10 s**
 - average watch time and % watched to end
 - % past 3 s, as a sanity check: it should be the same for A and B, because the hook is identical
-- profile visits, follows and link taps per 1K views (download intent)
+- profile visits, follows and link taps per 1K views, and **website clicks in Google Analytics** in the first 72 h (the stores aren't live yet, so this is the intent signal)
 
 ## 3. The idea
 
@@ -175,3 +175,14 @@ You bet on which friend wins the challenge. Back the one 33% or less believe in 
 - **Fair comparison:** this needs T21A-ES to have been posted yesterday at 19:00. If it wasn't, post T21A-ES today at 19:00 and T21A-LA tomorrow at 19:00.
 - **Why not Spanish of Test 22 today:** Test 22 isn't approved or built yet, and building three new reels plus a translation in one day through two approval rounds is not realistic. S3 (same-day twin) will do that later.
 - The full series and the reasons: `reel-research/tests/SPANISH_SERIES.md`.
+
+## 11. Build log
+
+- **14 Dec, T22A-StoryNeverStops (version A), first reel for the owner's OK:**
+  - 48.2 s; −14.0 LUFS; peak −1.5 dBFS; no black frames.
+  - Whisper transcript matches the script; the only extra words are its usual hallucination over the end-card music.
+  - Bettors: Leo, Jordan and Ava back Sam; Maya backs Priya (1 of 4 = 25%).
+  - The bet stamps start at frame 4, so the hook moves from frame 0, as in T21.
+  - The hook runs 0–5.9 s. A has no cut at second 4 by design: the camera pulls back into the room.
+  - The phones show real screenshots (bet screen, wheel screen, payoff). The logo wheel pops out of Ava's phone.
+  - Drive: day folder `1KiuAp_930vtszgf8-5uDlMxRBr8msN9p`, file `1FK5Qi6XN18sHhPAgBWsmwa91OhWyEzPr`.

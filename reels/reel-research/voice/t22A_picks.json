@@ -1,0 +1,82 @@
+{
+ "h1": {
+  "heard": "She has never caught one, not once.",
+  "match": true,
+  "sec": 2.1
+ },
+ "h2": {
+  "heard": "And every friend bet against her.",
+  "match": true,
+  "sec": 1.76
+ },
+ "h3": {
+  "heard": "except one.",
+  "match": true,
+  "sec": 0.78
+ },
+ "a1": {
+  "heard": "Maya's the only one who backed her.",
+  "match": true,
+  "sec": 1.55
+ },
+ "a2": {
+  "heard": "Under a third of the votes, she's the underdog.",
+  "match": true,
+  "sec": 2.28
+ },
+ "a3": {
+  "heard": "If she catches it, Maya wins triple points.",
+  "match": true,
+  "sec": 2.51
+ },
+ "a4": {
+  "heard": "The app picked tonight's challenge first to catch one wins.",
+  "match": true,
+  "sec": 3.16
+ },
+ "s1": {
+  "heard": "And Sam never misses.",
+  "match": true,
+  "sec": 1.45
+ },
+ "s2": {
+  "heard": "Or does he?",
+  "match": true,
+  "sec": 0.64
+ },
+ "s3": {
+  "heard": "Priya, miss.",
+  "match": true,
+  "sec": 1.04
+ },
+ "s4": {
+  "heard": "Sam, that's Leo's hair.",
+  "match": true,
+  "sec": 1.19
+ },
+ "s5": {
+  "heard": "Last throw, everything on Priya.",
+  "match": true,
+  "sec": 1.89
+ },
+ "s6": {
+  "heard": "She caught it.",
+  "match": true,
+  "sec": 0.66
+ },
+ "s7": {
+  "heard": "Priya wins and Maya triple points.",
+  "match": true,
+  "sec": 2.35
+ },
+ "s8": {
+  "heard": "Never bet against the underdog.",
+  "match": true,
+  "sec": 1.62
+ },
+ "s9": {
+  "heard": "So, who in your family would you never bet on?",
+  "match": true,
+  "sec": 2.22
+ }
+}

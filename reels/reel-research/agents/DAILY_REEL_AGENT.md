@@ -1,3 +1,5 @@
+> **Owner rule, 14 Dec 2026: this agent now writes a PROPOSAL only** (see `reel-research/DAILY_PROCEDURE.md`). The build, render and delivery steps below are no longer run overnight; the Reel Generation chat builds after the owner's OK.
+
 # Daily reel agent: standing instructions (owner, 7 Dec 2026)
 
 Every morning, build **one new reel concept with its variants**, fully proof-checked, with captions, ready for the owner to preview and post **by 6:30 AM (local time)**. The scheduled task "Daily Underdog reels" runs this file.
