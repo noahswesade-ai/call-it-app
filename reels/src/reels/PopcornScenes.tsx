@@ -19,11 +19,14 @@ import { Wheel, wheelTickFrames } from '../components/Wheel';
 import { ANIMAL, AppPhone, ChallengeCard, CloseUp, EndCard, Fx, INK, lin, stroke } from './kit';
 import TL_A from './t22A_timeline.json';
 import TL_B from './t22B_timeline.json';
+import TL_LA from './t22LA_timeline.json';
 
 type T = typeof TL_A & Record<string, unknown>;
-type Cut = 'A' | 'B';
-const TLS: Record<Cut, T> = { A: TL_A as T, B: TL_B as unknown as T };
+type Cut = 'A' | 'B' | 'LA';
+const TLS: Record<Cut, T> = { A: TL_A as T, B: TL_B as unknown as T, LA: TL_LA as unknown as T };
 let cut: Cut = 'A';
+/** English or Latin-American Spanish text (T22A-LA). */
+const L = (en: string, la: string) => (cut === 'LA' ? la : en);
 let t: T = TLS.A;
 let v = t.vo as Record<string, number>;
 let D = t.dur as Record<string, number>;
@@ -31,11 +34,12 @@ const useCut = (c: Cut) => { cut = c; t = TLS[c]; v = t.vo as Record<string, num
 const inR = (f: number, a: number, b: number) => f >= a && f < b;
 const cast = (f: string) => staticFile(`cast/${f}.png`);
 
-export const POPCORN_IDS: Record<string, Cut> = { 'T22A-StoryNeverStops': 'A', 'T22B-SecondHook': 'B' };
+export const POPCORN_IDS: Record<string, Cut> = { 'T22A-StoryNeverStops': 'A', 'T22B-SecondHook': 'B', 'T22A-LA': 'LA' };
 export const POPCORN_TOTALS: Record<string, number> = Object.fromEntries(Object.entries(POPCORN_IDS).map(([id, c]) => [id, TLS[c].total]));
 
 // bank physical-?, word for word (src/content/bank.generated.ts)
 const PROMPT = 'Who can throw a piece of popcorn (or paper) in the air and catch it in their mouth first?';
+const PROMPT_ES = '¿Quién lanza una palomita (o un trozo de papel) al aire y lo atrapa con la boca primero?'; // app es.json
 const SAM_C = '#4CC9F0';
 const PRI_C = '#ff7aa8';
 
@@ -210,7 +214,7 @@ const Meter: React.FC<{ sam: number; pri: number; tipAt: number; top: number }> 
       <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${share * 100}%`, background: SAM_C, borderRight: `5px solid ${INK}` }} />
       <div style={{ position: 'absolute', left: 22, top: 2, fontFamily: fonts.display, fontWeight: 800, fontSize: 44, color: INK }}>SAM {sam}</div>
       <div style={{ position: 'absolute', right: 22, top: 2, fontFamily: fonts.display, fontWeight: 800, fontSize: 44, color: INK }}>PRIYA {pri}</div>
-      {tip > 0.01 && <div style={{ position: 'absolute', left: 0, right: 0, top: 2, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: 40, color: '#fff', ...stroke(5), transform: `scale(${tip})` }}>25% · under 33%!</div>}
+      {tip > 0.01 && <div style={{ position: 'absolute', left: 0, right: 0, top: 2, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: 40, color: '#fff', ...stroke(5), transform: `scale(${tip})` }}>{L("25% · under 33%!", "25% · ¡menos del 33%!")}</div>}
     </div>
   );
 };
@@ -296,15 +300,15 @@ const RoomBets: React.FC = () => {
         cues={[{ at: 0, pose: 'popcorn' }]} />
       <div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `translateY(${lin(f, a0, a0 + 12, 260, 0)}px)` }}>
         <AppPhone screen="f1_bet-on-your-friends" k={k} x0={x0} y0={y0}>
-          <AppReveal at={a0 + 2} alertAt={alert} width={(494 - 4) * k} party={false}
+          <AppReveal at={a0 + 2} alertAt={alert} width={(494 - 4) * k} party={false} lang={cut === 'LA' ? 'es' : 'en'}
             a={{ name: 'Priya', animal: ANIMAL.Priya }} b={{ name: 'Sam', animal: ANIMAL.Sam }}
             backA={[{ name: 'Maya', animal: ANIMAL.Maya }]}
             backB={[{ name: 'Leo', animal: ANIMAL.Leo }, { name: 'Jordan', animal: ANIMAL.Jordan }, { name: 'Ava', animal: ANIMAL.Ava }]} />
         </AppPhone>
       </div>
-      <Pill text="1 of 4 backed Priya 🤞" at={v.a1 + 6} x={540} y={918} bg="#fff" px={46} rot={-2} />
+      <Pill text={L("1 of 4 backed Priya 🤞", "1 de 4 apostó por Priya 🤞")} at={v.a1 + 6} x={540} y={918} bg="#fff" px={46} rot={-2} />
       <Stamp text="🐶 UNDERDOG ×3" at={alert} x={795} y={500} bg={colors.magenta} px={52} rot={-8} />
-      <Pill text="MAYA ×3 POINTS 🤞" at={v.a3 + Math.round(D.a3 * 0.55)} x={285} y={845} bg={colors.gold} px={40} rot={3} />
+      <Pill text={L("MAYA ×3 POINTS 🤞", "MAYA ×3 PUNTOS 🤞")} at={v.a3 + Math.round(D.a3 * 0.55)} x={285} y={845} bg={colors.gold} px={40} rot={3} />
     </>
   );
 };
@@ -332,8 +336,8 @@ const RoomWheel: React.FC = () => {
       <div style={{ position: 'absolute', left: 540 - WHEEL / 2, top: 520 - (1 - pop) * -500, width: WHEEL, height: WHEEL, transform: `scale(${0.3 + 0.7 * pop})`, transformOrigin: '50% 100%' }}>
         <Wheel {...wp} />
       </div>
-      <Pill text="AVA'S PHONE · the host 📱" at={c0 + 8} to={wp.spinEnd + 6} x={540} y={1110} bg="#fff" px={40} rot={-2} />
-      <ChallengeCard r={[wp.spinEnd + 6, t.c_sam as number]} cat="physical" prompt={PROMPT} top={1180} />
+      <Pill text={L("AVA'S PHONE · the host 📱", "CELULAR DE AVA · anfitriona 📱")} at={c0 + 8} to={wp.spinEnd + 6} x={540} y={1110} bg="#fff" px={40} rot={-2} />
+      <ChallengeCard r={[wp.spinEnd + 6, t.c_sam as number]} cat="physical" prompt={L(PROMPT, PROMPT_ES)} label={cut === 'LA' ? "FÍSICO" : undefined} top={1180} />
     </>
   );
 };
@@ -469,9 +473,9 @@ export const PopcornScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Shot a={0} b={n('c_bridge')} push={0.04} origin="50% 40%" shake={slam}>
         <HookScene />
       </Shot>
-      <PovBar text="POV: she's never caught one 🍿" end={n('c_bridge')} />
+      <PovBar text={L("POV: she's never caught one 🍿", "POV: nunca ha atrapado una 🍿")} end={n('c_bridge')} />
 
-      {cut === 'A' ? (
+      {cut !== 'B' ? (
         <>
           {/* ── BRIDGE A: never leave the room ── */}
           <Shot a={n('c_bridge')} b={n('c_app')} from={1.12} push={-0.1} origin="70% 35%">
@@ -504,7 +508,7 @@ export const PopcornScenes: React.FC<{ variant: string }> = ({ variant }) => {
         <AbsoluteFill style={{ background: 'radial-gradient(70% 50% at 50% 42%, #24406a 0%, #0e0526 75%)' }} />
         <Lights y={120} />
         <CloseUp name="sam" w={1080} h={1920} s={1.2} cx={540} cy={1120} seed={340} cues={[{ at: 0, face: 'smug' }]} />
-        <Pill text="SAM · never misses 😎" at={v.s1 + 8} x={540} y={1390} bg={SAM_C} px={56} rot={-3} />
+        <Pill text={L("SAM · never misses 😎", "SAM · nunca falla 😎")} at={v.s1 + 8} x={540} y={1390} bg={SAM_C} px={56} rot={-3} />
       </Shot>
 
       {/* ── throw 1: off Sam's forehead ── */}
@@ -542,14 +546,14 @@ export const PopcornScenes: React.FC<{ variant: string }> = ({ variant }) => {
             <Card name="maya" label="MAYA ×3?" x={70} y={1080} w={250} h={260} s={0.3} color="#ffb347" seed={345} px={32} cues={[{ at: 0, face: 'shocked' }]} />
           </ThrowShot>
         </div>
-        <Pill text="1 throw · ×3 points on the line" at={v.s5 + 6} x={540} y={1360} bg={colors.gold} px={48} rot={-2} />
+        <Pill text={L("1 throw · ×3 points on the line", "1 tiro · ×3 puntos en juego")} at={v.s5 + 6} x={540} y={1360} bg={colors.gold} px={48} rot={-2} />
       </Shot>
 
       {/* ── CAUGHT ── */}
       <Shot a={n('c_catch')} b={n('c_pay')} push={0.06} origin="50% 60%" shake={(x) => lin(x, n('c_catch'), n('c_catch') + 14, 14, 0)}>
         <Living cues={{ priya: [{ at: 0, face: 'laughing' }], maya: [{ at: 0, face: 'laughing' }], sam: [{ at: 0, face: 'shocked' }, { at: n('c_catch') + 30, face: 'laughing' }], leo: [{ at: 0, face: 'shocked' }], jordan: [{ at: 0, face: 'shocked' }], ava: [{ at: 0, face: 'laughing' }] }}
           jump={{ maya: n('c_catch') + 2, priya: n('c_catch') + 8 }} />
-        <Stamp text="🍿 CAUGHT!" at={n('c_catch')} x={540} y={560} bg={colors.gold} px={110} rot={-6} />
+        <Stamp text={L("🍿 CAUGHT!", "🍿 ¡ATRAPADA!")} at={n('c_catch')} x={540} y={560} bg={colors.gold} px={110} rot={-6} />
         {f < n('c_catch') + 6 && <AbsoluteFill style={{ background: `rgba(255,236,170,${0.7 * (1 - (f - n('c_catch')) / 6)})` }} />}
       </Shot>
 
@@ -557,7 +561,7 @@ export const PopcornScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Shot a={n('c_pay')} b={n('c_warm')} push={0.05}>
         <Plate file="bg_night_back" blur={16} dim={0.3} />
         <AppPhone screen="f2_the-upset" y0={-50} push={lin(f, n('c_pay'), n('c_warm'), 1, 1.05)} />
-        <Pill text="MAYA ×3 POINTS 🏆" at={v.s7 + Math.round(D.s7 * 0.6)} x={540} y={1400} bg={colors.gold} px={64} rot={-3} />
+        <Pill text={L("MAYA ×3 POINTS 🏆", "MAYA ×3 PUNTOS 🏆")} at={v.s7 + Math.round(D.s7 * 0.6)} x={540} y={1400} bg={colors.gold} px={64} rot={-3} />
       </Shot>
 
       {/* ── warm ending ── */}
@@ -568,29 +572,29 @@ export const PopcornScenes: React.FC<{ variant: string }> = ({ variant }) => {
 
       {/* ── CAPTIONS: every voice line, word for word ── */}
       {([
-        { id: 'h2', text: 'and every friend… *bet against her*', px: 66, top: 1395, until: v.h3 },
-        { id: 'h3', text: 'except *one.*', px: 84, top: 1395, until: n('c_bridge') },
-        { id: 'a1', text: "*Maya's* the only one who backed her", px: 64, top: 262, until: v.a2 },
-        { id: 'a2', text: "under a third of the votes? she's the *underdog*", px: 58, top: 262, until: v.a3 },
-        { id: 'a3', text: 'if she catches it… *Maya wins triple points*', px: 60, top: 262, until: n('c_app') },
-        { id: 'a4', text: "the app picked tonight's challenge: *first to catch one wins*", px: 56, top: 262, until: n('c_sam') },
+        { id: 'h2', text: 'and every friend… *bet against her*', la: 'y todos sus amigos… *apostaron en su contra*', px: 66, top: 1395, until: v.h3 },
+        { id: 'h3', text: 'except *one.*', la: 'menos *una.*', px: 84, top: 1395, until: n('c_bridge') },
+        { id: 'a1', text: "*Maya's* the only one who backed her", la: '*Maya* es la única que apostó por ella', px: 64, top: 262, until: v.a2 },
+        { id: 'a2', text: "under a third of the votes? she's the *underdog*", la: '¿un tercio de los votos o menos? es la *underdog*', px: 58, top: 262, until: v.a3 },
+        { id: 'a3', text: 'if she catches it… *Maya wins triple points*', la: 'si la atrapa… *Maya gana el triple de puntos*', px: 60, top: 262, until: n('c_app') },
+        { id: 'a4', text: "the app picked tonight's challenge: *first to catch one wins*", la: 'la app eligió el reto de esta noche: *gana quien atrape una primero*', px: 56, top: 262, until: n('c_sam') },
         { id: 'b1', text: "here's tonight's *challenge…*", px: 80, top: 262, until: n('c_card') },
         { id: 'b2', text: '…*first to catch one wins*', px: 74, top: 262, until: n('c_vote') },
         // b3 has no caption box: the voice's words ARE the big on-screen title (WHO WOULD YOU BET ON?)
         { id: 'b4', text: 'under a third of the votes? if Priya catches it… *Maya wins triple points*', px: 54, top: 262, until: n('c_sam') },
-        { id: 's1', text: 'and Sam… *never misses*', px: 80, top: 262, until: n('c_t1') },
-        { id: 's2', text: '…or *does he?*', px: 90, top: 262, until: n('c_t2') },
-        { id: 's3', text: 'Priya. *miss.*', px: 90, top: 262, until: n('c_t3') },
-        { id: 's4', text: "Sam… that's *Leo's hair* 🤣", px: 76, top: 262, until: n('c_t4') },
-        { id: 's5', text: 'last throw. *everything on Priya*', px: 72, top: 262, until: n('c_catch') },
-        { id: 's6', text: '*she caught it!*', px: 96, top: 262, until: n('c_pay') },
-        { id: 's7', text: 'Priya wins. and Maya? *triple points*', px: 70, top: 262, until: n('c_warm') },
-        { id: 's8', text: 'never bet against *the underdog*', px: 72, top: 262, until: n('end') },
-      ] as { id: string; text: string; px: number; top: number; until: number }[]).map((c) => (
-        v[c.id] === undefined ? null : <Caption key={c.id} text={c.text} from={v[c.id]} to={c.until} top={c.top} px={c.px} />
+        { id: 's1', text: 'and Sam… *never misses*', la: 'y Sam… *nunca falla*', px: 80, top: 262, until: n('c_t1') },
+        { id: 's2', text: '…or *does he?*', la: '…¿o *sí?*', px: 90, top: 262, until: n('c_t2') },
+        { id: 's3', text: 'Priya. *miss.*', la: 'Priya. *falla.*', px: 90, top: 262, until: n('c_t3') },
+        { id: 's4', text: "Sam… that's *Leo's hair* 🤣", la: 'Sam… ese es *el pelo de Leo* 🤣', px: 76, top: 262, until: n('c_t4') },
+        { id: 's5', text: 'last throw. *everything on Priya*', la: 'último tiro. *todo depende de Priya*', px: 72, top: 262, until: n('c_catch') },
+        { id: 's6', text: '*she caught it!*', la: '*¡la atrapó!*', px: 96, top: 262, until: n('c_pay') },
+        { id: 's7', text: 'Priya wins. and Maya? *triple points*', la: 'gana Priya. ¿y Maya? *triple de puntos*', px: 70, top: 262, until: n('c_warm') },
+        { id: 's8', text: 'never bet against *the underdog*', la: 'nunca apuestes contra *el underdog*', px: 72, top: 262, until: n('end') },
+      ] as { id: string; text: string; la?: string; px: number; top: number; until: number }[]).map((c) => (
+        v[c.id] === undefined ? null : <Caption key={c.id} text={cut === 'LA' && c.la ? c.la : c.text} from={v[c.id]} to={c.until} top={c.top} px={c.px} />
       ))}
 
-      <EndCard at={n('end')} question="Who in your family would you NEVER bet on? 👇" seed="t22-end" glow="#5a1a9e" audience="family" qpx={58} />
+      <EndCard at={n('end')} question={L("Who in your family would you NEVER bet on? 👇", "¿A quién de tu familia NUNCA le apostarías? 👇")} lang={cut === 'LA' ? 'la' : 'en'} seed="t22-end" glow="#5a1a9e" audience="family" qpx={58} />
 
       {/* ── SOUND ── */}
       <Audio src={staticFile('music/t19_bed.wav')} volume={(x) => (slowmo ? 0.02 : ducked(x))} name="score" />
@@ -604,7 +608,7 @@ export const PopcornScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Sfx name="coin" at={n('maya_in') + 11} volume={0.6} />
       <Sfx name="underdog" at={n('alert')} volume={0.75} />
       <Fx n="thunk" at={n('alert')} v={0.7} />
-      {cut === 'A' ? (
+      {cut !== 'B' ? (
         <>
           <Sfx name="drumroll" at={n('c_bridge') + 2} volume={0.3} />
           <Sfx name="coin" at={v.a3 + Math.round(D.a3 * 0.55)} volume={0.6} />

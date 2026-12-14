@@ -39,3 +39,5 @@
 - Desire tests from `DESIRE_PLAYBOOK.md` §6 (D-T1 to D-T6): the "you decide" pause, one-by-one pile-on vs all at once, POV vs narrator, an early name/"Free" tag, which end question drives action, a warm ending vs sulking.
 - For every test from now on: copy the top 20 comments, code them (I / Q / S / R / E / O / N) and log the **desire rate** = (I + Q + S) / comments next to link taps per 1K.
 - Length: Tests 11–12 grew to 43.6–43.9 s with the animated backing beat (6 Dec). If Test 10 shows the 22 s cut wins, use the short backing sequence (DESIRE_PLAYBOOK §4.2 B, about 9 s).
+
+- **14 Dec · Instagram originality check:** a trial reel with the same picture as an earlier Spanish reel, only re-voiced (T21A-LA vs T21A-ES), was refused as "too similar". Every Spanish reel needs a new picture. EN + ES of the same picture was accepted (13 Dec).

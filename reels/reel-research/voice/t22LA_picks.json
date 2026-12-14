@@ -1,0 +1,82 @@
+{
+ "h1": {
+  "heard": "Nunca ha atrapado una ni una sola vez.",
+  "match": true,
+  "sec": 2.41
+ },
+ "h2": {
+  "heard": "Y todos sus amigos apostaron en su contra.",
+  "match": true,
+  "sec": 2.56
+ },
+ "h3": {
+  "heard": "Menos una.",
+  "match": true,
+  "sec": 0.79
+ },
+ "a1": {
+  "heard": "Maya es la \u00fanica que apost\u00f3 por ella.",
+  "match": true,
+  "sec": 2.31
+ },
+ "a2": {
+  "heard": "Un tercio de los votos o menos es la underdog.",
+  "match": true,
+  "sec": 2.51
+ },
+ "a3": {
+  "heard": "Si la atrapa, Maya gana el triple de puntos.",
+  "match": true,
+  "sec": 2.55
+ },
+ "a4": {
+  "heard": "La app eligi\u00f3 el reto de esta noche, gana quien atrape una primero.",
+  "match": true,
+  "sec": 3.76
+ },
+ "s1": {
+  "heard": "Y Sam nunca falla.",
+  "match": true,
+  "sec": 1.34
+ },
+ "s2": {
+  "heard": "O s\u00ed.",
+  "match": true,
+  "sec": 0.53
+ },
+ "s3": {
+  "heard": "brilla a falla.",
+  "match": false,
+  "sec": 0.94
+ },
+ "s4": {
+  "heard": "Sam, ese es el pelo de Leo.",
+  "match": true,
+  "sec": 1.79
+ },
+ "s5": {
+  "heard": "\u00daltimo tiro, todo depende de prilla.",
+  "match": false,
+  "sec": 2.27
+ },
+ "s6": {
+  "heard": "La atrap\u00f3.",
+  "match": true,
+  "sec": 0.69
+ },
+ "s7": {
+  "heard": "Gana Prilla y Maya triple de puntos.",
+  "match": false,
+  "sec": 2.37
+ },
+ "s8": {
+  "heard": "Nunca apuestes contra el underdog.",
+  "match": true,
+  "sec": 2.07
+ },
+ "s9": {
+  "heard": "Entonces, \u00bfa qui\u00e9n de tu familia nunca le apostar\u00edas?",
+  "match": true,
+  "sec": 3.05
+ }
+}

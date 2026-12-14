@@ -188,3 +188,4 @@ You bet on which friend wins the challenge. Back the one 33% or less believe in 
   - Drive: day folder `1KiuAp_930vtszgf8-5uDlMxRBr8msN9p`, file `1FK5Qi6XN18sHhPAgBWsmwa91OhWyEzPr`.
 
 - **14 Dec, after the owner OKed reel A:** posting guide sent first (owner rule). Then built T22B-SecondHook (45.9 s; bridge = fast logo wheel with orbiting faces → bank card → "WHO WOULD YOU BET ON?" board + tap on Priya → real bet screen with the UNDERDOG takeover; b1 reworded to "Here's tonight's challenge." because Kokoro clipped "challenge") and T21A-LA (75.3 s). Both −14 LUFS, no black frames, transcripts match the script.
+- **14 Dec 20:10:** T21A-LA refused by Instagram (too similar to T21A-ES). Replaced by **T22A-LA** (reel A in Latin-American Spanish, 50.3 s, −14 LUFS, no black frames; "Priya" pronounced the Spanish way, "Pri-ya/Prilla"). New schedule: T22B 21:30, T22A-LA 23:00.

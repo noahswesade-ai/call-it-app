@@ -49,6 +49,32 @@ REST = [
     ("s8", "Never bet against the underdog.", "never bet against the underdog"),
     ("s9", "So… who in your family would you never bet on?", "so who in your family would you never bet on"),
 ]
+
+# T22A-LA (14 Dec evening): Instagram refused T21A-LA as "too similar" to T21A-ES (same picture). Spanish series S1
+# (Latin-American Spanish) moves to a NEW picture: reel A's popcorn story, voiced in neutral Latin-American Spanish.
+HOOK_LA = [
+    ("h1", "Nunca ha atrapado una. Ni una sola vez.", "nunca ha atrapado una ni una sola vez"),
+    ("h2", "Y todos sus amigos… apostaron en su contra.", "y todos sus amigos apostaron en su contra"),
+    ("h3", "Menos una.", "menos una"),
+]
+BRIDGE_LA = [
+    ("a1", "Maya es la única que apostó por ella.", "maya es la unica que aposto por ella"),
+    ("a2", "¿Un tercio de los votos o menos? Es la underdog.", "un tercio de los votos o menos es la underdog"),
+    ("a3", "Si la atrapa… Maya gana el triple de puntos.", "si la atrapa maya gana el triple de puntos"),
+    ("a4", "La app eligió el reto de esta noche: gana quien atrape una primero.", "la app eligio el reto de esta noche gana quien atrape una primero"),
+]
+REST_LA = [
+    ("s1", "Y Sam… nunca falla.", "y sam nunca falla"),
+    ("s2", "¿O sí?", "o si"),
+    ("s3", "Priya… ¡falla!", "priya falla"),
+    ("s4", "Sam… ese es el pelo de Leo.", "sam ese es el pelo de leo"),
+    ("s5", "Último tiro. Todo depende de Priya.", "ultimo tiro todo depende de priya"),
+    ("s6", "¡La atrapó!", "la atrapo"),
+    ("s7", "Gana Priya. ¿Y Maya? Triple de puntos.", "gana priya y maya triple de puntos"),
+    ("s8", "Nunca apuestes contra el underdog.", "nunca apuestes contra el underdog"),
+    ("s9", "Entonces… ¿a quién de tu familia nunca le apostarías?", "entonces a quien de tu familia nunca le apostarias"),
+]
+
 SPEED = {"b1": 0.95, "h1": 1.0, "h2": 1.05, "h3": 1.0, "s2": 1.0, "s3": 0.95, "s5": 0.95, "s6": 1.1}
 
 
@@ -126,10 +152,13 @@ ALIAS = {"3": "three", "1": "one"}
 
 def main():
     import mlx_whisper
-    norm = lambda x: [ALIAS.get(w, w) for w in re.sub(r"[^a-z0-9' ]", " ", x.lower().replace("-", " ")).replace("'", "").split()]
+    import unicodedata
+    deacc = lambda x: "".join(c for c in unicodedata.normalize("NFD", x) if unicodedata.category(c) != "Mn")
+    norm = lambda x: [ALIAS.get(w, w) for w in re.sub(r"[^a-z0-9' ]", " ", deacc(x.lower()).replace("-", " ")).replace("'", "").split()]
     tmpdir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/t22_vo")
     cut = sys.argv[2] if len(sys.argv) > 2 else "A"
-    lines = HOOK + (BRIDGE_A if cut == "A" else BRIDGE_B) + REST
+    lines = HOOK_LA + BRIDGE_LA + REST_LA if cut == "LA" else HOOK + (BRIDGE_A if cut == "A" else BRIDGE_B) + REST
+    voice = "kokoro-la:ef_dora" if cut == "LA" else VOICE
     tmpdir.mkdir(parents=True, exist_ok=True)
     A, D, picks = {}, {}, {}
     for i, text, want in lines:
@@ -137,17 +166,17 @@ def main():
         if p.exists():
             a = vo._read_wav(p)
         else:
-            a = _gaps(vo.synth(text, VOICE, SPEED.get(i, 1.05)), vo.SR, 0.4)
+            a = _gaps(vo.synth(text, voice, SPEED.get(i, 1.05) if cut != "LA" else 1.0), vo.SR, 0.4)
             if i == "h1":  # the hook's first word lands at once
                 nz = np.flatnonzero(np.abs(a) > 0.02 * np.abs(a).max())
                 a = a[max(0, nz[0] - int(0.04 * vo.SR)):] if len(nz) else a
             vo._write_wav(p, a)
-        heard = mlx_whisper.transcribe(str(p), path_or_hf_repo="mlx-community/whisper-large-v3-turbo")["text"].strip()
+        heard = mlx_whisper.transcribe(str(p), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", **({"language": "es"} if cut == "LA" else {}))["text"].strip()
         A[i] = a
         D[i] = int(np.ceil(len(a) / vo.SR * FPS))
         picks[i] = {"heard": heard, "match": norm(heard) == want.split(), "sec": round(len(a) / vo.SR, 2)}
         print(i, picks[i], flush=True)
-    t = timeline(D, cut)
+    t = timeline(D, "B" if cut == "B" else "A")
     t["spans"] = sorted([[t["vo"][i], t["vo"][i] + D[i]] for i, _, _ in lines])
     track = np.zeros(int(t["total"] / FPS * vo.SR) + vo.SR)
     for i, _, _ in lines:
