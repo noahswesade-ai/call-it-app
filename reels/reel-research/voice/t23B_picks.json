@@ -1,0 +1,67 @@
+{
+ "h1": {
+  "heard": "How many bones is a newborn baby born with?",
+  "match": true,
+  "sec": 2.34
+ },
+ "h2": {
+  "heard": "Quick guess.",
+  "match": true,
+  "sec": 0.74
+ },
+ "d1": {
+  "heard": "The med student says 206. Obviously.",
+  "match": true,
+  "sec": 3.14
+ },
+ "g1": {
+  "heard": "The guy who skipped biology says 300.",
+  "match": true,
+  "sec": 2.45
+ },
+ "f1": {
+  "heard": "Everyone laughed and bet on the med student.",
+  "match": true,
+  "sec": 2.25
+ },
+ "f2": {
+  "heard": "Except you.",
+  "match": true,
+  "sec": 0.78
+ },
+ "x1": {
+  "heard": "Nobody believed him, so if he's closest, you win triple points.",
+  "match": true,
+  "sec": 3.77
+ },
+ "r1": {
+  "heard": "The answer is...",
+  "match": true,
+  "sec": 0.91
+ },
+ "r2": {
+  "heard": "About 300.",
+  "match": true,
+  "sec": 1.11
+ },
+ "r3": {
+  "heard": "Babies have more bones than adults. They fuse as you grow.",
+  "match": true,
+  "sec": 3.29
+ },
+ "w1": {
+  "heard": "Closest guess wins, and you triple points.",
+  "match": true,
+  "sec": 2.86
+ },
+ "e1": {
+  "heard": "Never trust the med student.",
+  "match": true,
+  "sec": 1.46
+ },
+ "e2": {
+  "heard": "So what did you guess?",
+  "match": true,
+  "sec": 1.18
+ }
+}

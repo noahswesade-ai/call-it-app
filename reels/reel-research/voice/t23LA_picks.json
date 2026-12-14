@@ -1,0 +1,67 @@
+{
+ "h1": {
+  "heard": "\u00bfCu\u00e1ntos huesos tiene un tibur\u00f3n?",
+  "match": true,
+  "sec": 1.82
+ },
+ "h2": {
+  "heard": "R\u00e1pido adivina.",
+  "match": true,
+  "sec": 1.13
+ },
+ "d1": {
+  "heard": "Pap\u00e1 dice f\u00e1cil 200.",
+  "match": false,
+  "sec": 1.93
+ },
+ "g1": {
+  "heard": "La abuela dice cero.",
+  "match": true,
+  "sec": 1.33
+ },
+ "f1": {
+  "heard": "Todos se rieron y le apostaron a pap\u00e1.",
+  "match": true,
+  "sec": 2.23
+ },
+ "f2": {
+  "heard": "menos t\u00fa.",
+  "match": true,
+  "sec": 0.73
+ },
+ "x1": {
+  "heard": "Nadie le crey\u00f3, as\u00ed que si tiene raz\u00f3n ganas el triple de puntos.",
+  "match": true,
+  "sec": 3.8
+ },
+ "r1": {
+  "heard": "La respuesta es...",
+  "match": true,
+  "sec": 1.15
+ },
+ "r2": {
+  "heard": "Cero.",
+  "match": true,
+  "sec": 0.55
+ },
+ "r3": {
+  "heard": "Los tiburones no tienen ni un solo hueso, todo es cart\u00edlago.",
+  "match": true,
+  "sec": 3.27
+ },
+ "w1": {
+  "heard": "Gana la abuela y tu triple de puntos.",
+  "match": true,
+  "sec": 2.22
+ },
+ "e1": {
+  "heard": "Nunca apuestes contra la abuela.",
+  "match": true,
+  "sec": 1.91
+ },
+ "e2": {
+  "heard": "Entonces, \u00bft\u00fa qu\u00e9 adivinaste?",
+  "match": true,
+  "sec": 1.72
+ }
+}

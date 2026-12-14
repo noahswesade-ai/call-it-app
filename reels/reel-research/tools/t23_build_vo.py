@@ -31,8 +31,38 @@ LINES = {
         ("e1", "Never bet against Grandma.", "never bet against grandma"),
         ("e2", "So… what did you guess?", "so what did you guess"),
     ],
+    "LA": [
+        ("h1", "¿Cuántos huesos tiene un tiburón?", "cuantos huesos tiene un tiburon"),
+        ("h2", "Rápido. Adivina.", "rapido adivina"),
+        ("d1", "Papá dice… fácil, doscientos.", "papa dice facil doscientos"),
+        ("g1", "La abuela dice… ¿cero?", "la abuela dice cero"),
+        ("f1", "Todos se rieron… y le apostaron a papá.", "todos se rieron y le apostaron a papa"),
+        ("f2", "Menos… tú.", "menos tu"),
+        ("x1", "Nadie le creyó. Así que si tiene razón… ganas el triple de puntos.", "nadie le creyo asi que si tiene razon ganas el triple de puntos"),
+        ("r1", "La respuesta es…", "la respuesta es"),
+        ("r2", "Cero.", "cero"),
+        ("r3", "Los tiburones no tienen ni un solo hueso. Todo es cartílago.", "los tiburones no tienen ni un solo hueso todo es cartilago"),
+        ("w1", "Gana la abuela. ¿Y tú? Triple de puntos.", "gana la abuela y tu triple de puntos"),
+        ("e1", "Nunca apuestes contra la abuela.", "nunca apuestes contra la abuela"),
+        ("e2", "Entonces… ¿tú qué adivinaste?", "entonces tu que adivinaste"),
+    ],
+    "B": [
+        ("h1", "How many bones is a newborn baby born with?", "how many bones is a newborn baby born with"),
+        ("h2", "Quick. Guess.", "quick guess"),
+        ("d1", "The med student says… two hundred and six. Obviously.", "the med student says two hundred and six obviously"),
+        ("g1", "The guy who skipped biology says… three hundred?", "the guy who skipped biology says three hundred"),
+        ("f1", "Everyone laughed… and bet on the med student.", "everyone laughed and bet on the med student"),
+        ("f2", "Except… you.", "except you"),
+        ("x1", "Nobody believed him. So if he's closest… you win triple points.", "nobody believed him so if hes closest you win triple points"),
+        ("r1", "The answer is…", "the answer is"),
+        ("r2", "About three hundred.", "about three hundred"),
+        ("r3", "Babies have more bones than adults. They fuse as you grow.", "babies have more bones than adults they fuse as you grow"),
+        ("w1", "Closest guess wins. And you? Triple points.", "closest guess wins and you triple points"),
+        ("e1", "Never trust the med student.", "never trust the med student"),
+        ("e2", "So… what did you guess?", "so what did you guess"),
+    ],
 }
-VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora"}
+VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart"}
 SPEED = {"h1": 1.05, "h2": 1.1, "r1": 0.95, "r2": 0.9}
 
 
@@ -77,7 +107,7 @@ def timeline(D):
 def main():
     import mlx_whisper
     deacc = lambda x: "".join(c for c in unicodedata.normalize("NFD", x) if unicodedata.category(c) != "Mn")
-    alias = {"200": ["two", "hundred"], "0": ["zero"]}
+    alias = {"200": ["two", "hundred"], "0": ["zero"], "206": ["two", "hundred", "and", "six"], "300": ["three", "hundred"], "200.": ["two", "hundred"]}
     def norm(x):
         out = []
         for w in re.sub(r"[^a-z0-9' ]", " ", deacc(x.lower()).replace("-", " ")).replace("'", "").split():

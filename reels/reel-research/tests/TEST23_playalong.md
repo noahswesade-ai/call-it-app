@@ -143,3 +143,11 @@ Everything else is Remotion, plus the real app screenshots we already have. **No
   - ✅ Phone screen fits the glass (full-size still checked). End card unchanged.
   - ⚖️ Section 1 (teach the whole game: wheel, head-to-head names, the 33% rule) is **deliberately not met**. Per the tracker review (§1–2), explanation-first reels lose people at 2–4 s. This reel shows only the payoff idea: everyone backs the favourite, you back the underdog, the app shows "Only 17% believe in her" and you get ×3 points. The end card covers how to get it. The decision is logged in RESEARCH_INDEX and told to the owner.
   - ⚠️ Nobody has listened to it by ear yet.
+
+## 8. Build log (15 Dec, ~00:00): T23B-NewbornBones and T23A-LA
+
+- **T23B-NewbornBones** (33.9 s): 6 new ChatGPT scenes in the same style (free tier): the med student, the chill friend, the group laughing, the reveal, a baby, and a baby x-ray (many small bones). Real bank question basic-06ru6g9 ("About 300"). The counter rolls 0 → 300 and passes the med student's 206. The question gets a dark box (light background). Bet stamps are shortened to "→ MED 🩺" and moved off faces; "HE WAS CLOSEST 🏆" fits the frame. QA: −14.0 LUFS, peak −1.5, 0 black frames. Speech-to-text of the final mix = the script.
+- **T23A-LA** (31.6 s): the same picture as T23A-SharkBones in Latin-American Spanish (ef_dora). All on-screen text, the app beat (the app's own Spanish) and the end card are in Spanish. QA: −14.0 LUFS; master peak −0.9, phone copy −1.4 dBFS. Speech-to-text = the script, plus a stray "¡Gracias!" on the music at the end (a known Whisper hallucination, not in the audio).
+- One code file serves all three cuts (`src/reels/SharkScenes.tsx`, a CONTENT record per cut).
+- Proof-check: same as §7 (✅ all, ⚖️ §1 full-game teaching deliberately skipped, ⚠️ not yet heard by ear).
+- **Schedule change:** Test 20 (T20A/B) moves off Tue 15 to keep 2 new posts a day (rule 8). It will be rescheduled after Thursday's read.
