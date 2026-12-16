@@ -1,0 +1,67 @@
+{
+ "h1": {
+  "heard": "The shortest war ever lasted how many minutes?",
+  "match": true,
+  "sec": 2.48
+ },
+ "h2": {
+  "heard": "Quick guess.",
+  "match": true,
+  "sec": 0.74
+ },
+ "d1": {
+  "heard": "The history buff says a week. Easy.",
+  "match": true,
+  "sec": 2.11
+ },
+ "g1": {
+  "heard": "The girl who was on her phone says, 40 minutes.",
+  "match": true,
+  "sec": 2.48
+ },
+ "f1": {
+  "heard": "Everyone laughed and bet on the history buff.",
+  "match": true,
+  "sec": 2.31
+ },
+ "f2": {
+  "heard": "Except you.",
+  "match": true,
+  "sec": 0.78
+ },
+ "x1": {
+  "heard": "Nobody believed her, so if she's closest, you win triple points.",
+  "match": true,
+  "sec": 3.81
+ },
+ "r1": {
+  "heard": "The answer is...",
+  "match": true,
+  "sec": 0.91
+ },
+ "r2": {
+  "heard": "about 38 minutes.",
+  "match": true,
+  "sec": 1.32
+ },
+ "r3": {
+  "heard": "Britain against Zanzibar in 1896, over before breakfast was cold.",
+  "match": true,
+  "sec": 4.97
+ },
+ "w1": {
+  "heard": "She was closest, and you triple points.",
+  "match": true,
+  "sec": 2.51
+ },
+ "e1": {
+  "heard": "Send this to your history buff.",
+  "match": true,
+  "sec": 1.38
+ },
+ "e2": {
+  "heard": "And tell us, what did you guess?",
+  "match": true,
+  "sec": 1.55
+ }
+}

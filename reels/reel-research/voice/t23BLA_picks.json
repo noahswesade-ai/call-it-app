@@ -1,0 +1,67 @@
+{
+ "h1": {
+  "heard": "\u00bfCon cu\u00e1ntos huesos nace un beb\u00e9?",
+  "match": true,
+  "sec": 2.0
+ },
+ "h2": {
+  "heard": "R\u00e1pido adivina.",
+  "match": true,
+  "sec": 1.13
+ },
+ "d1": {
+  "heard": "La estudiante de medicina dice 206 obvio.",
+  "match": false,
+  "sec": 3.18
+ },
+ "g1": {
+  "heard": "El que se salt\u00f3 biolog\u00eda dice 300.",
+  "match": false,
+  "sec": 2.52
+ },
+ "f1": {
+  "heard": "Todos se rieron y le apostaron a la estudiante de medicina.",
+  "match": true,
+  "sec": 3.24
+ },
+ "f2": {
+  "heard": "menos t\u00fa.",
+  "match": true,
+  "sec": 0.72
+ },
+ "x1": {
+  "heard": "Nadie le crey\u00f3, as\u00ed que si se acerca m\u00e1s, ganas el triple de puntos.",
+  "match": true,
+  "sec": 4.07
+ },
+ "r1": {
+  "heard": "La respuesta es...",
+  "match": true,
+  "sec": 1.15
+ },
+ "r2": {
+  "heard": "Unos 300.",
+  "match": false,
+  "sec": 1.22
+ },
+ "r3": {
+  "heard": "Los beb\u00e9s tienen m\u00e1s huesos que los adultos, se fusionan al crecer.",
+  "match": true,
+  "sec": 3.81
+ },
+ "w1": {
+  "heard": "Gana el que m\u00e1s se acerca y t\u00fa triple de puntos.",
+  "match": true,
+  "sec": 2.76
+ },
+ "e1": {
+  "heard": "Nunca conf\u00edes en la estudiante de medicina.",
+  "match": true,
+  "sec": 2.52
+ },
+ "e2": {
+  "heard": "Entonces, \u00bft\u00fa qu\u00e9 adivinaste?",
+  "match": true,
+  "sec": 1.72
+ }
+}

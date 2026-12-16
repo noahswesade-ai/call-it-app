@@ -14,10 +14,13 @@ import { AppPhone, EndCard, Fx, INK, lin, stroke } from './kit';
 import TL_A from './t23A_timeline.json';
 import TL_LA from './t23LA_timeline.json';
 import TL_B from './t23B_timeline.json';
+import TL_BLA from './t23BLA_timeline.json';
+import TL_C from './t23C_timeline.json';
+import TL_D from './t23D_timeline.json';
 
 type T = typeof TL_A & Record<string, unknown>;
-type Cut = 'A' | 'LA' | 'B';
-const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T };
+type Cut = 'A' | 'LA' | 'B' | 'BLA' | 'C' | 'D';
+const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T, BLA: TL_BLA as unknown as T, C: TL_C as unknown as T, D: TL_D as unknown as T };
 let t: T = TLS.A;
 let v = t.vo as Record<string, number>;
 let D = t.dur as Record<string, number>;
@@ -26,7 +29,7 @@ const n = (k: string) => t[k] as number;
 const inR = (f: number, a: number, b: number) => f >= a && f < b;
 const pic = (f: string) => staticFile(`cast/${f}.png`);
 
-export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B' };
+export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B', 'T23B-LA': 'BLA', 'T25-Mammoths': 'C', 'T24-ShortestWar': 'D' };
 export const SHARK_TOTALS: Record<string, number> = Object.fromEntries(Object.entries(SHARK_IDS).map(([id, c]) => [id, TLS[c].total]));
 
 const GOLD = '#FFC23D';
@@ -40,6 +43,8 @@ type Content = {
   favFace: [number, number]; dogFace: [number, number]; favLabel: string; dogLabel: string; favGuess: string; dogGuess: string;
   xrayStamp: string; winStamp: string; youPill: string; caps: Record<string, string>; endQ: string;
   lang: 'en' | 'es'; endLang: 'en' | 'la'; vo: string; dogIsHer: boolean;
+  /** underwater extras (bubbles, splash); a dark box behind the question; fav bubble y; a small line under the question */
+  under?: boolean; qBox?: boolean; favBubbleY?: number; qSub?: string; fmt?: (x: number) => string;
 };
 const CONTENT: Record<Cut, Content> = {
   A: {
@@ -50,7 +55,7 @@ const CONTENT: Record<Cut, Content> = {
     favFace: [505, 680], dogFace: [535, 790], favLabel: 'DAD', dogLabel: 'GRANDMA', favGuess: '200', dogGuess: '0',
     xrayStamp: '0 BONES 🦴❌', winStamp: 'GRANDMA WINS 🏆', youPill: 'YOU: ×3 POINTS 🤞',
     caps: { f1: 'everyone laughed… and bet on *Dad*', f2: 'except *you.* 🤞', x1: "nobody believed her, so if she's right… *you win triple points*", r1: 'the answer is…', r3: "sharks don't have *a single bone.* it's all cartilage 🦈", w1: 'Grandma wins. and you? *triple points*' },
-    endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_A', dogIsHer: true,
+    endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_A', dogIsHer: true, under: true,
   },
   LA: {
     q: ['¿CUÁNTOS', 'HUESOS', 'TIENE', 'UN', 'TIBURÓN?'], gold: ['HUESOS', 'TIBURÓN?'], qpx: 112, hookPill: '🤔 adivina antes que la abuela 👇',
@@ -60,7 +65,7 @@ const CONTENT: Record<Cut, Content> = {
     favFace: [505, 680], dogFace: [535, 790], favLabel: 'PAPÁ', dogLabel: 'ABUELA', favGuess: '200', dogGuess: '0',
     xrayStamp: '0 HUESOS 🦴❌', winStamp: 'GANA LA ABUELA 🏆', youPill: 'TÚ: ×3 PUNTOS 🤞',
     caps: { f1: 'todos se rieron… y le apostaron a *papá*', f2: 'menos *tú.* 🤞', x1: 'nadie le creyó, así que si tiene razón… *ganas el triple de puntos*', r1: 'la respuesta es…', r3: 'los tiburones no tienen *ni un solo hueso.* todo es cartílago 🦈', w1: 'gana la abuela. ¿y tú? *triple de puntos*' },
-    endQ: '¿Tú qué adivinaste? Sé sincero 👇', lang: 'es', endLang: 'la', vo: 't23_LA', dogIsHer: true,
+    endQ: '¿Tú qué adivinaste? Sé sincero 👇', lang: 'es', endLang: 'la', vo: 't23_LA', dogIsHer: true, under: true,
   },
   B: {
     q: ['HOW', 'MANY', 'BONES', 'IS', 'A', 'NEWBORN', 'BABY', 'BORN', 'WITH?'], gold: ['BONES', 'NEWBORN'], qpx: 100, hookPill: '🤔 guess before they answer 👇',
@@ -70,7 +75,37 @@ const CONTENT: Record<Cut, Content> = {
     favFace: [520, 600], dogFace: [450, 590], favLabel: 'MED STUDENT', dogLabel: 'HIM', favGuess: '206', dogGuess: '300',
     xrayStamp: '≈300 BONES 🦴😳', winStamp: 'HE WAS CLOSEST 🏆', youPill: 'YOU: ×3 POINTS 🤞',
     caps: { f1: 'everyone laughed… and bet on *the med student*', f2: 'except *you.* 🤞', x1: "nobody believed him, so if he's closest… *you win triple points*", r1: 'the answer is…', r3: 'babies have *MORE bones than adults.* they fuse as you grow 👶', w1: 'closest guess wins. and you? *triple points*' },
-    endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_B', dogIsHer: false,
+    endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_B', dogIsHer: false, qBox: true, favBubbleY: 250,
+  },
+  BLA: {
+    q: ['¿CON', 'CUÁNTOS', 'HUESOS', 'NACE', 'UN', 'BEBÉ?'], gold: ['HUESOS', 'BEBÉ?'], qpx: 104, hookPill: '🤔 adivina antes que ellos 👇',
+    pics: { hook: 't23b_baby', fav: 't23b_med', dog: 't23b_chill', laugh: 't23b_laugh', win: 't23b_reveal', xray: 't23b_baby_xray' },
+    favPill: 'LA DE MEDICINA 🩺', favBubble: '206. obvio 💅', dogPill: 'SE SALTÓ BIOLOGÍA 🍕', dogBubble: '…¿300? 🤷', toFav: '→ MEDICINA 🩺', youToDog: 'TÚ → ÉL 🤞',
+    appDog: 'Jake', appFav: 'Nina', countLabel: '👶 HUESOS DE UN BEBÉ', from: 0, to: 300, finalStamp: '≈ 300!',
+    favFace: [520, 600], dogFace: [450, 590], favLabel: 'MEDICINA', dogLabel: 'ÉL', favGuess: '206', dogGuess: '300',
+    xrayStamp: '≈300 HUESOS 🦴😳', winStamp: '¡ÉL GANA! 🏆', youPill: 'TÚ: ×3 PUNTOS 🤞',
+    caps: { f1: 'todos se rieron… y le apostaron a *la de medicina*', f2: 'menos *tú.* 🤞', x1: 'nadie le creyó, así que si se acerca más… *ganas el triple de puntos*', r1: 'la respuesta es…', r3: 'los bebés tienen *MÁS huesos que los adultos.* se fusionan al crecer 👶', w1: 'gana el que más se acerca. ¿y tú? *triple de puntos*' },
+    endQ: '¿Tú qué adivinaste? Sé sincero 👇', lang: 'es', endLang: 'la', vo: 't23_BLA', dogIsHer: false, qBox: true, favBubbleY: 250,
+  },
+  C: {
+    q: ['ABOUT', 'HOW', 'MANY', 'YEARS', 'AGO', 'DID', 'THE', 'LAST', 'WOOLLY', 'MAMMOTHS', 'DIE', 'OUT?'], gold: ['YEARS', 'MAMMOTHS'], qpx: 84, hookPill: '🤔 guess before Grandpa answers 👇',
+    pics: { hook: 't25_mammoth', fav: 't25_aunt', dog: 't25_grandpa', laugh: 't25_laugh', win: 't25_reveal', xray: 't25_pyramids' },
+    favPill: 'THE AUNT · quiz champ 🧠', favBubble: '10,000. at least 😎', dogPill: 'GRANDPA 👴', dogBubble: '…4,000? 🤔', toFav: '→ AUNT', youToDog: 'YOU → GRANDPA 🤞',
+    appDog: 'Grandpa', appFav: 'Aunt', countLabel: '🦣 YEARS AGO', from: 10000, to: 4000, finalStamp: '≈ 4,000!',
+    favFace: [460, 680], dogFace: [470, 650], favLabel: 'THE AUNT', dogLabel: 'GRANDPA', favGuess: '10,000', dogGuess: '4,000',
+    xrayStamp: 'THEY MET! 🦣🔺', winStamp: 'GRANDPA WINS 🏆', youPill: 'YOU: ×3 POINTS 🤞',
+    caps: { f1: 'everyone laughed… and bet on *my aunt*', f2: 'except *you.* 🤞', x1: "nobody believed him, so if he's closest… *you win triple points*", r1: 'the answer is…', r3: 'mammoths were still alive *when the pyramids were built* 🦣', w1: 'Grandpa wins. and you? *triple points*' },
+    endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_C', dogIsHer: false, qBox: true, fmt: (x) => x.toLocaleString('en-US'),
+  },
+  D: {
+    q: ['THE', 'SHORTEST', 'WAR', 'EVER', 'LASTED', 'HOW', 'MANY', 'MINUTES?'], gold: ['SHORTEST', 'MINUTES?'], qpx: 100, qSub: '(Britain vs Zanzibar, 1896)', hookPill: '🤔 guess before she answers 👇',
+    pics: { hook: 't24_watch', fav: 't24_buff', dog: 't24_phone', laugh: 't24_laugh', win: 't24_reveal', xray: 't24_watch_end' },
+    favPill: 'THE HISTORY BUFF 📚', favBubble: 'a week. easy 😎', dogPill: 'ON HER PHONE 📱', dogBubble: '…40 minutes? 🤷‍♀️', toFav: '→ BUFF 📚', youToDog: 'YOU → HER 🤞',
+    appDog: 'Zoe', appFav: 'Max', countLabel: '⏱️ MINUTES IT LASTED', from: 10080, to: 38, finalStamp: '38 MIN!',
+    favFace: [500, 640], dogFace: [560, 690], favLabel: 'HISTORY BUFF', dogLabel: 'HER', favGuess: '1 week', dogGuess: '40 min',
+    xrayStamp: '⏱️ 38 MINUTES', winStamp: 'SHE WAS CLOSEST 🏆', youPill: 'YOU: ×3 POINTS 🤞',
+    caps: { f1: 'everyone laughed… and bet on *the history buff*', f2: 'except *you.* 🤞', x1: "nobody believed her, so if she's closest… *you win triple points*", r1: 'the answer is…', r3: 'Britain vs Zanzibar, 1896: *over in about 38 minutes* ⏱️', w1: 'she was closest. and you? *triple points*' },
+    endQ: 'Send this to your history buff 📲', lang: 'en', endLang: 'en', vo: 't23_D', dogIsHer: true, qBox: true, fmt: (x) => x.toLocaleString('en-US'),
   },
 };
 let C: Content = CONTENT.A;
@@ -213,20 +248,24 @@ const Hook: React.FC = () => {
   const { fps } = useVideoConfig();
   const end = n('c_dad');
   const bar = lin(f, 0, end, 1, 0);
+  const timer = (
+    <div style={{ width: 700, height: 26, borderRadius: 13, background: 'rgba(0,0,0,.45)', border: `4px solid ${INK}`, margin: C.qBox ? '16px auto 0' : undefined, position: C.qBox ? 'relative' : 'absolute', top: C.qBox ? undefined : 630, left: C.qBox ? undefined : 190 }}>
+      <div style={{ width: `${bar * 100}%`, height: '100%', borderRadius: 13, background: bar > 0.35 ? GOLD : '#ff5c7a' }} />
+    </div>
+  );
   return (
     <>
-      <Scene file={C.pics.hook} a={0} b={end} push={0.08} dx={cut === 'B' ? 0 : -60} origin="50% 55%" />
-      {cut !== 'B' && <BubblesUp />}
-      <div style={{ position: 'absolute', top: 250, left: 60, width: 870, textAlign: 'center', lineHeight: 1.02, ...(cut === 'B' ? { background: 'rgba(14,3,32,0.86)', border: `6px solid ${INK}`, borderRadius: 34, padding: '18px 10px 24px', boxShadow: '0 10px 0 rgba(0,0,0,.3)' } : {}) }}>
+      <Scene file={C.pics.hook} a={0} b={end} push={0.08} dx={C.under ? -60 : 0} origin="50% 55%" />
+      {C.under && <BubblesUp />}
+      <div style={{ position: 'absolute', top: 250, left: 60, width: 870, textAlign: 'center', lineHeight: 1.02, ...(C.qBox ? { background: 'rgba(14,3,32,0.86)', border: `6px solid ${INK}`, borderRadius: 34, padding: '18px 10px 24px', boxShadow: '0 10px 0 rgba(0,0,0,.3)' } : {}) }}>
         {C.q.map((w, i) => {
-          const s = spring({ frame: f - i * 2, fps, config: { stiffness: 380, damping: 16, mass: 0.6 } });
-          return <span key={i} style={{ display: 'inline-block', margin: '0 12px', transform: `scale(${s})`, fontFamily: fonts.display, fontWeight: 800, fontSize: C.qpx, color: C.gold.includes(w) ? GOLD : '#fff', ...stroke(10) }}>{w}</span>;
+          const sc = spring({ frame: f - i * 2, fps, config: { stiffness: 380, damping: 16, mass: 0.6 } });
+          return <span key={i} style={{ display: 'inline-block', margin: '0 12px', transform: `scale(${sc})`, fontFamily: fonts.display, fontWeight: 800, fontSize: C.qpx, color: C.gold.includes(w) ? GOLD : '#fff', ...stroke(10) }}>{w}</span>;
         })}
+        {C.qSub && <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 48, color: '#cfe3ff', marginTop: 6 }}>{C.qSub}</div>}
+        {C.qBox && timer}
       </div>
-      {/* the guessing clock: a shrinking timer under the question */}
-      <div style={{ position: 'absolute', top: cut === 'B' ? 835 : 630, left: 190, width: 700, height: 26, borderRadius: 13, background: 'rgba(0,0,0,.45)', border: `4px solid ${INK}` }}>
-        <div style={{ width: `${bar * 100}%`, height: '100%', borderRadius: 13, background: bar > 0.35 ? GOLD : '#ff5c7a' }} />
-      </div>
+      {!C.qBox && timer}
       <Pill text={C.hookPill} at={v.h2 - 2} x={540} y={1420} bg="#fff" px={50} rot={-2} />
     </>
   );
@@ -236,7 +275,7 @@ const DadShot: React.FC = () => (
   <>
     <Scene file={C.pics.fav} a={n('c_dad')} b={n('c_gma')} push={0.07} origin="50% 40%" />
     <Pill text={C.favPill} at={n('c_dad') + 2} x={540} y={1520} bg="#8bbf5a" px={50} rot={-3} />
-    <Bubble text={C.favBubble} at={v.d1 + Math.round(D.d1 * 0.45)} x={300} y={cut === 'B' ? 250 : 300} w={620} px={96} tail="left" />
+    <Bubble text={C.favBubble} at={v.d1 + Math.round(D.d1 * 0.45)} x={300} y={C.favBubbleY ?? 300} w={620} px={96} tail="left" />
   </>
 );
 
@@ -253,8 +292,11 @@ const BETTORS: Record<Cut, [number, number, number][]> = {
   A: [[300, 760, -8], [1000, 880, 8], [200, 1170, 6], [620, 1130, -6], [200, 1560, 8]],
   LA: [[300, 760, -8], [1000, 880, 8], [200, 1170, 6], [620, 1130, -6], [200, 1560, 8]],
   B: [[150, 1110, -8], [540, 1010, 8], [330, 1220, 6], [130, 1450, -6], [330, 1590, 8]],
+  BLA: [[150, 1110, -8], [540, 1010, 8], [330, 1220, 6], [130, 1450, -6], [330, 1590, 8]],
+  C: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
+  D: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
 };
-const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400] };
+const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400], BLA: [800, 1400], C: [780, 1190], D: [780, 1300] };
 const FamilyShot: React.FC = () => {
   const f = useCurrentFrame();
   const chips = n('chips');
@@ -298,9 +340,9 @@ const CountShot: React.FC = () => {
     <>
       <AbsoluteFill style={{ background: 'radial-gradient(70% 55% at 50% 42%, #2a4fa0 0%, #0b1440 70%, #050822 100%)' }} />
       <AbsoluteFill style={{ background: `repeating-conic-gradient(from ${f * 1.5}deg at 50% 42%, rgba(255,255,255,${f >= z ? 0.1 : 0.04}) 0deg 9deg, rgba(0,0,0,0) 9deg 18deg)` }} />
-      {cut !== 'B' && <BubblesUp />}
+      {C.under && <BubblesUp />}
       <div style={{ position: 'absolute', top: 470, left: 0, width: 1080, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: 60, color: '#cfe3ff', ...stroke(6), letterSpacing: 4 }}>{C.countLabel}</div>
-      <div style={{ position: 'absolute', top: 540, left: 0, width: 1080, textAlign: 'center', transform: `scale(${tick})`, fontFamily: fonts.display, fontWeight: 800, fontSize: 380, lineHeight: 1, color: f >= z ? GOLD : '#fff', ...stroke(16), textShadow: f >= z ? '0 0 80px rgba(255,194,61,.9)' : undefined }}>{val}</div>
+      <div style={{ position: 'absolute', top: 540, left: 0, width: 1080, textAlign: 'center', transform: `scale(${tick})`, fontFamily: fonts.display, fontWeight: 800, fontSize: (C.fmt ? C.fmt(val) : String(val)).length > 3 ? 260 : 380, lineHeight: 1, color: f >= z ? GOLD : '#fff', ...stroke(16), textShadow: f >= z ? '0 0 80px rgba(255,194,61,.9)' : undefined }}>{C.fmt ? C.fmt(val) : val}</div>
       <Face file={C.pics.fav} cx={C.favFace[0]} cy={C.favFace[1]} zoom={0.62} size={260} x={140} y={1040} border="#8bbf5a" label={C.favLabel} guess={C.favGuess} at={a + 2} lose={f >= z} />
       <Face file={C.pics.dog} cx={C.dogFace[0]} cy={C.dogFace[1]} zoom={0.62} size={260} x={680} y={1040} border="#c58bd6" label={C.dogLabel} guess={C.dogGuess} at={a + 6} win={f >= z} />
       {f >= z && <Stamp text={C.finalStamp} at={z} x={540} y={1470} bg={GOLD} px={90} rot={-5} />}
@@ -379,7 +421,7 @@ export const SharkScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Sfx name="drumroll" at={n('c_count')} volume={counting || f < n('c_count') ? 0.55 : 0.55} />
       <Fx n="boom" at={n('zero')} v={0.8} />
       <Sfx name="reveal" at={n('zero') + 2} volume={0.6} />
-      {cut === 'B' ? <Sfx name="whoosh" at={n('c_xray')} volume={0.45} /> : <Fx n="splash" at={n('c_xray')} v={0.35} />}
+      {C.under ? <Fx n="splash" at={n('c_xray')} v={0.35} /> : <Sfx name="whoosh" at={n('c_xray')} volume={0.45} />}
       <Sfx name="fanfare" at={n('c_win')} volume={0.55} />
       <Sfx name="coin" at={v.w1 + Math.round(D.w1 * 0.55)} volume={0.7} />
     </AbsoluteFill>

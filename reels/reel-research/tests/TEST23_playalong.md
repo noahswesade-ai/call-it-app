@@ -151,3 +151,19 @@ Everything else is Remotion, plus the real app screenshots we already have. **No
 - One code file serves all three cuts (`src/reels/SharkScenes.tsx`, a CONTENT record per cut).
 - Proof-check: same as §7 (✅ all, ⚖️ §1 full-game teaching deliberately skipped, ⚠️ not yet heard by ear).
 - **Schedule change:** Test 20 (T20A/B) moves off Tue 15 to keep 2 new posts a day (rule 8). It will be rescheduled after Thursday's read.
+
+## §9 Wed 16 Dec build log (made without asking, as the owner requested; nothing posted)
+
+Owner read before building: guess-along reels all ≥130 views (avg was ~100), gentler 0–4 s drop, ~10% still watching at the end. So all three stay guess-along and each changes one thing:
+
+| Reel | Bank question | Change tested | Length | QA |
+|---|---|---|---|---|
+| T25-Mammoths | history-1hilb3p "About how many years ago did the last woolly mammoths die out?" (~4,000) | Topic (history, not the body); new family + Sunday-lunch setting. This is the plan's T25 fallback (no owner footage) | 33.7 s | −14.0 LUFS, phone peak −1.3, 0 black, Whisper = script |
+| T24-ShortestWar | history-0m7nxu4 "The shortest war ever (Britain vs Zanzibar, 1896) lasted how many minutes?" (~38) | Planned "send this" test, moved inside the winning format: VO + end card "Send this to your history buff" | 34.8 s | −14.0 LUFS, −1.5, 0 black, Whisper = script |
+| T23B-LA | basic-06ru6g9 in the app's Spanish | Language only; a picture new to the Spanish audience | 37.5 s | −14.0 LUFS, phone peak −1.3, 0 black, Whisper = script |
+
+Fixes after contact sheets: long counter numbers shrink to 260 px ("4,000" was cut off); "MAMMOTHS 🤝 PYRAMIDS" stamp → "THEY MET! 🦣🔺"; Spanish labels shortened ("HUESOS DE UN BEBÉ", "¡ÉL GANA!"); end-card ask shortened to "Send this to your history buff 📲"; ES line "La estudiante" re-taken at 0.95 speed (the "La" was swallowed).
+
+App note: the app's Spanish copy `dog.ifWin` always says "ella" (shown with a male underdog in T23B-LA). Reels show the real app, so it stays; flagged for an app fix.
+
+Proof-check: ✅ question at 0 s, boxed and readable, captions off faces · ✅ real bank prompts, ×3 points · ✅ one language per reel · ✅ voice-over from 0 s · ✅ end card unchanged with both store badges · ✅ adults only, plain cups, no alcohol talk · ⚖️ §1 full-game teaching deliberately skipped (guess-along) · ⚠️ not heard by ear.

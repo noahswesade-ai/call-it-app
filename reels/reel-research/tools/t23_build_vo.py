@@ -61,9 +61,54 @@ LINES = {
         ("e1", "Never trust the med student.", "never trust the med student"),
         ("e2", "So… what did you guess?", "so what did you guess"),
     ],
+    "BLA": [
+        ("h1", "¿Con cuántos huesos nace un bebé?", "con cuantos huesos nace un bebe"),
+        ("h2", "Rápido. Adivina.", "rapido adivina"),
+        ("d1", "La estudiante de medicina dice… doscientos seis. Obvio.", "la estudiante de medicina dice doscientos seis obvio"),
+        ("g1", "El que se saltó biología dice… ¿trescientos?", "el que se salto biologia dice trescientos"),
+        ("f1", "Todos se rieron… y le apostaron a la estudiante de medicina.", "todos se rieron y le apostaron a la estudiante de medicina"),
+        ("f2", "Menos… tú.", "menos tu"),
+        ("x1", "Nadie le creyó. Así que si se acerca más… ganas el triple de puntos.", "nadie le creyo asi que si se acerca mas ganas el triple de puntos"),
+        ("r1", "La respuesta es…", "la respuesta es"),
+        ("r2", "Unos trescientos.", "unos trescientos"),
+        ("r3", "Los bebés tienen más huesos que los adultos. Se fusionan al crecer.", "los bebes tienen mas huesos que los adultos se fusionan al crecer"),
+        ("w1", "Gana el que más se acerca. ¿Y tú? Triple de puntos.", "gana el que mas se acerca y tu triple de puntos"),
+        ("e1", "Nunca confíes en la estudiante de medicina.", "nunca confies en la estudiante de medicina"),
+        ("e2", "Entonces… ¿tú qué adivinaste?", "entonces tu que adivinaste"),
+    ],
+    "C": [
+        ("h1", "About how many years ago did the last woolly mammoths die out?", "about how many years ago did the last woolly mammoths die out"),
+        ("h2", "Quick. Guess.", "quick guess"),
+        ("d1", "My aunt, the quiz champion, says… ten thousand. At least.", "my aunt the quiz champion says ten thousand at least"),
+        ("g1", "Grandpa says… four thousand?", "grandpa says four thousand"),
+        ("f1", "Everyone laughed… and bet on my aunt.", "everyone laughed and bet on my aunt"),
+        ("f2", "Except… you.", "except you"),
+        ("x1", "Nobody believed him. So if he's closest… you win triple points.", "nobody believed him so if hes closest you win triple points"),
+        ("r1", "The answer is…", "the answer is"),
+        ("r2", "About four thousand years.", "about four thousand years"),
+        ("r3", "Mammoths were still alive when the pyramids were built.", "mammoths were still alive when the pyramids were built"),
+        ("w1", "Grandpa wins. And you? Triple points.", "grandpa wins and you triple points"),
+        ("e1", "Never bet against Grandpa.", "never bet against grandpa"),
+        ("e2", "So… what did you guess?", "so what did you guess"),
+    ],
+    "D": [
+        ("h1", "The shortest war ever lasted how many minutes?", "the shortest war ever lasted how many minutes"),
+        ("h2", "Quick. Guess.", "quick guess"),
+        ("d1", "The history buff says… a week. Easy.", "the history buff says a week easy"),
+        ("g1", "The girl who was on her phone says… forty minutes?", "the girl who was on her phone says forty minutes"),
+        ("f1", "Everyone laughed… and bet on the history buff.", "everyone laughed and bet on the history buff"),
+        ("f2", "Except… you.", "except you"),
+        ("x1", "Nobody believed her. So if she's closest… you win triple points.", "nobody believed her so if shes closest you win triple points"),
+        ("r1", "The answer is…", "the answer is"),
+        ("r2", "About thirty-eight minutes.", "about thirty eight minutes"),
+        ("r3", "Britain against Zanzibar, in eighteen ninety-six. Over before breakfast was cold.", "britain against zanzibar in eighteen ninety six over before breakfast was cold"),
+        ("w1", "She was closest. And you? Triple points.", "she was closest and you triple points"),
+        ("e1", "Send this to your history buff.", "send this to your history buff"),
+        ("e2", "And tell us… what did you guess?", "and tell us what did you guess"),
+    ],
 }
-VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart"}
-SPEED = {"h1": 1.05, "h2": 1.1, "r1": 0.95, "r2": 0.9}
+VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart"}
+SPEED = {"h1": 1.05, "h2": 1.1, "r1": 0.95, "r2": 0.9}  # BLA d1 was re-taken at 0.95 ("La" was swallowed at 1.05)
 
 
 def timeline(D):
@@ -107,7 +152,7 @@ def timeline(D):
 def main():
     import mlx_whisper
     deacc = lambda x: "".join(c for c in unicodedata.normalize("NFD", x) if unicodedata.category(c) != "Mn")
-    alias = {"200": ["two", "hundred"], "0": ["zero"], "206": ["two", "hundred", "and", "six"], "300": ["three", "hundred"], "200.": ["two", "hundred"]}
+    alias = {"206": ["doscientos", "seis"], "300": ["trescientos"], "10,000": ["ten", "thousand"], "4,000": ["four", "thousand"], "4000": ["four", "thousand"], "40": ["forty"], "38": ["thirty", "eight"], "1896": ["eighteen", "ninety", "six"], "200": ["two", "hundred"], "0": ["zero"], "206": ["two", "hundred", "and", "six"], "300": ["three", "hundred"], "200.": ["two", "hundred"]}
     def norm(x):
         out = []
         for w in re.sub(r"[^a-z0-9' ]", " ", deacc(x.lower()).replace("-", " ")).replace("'", "").split():
@@ -128,7 +173,7 @@ def main():
                 nz = np.flatnonzero(np.abs(a) > 0.02 * np.abs(a).max())
                 a = a[max(0, nz[0] - int(0.04 * vo.SR)):] if len(nz) else a
             vo._write_wav(p, a)
-        heard = mlx_whisper.transcribe(str(p), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", **({"language": "es"} if cut == "LA" else {"language": "en"}))["text"].strip()
+        heard = mlx_whisper.transcribe(str(p), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", **({"language": "es"} if cut in ("LA", "BLA") else {"language": "en"}))["text"].strip()
         A[i] = a
         D[i] = int(np.ceil(len(a) / vo.SR * FPS))
         picks[i] = {"heard": heard, "match": norm(heard) == want.split(), "sec": round(len(a) / vo.SR, 2)}

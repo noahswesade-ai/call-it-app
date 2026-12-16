@@ -1,0 +1,67 @@
+{
+ "h1": {
+  "heard": "About how many years ago did the last woolly mammoths die out?",
+  "match": true,
+  "sec": 3.18
+ },
+ "h2": {
+  "heard": "Quick guess.",
+  "match": true,
+  "sec": 0.73
+ },
+ "d1": {
+  "heard": "My aunt, the quiz champion, says 10,000, at least.",
+  "match": false,
+  "sec": 3.23
+ },
+ "g1": {
+  "heard": "Grandpa says 4,000.",
+  "match": false,
+  "sec": 1.69
+ },
+ "f1": {
+  "heard": "Everyone laughed and bet on my aunt.",
+  "match": true,
+  "sec": 1.9
+ },
+ "f2": {
+  "heard": "Except you.",
+  "match": true,
+  "sec": 0.77
+ },
+ "x1": {
+  "heard": "Nobody believed him, so if he's closest, you win triple points.",
+  "match": true,
+  "sec": 3.77
+ },
+ "r1": {
+  "heard": "The answer is...",
+  "match": true,
+  "sec": 0.91
+ },
+ "r2": {
+  "heard": "about 4,000 years.",
+  "match": false,
+  "sec": 1.45
+ },
+ "r3": {
+  "heard": "Mammoths were still alive when the pyramids were built.",
+  "match": true,
+  "sec": 2.78
+ },
+ "w1": {
+  "heard": "Grandpa wins, and you triple points.",
+  "match": true,
+  "sec": 2.52
+ },
+ "e1": {
+  "heard": "Never bet against Grandpa.",
+  "match": true,
+  "sec": 1.5
+ },
+ "e2": {
+  "heard": "So, what did you guess?",
+  "match": true,
+  "sec": 1.18
+ }
+}
