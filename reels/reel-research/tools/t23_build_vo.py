@@ -106,8 +106,23 @@ LINES = {
         ("e1", "Send this to your history buff.", "send this to your history buff"),
         ("e2", "And tell us… what did you guess?", "and tell us what did you guess"),
     ],
+    "CL": [
+        ("h1", "About how many years ago did the last woolly mammoths die out?", "about how many years ago did the last woolly mammoths die out"),
+        ("h2", "Quick, guess. Grandpa's answer split the whole table.", "quick guess grandpas answer split the whole table"),
+        ("d1", "My aunt, the quiz champion, says… ten thousand. At least.", "my aunt the quiz champion says ten thousand at least"),
+        ("g1", "Then Grandpa says… four thousand?", "then grandpa says four thousand"),
+        ("f1", "Everyone laughed… and bet on my aunt.", "everyone laughed and bet on my aunt"),
+        ("f2", "Except… you.", "except you"),
+        ("x1", "Because if Grandpa's right… you win triple points.", "because if grandpas right you win triple points"),
+        ("r1", "One clue: it involves the pyramids. The answer is…", "one clue it involves the pyramids the answer is"),
+        ("r2", "About four thousand years.", "about four thousand years"),
+        ("r3", "Mammoths were still alive when the pyramids were built.", "mammoths were still alive when the pyramids were built"),
+        ("w1", "Grandpa wins. And you? Triple points. But how did Grandpa know?", "grandpa wins and you triple points but how did grandpa know"),
+        ("e1", "He read it on a cereal box.", "he read it on a cereal box"),
+        ("e2", "So… what did you guess?", "so what did you guess"),
+    ],
 }
-VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart"}
+VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart", "CL": "kokoro:af_heart"}
 SPEED = {"h1": 1.05, "h2": 1.1, "r1": 0.95, "r2": 0.9}  # BLA d1 was re-taken at 0.95 ("La" was swallowed at 1.05)
 
 

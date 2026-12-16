@@ -17,10 +17,11 @@ import TL_B from './t23B_timeline.json';
 import TL_BLA from './t23BLA_timeline.json';
 import TL_C from './t23C_timeline.json';
 import TL_D from './t23D_timeline.json';
+import TL_CL from './t23CL_timeline.json';
 
 type T = typeof TL_A & Record<string, unknown>;
-type Cut = 'A' | 'LA' | 'B' | 'BLA' | 'C' | 'D';
-const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T, BLA: TL_BLA as unknown as T, C: TL_C as unknown as T, D: TL_D as unknown as T };
+type Cut = 'A' | 'LA' | 'B' | 'BLA' | 'C' | 'D' | 'CL';
+const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T, BLA: TL_BLA as unknown as T, C: TL_C as unknown as T, D: TL_D as unknown as T, CL: TL_CL as unknown as T };
 let t: T = TLS.A;
 let v = t.vo as Record<string, number>;
 let D = t.dur as Record<string, number>;
@@ -29,7 +30,7 @@ const n = (k: string) => t[k] as number;
 const inR = (f: number, a: number, b: number) => f >= a && f < b;
 const pic = (f: string) => staticFile(`cast/${f}.png`);
 
-export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B', 'T23B-LA': 'BLA', 'T25-Mammoths': 'C', 'T24-ShortestWar': 'D' };
+export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B', 'T23B-LA': 'BLA', 'T25-Mammoths': 'C', 'T24-ShortestWar': 'D', 'T25B-MammothLoops': 'CL' };
 export const SHARK_TOTALS: Record<string, number> = Object.fromEntries(Object.entries(SHARK_IDS).map(([id, c]) => [id, TLS[c].total]));
 
 const GOLD = '#FFC23D';
@@ -96,6 +97,15 @@ const CONTENT: Record<Cut, Content> = {
     xrayStamp: 'THEY MET! 🦣🔺', winStamp: 'GRANDPA WINS 🏆', youPill: 'YOU: ×3 POINTS 🤞',
     caps: { f1: 'everyone laughed… and bet on *my aunt*', f2: 'except *you.* 🤞', x1: "nobody believed him, so if he's closest… *you win triple points*", r1: 'the answer is…', r3: 'mammoths were still alive *when the pyramids were built* 🦣', w1: 'Grandpa wins. and you? *triple points*' },
     endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_C', dogIsHer: false, qBox: true, fmt: (x) => x.toLocaleString('en-US'),
+  },  CL: {
+    q: ['ABOUT', 'HOW', 'MANY', 'YEARS', 'AGO', 'DID', 'THE', 'LAST', 'WOOLLY', 'MAMMOTHS', 'DIE', 'OUT?'], gold: ['YEARS', 'MAMMOTHS'], qpx: 84, hookPill: "👀 Grandpa's answer split the table",
+    pics: { hook: 't25_mammoth', fav: 't25_aunt', dog: 't25_grandpa', laugh: 't25_laugh', win: 't25_reveal', xray: 't25_pyramids' },
+    favPill: 'THE AUNT · quiz champ 🧠', favBubble: '10,000. at least 😎', dogPill: 'GRANDPA 👴', dogBubble: '…4,000? 🤔', toFav: '→ AUNT', youToDog: 'YOU → GRANDPA 🤞',
+    appDog: 'Grandpa', appFav: 'Aunt', countLabel: '🦣 YEARS AGO', from: 10000, to: 4000, finalStamp: '≈ 4,000!',
+    favFace: [460, 680], dogFace: [470, 650], favLabel: 'THE AUNT', dogLabel: 'GRANDPA', favGuess: '10,000', dogGuess: '4,000',
+    xrayStamp: 'THEY MET! 🦣🔺', winStamp: 'GRANDPA WINS 🏆', youPill: 'YOU: ×3 POINTS 🤞',
+    caps: { f1: 'everyone laughed… and bet on *my aunt*', f2: 'except *you.* 🤞', x1: "because if Grandpa's right… *you win triple points*", r1: 'clue: *the pyramids*', r3: 'mammoths were still alive *when the pyramids were built* 🦣', w1: 'Grandpa wins. you? *triple points.* but how did Grandpa know? 🤔' },
+    endQ: 'He read it on a cereal box 🥣 What did YOU guess?', lang: 'en', endLang: 'en', vo: 't23_CL', dogIsHer: false, qBox: true, fmt: (x) => x.toLocaleString('en-US'),
   },
   D: {
     q: ['THE', 'SHORTEST', 'WAR', 'EVER', 'LASTED', 'HOW', 'MANY', 'MINUTES?'], gold: ['SHORTEST', 'MINUTES?'], qpx: 100, qSub: '(Britain vs Zanzibar, 1896)', hookPill: '🤔 guess before she answers 👇',
@@ -295,8 +305,9 @@ const BETTORS: Record<Cut, [number, number, number][]> = {
   BLA: [[150, 1110, -8], [540, 1010, 8], [330, 1220, 6], [130, 1450, -6], [330, 1590, 8]],
   C: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
   D: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
+  CL: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
 };
-const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400], BLA: [800, 1400], C: [780, 1190], D: [780, 1300] };
+const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400], BLA: [800, 1400], C: [780, 1190], D: [780, 1300], CL: [780, 1190] };
 const FamilyShot: React.FC = () => {
   const f = useCurrentFrame();
   const chips = n('chips');

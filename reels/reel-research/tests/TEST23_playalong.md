@@ -167,3 +167,20 @@ Fixes after contact sheets: long counter numbers shrink to 260 px ("4,000" was c
 App note: the app's Spanish copy `dog.ifWin` always says "ella" (shown with a male underdog in T23B-LA). Reels show the real app, so it stays; flagged for an app fix.
 
 Proof-check: ✅ question at 0 s, boxed and readable, captions off faces · ✅ real bank prompts, ×3 points · ✅ one language per reel · ✅ voice-over from 0 s · ✅ end card unchanged with both store badges · ✅ adults only, plain cups, no alcohol talk · ⚖️ §1 full-game teaching deliberately skipped (guess-along) · ⚠️ not heard by ear.
+
+## §10 Wed 16 Dec 15:45 · T25B-MammothLoops (open/close loops, owner request)
+
+Owner: "I like the videos but I think we could do better to keep consistent retention throughout… implement the open and close loop format." Source transcript: `research/sources/open-close-loops_transcript.txt` (each line answers the last question and opens a new one).
+
+T25-Mammoths' script left gaps where nothing was open (after "nobody believed him…", after the fact, after "Grandpa wins"). T25B keeps every picture, the question, the app beat and the end card, and changes only the script so a question is always open:
+
+| Opens | Closes |
+|---|---|
+| the question (0 s) | the reveal (~22 s) |
+| "Grandpa's answer split the whole table" | "Then Grandpa says… four thousand?" |
+| "Except… you." | "Because if Grandpa's right… you win triple points." |
+| "One clue: it involves the pyramids." | "Mammoths were still alive when the pyramids were built." |
+| "But how did Grandpa know?" | "He read it on a cereal box." (VO + end card) |
+| "So… what did you guess?" | the comments |
+
+38.7 s (+5 s: hook now 6.5 s, with a teaser pill). QA −14.0 LUFS, phone peak −1.3, 0 black, Whisper = script. Replaces T25-Mammoths as the first post (posted ~15:45 by the owner). Compare its retention curve shape with T23A/B: the prediction is fewer dips between beats and more viewers at the end; the risk is the longer hook.
