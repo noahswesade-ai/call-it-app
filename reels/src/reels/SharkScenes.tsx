@@ -148,7 +148,7 @@ const CONTENT: Record<Cut, Content> = {
     appDog: 'Jay', appFav: 'Ari', countLabel: '🌊 LAKES IN FINLAND', from: 0, to: 188000, finalStamp: '≈ 188,000!',
     favFace: [540, 720], dogFace: [560, 720], favLabel: 'THE NERD', dogLabel: 'HIM', favGuess: '5,000', dogGuess: '100,000',
     xrayStamp: '188,000 LAKES 🌊', winStamp: 'HE WAS CLOSEST 🏆', youPill: 'YOU: ×3 POINTS 🤞',
-    caps: { f1: 'everyone laughed… and bet on *the geography nerd*', f2: 'except *you.* 🤞', x1: "because if he's closest… *you win triple points*", r1: "clue: 'land of a thousand lakes' *is a lie*", r3: 'not a thousand lakes. *188,000* 🌊', w1: 'he was closest. you? *triple points.* but how did he guess so high? 🤔' },
+    caps: { f1: 'everyone laughed… and bet on *the geography nerd*', f2: 'except *you.* 🤞', x1: "because if he's closest… *you win triple points*", r1: "clue: '1,000 lakes' *is a lie*", r3: 'not a thousand lakes. *188,000* 🌊', w1: 'he was closest. you? *triple points.* but how did he guess so high? 🤔' },
     endQ: 'He thought we were counting mosquitoes 🦟 What did YOU guess?', lang: 'en', endLang: 'en', vo: 't23_F', dogIsHer: false, qBox: true, fmt: (x) => x.toLocaleString('en-US'),
   },
 };
