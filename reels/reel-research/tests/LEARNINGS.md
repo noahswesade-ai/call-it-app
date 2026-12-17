@@ -22,6 +22,7 @@
 | 21 | **The first 2 seconds** (owner: 40%+ lost in 0–2 s). A: POV "every friend bet against you" with 4 big faces stamped "→ LEO" from frame 0 vs B: the crash as a flash-forward on frame 0 | 2 (+ Spanish of A), "cup tower" party race (Party mode 18+) | A ready to post (Sun 13 Dec) | — |
 | 22 | **What happens at second 4?** (owner: ~80% gone by 4 s, at the app reveal) A: story never stops, app only on phones in the scene vs B: app reveal kept at 4 s as a fast second hook; hook identical | 2 + Spanish S1 (T21A-LA), "popcorn catch" family / game night, Classic | proposed 14 Dec (waiting for OK) | — |
 | 24 | **Try-along** (owner focus: retention after 4 s): does a 10-s task the viewer does themselves ("say the alphabet backwards", letter pacer) hold more people at 10 s than guess-along or story reels? + Spanish S2: T23C-LA (Napoleon guess-along, LatAm) at 01:30 Madrid vs T23A-LA at 21:00 | T24-Backwards (EN, family) + T23C-LA (ES) | proposed 16 Dec (waiting for OK) | — |
+| 28 | **Answer last** (owner focus: retention after 4 s): in guess-along, avg watch ≈ answer time (T23A 16 s of 29 s). Does putting the answer + ×3 payoff as the LAST beat (~22 s, no tail) raise avg watch % and % at 10 s vs the answer-mid reels (T23A/B, T25B, T24)? + Spanish S4: T28-LA-Napoleon with a native Spanish hook vs translated (T23A-LA/T23B-LA) | T28A-Koala (EN, family), T28B-HundredYears (EN, friends), T28-LA-Napoleon (ES) | proposed 17 Dec (waiting for OK) | — |
 
 ## Things every test so far holds constant (so we can compare across tests)
 
