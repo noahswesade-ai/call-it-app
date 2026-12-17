@@ -18,10 +18,13 @@ import TL_BLA from './t23BLA_timeline.json';
 import TL_C from './t23C_timeline.json';
 import TL_D from './t23D_timeline.json';
 import TL_CL from './t23CL_timeline.json';
+import TL_CLLA from './t23CLLA_timeline.json';
+import TL_N from './t23N_timeline.json';
+import TL_F from './t23F_timeline.json';
 
 type T = typeof TL_A & Record<string, unknown>;
-type Cut = 'A' | 'LA' | 'B' | 'BLA' | 'C' | 'D' | 'CL';
-const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T, BLA: TL_BLA as unknown as T, C: TL_C as unknown as T, D: TL_D as unknown as T, CL: TL_CL as unknown as T };
+type Cut = 'A' | 'LA' | 'B' | 'BLA' | 'C' | 'D' | 'CL' | 'CLLA' | 'N' | 'F';
+const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T, BLA: TL_BLA as unknown as T, C: TL_C as unknown as T, D: TL_D as unknown as T, CL: TL_CL as unknown as T, CLLA: TL_CLLA as unknown as T, N: TL_N as unknown as T, F: TL_F as unknown as T };
 let t: T = TLS.A;
 let v = t.vo as Record<string, number>;
 let D = t.dur as Record<string, number>;
@@ -30,7 +33,7 @@ const n = (k: string) => t[k] as number;
 const inR = (f: number, a: number, b: number) => f >= a && f < b;
 const pic = (f: string) => staticFile(`cast/${f}.png`);
 
-export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B', 'T23B-LA': 'BLA', 'T25-Mammoths': 'C', 'T24-ShortestWar': 'D', 'T25B-MammothLoops': 'CL' };
+export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B', 'T23B-LA': 'BLA', 'T25-Mammoths': 'C', 'T24-ShortestWar': 'D', 'T25B-MammothLoops': 'CL', 'T25B-LA': 'CLLA', 'T28-NapoleonLoops': 'N', 'T29-FinlandLakes': 'F' };
 export const SHARK_TOTALS: Record<string, number> = Object.fromEntries(Object.entries(SHARK_IDS).map(([id, c]) => [id, TLS[c].total]));
 
 const GOLD = '#FFC23D';
@@ -97,7 +100,8 @@ const CONTENT: Record<Cut, Content> = {
     xrayStamp: 'THEY MET! 🦣🔺', winStamp: 'GRANDPA WINS 🏆', youPill: 'YOU: ×3 POINTS 🤞',
     caps: { f1: 'everyone laughed… and bet on *my aunt*', f2: 'except *you.* 🤞', x1: "nobody believed him, so if he's closest… *you win triple points*", r1: 'the answer is…', r3: 'mammoths were still alive *when the pyramids were built* 🦣', w1: 'Grandpa wins. and you? *triple points*' },
     endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_C', dogIsHer: false, qBox: true, fmt: (x) => x.toLocaleString('en-US'),
-  },  CL: {
+  },
+  CL: {
     q: ['ABOUT', 'HOW', 'MANY', 'YEARS', 'AGO', 'DID', 'THE', 'LAST', 'WOOLLY', 'MAMMOTHS', 'DIE', 'OUT?'], gold: ['YEARS', 'MAMMOTHS'], qpx: 84, hookPill: "👀 Grandpa's answer split the table",
     pics: { hook: 't25_mammoth', fav: 't25_aunt', dog: 't25_grandpa', laugh: 't25_laugh', win: 't25_reveal', xray: 't25_pyramids' },
     favPill: 'THE AUNT · quiz champ 🧠', favBubble: '10,000. at least 😎', dogPill: 'GRANDPA 👴', dogBubble: '…4,000? 🤔', toFav: '→ AUNT', youToDog: 'YOU → GRANDPA 🤞',
@@ -116,6 +120,36 @@ const CONTENT: Record<Cut, Content> = {
     xrayStamp: '⏱️ 38 MINUTES', winStamp: 'SHE WAS CLOSEST 🏆', youPill: 'YOU: ×3 POINTS 🤞',
     caps: { f1: 'everyone laughed… and bet on *the history buff*', f2: 'except *you.* 🤞', x1: "nobody believed her, so if she's closest… *you win triple points*", r1: 'the answer is…', r3: 'Britain vs Zanzibar, 1896: *over in about 38 minutes* ⏱️', w1: 'she was closest. and you? *triple points*' },
     endQ: 'Send this to your history buff 📲', lang: 'en', endLang: 'en', vo: 't23_D', dogIsHer: true, qBox: true, fmt: (x) => x.toLocaleString('en-US'),
+  },
+  CLLA: {
+    q: ['¿HACE', 'UNOS', 'CUÁNTOS', 'AÑOS', 'SE', 'EXTINGUIERON', 'LOS', 'ÚLTIMOS', 'MAMUTS', 'LANUDOS?'], gold: ['AÑOS', 'MAMUTS'], qpx: 80, hookPill: '👀 el abuelo dividió la mesa',
+    pics: { hook: 't25_mammoth', fav: 't25_aunt', dog: 't25_grandpa', laugh: 't25_laugh', win: 't25_reveal', xray: 't25_pyramids' },
+    favPill: 'LA TÍA · campeona 🧠', favBubble: '10.000. mínimo 😎', dogPill: 'EL ABUELO 👴', dogBubble: '…¿4.000? 🤔', toFav: '→ TÍA', youToDog: 'TÚ → ABUELO 🤞',
+    appDog: 'Abuelo', appFav: 'Tía', countLabel: '🦣 AÑOS ATRÁS', from: 10000, to: 4000, finalStamp: '≈ 4.000!',
+    favFace: [460, 680], dogFace: [470, 650], favLabel: 'LA TÍA', dogLabel: 'EL ABUELO', favGuess: '10.000', dogGuess: '4.000',
+    xrayStamp: '¡SE CONOCIERON! 🦣🔺', winStamp: '¡GANA EL ABUELO! 🏆', youPill: 'TÚ: ×3 PUNTOS 🤞',
+    caps: { f1: 'todos se rieron… y le apostaron a *mi tía*', f2: 'menos *tú.* 🤞', x1: 'porque si el abuelo tiene razón… *ganas el triple de puntos*', r1: 'pista: *las pirámides*', r3: 'los mamuts seguían vivos *cuando se construyeron las pirámides* 🦣', w1: 'gana el abuelo. ¿y tú? *triple de puntos.* pero ¿cómo lo sabía? 🤔' },
+    endQ: 'Lo leyó en una caja de cereales 🥣 ¿Tú qué adivinaste?', lang: 'es', endLang: 'la', vo: 't23_CLLA', dogIsHer: false, qBox: true, fmt: (x) => x.toLocaleString('de-DE'),
+  },
+  N: {
+    q: ['HOW', 'TALL', 'WAS', 'NAPOLEON,', 'IN', 'CENTIMETERS?'], gold: ['NAPOLEON,', 'CENTIMETERS?'], qpx: 100, hookPill: '👀 only one person got it right',
+    pics: { hook: 't28_napoleon', fav: 't28_uncle', dog: 't28_cousin', laugh: 't28_laugh', win: 't28_reveal', xray: 't28_chart' },
+    favPill: 'THE UNCLE · history teacher 📚', favBubble: '150. he was tiny 😎', dogPill: 'MY QUIET COUSIN 🤫', dogBubble: '…170? 🤔', toFav: '→ UNCLE', youToDog: 'YOU → COUSIN 🤞',
+    appDog: 'Cousin', appFav: 'Uncle', countLabel: '📏 HEIGHT (CM)', from: 100, to: 170, finalStamp: '≈ 170 CM!',
+    favFace: [380, 830], dogFace: [470, 820], favLabel: 'THE UNCLE', dogLabel: 'COUSIN', favGuess: '150', dogGuess: '170',
+    xrayStamp: 'TOTALLY AVERAGE 📏', winStamp: 'COUSIN WINS 🏆', youPill: 'YOU: ×3 POINTS 🤞',
+    caps: { f1: 'everyone laughed… and bet on *my uncle*', f2: 'except *you.* 🤞', x1: "because if she's right… *you win triple points*", r1: 'clue: *the British*', r3: 'average for his time. *British cartoons made him look tiny* 🎩', w1: 'my cousin wins. you? *triple points.* but how did she know? 🤔' },
+    endQ: "She'd seen his coat in a museum 🧥 What did YOU guess?", lang: 'en', endLang: 'en', vo: 't23_N', dogIsHer: true, qBox: true,
+  },
+  F: {
+    q: ['HOW', 'MANY', 'LAKES', 'DOES', 'FINLAND', 'HAVE?'], gold: ['LAKES', 'FINLAND'], qpx: 110, hookPill: '👀 even the closest guess was way off',
+    pics: { hook: 't29_lakes', fav: 't29_nerd', dog: 't29_guy', laugh: 't29_laugh', win: 't29_reveal', xray: 't29_lakes_glow' },
+    favPill: 'THE GEOGRAPHY NERD 🌍', favBubble: '5,000. max 😎', dogPill: 'NEVER LEFT TOWN 🏠', dogBubble: '…100,000? 🤷', toFav: '→ NERD', youToDog: 'YOU → HIM 🤞',
+    appDog: 'Jay', appFav: 'Ari', countLabel: '🌊 LAKES IN FINLAND', from: 0, to: 188000, finalStamp: '≈ 188,000!',
+    favFace: [540, 720], dogFace: [560, 720], favLabel: 'THE NERD', dogLabel: 'HIM', favGuess: '5,000', dogGuess: '100,000',
+    xrayStamp: '188,000 LAKES 🌊', winStamp: 'HE WAS CLOSEST 🏆', youPill: 'YOU: ×3 POINTS 🤞',
+    caps: { f1: 'everyone laughed… and bet on *the geography nerd*', f2: 'except *you.* 🤞', x1: "because if he's closest… *you win triple points*", r1: "clue: 'land of a thousand lakes' *is a lie*", r3: 'not a thousand lakes. *188,000* 🌊', w1: 'he was closest. you? *triple points.* but how did he guess so high? 🤔' },
+    endQ: 'He thought we were counting mosquitoes 🦟 What did YOU guess?', lang: 'en', endLang: 'en', vo: 't23_F', dogIsHer: false, qBox: true, fmt: (x) => x.toLocaleString('en-US'),
   },
 };
 let C: Content = CONTENT.A;
@@ -306,8 +340,11 @@ const BETTORS: Record<Cut, [number, number, number][]> = {
   C: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
   D: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
   CL: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
+  CLLA: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
+  N: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
+  F: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
 };
-const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400], BLA: [800, 1400], C: [780, 1190], D: [780, 1300], CL: [780, 1190] };
+const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400], BLA: [800, 1400], C: [780, 1190], D: [780, 1300], CL: [780, 1190], CLLA: [780, 1190], N: [780, 1250], F: [780, 1250] };
 const FamilyShot: React.FC = () => {
   const f = useCurrentFrame();
   const chips = n('chips');
@@ -353,7 +390,7 @@ const CountShot: React.FC = () => {
       <AbsoluteFill style={{ background: `repeating-conic-gradient(from ${f * 1.5}deg at 50% 42%, rgba(255,255,255,${f >= z ? 0.1 : 0.04}) 0deg 9deg, rgba(0,0,0,0) 9deg 18deg)` }} />
       {C.under && <BubblesUp />}
       <div style={{ position: 'absolute', top: 470, left: 0, width: 1080, textAlign: 'center', fontFamily: fonts.display, fontWeight: 800, fontSize: 60, color: '#cfe3ff', ...stroke(6), letterSpacing: 4 }}>{C.countLabel}</div>
-      <div style={{ position: 'absolute', top: 540, left: 0, width: 1080, textAlign: 'center', transform: `scale(${tick})`, fontFamily: fonts.display, fontWeight: 800, fontSize: (C.fmt ? C.fmt(val) : String(val)).length > 3 ? 260 : 380, lineHeight: 1, color: f >= z ? GOLD : '#fff', ...stroke(16), textShadow: f >= z ? '0 0 80px rgba(255,194,61,.9)' : undefined }}>{C.fmt ? C.fmt(val) : val}</div>
+      <div style={{ position: 'absolute', top: 540, left: 0, width: 1080, textAlign: 'center', transform: `scale(${tick})`, fontFamily: fonts.display, fontWeight: 800, fontSize: (C.fmt ? C.fmt(val) : String(val)).length > 5 ? 200 : (C.fmt ? C.fmt(val) : String(val)).length > 3 ? 260 : 380, lineHeight: 1, color: f >= z ? GOLD : '#fff', ...stroke(16), textShadow: f >= z ? '0 0 80px rgba(255,194,61,.9)' : undefined }}>{C.fmt ? C.fmt(val) : val}</div>
       <Face file={C.pics.fav} cx={C.favFace[0]} cy={C.favFace[1]} zoom={0.62} size={260} x={140} y={1040} border="#8bbf5a" label={C.favLabel} guess={C.favGuess} at={a + 2} lose={f >= z} />
       <Face file={C.pics.dog} cx={C.dogFace[0]} cy={C.dogFace[1]} zoom={0.62} size={260} x={680} y={1040} border="#c58bd6" label={C.dogLabel} guess={C.dogGuess} at={a + 6} win={f >= z} />
       {f >= z && <Stamp text={C.finalStamp} at={z} x={540} y={1470} bg={GOLD} px={90} rot={-5} />}

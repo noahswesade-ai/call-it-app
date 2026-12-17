@@ -1,0 +1,67 @@
+{
+ "h1": {
+  "heard": "How tall was Napoleon in centimeters?",
+  "match": true,
+  "sec": 2.36
+ },
+ "h2": {
+  "heard": "Quick guess, only one person at the table got it right.",
+  "match": true,
+  "sec": 2.92
+ },
+ "d1": {
+  "heard": "My uncle the history teacher says 150. He was tiny.",
+  "match": false,
+  "sec": 3.44
+ },
+ "g1": {
+  "heard": "Then my quiet cousin says, 170.",
+  "match": false,
+  "sec": 2.3
+ },
+ "f1": {
+  "heard": "Everyone laughed and bet on my uncle.",
+  "match": true,
+  "sec": 2.03
+ },
+ "f2": {
+  "heard": "Except you.",
+  "match": true,
+  "sec": 0.78
+ },
+ "x1": {
+  "heard": "Because if she's right, you win triple points.",
+  "match": true,
+  "sec": 2.29
+ },
+ "r1": {
+  "heard": "One clue blame the British cartoonists. The answer is...",
+  "match": true,
+  "sec": 3.44
+ },
+ "r2": {
+  "heard": "about 170.",
+  "match": false,
+  "sec": 1.53
+ },
+ "r3": {
+  "heard": "Average for his time, British cartoons made him look tiny.",
+  "match": true,
+  "sec": 3.29
+ },
+ "w1": {
+  "heard": "My cousin wins, and you triple points. But how did she know?",
+  "match": true,
+  "sec": 3.52
+ },
+ "e1": {
+  "heard": "She'd seen his coat in a museum.",
+  "match": true,
+  "sec": 1.62
+ },
+ "e2": {
+  "heard": "So what did you guess?",
+  "match": true,
+  "sec": 1.18
+ }
+}

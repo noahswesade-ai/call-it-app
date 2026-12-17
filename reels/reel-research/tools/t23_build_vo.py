@@ -121,8 +121,53 @@ LINES = {
         ("e1", "He read it on a cereal box.", "he read it on a cereal box"),
         ("e2", "So… what did you guess?", "so what did you guess"),
     ],
+    "CLLA": [
+        ("h1", "¿Hace unos cuántos años se extinguieron los últimos mamuts lanudos?", "hace unos cuantos anos se extinguieron los ultimos mamuts lanudos"),
+        ("h2", "Rápido, adivina. La respuesta del abuelo dividió la mesa.", "rapido adivina la respuesta del abuelo dividio la mesa"),
+        ("d1", "Mi tía, la campeona de trivia, dice… diez mil. Como mínimo.", "mi tia la campeona de trivia dice diez mil como minimo"),
+        ("g1", "Luego el abuelo dice… ¿cuatro mil?", "luego el abuelo dice cuatro mil"),
+        ("f1", "Todos se rieron… y le apostaron a mi tía.", "todos se rieron y le apostaron a mi tia"),
+        ("f2", "Menos… tú.", "menos tu"),
+        ("x1", "Porque si el abuelo tiene razón… ganas el triple de puntos.", "porque si el abuelo tiene razon ganas el triple de puntos"),
+        ("r1", "Una pista: tiene que ver con las pirámides. La respuesta es…", "una pista tiene que ver con las piramides la respuesta es"),
+        ("r2", "Hace unos cuatro mil años.", "hace unos cuatro mil anos"),
+        ("r3", "Los mamuts seguían vivos cuando se construyeron las pirámides.", "los mamuts seguian vivos cuando se construyeron las piramides"),
+        ("w1", "Gana el abuelo. ¿Y tú? Triple de puntos. Pero… ¿cómo lo sabía?", "gana el abuelo y tu triple de puntos pero como lo sabia"),
+        ("e1", "Lo leyó en una caja de cereales.", "lo leyo en una caja de cereales"),
+        ("e2", "Entonces… ¿tú qué adivinaste?", "entonces tu que adivinaste"),
+    ],
+    "N": [
+        ("h1", "How tall was Napoleon, in centimeters?", "how tall was napoleon in centimeters"),
+        ("h2", "Quick, guess. Only one person at the table got it right.", "quick guess only one person at the table got it right"),
+        ("d1", "My uncle, the history teacher, says… one fifty. He was tiny.", "my uncle the history teacher says one fifty he was tiny"),
+        ("g1", "Then my quiet cousin says… one seventy?", "then my quiet cousin says one seventy"),
+        ("f1", "Everyone laughed… and bet on my uncle.", "everyone laughed and bet on my uncle"),
+        ("f2", "Except… you.", "except you"),
+        ("x1", "Because if she's right… you win triple points.", "because if shes right you win triple points"),
+        ("r1", "One clue: blame the British cartoonists. The answer is…", "one clue blame the british cartoonists the answer is"),
+        ("r2", "About a hundred and seventy.", "about a hundred and seventy"),
+        ("r3", "Average for his time. British cartoons made him look tiny.", "average for his time british cartoons made him look tiny"),
+        ("w1", "My cousin wins. And you? Triple points. But how did she know?", "my cousin wins and you triple points but how did she know"),
+        ("e1", "She'd seen his coat in a museum.", "shed seen his coat in a museum"),
+        ("e2", "So… what did you guess?", "so what did you guess"),
+    ],
+    "F": [
+        ("h1", "How many lakes does Finland have?", "how many lakes does finland have"),
+        ("h2", "Quick, guess. Even the closest guess was way off.", "quick guess even the closest guess was way off"),
+        ("d1", "The geography nerd says… five thousand. Max.", "the geography nerd says five thousand max"),
+        ("g1", "Then the guy who's never left town says… a hundred thousand?", "then the guy whos never left town says a hundred thousand"),
+        ("f1", "Everyone laughed… and bet on the geography nerd.", "everyone laughed and bet on the geography nerd"),
+        ("f2", "Except… you.", "except you"),
+        ("x1", "Because if he's closest… you win triple points.", "because if hes closest you win triple points"),
+        ("r1", "One clue: they call it the land of a thousand lakes. That's a lie. The answer is…", "one clue they call it the land of a thousand lakes thats a lie the answer is"),
+        ("r2", "About a hundred and eighty-eight thousand.", "about a hundred and eighty eight thousand"),
+        ("r3", "Not a thousand lakes. A hundred and eighty-eight thousand.", "not a thousand lakes a hundred and eighty eight thousand"),
+        ("w1", "He was closest. And you? Triple points. But how did he guess so high?", "he was closest and you triple points but how did he guess so high"),
+        ("e1", "He thought we were counting mosquitoes.", "he thought we were counting mosquitoes"),
+        ("e2", "So… what did you guess?", "so what did you guess"),
+    ],
 }
-VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart", "CL": "kokoro:af_heart"}
+VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart", "CL": "kokoro:af_heart", "CLLA": "kokoro-la:ef_dora", "N": "kokoro:af_heart", "F": "kokoro:af_heart"}
 SPEED = {"h1": 1.05, "h2": 1.1, "r1": 0.95, "r2": 0.9}  # BLA d1 was re-taken at 0.95 ("La" was swallowed at 1.05)
 
 
@@ -188,7 +233,7 @@ def main():
                 nz = np.flatnonzero(np.abs(a) > 0.02 * np.abs(a).max())
                 a = a[max(0, nz[0] - int(0.04 * vo.SR)):] if len(nz) else a
             vo._write_wav(p, a)
-        heard = mlx_whisper.transcribe(str(p), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", **({"language": "es"} if cut in ("LA", "BLA") else {"language": "en"}))["text"].strip()
+        heard = mlx_whisper.transcribe(str(p), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", **({"language": "es"} if cut in ("LA", "BLA", "CLLA") else {"language": "en"}))["text"].strip()
         A[i] = a
         D[i] = int(np.ceil(len(a) / vo.SR * FPS))
         picks[i] = {"heard": heard, "match": norm(heard) == want.split(), "sec": round(len(a) / vo.SR, 2)}
