@@ -1,0 +1,57 @@
+{
+ "h1": {
+  "heard": "How many hours a day does a koala sleep?",
+  "match": true,
+  "sec": 1.96
+ },
+ "h2": {
+  "heard": "Quick guess before the uncle.",
+  "match": true,
+  "sec": 1.41
+ },
+ "d1": {
+  "heard": "The auntie who's seen every documentary says, 12.",
+  "match": true,
+  "sec": 2.81
+ },
+ "g1": {
+  "heard": "The uncle wakes up from his nap, 20.",
+  "match": true,
+  "sec": 2.03
+ },
+ "f1": {
+  "heard": "Everyone bet on my auntie.",
+  "match": true,
+  "sec": 1.35
+ },
+ "f2": {
+  "heard": "Except you.",
+  "match": true,
+  "sec": 0.7
+ },
+ "x1": {
+  "heard": "If he's right, triple points.",
+  "match": true,
+  "sec": 1.5
+ },
+ "r1": {
+  "heard": "Clue more than your Christmas nap.",
+  "match": true,
+  "sec": 1.7
+ },
+ "r2": {
+  "heard": "20 hours.",
+  "match": true,
+  "sec": 0.84
+ },
+ "w1": {
+  "heard": "Uncle wins you, triple points.",
+  "match": true,
+  "sec": 1.85
+ },
+ "e2": {
+  "heard": "What did you guess?",
+  "match": true,
+  "sec": 0.78
+ }
+}

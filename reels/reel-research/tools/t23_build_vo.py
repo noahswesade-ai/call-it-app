@@ -166,12 +166,55 @@ LINES = {
         ("e1", "He thought we were counting mosquitoes.", "he thought we were counting mosquitoes"),
         ("e2", "So… what did you guess?", "so what did you guess"),
     ],
+    "K": [
+        ("h1", "How many hours a day does a koala sleep?", "how many hours a day does a koala sleep"),
+        ("h2", "Quick. Guess before the uncle.", "quick guess before the uncle"),
+        ("d1", "The auntie who's seen every documentary says… twelve.", "the auntie whos seen every documentary says twelve"),
+        ("g1", "The uncle wakes up from his nap… twenty?", "the uncle wakes up from his nap twenty"),
+        ("f1", "Everyone bet on my auntie.", "everyone bet on my auntie"),
+        ("f2", "Except… you.", "except you"),
+        ("x1", "If he's right… triple points.", "if hes right triple points"),
+        ("r1", "Clue: more than your Christmas nap.", "clue more than your christmas nap"),
+        ("r2", "Twenty hours.", "twenty hours"),
+        ("w1", "Uncle wins. You? Triple points.", "uncle wins you triple points"),
+        ("e2", "What did you guess?", "what did you guess"),
+    ],
+    "H": [
+        ("h1", "How many years did the Hundred Years' War actually last?", "how many years did the hundred years war actually last"),
+        ("h2", "Quick. Guess before the podcast guy.", "quick guess before the podcast guy"),
+        ("d1", "The history podcast guy says… a hundred. It's in the name.", "the history podcast guy says a hundred its in the name"),
+        ("g1", "His friend, barely listening… like, a hundred and twenty?", "his friend barely listening like a hundred and twenty"),
+        ("f1", "Everyone bet on him.", "everyone bet on him"),
+        ("f2", "Except… you.", "except you"),
+        ("x1", "If she's closer… triple points.", "if shes closer triple points"),
+        ("r1", "Clue: the name lies.", "clue the name lies"),
+        ("r2", "A hundred and sixteen years.", "a hundred and sixteen years"),
+        ("w1", "She was closer. You? Triple points.", "she was closer you triple points"),
+        ("e2", "What did you guess?", "what did you guess"),
+    ],
+    "NLA": [
+        ("h1", "Todos tenemos un tío que jura que Napoleón era bajito.", "todos tenemos un tio que jura que napoleon era bajito"),
+        ("h2", "¿Cuánto medía Napoleón, en centímetros? Adivina rápido.", "cuanto media napoleon en centimetros adivina rapido"),
+        ("d1", "Mi tío, el profe de historia, dice… ciento cincuenta. Era bajito.", "mi tio el profe de historia dice ciento cincuenta era bajito"),
+        ("g1", "Luego mi prima, la callada, dice… ¿ciento setenta?", "luego mi prima la callada dice ciento setenta"),
+        ("f1", "Todos se rieron… y le apostaron a mi tío.", "todos se rieron y le apostaron a mi tio"),
+        ("f2", "Menos… tú.", "menos tu"),
+        ("x1", "Porque si ella tiene razón… ganas el triple de puntos.", "porque si ella tiene razon ganas el triple de puntos"),
+        ("r1", "Una pista: la culpa es de los caricaturistas británicos. La respuesta es…", "una pista la culpa es de los caricaturistas britanicos la respuesta es"),
+        ("r2", "Unos ciento setenta centímetros.", "unos ciento setenta centimetros"),
+        ("r3", "Normal para su época. Las caricaturas británicas lo hicieron ver bajito.", "normal para su epoca las caricaturas britanicas lo hicieron ver bajito"),
+        ("w1", "Gana mi prima. ¿Y tú? Triple de puntos. Pero… ¿cómo lo sabía?", "gana mi prima y tu triple de puntos pero como lo sabia"),
+        ("e1", "Había visto su abrigo en un museo.", "habia visto su abrigo en un museo"),
+        ("e2", "Entonces… ¿tú qué adivinaste?", "entonces tu que adivinaste"),
+    ],
 }
-VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart", "CL": "kokoro:af_heart", "CLLA": "kokoro-la:ef_dora", "N": "kokoro:af_heart", "F": "kokoro:af_heart"}
+VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart", "CL": "kokoro:af_heart", "CLLA": "kokoro-la:ef_dora", "N": "kokoro:af_heart", "F": "kokoro:af_heart", "K": "kokoro:af_heart", "H": "kokoro:af_heart", "NLA": "kokoro-la:ef_dora"}
+LAST = ("K", "H")  # Test 30: answer is the last beat (no x-ray/explanation scene, no e1 joke)
+OPENER = ("NLA",)  # native Spanish opener line before the question (S4)
 SPEED = {"h1": 1.05, "h2": 1.1, "r1": 0.95, "r2": 0.9}  # BLA d1 was re-taken at 0.95 ("La" was swallowed at 1.05)
 
 
-def timeline(D):
+def timeline(D, cut="A"):
     HOLD = lambda n: int(round(30 * (1 + 0.3 * n)))
     t = {"vo": {}}
     v = t["vo"]
@@ -180,7 +223,7 @@ def timeline(D):
         return at + D[i]
     e = say("h1", 3)
     e = say("h2", e + 4)
-    t["c_dad"] = max(e + 6, v["h1"] + HOLD(7))
+    t["c_dad"] = max(e + 6, (v["h2"] if cut in OPENER else v["h1"]) + HOLD(7))
     e = say("d1", t["c_dad"] + 4)
     t["c_gma"] = e + 6
     e = say("g1", t["c_gma"] + 8)
@@ -197,6 +240,14 @@ def timeline(D):
     e = say("r1", t["c_count"] + 4)
     t["zero"] = e + 30
     e = say("r2", t["zero"] + 2)
+    if cut in LAST:
+        t["c_xray"] = t["c_win"] = e + 4
+        e = say("w1", t["c_win"] + 4)
+        t["end"] = max(e + 10, v["w1"] + HOLD(5))
+        e = say("e2", t["end"] + 8)
+        t["total"] = max(t["end"] + 100, e + 45)
+        t["dur"] = D
+        return t
     t["c_xray"] = e + 6
     e = say("r3", t["c_xray"] + 2)
     t["c_win"] = max(e + 8, v["r3"] + HOLD(9))
@@ -212,7 +263,7 @@ def timeline(D):
 def main():
     import mlx_whisper
     deacc = lambda x: "".join(c for c in unicodedata.normalize("NFD", x) if unicodedata.category(c) != "Mn")
-    alias = {"206": ["doscientos", "seis"], "300": ["trescientos"], "10,000": ["ten", "thousand"], "4,000": ["four", "thousand"], "4000": ["four", "thousand"], "40": ["forty"], "38": ["thirty", "eight"], "1896": ["eighteen", "ninety", "six"], "200": ["two", "hundred"], "0": ["zero"], "206": ["two", "hundred", "and", "six"], "300": ["three", "hundred"], "200.": ["two", "hundred"]}
+    alias = {"206": ["doscientos", "seis"], "300": ["trescientos"], "10,000": ["ten", "thousand"], "4,000": ["four", "thousand"], "4000": ["four", "thousand"], "40": ["forty"], "38": ["thirty", "eight"], "1896": ["eighteen", "ninety", "six"], "200": ["two", "hundred"], "0": ["zero"], "206": ["two", "hundred", "and", "six"], "300": ["three", "hundred"], "200.": ["two", "hundred"], "20": ["twenty"], "12": ["twelve"], "100": ["a", "hundred"], "120": ["a", "hundred", "and", "twenty"], "116": ["a", "hundred", "and", "sixteen"], "150": ["ciento", "cincuenta"], "170": ["ciento", "setenta"]}
     def norm(x):
         out = []
         for w in re.sub(r"[^a-z0-9' ]", " ", deacc(x.lower()).replace("-", " ")).replace("'", "").split():
@@ -228,17 +279,17 @@ def main():
         if p.exists():
             a = vo._read_wav(p)
         else:
-            a = _gaps(vo.synth(text, VOICE[cut], SPEED.get(i, 1.05)), vo.SR, 0.4)
+            a = _gaps(vo.synth(text, VOICE[cut], SPEED.get(i, 1.05) * (1.06 if cut in LAST else 1)), vo.SR, 0.4)
             if i == "h1":
                 nz = np.flatnonzero(np.abs(a) > 0.02 * np.abs(a).max())
                 a = a[max(0, nz[0] - int(0.04 * vo.SR)):] if len(nz) else a
             vo._write_wav(p, a)
-        heard = mlx_whisper.transcribe(str(p), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", **({"language": "es"} if cut in ("LA", "BLA", "CLLA") else {"language": "en"}))["text"].strip()
+        heard = mlx_whisper.transcribe(str(p), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", **({"language": "es"} if cut in ("LA", "BLA", "CLLA", "NLA") else {"language": "en"}))["text"].strip()
         A[i] = a
         D[i] = int(np.ceil(len(a) / vo.SR * FPS))
         picks[i] = {"heard": heard, "match": norm(heard) == want.split(), "sec": round(len(a) / vo.SR, 2)}
         print(i, picks[i], flush=True)
-    t = timeline(D)
+    t = timeline(D, cut)
     t["spans"] = sorted([[t["vo"][i], t["vo"][i] + D[i]] for i, _, _ in lines])
     track = np.zeros(int(t["total"] / FPS * vo.SR) + vo.SR)
     for i, _, _ in lines:

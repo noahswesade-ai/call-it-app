@@ -1,0 +1,57 @@
+{
+ "h1": {
+  "heard": "How many years did the Hundred Years' War actually last?",
+  "match": true,
+  "sec": 2.76
+ },
+ "h2": {
+  "heard": "Quick guess before the podcast guy.",
+  "match": true,
+  "sec": 1.75
+ },
+ "d1": {
+  "heard": "The history podcast Guy Says 100, it's in the name.",
+  "match": true,
+  "sec": 3.11
+ },
+ "g1": {
+  "heard": "his friend barely listening, like 120.",
+  "match": true,
+  "sec": 3.0
+ },
+ "f1": {
+  "heard": "Everyone bet on him.",
+  "match": true,
+  "sec": 1.08
+ },
+ "f2": {
+  "heard": "except you.",
+  "match": true,
+  "sec": 0.73
+ },
+ "x1": {
+  "heard": "If she's closer, triple points.",
+  "match": true,
+  "sec": 1.69
+ },
+ "r1": {
+  "heard": "Clue, the name lies.",
+  "match": true,
+  "sec": 1.27
+ },
+ "r2": {
+  "heard": "116 years.",
+  "match": true,
+  "sec": 1.6
+ },
+ "w1": {
+  "heard": "She was closer, you triple points.",
+  "match": true,
+  "sec": 2.08
+ },
+ "e2": {
+  "heard": "What did you guess?",
+  "match": true,
+  "sec": 0.77
+ }
+}

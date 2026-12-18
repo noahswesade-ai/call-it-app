@@ -1,0 +1,67 @@
+{
+ "h1": {
+  "heard": "Todos tenemos un t\u00edo que jura que Napole\u00f3n era bajito.",
+  "match": true,
+  "sec": 3.01
+ },
+ "h2": {
+  "heard": "\u00bfCu\u00e1nto med\u00eda Napole\u00f3n en cent\u00edmetros adivina r\u00e1pido?",
+  "match": true,
+  "sec": 3.05
+ },
+ "d1": {
+  "heard": "Mi t\u00edo, el profe de historia, dice 150, era bajito.",
+  "match": true,
+  "sec": 3.66
+ },
+ "g1": {
+  "heard": "Luego mi prima, la callada, dice 170.",
+  "match": true,
+  "sec": 3.08
+ },
+ "f1": {
+  "heard": "Todos se rieron y le apostaron a mi t\u00edo.",
+  "match": true,
+  "sec": 2.29
+ },
+ "f2": {
+  "heard": "menos t\u00fa.",
+  "match": true,
+  "sec": 0.73
+ },
+ "x1": {
+  "heard": "Porque si ella tiene raz\u00f3n, ganas el triple de puntos.",
+  "match": true,
+  "sec": 3.0
+ },
+ "r1": {
+  "heard": "Una pista, la culpa es de los caricaturistas brit\u00e1nicos. La respuesta es...",
+  "match": true,
+  "sec": 4.51
+ },
+ "r2": {
+  "heard": "unos 170 cent\u00edmetros.",
+  "match": true,
+  "sec": 2.09
+ },
+ "r3": {
+  "heard": "Normal para su \u00e9poca, las caricaturas brit\u00e1nicas lo hicieron ver bajito.",
+  "match": true,
+  "sec": 4.37
+ },
+ "w1": {
+  "heard": "Gana mi prima y t\u00fa triple de puntos, pero como lo sab\u00eda.",
+  "match": true,
+  "sec": 3.42
+ },
+ "e1": {
+  "heard": "Hab\u00eda visto su abrigo en un museo.",
+  "match": true,
+  "sec": 1.83
+ },
+ "e2": {
+  "heard": "Entonces, \u00bft\u00fa qu\u00e9 adivinaste?",
+  "match": true,
+  "sec": 1.72
+ }
+}

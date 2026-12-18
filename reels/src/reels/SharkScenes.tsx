@@ -21,10 +21,13 @@ import TL_CL from './t23CL_timeline.json';
 import TL_CLLA from './t23CLLA_timeline.json';
 import TL_N from './t23N_timeline.json';
 import TL_F from './t23F_timeline.json';
+import TL_K from './t23K_timeline.json';
+import TL_H from './t23H_timeline.json';
+import TL_NLA from './t23NLA_timeline.json';
 
 type T = typeof TL_A & Record<string, unknown>;
-type Cut = 'A' | 'LA' | 'B' | 'BLA' | 'C' | 'D' | 'CL' | 'CLLA' | 'N' | 'F';
-const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T, BLA: TL_BLA as unknown as T, C: TL_C as unknown as T, D: TL_D as unknown as T, CL: TL_CL as unknown as T, CLLA: TL_CLLA as unknown as T, N: TL_N as unknown as T, F: TL_F as unknown as T };
+type Cut = 'A' | 'LA' | 'B' | 'BLA' | 'C' | 'D' | 'CL' | 'CLLA' | 'N' | 'F' | 'K' | 'H' | 'NLA';
+const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T, BLA: TL_BLA as unknown as T, C: TL_C as unknown as T, D: TL_D as unknown as T, CL: TL_CL as unknown as T, CLLA: TL_CLLA as unknown as T, N: TL_N as unknown as T, F: TL_F as unknown as T, K: TL_K as unknown as T, H: TL_H as unknown as T, NLA: TL_NLA as unknown as T };
 let t: T = TLS.A;
 let v = t.vo as Record<string, number>;
 let D = t.dur as Record<string, number>;
@@ -33,7 +36,7 @@ const n = (k: string) => t[k] as number;
 const inR = (f: number, a: number, b: number) => f >= a && f < b;
 const pic = (f: string) => staticFile(`cast/${f}.png`);
 
-export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B', 'T23B-LA': 'BLA', 'T25-Mammoths': 'C', 'T24-ShortestWar': 'D', 'T25B-MammothLoops': 'CL', 'T25B-LA': 'CLLA', 'T28-NapoleonLoops': 'N', 'T29-FinlandLakes': 'F' };
+export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B', 'T23B-LA': 'BLA', 'T25-Mammoths': 'C', 'T24-ShortestWar': 'D', 'T25B-MammothLoops': 'CL', 'T25B-LA': 'CLLA', 'T28-NapoleonLoops': 'N', 'T29-FinlandLakes': 'F', 'T30A-Koala': 'K', 'T30B-HundredYears': 'H', 'T28-LA-Napoleon': 'NLA' };
 export const SHARK_TOTALS: Record<string, number> = Object.fromEntries(Object.entries(SHARK_IDS).map(([id, c]) => [id, TLS[c].total]));
 
 const GOLD = '#FFC23D';
@@ -49,6 +52,7 @@ type Content = {
   lang: 'en' | 'es'; endLang: 'en' | 'la'; vo: string; dogIsHer: boolean;
   /** underwater extras (bubbles, splash); a dark box behind the question; fav bubble y; a small line under the question */
   under?: boolean; qBox?: boolean; favBubbleY?: number; qSub?: string; fmt?: (x: number) => string;
+  last?: boolean; opener?: { pic: string; pill: string };
 };
 const CONTENT: Record<Cut, Content> = {
   A: {
@@ -150,6 +154,37 @@ const CONTENT: Record<Cut, Content> = {
     xrayStamp: '188,000 LAKES 🌊', winStamp: 'HE WAS CLOSEST 🏆', youPill: 'YOU: ×3 POINTS 🤞',
     caps: { f1: 'everyone laughed… and bet on *the geography nerd*', f2: 'except *you.* 🤞', x1: "because if he's closest… *you win triple points*", r1: "clue: '1,000 lakes' *is a lie*", r3: 'not a thousand lakes. *188,000* 🌊', w1: 'he was closest. you? *triple points.* but how did he guess so high? 🤔' },
     endQ: 'He thought we were counting mosquitoes 🦟 What did YOU guess?', lang: 'en', endLang: 'en', vo: 't23_F', dogIsHer: false, qBox: true, fmt: (x) => x.toLocaleString('en-US'),
+  },
+  K: {
+    q: ['HOW', 'MANY', 'HOURS', 'A', 'DAY', 'DOES', 'A', 'KOALA', 'SLEEP?'], gold: ['HOURS', 'KOALA'], qpx: 96, hookPill: '🤔 guess before the uncle 👇',
+    pics: { hook: 't30_koala', fav: 't30_auntie', dog: 't30_uncle', laugh: 't30_laugh', win: 't30_reveal', xray: 't30_koala' },
+    favPill: 'THE AUNTIE · nature docs 📺', favBubble: '12. easy 😎', dogPill: 'THE NAPPING UNCLE 😴', dogBubble: '…20? 🥱', toFav: '→ AUNTIE', youToDog: 'YOU → UNCLE 🤞',
+    appDog: 'Uncle', appFav: 'Auntie', countLabel: '🐨 HOURS ASLEEP', from: 0, to: 20, finalStamp: '20 HOURS! 🐨',
+    favFace: [410, 820], dogFace: [420, 900], favLabel: 'THE AUNTIE', dogLabel: 'THE UNCLE', favGuess: '12', dogGuess: '20',
+    xrayStamp: '', winStamp: 'UNCLE WINS 🏆', youPill: 'YOU: ×3 POINTS 🤞',
+    caps: { f1: 'everyone bet on *the auntie*', f2: 'except *you.* 🤞', x1: "if he's right… *you win triple points*", r1: 'clue: *more than your nap*', r3: '', w1: 'the uncle wins. you? *triple points* 🐨' },
+    endQ: 'What did YOU guess? 👇', lang: 'en', endLang: 'en', vo: 't23_K', dogIsHer: false, qBox: true, last: true,
+  },
+  H: {
+    q: ['HOW', 'MANY', 'YEARS', 'DID', 'THE', 'HUNDRED', 'YEARS’', 'WAR', 'ACTUALLY', 'LAST?'], gold: ['HUNDRED', 'ACTUALLY'], qpx: 88, hookPill: '🤔 guess before the podcast guy 👇',
+    pics: { hook: 't30_knight', fav: 't30_podcast', dog: 't30_crisps', laugh: 't30_laugh2', win: 't30_reveal2', xray: 't30_knight' },
+    favPill: 'THE HISTORY PODCAST GUY 🎧', favBubble: "100. it's in the name 😎", dogPill: "SHE WASN'T LISTENING 🥔", dogBubble: '…like, 120? 🤷', toFav: '→ HIM', youToDog: 'YOU → HER 🤞',
+    appDog: 'Zoe', appFav: 'Ben', countLabel: '⚔️ YEARS OF WAR', from: 50, to: 116, finalStamp: '116 YEARS! ⚔️',
+    favFace: [450, 650], dogFace: [470, 700], favLabel: 'PODCAST GUY', dogLabel: 'HER', favGuess: '100', dogGuess: '120',
+    xrayStamp: '', winStamp: 'SHE WAS CLOSER 🏆', youPill: 'YOU: ×3 POINTS 🤞',
+    caps: { f1: 'everyone bet on *the podcast guy*', f2: 'except *you.* 🤞', x1: "if she's closer… *you win triple points*", r1: 'clue: *the name lies*', r3: '', w1: 'she was closer. you? *triple points* ⚔️' },
+    endQ: 'What did YOU guess? 👇', lang: 'en', endLang: 'en', vo: 't23_H', dogIsHer: true, qBox: true, last: true,
+  },
+  NLA: {
+    q: ['¿CUÁNTO', 'MEDÍA', 'NAPOLEÓN,', 'EN', 'CENTÍMETROS?'], gold: ['NAPOLEÓN,', 'CENTÍMETROS?'], qpx: 96, hookPill: 'adivina rápido 👇',
+    pics: { hook: 't28_napoleon', fav: 't28_uncle', dog: 't28_cousin', laugh: 't28_laugh', win: 't28_reveal', xray: 't28_chart' },
+    favPill: 'EL TÍO · profe de historia 📚', favBubble: '150. era bajito 😎', dogPill: 'MI PRIMA, LA CALLADA 🤫', dogBubble: '…¿170? 🤔', toFav: '→ TÍO', youToDog: 'TÚ → PRIMA 🤞',
+    appDog: 'Prima', appFav: 'Tío', countLabel: '📏 ALTURA (CM)', from: 100, to: 170, finalStamp: '≈ 170 CM!',
+    favFace: [380, 830], dogFace: [470, 820], favLabel: 'EL TÍO', dogLabel: 'LA PRIMA', favGuess: '150', dogGuess: '170',
+    xrayStamp: '¡ALTURA NORMAL! 📏', winStamp: '¡GANA LA PRIMA! 🏆', youPill: 'TÚ: ×3 PUNTOS 🤞',
+    caps: { f1: 'todos se rieron… y le apostaron a *mi tío*', f2: 'menos *tú.* 🤞', x1: 'porque si ella tiene razón… *ganas el triple de puntos*', r1: 'pista: *los británicos*', r3: 'normal para su época. *las caricaturas lo hicieron ver bajito* 🎩', w1: 'gana mi prima. ¿y tú? *triple de puntos.* pero ¿cómo lo sabía? 🤔' },
+    endQ: 'Había visto su abrigo en un museo 🧥 ¿Tú qué adivinaste?', lang: 'es', endLang: 'la', vo: 't23_NLA', dogIsHer: true, qBox: true,
+    opener: { pic: 't28_uncle', pill: 'tu tío jura que era bajito 🙄' },
   },
 };
 let C: Content = CONTENT.A;
@@ -291,7 +326,8 @@ const Hook: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const end = n('c_dad');
-  const bar = lin(f, 0, end, 1, 0);
+  const q0 = C.opener ? v.h2 - 4 : 0;
+  const bar = lin(f, q0, end, 1, 0);
   const timer = (
     <div style={{ width: 700, height: 26, borderRadius: 13, background: 'rgba(0,0,0,.45)', border: `4px solid ${INK}`, margin: C.qBox ? '16px auto 0' : undefined, position: C.qBox ? 'relative' : 'absolute', top: C.qBox ? undefined : 630, left: C.qBox ? undefined : 190 }}>
       <div style={{ width: `${bar * 100}%`, height: '100%', borderRadius: 13, background: bar > 0.35 ? GOLD : '#ff5c7a' }} />
@@ -299,17 +335,19 @@ const Hook: React.FC = () => {
   );
   return (
     <>
-      <Scene file={C.pics.hook} a={0} b={end} push={0.08} dx={C.under ? -60 : 0} origin="50% 55%" />
+      <Scene file={C.pics.hook} a={q0} b={end} push={0.08} dx={C.under ? -60 : 0} origin="50% 55%" />
+      {C.opener && f < q0 && <Scene file={C.opener.pic} a={0} b={q0} push={0.05} origin="40% 45%" />}
+      {C.opener && <Pill text={C.opener.pill} at={2} to={q0} x={540} y={1450} bg="#fff" px={56} rot={-2} />}
       {C.under && <BubblesUp />}
-      <div style={{ position: 'absolute', top: 250, left: 60, width: 870, textAlign: 'center', lineHeight: 1.02, ...(C.qBox ? { background: 'rgba(14,3,32,0.86)', border: `6px solid ${INK}`, borderRadius: 34, padding: '18px 10px 24px', boxShadow: '0 10px 0 rgba(0,0,0,.3)' } : {}) }}>
+      {f >= q0 && <><div style={{ position: 'absolute', top: 250, left: 60, width: 870, textAlign: 'center', lineHeight: 1.02, ...(C.qBox ? { background: 'rgba(14,3,32,0.86)', border: `6px solid ${INK}`, borderRadius: 34, padding: '18px 10px 24px', boxShadow: '0 10px 0 rgba(0,0,0,.3)' } : {}) }}>
         {C.q.map((w, i) => {
-          const sc = spring({ frame: f - i * 2, fps, config: { stiffness: 380, damping: 16, mass: 0.6 } });
+          const sc = spring({ frame: f - q0 - i * 2, fps, config: { stiffness: 380, damping: 16, mass: 0.6 } });
           return <span key={i} style={{ display: 'inline-block', margin: '0 12px', transform: `scale(${sc})`, fontFamily: fonts.display, fontWeight: 800, fontSize: C.qpx, color: C.gold.includes(w) ? GOLD : '#fff', ...stroke(10) }}>{w}</span>;
         })}
         {C.qSub && <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 48, color: '#cfe3ff', marginTop: 6 }}>{C.qSub}</div>}
         {C.qBox && timer}
       </div>
-      {!C.qBox && timer}
+      {!C.qBox && timer}</>}
       <Pill text={C.hookPill} at={v.h2 - 2} x={540} y={1420} bg="#fff" px={50} rot={-2} />
     </>
   );
@@ -343,8 +381,11 @@ const BETTORS: Record<Cut, [number, number, number][]> = {
   CLLA: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
   N: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
   F: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
+  K: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
+  H: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
+  NLA: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
 };
-const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400], BLA: [800, 1400], C: [780, 1190], D: [780, 1300], CL: [780, 1190], CLLA: [780, 1190], N: [780, 1250], F: [780, 1250] };
+const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400], BLA: [800, 1400], C: [780, 1190], D: [780, 1300], CL: [780, 1190], CLLA: [780, 1190], N: [780, 1250], F: [780, 1250], K: [780, 1250], H: [780, 1250], NLA: [780, 1250] };
 const FamilyShot: React.FC = () => {
   const f = useCurrentFrame();
   const chips = n('chips');
@@ -447,6 +488,7 @@ export const SharkScenes: React.FC<{ variant: string }> = ({ variant }) => {
       {(['f1', 'f2', 'x1', 'r1', 'r3', 'w1'] as const).map((id) => {
         const until = { f1: n('you_chip'), f2: n('c_app'), x1: n('c_count'), r1: n('zero'), r3: n('c_win'), w1: n('end') }[id];
         const px = { f1: 72, f2: 90, x1: 60, r1: 80, r3: 64, w1: 70 }[id];
+        if (!C.caps[id] || v[id] === undefined) return null;
         return <Caption key={id} text={C.caps[id]} from={v[id]} to={until} px={C.lang === 'es' && px > 64 ? px - 6 : px} />;
       })}
 
@@ -469,7 +511,7 @@ export const SharkScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Sfx name="drumroll" at={n('c_count')} volume={counting || f < n('c_count') ? 0.55 : 0.55} />
       <Fx n="boom" at={n('zero')} v={0.8} />
       <Sfx name="reveal" at={n('zero') + 2} volume={0.6} />
-      {C.under ? <Fx n="splash" at={n('c_xray')} v={0.35} /> : <Sfx name="whoosh" at={n('c_xray')} volume={0.45} />}
+      {C.last ? null : C.under ? <Fx n="splash" at={n('c_xray')} v={0.35} /> : <Sfx name="whoosh" at={n('c_xray')} volume={0.45} />}
       <Sfx name="fanfare" at={n('c_win')} volume={0.55} />
       <Sfx name="coin" at={v.w1 + Math.round(D.w1 * 0.55)} volume={0.7} />
     </AbsoluteFill>

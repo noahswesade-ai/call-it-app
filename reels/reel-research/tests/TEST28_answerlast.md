@@ -245,3 +245,12 @@ mándaselo al tío que jura que era bajito 😅
 6. **Risk:** the merged answer + payoff beat is fast (§7 reading-time ⚠️). The first build will show whether it needs +0.8 s.
 7. **Risk:** the koala "Christmas dinner" clue and the crisps are on-season jokes; if posted after the holidays they date fast (fine for a trial).
 8. **Planned but parked:** T26-HotTake (comments test) and T20A/B (built, end-ask test) are still waiting for a slot.
+
+## Build log · Fri 18 Dec (Test 30 + S4)
+
+- **T30A-Koala:** 24.7 s, answer at 17.6 s. **T30B-HundredYears:** 27.6 s, answer at 19.7 s. **T28-LA-Napoleon:** 44.2 s, answer-mid, with a native opener.
+- First voice drafts ran 33 s (speech alone 27 s), so the lines were cut to one beat each. The "answer last" scene order lives in `SharkScenes.tsx` (`last: true` skips the explanation scene and the e1 joke; 3.3 s end card) and in `t23_build_vo.py` (`LAST`, `OPENER`).
+- The Spanish opener reuses `t28_uncle` (no new picture needed).
+- Fixes after stills: shorter koala clue (it covered the counter label); Spanish stamp "¡ALTURA NORMAL!" (it ran off the edge). Retakes: "auntie" (heard as "ante") and "Unos ciento setenta centímetros".
+- QA: all −14.0 LUFS, peaks −1.4 to −1.5 (phone copies −1.4 to −1.7), 0 black frames; Whisper transcripts match the scripts.
+- The Drive connector stopped accepting video uploads by file reference, so the videos were uploaded through drive.google.com in Chrome.
