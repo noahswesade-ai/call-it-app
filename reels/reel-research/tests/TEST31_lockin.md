@@ -1,9 +1,11 @@
-# Test 29: "lock your pick" at second 4 (EN ×2) + a Spanish reel set at la previa (Spanish S7) · PROPOSAL, waiting for the owner's OK
+# Test 31: "lock your pick" at second 4 (EN ×2) + a Spanish reel set at la previa (Spanish S7) · PROPOSAL, waiting for the owner's OK
 
 Written by the nightly agent, Fri 18 Dec 2026, ~05:45 Madrid (step 1 of `DAILY_PROCEDURE.md` only: no voice, no renders, no uploads). Posting day proposed: **Sat 19 Dec**.
 
+**Numbering:** T28-NapoleonLoops and T29-FinlandLakes were built on Thu 17 Dec, and the Fri 18 proposal is filed as **Test 30** (T30A-Koala, T30B-HundredYears, T28-LA-Napoleon). So this one is **Test 31**. (First drafted as "Test 29" while `git pull` was failing; renumbered and the Finland question swapped out once the pull went through.)
+
 **Run notes (honest):**
-- `git pull` failed three times tonight (GitHub connection reset). This proposal is built on the local repo as of commit `26dfe6a` (the Test 28 proposal). If the owner OKed, changed or built Test 28 in another chat since, that isn't reflected here.
+- `git pull` failed three times tonight (GitHub connection reset) and only went through at commit time; the proposal was then corrected for the IDs and questions already used.
 - The tracker sheet timed out (Google Sheets connector). The numbers below are the ones in the Test 28 proposal (16 Dec check). No new results were read.
 
 ---
@@ -12,26 +14,26 @@ Written by the nightly agent, Fri 18 Dec 2026, ~05:45 Madrid (step 1 of `DAILY_P
 
 - Owner focus: **retention after second 4** (~80% gone by 4 s; ~15–20% left between 4 and 10 s, RETENTION_DIAGNOSIS §0).
 - Guess-along is our best format so far: T23A-SharkBones 54.8% avg watch (16 s of 29 s), T23B-NewbornBones 394 views and our first share. Story reels T15–T21: 3–25%.
-- **Test 28 (proposed for Fri 18)** tests the *end* of the reel: answer moved to the last beat.
+- **Test 30 (the Test 28 proposal, refiled as Test 30 for Fri 18)** tests the *end* of the reel: answer moved to the last beat.
 - **What nobody has tested yet is the 4–8 s section itself**: the guesses and bets, where the viewer only watches other people choose. Test 29 tests that window.
 
 ## 1. The idea
 
 At ~4 s, right after the two guesses are shown, the reel **stops and makes the viewer pick a side**: two big tappable-looking cards (the favourite's guess vs the underdog's guess), "Who do YOU back? 3·2·1", and then a lock sound and the stamp "🔒 locked". This puts the viewer in the same position as a player in the app (you bet on a friend) at the very moment people usually leave. After that, the reel tells you whether *your* pick was the underdog (×3 points) and you stay to find out if you were right.
 
-Format: guess-along in the **answer-mid** structure (same as T23A / T25B), so the only new thing vs those controls is the lock-in beat. This keeps Test 29 clean whatever Test 28 shows.
+Format: guess-along in the **answer-mid** structure (same as T23A / T25B), so the only new thing vs those controls is the lock-in beat. This keeps Test 29 clean whatever Test 30 shows.
 
-**T29A-PianoKeys (EN · family / game night · Classic, points only)**
+**T31A-PianoKeys (EN · family / game night · Classic, points only)**
 - **Real bank question, word for word** (basic-0ykkwtt, SPOKEN_CLOSEST): *"How many keys are on a standard piano?"* Answer: *"88"*.
 - **Cast (roles, adults only):** the cousin who "did piano lessons for three years" (favourite: "64. Trust me."), **the brother-in-law who has never touched a piano** (underdog: "…88?"), the family laughing.
 - Why it works: the "expert" is wrong with confidence; the underdog's number sounds random but it's exact.
 
-**T29B-FinlandLakes (EN · friend group before going out · Classic, points only)**
-- **Real bank question, word for word** (geography-1d6ab3e): *"How many lakes does Finland have?"* Answer: *"About 188,000"*.
-- **Cast:** the friend who "went to Helsinki once" (favourite: "Like… 1,000?"), **the friend scrolling on her phone, not listening** (underdog: "200 thousand."), the group laughing at her.
-- Why: the true answer is absurd, so the "silly" guess being closest is the payoff, and the gap (1,000 vs 188,000) makes the lock-in choice feel like a real bet.
+**T31B-IndonesiaIslands (EN · friend group before going out · Classic, points only)**
+- **Real bank question, word for word** (geography-0az9cv6): *"Roughly how many islands make up Indonesia?"* Answer: *"About 17,000"*.
+- **Cast:** the friend who "went to Bali once" (favourite: "Like… 500?"), **the friend scrolling on her phone, not listening** (underdog: "20 thousand."). She wins on closest (3,000 off vs 16,500 off), the group laughing at her.
+- Why: the true answer is absurd, so the "silly" guess being closest is the payoff, and the gap (500 vs 20,000) makes the lock-in choice feel like a real bet.
 
-**T29-LA-Minutos (ES · friends at la previa · Latin-American Spanish):** see §8.
+**T31-LA-Minutos (ES · friends at la previa · Latin-American Spanish):** see §8.
 
 ## 2. What we're testing
 
@@ -59,9 +61,9 @@ TEST23 rule 7 applies (no near-identical A/B cuts; Instagram may hold them back)
 
 | Group | Reels | Structure |
 |---|---|---|
-| **Lock-in (new)** | T29A-PianoKeys (family), T29B-FinlandLakes (friends) | Question 0 s → guess 1 → guess 2 → **LOCK-IN (≈4.0–6.6 s)** → bets: "everyone backed X… if you picked Y, you're the underdog" → app UNDERDOG beat + ×3 → counter → answer (~17–19 s) → payoff → end card. ~27 s |
+| **Lock-in (new)** | T31A-PianoKeys (family), T31B-IndonesiaIslands (friends) | Question 0 s → guess 1 → guess 2 → **LOCK-IN (≈4.0–6.6 s)** → bets: "everyone backed X… if you picked Y, you're the underdog" → app UNDERDOG beat + ×3 → counter → answer (~17–19 s) → payoff → end card. ~27 s |
 | **Answer-mid (control, posted)** | T23A-SharkBones, T23B-NewbornBones, T25B-MammothLoops, T24-ShortestWar | Same order without the lock-in |
-| (Answer-last, Test 28) | T28A, T28B (if built) | Read separately; not a control here |
+| (Answer-last, Test 30) | T30A, T30B (if built) | Read separately; not a control here |
 
 **Held identical to the controls:** guess-along format, real bank question word for word at 0 s with the timer bar, roles not names, ChatGPT cast style, Kokoro af_heart from 0.0 s, the one real-app UNDERDOG beat, "×3 points", answer mid-reel then payoff, end card (both store badges), end ask "What did YOU guess? 👇" (the T24 send-ask test stays clean), caption + hashtag shape, ~13:00 / 17:00 slots.
 
@@ -71,14 +73,14 @@ TEST23 rule 7 applies (no near-identical A/B cuts; Instagram may hold them back)
 
 | Reel | Deciding metric | Gap that counts | Read-out | Prediction |
 |---|---|---|---|---|
-| T29A-PianoKeys | **% at 10 s** (retention graph), then avg watch %, then pick-comments share | ≥ 20% relative vs the control average | **Tue 22 Dec, 13:00** (72 h) | ~32% at 10 s (controls est. ~20–25%), avg watch ~55%, most comments "88" or "64" |
-| T29B-FinlandLakes | Same | Same | **Tue 22 Dec, 17:00** | ~30% at 10 s; the absurd answer drives "no way" comments (shares possible) |
+| T31A-PianoKeys | **% at 10 s** (retention graph), then avg watch %, then pick-comments share | ≥ 20% relative vs the control average | **Tue 22 Dec, 13:00** (72 h) | ~32% at 10 s (controls est. ~20–25%), avg watch ~55%, most comments "88" or "64" |
+| T31B-IndonesiaIslands | Same | Same | **Tue 22 Dec, 17:00** | ~30% at 10 s; the absurd answer drives "no way" comments (shares possible) |
 
 At ~150 viewers per reel, noise is about ±7 points, so only a clear gap on **both** reels changes the rule. **We need "% at 5 s" and "% at 10 s" from the retention graph** for the controls (asked in Test 28 too); without them H1 can't be read and we fall back on avg watch %.
 
 ## 6. Implications
 
-- **Lock-in wins on % at 10 s (both reels):** every guess-along gets a lock-in at ~4 s; try it on story / party reels next (pick-a-side between two friends before the challenge). Combine with the Test 28 winner.
+- **Lock-in wins on % at 10 s (both reels):** every guess-along gets a lock-in at ~4 s; try it on story / party reels next (pick-a-side between two friends before the challenge). Combine with the Test 30 winner.
 - **More pick-comments but same retention (D-T1's own prediction):** keep it as a comment driver (good for reach), but look elsewhere for the 4–10 s fix (e.g. Test 24 try-along).
 - **No difference:** the viewer's choice isn't the lever; the drop is about the content of the question. Next: question choice (absurd vs everyday facts).
 - **Lock-in loses (lower avg watch):** the pause reads as dead air. Drop it; keep the "you decide" line inside the bets only.
@@ -89,7 +91,7 @@ Shared kit: the T23 scene file (`SharkScenes.tsx`, one CONTENT record per cut) +
 
 **The lock-in beat (shared design, ≈2.6 s):** the two faces slide into two big cards side by side (left = favourite's number, right = underdog's number), a bright ring counts 3·2·1 around "WHO DO YOU BACK?", a soft tick per count, a heartbeat bass under it, then a padlock *clunk* and "🔒 LOCKED" stamps over both cards (we don't know which one you chose). Motion never stops (cards bob, ring fills).
 
-### 7a. T29A-PianoKeys (~27 s)
+### 7a. T31A-PianoKeys (~27 s)
 
 | Time | Picture | On screen | Voice | Sound |
 |---|---|---|---|---|
@@ -104,18 +106,18 @@ Shared kit: the T23 scene file (`SharkScenes.tsx`, one CONTENT record per cut) +
 | 19.0–22.5 | Phone "+3 POINTS", family cheering him | **HE WINS · you: ×3 points** | "He wins. And if you locked eighty-eight… triple points." | Cheer, coin |
 | 22.5–27.0 | End card | "What did YOU lock in? 👇" | "So… what did you pick?" | Music out |
 
-### 7b. T29B-FinlandLakes (~27 s)
+### 7b. T31B-IndonesiaIslands (~27 s)
 
 | Time | Picture | On screen | Voice | Sound |
 |---|---|---|---|---|
-| 0.0–2.2 | A map of Finland, dots of lakes popping in fast; timer bar | **HOW MANY LAKES DOES FINLAND HAVE?** | "How many lakes does Finland have? Guess." | Water plinks, ticking |
-| 2.2–3.2 | Kitchen before going out; the "went to Helsinki once" friend, confident | HIM: **"Like… 1,000?"** | "The friend who went to Helsinki once: a thousand." | Ding |
-| 3.2–4.0 | The friend on her phone, not looking up | HER: **"200 thousand."** | "The friend who wasn't listening: two hundred thousand." | Group laughs |
-| 4.0–6.6 | **LOCK-IN:** "1,000" vs "200,000", 3·2·1, 🔒 | **WHO DO YOU BACK? 3·2·1** → **🔒 LOCKED** | "Your turn. Who do you back? Three… two… one. Locked." | Ticks, heartbeat, clunk |
+| 0.0–2.2 | A map of Indonesia, islands popping in fast; timer bar | **ROUGHLY HOW MANY ISLANDS MAKE UP INDONESIA?** | "Roughly how many islands make up Indonesia? Guess." | Water plinks, ticking |
+| 2.2–3.2 | Kitchen before going out; the "went to Bali once" friend, confident | HIM: **"Like… 500?"** | "The friend who went to Bali once: five hundred." | Ding |
+| 3.2–4.0 | The friend on her phone, not looking up | HER: **"20 thousand."** | "The friend who wasn't listening: twenty thousand." | Group laughs |
+| 4.0–6.6 | **LOCK-IN:** "500" vs "20,000", 3·2·1, 🔒 | **WHO DO YOU BACK? 3·2·1** → **🔒 LOCKED** | "Your turn. Who do you back? Three… two… one. Locked." | Ticks, heartbeat, clunk |
 | 6.6–8.8 | Chips slide to him | **everyone → HIM** | "Everyone backed him. So if you picked her…" | Chip clacks |
 | 8.8–11.4 | Real UNDERDOG takeover | **only you → UNDERDOG ×3 points** | "…you're the underdog. Triple points if she's closer." | Underdog sting |
-| 11.4–16.5 | Counter rolls 1,000 (he smirks) → 10,000 → 50,000 → 100,000… | **1,000…50,000…100,000…** | "A thousand… fifty thousand… a hundred thousand…" | Drumroll speeding |
-| 16.5–19.0 | **≈188,000** slams; she finally looks up | **≈188,000 LAKES 🇫🇮** | "About a hundred and eighty-eight thousand." | Bass drop, "no way" |
+| 11.4–16.5 | Counter rolls 100 → 500 (he smirks) → 2,000 → 8,000 → 14,000… | **500…2,000…8,000…14,000…** | "Five hundred… two thousand… eight thousand…" | Drumroll speeding |
+| 16.5–19.0 | **≈17,000** slams; she finally looks up | **≈17,000 ISLANDS 🏝️** | "About seventeen thousand." | Bass drop, "no way" |
 | 19.0–22.5 | Your phone "+3 POINTS"; his face in shock | **SHE WAS CLOSER · you: ×3 points** | "She was closer. And if you locked her… triple points." | Cheer, coin |
 | 22.5–27.0 | End card | "What did YOU lock in? 👇" | "So… what did you pick?" | Music out |
 
@@ -123,16 +125,16 @@ Shared kit: the T23 scene file (`SharkScenes.tsx`, one CONTENT record per cut) +
 
 ### Reading-time check (PROOF-CHECK §3: 1 s + 0.3 s per word)
 
-- Questions (8 and 6 words) need 3.4 s / 2.8 s: they stay up 0–4 s (guesses sit below). ✅
+- Questions (8 and 7 words) need 3.4 s / 3.1 s: they stay up 0–4 s (guesses sit below). ✅
 - "WHO DO YOU BACK? 3·2·1" (4 words + count) needs 2.2 s, gets 2.6 s. ✅
 - "only you → UNDERDOG ×3 points" (5 words) needs 2.5 s, gets 2.6 s. ✅
 - Guess stamps at 2.2–3.2 and 3.2–4.0 s are short (0.8–1.0 s) but 2–3 words each, and both reappear on the lock-in cards at 4.0 s. ⚠️ acceptable; the first build shows whether they read.
 - Payoff "HE WINS · you: ×3 points" (5 words) needs 2.5 s, gets 3.5 s. ✅
 
-## 8. The Spanish reel: T29-LA-Minutos (S7, persona)
+## 8. The Spanish reel: T31-LA-Minutos (S7, persona)
 
 - **What it is:** guess-along, answer-mid (same structure as T23A-LA / T23B-LA / T28-LA, **no lock-in**, so only the persona differs), Latin-American Spanish (`kokoro-la:ef_dora`, es-419 seseo), the app's Spanish UI.
-- **Spanish-series variable: S7, persona.** Every Spanish reel so far was family or a calm friend scene (T22A-LA popcorn, T23A-LA shark, T28-LA Napoleon) or neutral (T23B-LA). This one is set at **la previa**: friends in a living room before going out, plain cups on the table (no bottles, no amounts, no drink named, points only). Hypothesis 3 in SPANISH_SERIES ("la previa" is native culture in Argentina, Uruguay, Chile) says the party angle may fit Latin America better.
+- **Spanish-series variable: S7, persona.** Every Spanish reel so far was family or a calm friend scene (T22A-LA popcorn, T23A-LA shark, T25B-LA mammoths, T28-LA Napoleon) or neutral (T23B-LA). This one is set at **la previa**: friends in a living room before going out, plain cups on the table (no bottles, no amounts, no drink named, points only). Hypothesis 3 in SPANISH_SERIES ("la previa" is native culture in Argentina, Uruguay, Chile) says the party angle may fit Latin America better.
 - **Real bank question** (basic-06rq6ko, the app's Spanish, word for word): *"¿Cuántos minutos tiene una semana?"* Answer: *"10.080"*.
 - **Cast:** the friend who "es ingeniero" and does the maths out loud (favourite: "¡5.000, fácil!"), **the friend still choosing an outfit** (underdog: "…¿diez mil?"), the group.
 - **Matched comparison:** T23A-LA / T23B-LA / T28-LA: same format, accent, voice, end card, caption shape, **21:00 Madrid** slot. Hashtags: the same set except the one persona tag (#juegosenfamilia → #previa); that's the persona showing in the caption, noted as a small confound (S6 is its own test later).
@@ -157,16 +159,16 @@ Shared kit: the T23 scene file (`SharkScenes.tsx`, one CONTENT record per cut) +
 
 | # | When | Reel | Note |
 |---|---|---|---|
-| 1 | **13:00** | T29A-PianoKeys (EN) | Trial reel |
-| 2 | **17:00** | T29B-FinlandLakes (EN) | Trial reel |
-| 3 | **21:00** | T29-LA-Minutos (ES) | Trial reel, matches the Spanish 21:00 slot |
+| 1 | **13:00** | T31A-PianoKeys (EN) | Trial reel |
+| 2 | **17:00** | T31B-IndonesiaIslands (EN) | Trial reel |
+| 3 | **21:00** | T31-LA-Minutos (ES) | Trial reel, matches the Spanish 21:00 slot |
 
 - 2 EN + 1 ES (Spanish series rule). Each is a new picture from frame 0, ≥ 4 h apart.
-- If Test 28 slipped from Fri 18 to Sat 19, Test 29 moves one day (read-outs shift by one day too).
+- If Test 30 slips from Fri 18 to Sat 19, Test 31 moves one day (read-outs shift by one day too).
 
 ## 10. Captions, hashtags and end-card questions (drafts)
 
-**English · T29A-PianoKeys**
+**English · T31A-PianoKeys**
 ```
 be honest, who did you lock in? 🎹👇
 (the cousin did 3 years of lessons 💀)
@@ -177,18 +179,18 @@ be honest, who did you lock in? 🎹👇
 - **Pinned comment:** `I locked 64 like the cousin 😭 who did YOU back?`
 - **End-card question:** "What did YOU lock in? 👇"
 
-**English · T29B-FinlandLakes**
+**English · T31B-IndonesiaIslands**
 ```
-be honest, who did you lock in? 🇫🇮👇
-188,000. we checked. twice.
+be honest, who did you lock in? 🏝️👇
+17,000. and she wasn't even listening.
 🐶 Underdog: the free party game on the App Store & Google Play. Back the one nobody believes in and win ×3 points.
 
 #trivia #gamenight #funfacts #geography #friendgroup
 ```
-- **Pinned comment:** `I backed the Helsinki guy 😭 who did YOU back?`
+- **Pinned comment:** `I backed the Bali guy 😭 who did YOU back?`
 - **End-card question:** "What did YOU lock in? 👇"
 
-**Spanish · T29-LA-Minutos**
+**Spanish · T31-LA-Minutos**
 ```
 sé sincero, ¿tú qué dijiste? ⏰👇
 el ingeniero sigue contando 😅
@@ -206,17 +208,17 @@ The final posting guide opens with one EN caption + pinned comment block and one
 - **Exist:** `SharkScenes.tsx` (one CONTENT record per cut), counter, real UNDERDOG takeover screenshots (EN + ES), kit `EndCard`, `t23_build_vo.py`, Kokoro af_heart and `kokoro-la:ef_dora`, the music bed and SFX.
 - **New, free (code):** the `LockIn` component (cards, 3·2·1 ring, padlock stamp, tick/heartbeat/clunk synthesized).
 - **New, free (ChatGPT free tier, cast style, ref `t15_grandma.png`), ~13 images:**
-  - T29A: piano keyboard, the cousin at the piano, the brother-in-law with cake, family laughing / reveal (~4).
-  - T29B: Finland lake map (or code-drawn dots), the Helsinki friend, the phone friend, group reveal (~4).
-  - T29-LA: previa living room with clock, the engineer friend, the friend with two shirts, group cheer, plain cups on the table (~5).
+  - T31A: piano keyboard, the cousin at the piano, the brother-in-law with cake, family laughing / reveal (~4).
+  - T31B: Indonesia island map (or code-drawn dots), the Bali friend, the phone friend, group reveal (~4).
+  - T31-LA: previa living room with clock, the engineer friend, the friend with two shirts, group cheer, plain cups on the table (~5).
 - **Cost: €0.** No Higgsfield, Canva AI, paid voices or music.
 
 ## 12. Rule check
 
-| Rule | T29A-PianoKeys | T29B-FinlandLakes | T29-LA-Minutos |
+| Rule | T31A-PianoKeys | T31B-IndonesiaIslands | T31-LA-Minutos |
 |---|---|---|---|
 | Persona fit (§1b) | Family; trivia ✅ | Friends before going out ✅ | Party / la previa ✅ (spicy not used) |
-| Real bank prompt, word for word | ✅ basic-0ykkwtt | ✅ geography-1d6ab3e | ✅ basic-06rq6ko (app's Spanish) |
+| Real bank prompt, word for word | ✅ basic-0ykkwtt | ✅ geography-0az9cv6 | ✅ basic-06rq6ko (app's Spanish) |
 | Adults only | ✅ | ✅ | ✅ (20s) |
 | Sips / drinks | None, points only | None, no cups | Plain cups on a table, nothing named, no drinking shown, points only |
 | "×3 points", never bare | ✅ | ✅ | ✅ "×3 puntos" |
@@ -233,13 +235,13 @@ The final posting guide opens with one EN caption + pinned comment block and one
 
 ## 13. Risks and open questions for the owner
 
-1. **Was Test 28 OKed / built / posted Fri 18?** The pull failed tonight, so I couldn't see. If Test 28 moved to Sat 19, Test 29 moves to Sun 20.
+1. **Is Test 30 (koala / Hundred Years' War) posting Fri 18 as planned?** If it slips to Sat 19, Test 31 moves to Sun 20.
 2. **OK to make the lock-in (D-T1) the variable?** Alternative: the try-along from the Test 24 proposal (also a 4–10 s test, still unbuilt).
-3. **Please fill "% at 5 s" and "% at 10 s"** from the retention graph for T23A, T23B, T25B, T24 (and T28 once posted). H1 is read on % at 10 s.
+3. **Please fill "% at 5 s" and "% at 10 s"** from the retention graph for T23A, T23B, T25B, T24 (and T30 once posted). H1 is read on % at 10 s.
 4. **Spanish S2 (01:30 posting):** still unanswered. Can you post or schedule a trial reel at 01:30?
 5. **~13 new ChatGPT images on the free tier:** OK, as for T23–T28? (`DAILY_REEL_AGENT.md` asks for a yes on new images.)
 6. **Spanish party reel with plain cups visible:** OK, or should the previa be shown with no cups at all (safer for reach, a slightly weaker "previa" read)?
 7. **End-ask wording:** "What did YOU lock in?" (matches the beat) or keep "What did YOU guess?" exactly as the controls?
 8. **Risk:** the 3·2·1 may feel like dead air; motion and sound never stop in it, and the first build will show.
-9. **Risk:** Finland's "about 188,000" counts lakes over 500 m²; we only say "about 188,000" (the bank's answer), no extra claims.
+9. **Risk:** island counts for Indonesia vary by source; we only say "about 17,000" (the bank's answer), no extra claims.
 10. **Parked:** T26-HotTake (comments test) and T20A/B (end-ask test) still wait for a slot.
