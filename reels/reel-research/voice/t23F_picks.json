@@ -1,0 +1,67 @@
+{
+ "h1": {
+  "heard": "How many lakes does Finland have?",
+  "match": true,
+  "sec": 1.53
+ },
+ "h2": {
+  "heard": "Quick guess, even the closest guess was way off.",
+  "match": true,
+  "sec": 2.45
+ },
+ "d1": {
+  "heard": "The Geography Nerd says 5,000, max.",
+  "match": false,
+  "sec": 3.04
+ },
+ "g1": {
+  "heard": "Then the guy who's never left town says, 100,000.",
+  "match": false,
+  "sec": 3.08
+ },
+ "f1": {
+  "heard": "Everyone laughed and bet on the geography nerd.",
+  "match": true,
+  "sec": 2.47
+ },
+ "f2": {
+  "heard": "Except you.",
+  "match": true,
+  "sec": 0.78
+ },
+ "x1": {
+  "heard": "Because if he's closest, you win triple points.",
+  "match": true,
+  "sec": 2.59
+ },
+ "r1": {
+  "heard": "One clue, they call it the land of a thousand lakes. That's a lie. The answer is...",
+  "match": true,
+  "sec": 4.75
+ },
+ "r2": {
+  "heard": "about 188,000.",
+  "match": false,
+  "sec": 2.23
+ },
+ "r3": {
+  "heard": "Not a thousand lakes, 188,000.",
+  "match": false,
+  "sec": 2.96
+ },
+ "w1": {
+  "heard": "He was closest, and you, triple points, but how did he guess so high?",
+  "match": true,
+  "sec": 3.89
+ },
+ "e1": {
+  "heard": "He thought we were counting mosquitoes.",
+  "match": true,
+  "sec": 1.63
+ },
+ "e2": {
+  "heard": "So what did you guess?",
+  "match": true,
+  "sec": 1.18
+ }
+}

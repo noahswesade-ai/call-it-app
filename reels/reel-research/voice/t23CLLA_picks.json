@@ -1,0 +1,67 @@
+{
+ "h1": {
+  "heard": "Hace unos cuantos a\u00f1os, se extinguieron los \u00faltimos mamuts lanudos.",
+  "match": true,
+  "sec": 3.68
+ },
+ "h2": {
+  "heard": "R\u00e1pido, adivina, la respuesta del abuelo dividi\u00f3 la mesa.",
+  "match": true,
+  "sec": 3.29
+ },
+ "d1": {
+  "heard": "Mi t\u00eda, la campeona de trivia, dice 10,000 como m\u00ednimo.",
+  "match": false,
+  "sec": 3.28
+ },
+ "g1": {
+  "heard": "Luego el abuelo dice cuatro mil.",
+  "match": true,
+  "sec": 1.85
+ },
+ "f1": {
+  "heard": "Todos se rieron y le apostaron a mi t\u00eda.",
+  "match": true,
+  "sec": 2.29
+ },
+ "f2": {
+  "heard": "menos t\u00fa.",
+  "match": true,
+  "sec": 0.73
+ },
+ "x1": {
+  "heard": "Porque si el abuelo tiene raz\u00f3n, ganas el triple de puntos.",
+  "match": true,
+  "sec": 3.22
+ },
+ "r1": {
+  "heard": "\u00bfUna pista tiene que ver con las pir\u00e1mides? La respuesta es...",
+  "match": true,
+  "sec": 3.62
+ },
+ "r2": {
+  "heard": "hace unos 4,000 a\u00f1os.",
+  "match": false,
+  "sec": 1.79
+ },
+ "r3": {
+  "heard": "Los mamuts segu\u00edan vivos cuando se construyeron las pir\u00e1mides.",
+  "match": true,
+  "sec": 3.38
+ },
+ "w1": {
+  "heard": "Gana el abuelo y t\u00fa triple de puntos, pero como lo sab\u00eda.",
+  "match": true,
+  "sec": 3.36
+ },
+ "e1": {
+  "heard": "Lo ley\u00f3 en una caja de cereales.",
+  "match": true,
+  "sec": 2.0
+ },
+ "e2": {
+  "heard": "Entonces, \u00bft\u00fa qu\u00e9 adivinaste?",
+  "match": true,
+  "sec": 1.72
+ }
+}

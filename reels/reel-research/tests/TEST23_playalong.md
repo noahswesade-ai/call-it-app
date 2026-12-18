@@ -184,3 +184,11 @@ T25-Mammoths' script left gaps where nothing was open (after "nobody believed hi
 | "So… what did you guess?" | the comments |
 
 38.7 s (+5 s: hook now 6.5 s, with a teaser pill). QA −14.0 LUFS, phone peak −1.3, 0 black, Whisper = script. Replaces T25-Mammoths as the first post (posted ~15:45 by the owner). Compare its retention curve shape with T23A/B: the prediction is fewer dips between beats and more viewers at the end; the risk is the longer hook.
+
+## 11. Thu 17 Dec build log (loops, day 2)
+
+- T28-NapoleonLoops (EN, family Christmas game night, 38.3 s): uncle 150 vs quiet cousin 170; answer ≈170; clue "blame the British cartoonists"; close "she'd seen his coat in a museum".
+- T29-FinlandLakes (EN, friends' Christmas party, plain cups, 40.5 s): nerd 5,000 vs never-left-town guy 100,000; answer ≈188,000 (closest wins); clue "'land of a thousand lakes' is a lie"; close "counting mosquitoes". Counter font is 200 px for 7-character numbers.
+- T25B-LA (ES, 41.6 s): T25B loops in Latin-American Spanish (new picture for the Spanish audience).
+- All: −14.0 LUFS, peaks −1.2 to −1.5, 0 black frames; Whisper transcripts match the scripts. Fixes after stills: shorter ES teaser pill and shorter clue captions (they overlapped the counter label).
+- The nightly agent's TEST24 try-along proposal is not built: the owner's results and his loop request (16 Dec) point to guess-along + loops. Still waiting for the owner's OK.

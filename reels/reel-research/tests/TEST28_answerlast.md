@@ -4,6 +4,12 @@ Written by the nightly agent, Thu 17 Dec 2026, 18:00 Madrid (step 1 of `DAILY_PR
 
 **Numbering:** Test 24 = T24-ShortestWar (send ask), Test 25 = mammoths, Test 26 = the planned hot take (not built), and the tracker already files T25B-MammothLoops as "Test 27". So this one is **Test 28**.
 
+
+> **Amendments, Fri 18 Dec (Reel Generation chat, before the owner's OK):**
+> 1. **IDs:** the ID "T28" was used on Thu 17 Dec for T28-NapoleonLoops (EN). So this test is filed as **Test 30**, and its English reels as **T30A-Koala** and **T30B-HundredYears**. The Spanish reel keeps **T28-LA-Napoleon**, which now really is the Spanish version of T28.
+> 2. **Spanish pictures:** T28-LA reuses Thursday's Napoleon pictures (new to the Spanish audience; EN + ES of the same picture is allowed) and adds one new opening picture for the native hook ("Todos tenemos un tío que jura que Napoleón era bajito"). That keeps the S4 comparison clean (only the hook changes) and saves a full picture set.
+> 3. Everything else stands as written: answer last, open/close loops, ~22 s English reels.
+
 ---
 
 ## 0. What the tracker says (16 Dec check, read only)
