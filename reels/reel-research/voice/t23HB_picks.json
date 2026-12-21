@@ -1,0 +1,67 @@
+{
+ "h1": {
+  "heard": "How many times does your heart beat in one day?",
+  "match": true,
+  "sec": 2.23
+ },
+ "h2": {
+  "heard": "Quick guess, only one person in the room got it right.",
+  "match": true,
+  "sec": 2.81
+ },
+ "d1": {
+  "heard": "The smartwatch guy says, 10,000. His watch told him.",
+  "match": false,
+  "sec": 3.3
+ },
+ "g1": {
+  "heard": "Then the guy who slept through biology says, 100,000.",
+  "match": false,
+  "sec": 3.18
+ },
+ "f1": {
+  "heard": "Everyone laughed and bet on the smartwatch.",
+  "match": true,
+  "sec": 2.2
+ },
+ "f2": {
+  "heard": "Except you.",
+  "match": true,
+  "sec": 0.78
+ },
+ "x1": {
+  "heard": "Because if he's right, you win triple points.",
+  "match": true,
+  "sec": 2.29
+ },
+ "r1": {
+  "heard": "One clue about 70 beats a minute. The answer is...",
+  "match": true,
+  "sec": 3.26
+ },
+ "r2": {
+  "heard": "About 100,000.",
+  "match": false,
+  "sec": 1.4
+ },
+ "r3": {
+  "heard": "70 a minute, all day, all night. It adds up fast.",
+  "match": true,
+  "sec": 3.16
+ },
+ "w1": {
+  "heard": "The biology guy wins. And you, triple points. But how did he know?",
+  "match": true,
+  "sec": 3.85
+ },
+ "e1": {
+  "heard": "He counted his pulse while the smartwatch guy was talking.",
+  "match": true,
+  "sec": 2.88
+ },
+ "e2": {
+  "heard": "So what did you guess?",
+  "match": true,
+  "sec": 1.18
+ }
+}

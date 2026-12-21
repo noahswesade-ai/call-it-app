@@ -207,10 +207,41 @@ LINES = {
         ("e1", "Había visto su abrigo en un museo.", "habia visto su abrigo en un museo"),
         ("e2", "Entonces… ¿tú qué adivinaste?", "entonces tu que adivinaste"),
     ],
+    "HB": [
+        ("h1", "How many times does your heart beat in one day?", "how many times does your heart beat in one day"),
+        ("h2", "Quick, guess. Only one person in the room got it right.", "quick guess only one person in the room got it right"),
+        ("d1", "The smartwatch guy says… ten thousand. His watch told him.", "the smartwatch guy says ten thousand his watch told him"),
+        ("g1", "Then the guy who slept through biology says… a hundred thousand?", "then the guy who slept through biology says a hundred thousand"),
+        ("f1", "Everyone laughed… and bet on the smartwatch.", "everyone laughed and bet on the smartwatch"),
+        ("f2", "Except… you.", "except you"),
+        ("x1", "Because if he's right… you win triple points.", "because if hes right you win triple points"),
+        ("r1", "One clue: about seventy beats a minute. The answer is…", "one clue about seventy beats a minute the answer is"),
+        ("r2", "About a hundred thousand.", "about a hundred thousand"),
+        ("r3", "Seventy a minute, all day, all night. It adds up fast.", "seventy a minute all day all night it adds up fast"),
+        ("w1", "The biology guy wins. And you? Triple points. But how did he know?", "the biology guy wins and you triple points but how did he know"),
+        ("e1", "He counted his pulse… while the smartwatch guy was talking.", "he counted his pulse while the smartwatch guy was talking"),
+        ("e2", "So… what did you guess?", "so what did you guess"),
+    ],
+    "P": [
+        ("h1", "In this party game, the friend nobody believes in… can win you triple points.", "in this party game the friend nobody believes in can win you triple points"),
+        ("h1b", "Two friends face off. Everyone else bets on who wins.", "two friends face off everyone else bets on who wins"),
+        ("h2", "Like this. How many countries are in Africa?", "like this how many countries are in africa"),
+        ("d1", "The podcast guy says… thirty. Easy.", "the podcast guy says thirty easy"),
+        ("g1", "She wasn't even listening… fifty-four?", "she wasnt even listening fifty four"),
+        ("f1", "Everyone bet on him.", "everyone bet on him"),
+        ("f2", "Except… you.", "except you"),
+        ("x1", "And here's the trick. A third of the votes, or fewer? She's the underdog. You win triple points.", "and heres the trick a third of the votes or fewer shes the underdog you win triple points"),
+        ("r1", "The answer is…", "the answer is"),
+        ("r2", "Fifty-four. Exactly.", "fifty four exactly"),
+        ("w1", "She wins. And you? Triple points. But that's not even the best part.", "she wins and you triple points but thats not even the best part"),
+        ("e1", "Next round, the wheel picks a dare… or a question you wrote yourself.", "next round the wheel picks a dare or a question you wrote yourself"),
+        ("e2", "It's free. Who's the underdog in your group?", "its free whos the underdog in your group"),
+    ],
+
 }
-VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart", "CL": "kokoro:af_heart", "CLLA": "kokoro-la:ef_dora", "N": "kokoro:af_heart", "F": "kokoro:af_heart", "K": "kokoro:af_heart", "H": "kokoro:af_heart", "NLA": "kokoro-la:ef_dora"}
+VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart", "CL": "kokoro:af_heart", "CLLA": "kokoro-la:ef_dora", "N": "kokoro:af_heart", "F": "kokoro:af_heart", "K": "kokoro:af_heart", "H": "kokoro:af_heart", "NLA": "kokoro-la:ef_dora", "HB": "kokoro:af_heart", "P": "kokoro:af_heart"}
 LAST = ("K", "H")  # Test 30: answer is the last beat (no x-ray/explanation scene, no e1 joke)
-OPENER = ("NLA",)  # native Spanish opener line before the question (S4)
+OPENER = ("NLA", "P")  # P = "In this party game…" pitch opener (Test 33)  # native Spanish opener line before the question (S4)
 SPEED = {"h1": 1.05, "h2": 1.1, "r1": 0.95, "r2": 0.9}  # BLA d1 was re-taken at 0.95 ("La" was swallowed at 1.05)
 
 
@@ -222,6 +253,8 @@ def timeline(D, cut="A"):
         v[i] = at
         return at + D[i]
     e = say("h1", 3)
+    if "h1b" in D:
+        e = say("h1b", e + 6)
     e = say("h2", e + 4)
     t["c_dad"] = max(e + 6, (v["h2"] if cut in OPENER else v["h1"]) + HOLD(7))
     e = say("d1", t["c_dad"] + 4)
@@ -248,10 +281,21 @@ def timeline(D, cut="A"):
         t["total"] = max(t["end"] + 100, e + 45)
         t["dur"] = D
         return t
-    t["c_xray"] = e + 6
-    e = say("r3", t["c_xray"] + 2)
-    t["c_win"] = max(e + 8, v["r3"] + HOLD(9))
+    if "r3" in D:
+        t["c_xray"] = e + 6
+        e = say("r3", t["c_xray"] + 2)
+        t["c_win"] = max(e + 8, v["r3"] + HOLD(9))
+    else:
+        t["c_xray"] = t["c_win"] = e + 4
     e = say("w1", t["c_win"] + 4)
+    if cut == "P":  # pitch: the extra features play on the phone before the end card
+        t["c_more"] = max(e + 8, v["w1"] + HOLD(6))
+        e = say("e1", t["c_more"] + 4)
+        t["end"] = e + 10
+        e = say("e2", t["end"] + 6)
+        t["total"] = max(t["end"] + 120, e + 60)
+        t["dur"] = D
+        return t
     t["end"] = max(e + 10, v["w1"] + HOLD(6))
     e = say("e1", t["end"] + 6)
     e = say("e2", e + 6)
@@ -263,7 +307,7 @@ def timeline(D, cut="A"):
 def main():
     import mlx_whisper
     deacc = lambda x: "".join(c for c in unicodedata.normalize("NFD", x) if unicodedata.category(c) != "Mn")
-    alias = {"206": ["doscientos", "seis"], "300": ["trescientos"], "10,000": ["ten", "thousand"], "4,000": ["four", "thousand"], "4000": ["four", "thousand"], "40": ["forty"], "38": ["thirty", "eight"], "1896": ["eighteen", "ninety", "six"], "200": ["two", "hundred"], "0": ["zero"], "206": ["two", "hundred", "and", "six"], "300": ["three", "hundred"], "200.": ["two", "hundred"], "20": ["twenty"], "12": ["twelve"], "100": ["a", "hundred"], "120": ["a", "hundred", "and", "twenty"], "116": ["a", "hundred", "and", "sixteen"], "150": ["ciento", "cincuenta"], "170": ["ciento", "setenta"]}
+    alias = {"206": ["doscientos", "seis"], "300": ["trescientos"], "10,000": ["ten", "thousand"], "4,000": ["four", "thousand"], "4000": ["four", "thousand"], "40": ["forty"], "38": ["thirty", "eight"], "1896": ["eighteen", "ninety", "six"], "200": ["two", "hundred"], "0": ["zero"], "206": ["two", "hundred", "and", "six"], "300": ["three", "hundred"], "200.": ["two", "hundred"], "20": ["twenty"], "12": ["twelve"], "100": ["a", "hundred"], "120": ["a", "hundred", "and", "twenty"], "116": ["a", "hundred", "and", "sixteen"], "150": ["ciento", "cincuenta"], "170": ["ciento", "setenta"], "10,000": ["ten", "thousand"], "100,000": ["a", "hundred", "thousand"], "30": ["thirty"], "54": ["fifty", "four"], "54?": ["fifty", "four"], "70": ["seventy"]}
     def norm(x):
         out = []
         for w in re.sub(r"[^a-z0-9' ]", " ", deacc(x.lower()).replace("-", " ")).replace("'", "").split():

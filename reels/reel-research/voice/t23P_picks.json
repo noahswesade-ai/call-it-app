@@ -1,0 +1,67 @@
+{
+ "h1": {
+  "heard": "In this party game, the friend nobody believes in can win you triple points.",
+  "match": true,
+  "sec": 4.26
+ },
+ "h1b": {
+  "heard": "Two friends face off. Everyone else bets on who wins.",
+  "match": true,
+  "sec": 3.01
+ },
+ "h2": {
+  "heard": "Like this, how many countries are in Africa?",
+  "match": true,
+  "sec": 2.19
+ },
+ "d1": {
+  "heard": "The podcast guy says 30. Easy.",
+  "match": true,
+  "sec": 2.26
+ },
+ "g1": {
+  "heard": "She wasn't even listening, 54.",
+  "match": true,
+  "sec": 1.94
+ },
+ "f1": {
+  "heard": "Everyone bet on him.",
+  "match": true,
+  "sec": 1.12
+ },
+ "f2": {
+  "heard": "Except you.",
+  "match": true,
+  "sec": 0.78
+ },
+ "x1": {
+  "heard": "And here's the trick. A third of the votes or fewer, she's the underdog, you win triple points.",
+  "match": true,
+  "sec": 5.16
+ },
+ "r1": {
+  "heard": "The answer is...",
+  "match": true,
+  "sec": 0.91
+ },
+ "r2": {
+  "heard": "54, exactly.",
+  "match": true,
+  "sec": 1.54
+ },
+ "w1": {
+  "heard": "She wins, and you triple points. But that's not even the best part.",
+  "match": true,
+  "sec": 3.93
+ },
+ "e1": {
+  "heard": "Next round, the wheel picks a dare or a question you wrote yourself.",
+  "match": true,
+  "sec": 3.56
+ },
+ "e2": {
+  "heard": "It's free. Who's the underdog in your group?",
+  "match": true,
+  "sec": 2.06
+ }
+}
