@@ -32,3 +32,8 @@
 - 7 s on: one example round ("Like this. How many countries are in Africa?"), with "everyone bet on him… except you" as the secret the viewer shares.
 - The trick explained at the moment it pays: "A third of the votes or fewer? She's the underdog."
 - Loop after the payoff: "But that's not even the best part." → the wheel, dares, your own questions → "It's free. Who's the underdog in your group?"
+
+## Owner rules for type B (21 Dec, after seeing v1)
+
+1. **Never put a whole sentence on screen at once.** Split the opener into reveals with a short wait before each: "In this party game…" → "the friend nobody believes in…" → "can win you ×3 points… or sips." The wait is itself an open loop that stretches retention. Every later caption is one short phrase at a time (`a | b | c` chunks in the caption copy).
+2. **Every type-B reel says early that it CAN be a drinking game**, without defining it as one: "×3 points… or sips" in the first ~5 s, with the "18+ · any drink counts, soda too" pill and the end card's "Pregame? Play for sips · Party mode 18+". Points stay the default; sips are the option (dual positioning, 8 Dec).

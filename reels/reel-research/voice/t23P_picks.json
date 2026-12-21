@@ -1,8 +1,18 @@
 {
  "h1": {
-  "heard": "In this party game, the friend nobody believes in can win you triple points.",
+  "heard": "In this party game.",
   "match": true,
-  "sec": 4.26
+  "sec": 1.04
+ },
+ "h1a": {
+  "heard": "the friend nobody believes in.",
+  "match": true,
+  "sec": 1.53
+ },
+ "h1c": {
+  "heard": "can win you triple points or sips.",
+  "match": true,
+  "sec": 1.9
  },
  "h1b": {
   "heard": "Two friends face off. Everyone else bets on who wins.",

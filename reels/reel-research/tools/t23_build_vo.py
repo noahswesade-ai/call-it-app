@@ -223,7 +223,9 @@ LINES = {
         ("e2", "So… what did you guess?", "so what did you guess"),
     ],
     "P": [
-        ("h1", "In this party game, the friend nobody believes in… can win you triple points.", "in this party game the friend nobody believes in can win you triple points"),
+        ("h1", "In this party game…", "in this party game"),
+        ("h1a", "the friend nobody believes in…", "the friend nobody believes in"),
+        ("h1c", "can win you triple points… or sips.", "can win you triple points or sips"),
         ("h1b", "Two friends face off. Everyone else bets on who wins.", "two friends face off everyone else bets on who wins"),
         ("h2", "Like this. How many countries are in Africa?", "like this how many countries are in africa"),
         ("d1", "The podcast guy says… thirty. Easy.", "the podcast guy says thirty easy"),
@@ -253,8 +255,9 @@ def timeline(D, cut="A"):
         v[i] = at
         return at + D[i]
     e = say("h1", 3)
-    if "h1b" in D:
-        e = say("h1b", e + 6)
+    for k, gap in (("h1a", 12), ("h1c", 10), ("h1b", 10)):  # pitch opener: one phrase per beat, with a short wait before each reveal
+        if k in D:
+            e = say(k, e + gap)
     e = say("h2", e + 4)
     t["c_dad"] = max(e + 6, (v["h2"] if cut in OPENER else v["h1"]) + HOLD(7))
     e = say("d1", t["c_dad"] + 4)

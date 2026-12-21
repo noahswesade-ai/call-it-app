@@ -54,7 +54,7 @@ type Content = {
   lang: 'en' | 'es'; endLang: 'en' | 'la'; vo: string; dogIsHer: boolean;
   /** underwater extras (bubbles, splash); a dark box behind the question; fav bubble y; a small line under the question */
   under?: boolean; qBox?: boolean; favBubbleY?: number; qSub?: string; fmt?: (x: number) => string;
-  last?: boolean; opener?: { pic: string; pill?: string; screens?: string[] }; more?: string[];
+  last?: boolean; opener?: { pic: string; pill?: string; beats?: { id: string; frac?: number; pic?: string; screen?: string }[] }; more?: string[]; party?: boolean;
 };
 const CONTENT: Record<Cut, Content> = {
   A: {
@@ -194,9 +194,9 @@ const CONTENT: Record<Cut, Content> = {
     appDog: 'Zoe', appFav: 'Ben', countLabel: '🌍 COUNTRIES IN AFRICA', from: 0, to: 54, finalStamp: '54! EXACTLY 🎯',
     favFace: [450, 650], dogFace: [470, 700], favLabel: 'PODCAST GUY', dogLabel: 'HER', favGuess: '30', dogGuess: '54',
     xrayStamp: '', winStamp: 'SHE WINS 🏆', youPill: 'YOU: ×3 POINTS 🤞',
-    caps: { h1: 'in this party game, *the friend nobody believes in* can win you ×3 points', h1b: 'two friends face off. *everyone else bets on who wins.*', f1: 'everyone bet on *the podcast guy*', f2: 'except *you.* 🤞', x1: "a third of the votes or fewer? *she's the underdog. you win ×3*", r1: 'the answer is…', r3: '', w1: "she wins. you? *triple points.* but that's not the best part 👀", e1: 'next round: *a dare*… or *a question you wrote yourself* ✍️' },
+    caps: { h1: 'in this party game…', h1a: 'the friend *nobody believes in*…', h1c: 'can win you *×3 points*… | or *sips* 🥤', h1b: 'two friends *face off.* | everyone else *bets on who wins.*', f1: 'everyone bet on *the podcast guy*', f2: 'except *you.* 🤞', x1: "here's the trick… | a third of the votes or fewer? | *she's the underdog.* | you win *×3*", r1: 'the answer is…', r3: '', w1: "she wins. | you? *triple points.* | but that's not the best part 👀", e1: 'next round: *a dare*… | or *a question you wrote yourself* ✍️' },
     endQ: "Who's the underdog in YOUR group? 👇", lang: 'en', endLang: 'en', vo: 't23_P', dogIsHer: true, qBox: true,
-    opener: { pic: 't30_laugh2', screens: ['f2_the-upset', 'f4a_betting-on-you', 'f4b_call-it'] }, more: ['f3_the-wheel', 'f6a_stunt', 'f5b_your-own-questions'],
+    opener: { pic: 't30_laugh2', beats: [{ id: 'h1', pic: 't30_laugh2' }, { id: 'h1a', pic: 't30_crisps' }, { id: 'h1c', screen: 'f2_the-upset' }, { id: 'h1b', screen: 'f4a_betting-on-you' }, { id: 'h1b', frac: 0.5, screen: 'f4b_call-it' }] }, more: ['f3_the-wheel', 'f6a_stunt', 'f5b_your-own-questions'], party: true,
   },
   NLA: {
     q: ['¿CUÁNTO', 'MEDÍA', 'NAPOLEÓN,', 'EN', 'CENTÍMETROS?'], gold: ['NAPOLEÓN,', 'CENTÍMETROS?'], qpx: 96, hookPill: 'adivina rápido 👇',
@@ -360,6 +360,25 @@ const PhoneRun: React.FC<{ bg: string; a: number; b: number; screens: string[]; 
   );
 };
 
+/** Pitch opener: one beat per phrase. Each beat is a scene picture or a real app screen in the hand-held phone. */
+const OpenerBeats: React.FC<{ a: number; b: number }> = ({ a, b }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const beats = C.opener!.beats!.map((x) => ({ ...x, at: x.id === 'h1' ? 0 : v[x.id] + Math.round((x.frac ?? 0) * D[x.id]) - 2 }));
+  let k = 0;
+  beats.forEach((x, i) => { if (f >= x.at) k = i; });
+  const bt = beats[k];
+  const pop = spring({ frame: f - bt.at, fps, config: SPRING.pop });
+  if (bt.pic) return <Scene file={bt.pic} a={bt.at} b={b} push={0.07} origin="50% 45%" shake={f - bt.at < 6 && k > 0 ? 6 : 0} />;
+  return (
+    <>
+      <Scene file={C.opener!.pic} a={a} b={b} push={0.04} />
+      <AbsoluteFill style={{ background: 'rgba(16,4,36,.6)', backdropFilter: 'blur(12px)' }} />
+      <AppPhone screen={bt.screen!} push={0.94 + 0.06 * pop} y0={90} />
+    </>
+  );
+};
+
 /* ── scenes ── */
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
@@ -375,7 +394,8 @@ const Hook: React.FC = () => {
   return (
     <>
       <Scene file={C.pics.hook} a={q0} b={end} push={0.08} dx={C.under ? -60 : 0} origin="50% 55%" />
-      {C.opener && f < q0 && (C.opener.screens ? <PhoneRun bg={C.opener.pic} a={0} b={q0} screens={C.opener.screens} cuts={[0, v.h1b ?? q0, (v.h1b ?? q0) + Math.round((D.h1b ?? 0) * 0.5)]} /> : <Scene file={C.opener.pic} a={0} b={q0} push={0.05} origin="40% 45%" />)}
+      {C.opener && f < q0 && (C.opener.beats ? <OpenerBeats a={0} b={q0} /> : <Scene file={C.opener.pic} a={0} b={q0} push={0.05} origin="40% 45%" />)}
+      {C.party && f < q0 && <Pill text="18+ · any drink counts, soda too 🥤" at={v.h1c + Math.round(D.h1c * 0.5)} to={v.h1b} x={540} y={1640} bg="#fff" px={40} rot={-2} />}
       {C.opener?.pill && <Pill text={C.opener.pill} at={2} to={q0} x={540} y={1450} bg="#fff" px={56} rot={-2} />}
       {C.under && <BubblesUp />}
       {f >= q0 && <><div style={{ position: 'absolute', top: 250, left: 60, width: 870, textAlign: 'center', lineHeight: 1.02, ...(C.qBox ? { background: 'rgba(14,3,32,0.86)', border: `6px solid ${INK}`, borderRadius: 34, padding: '18px 10px 24px', boxShadow: '0 10px 0 rgba(0,0,0,.3)' } : {}) }}>
@@ -527,15 +547,25 @@ export const SharkScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Show a={n('c_win')} b={C.more ? n('c_more') : n('end') + 10}><WinShot /></Show>
       {C.more && <Show a={n('c_more')} b={n('end')}><PhoneRun bg={C.pics.laugh} a={n('c_more')} b={n('end')} screens={C.more} cuts={[n('c_more'), v.e1 + Math.round(D.e1 * 0.3), v.e1 + Math.round(D.e1 * 0.55)]} /></Show>}
 
-      {(['h1', 'h1b', 'f1', 'f2', 'x1', 'r1', 'r3', 'w1', 'e1'] as const).map((id) => {
-        const until = { h1: v.h1b ?? 0, h1b: v.h2 - 4, f1: n('you_chip'), f2: n('c_app'), x1: n('c_count'), r1: n('zero'), r3: n('c_win'), w1: C.more ? n('c_more') : n('end'), e1: n('end') }[id];
-        const px = { h1: 66, h1b: 66, f1: 72, f2: 90, x1: 60, r1: 80, r3: 64, w1: 70, e1: 64 }[id];
-        if ((id === 'h1' || id === 'h1b' || id === 'e1') && !C.opener) return null;
+      {(['h1', 'h1a', 'h1c', 'h1b', 'f1', 'f2', 'x1', 'r1', 'r3', 'w1', 'e1'] as const).map((id) => {
+        const until = { h1: v.h1a ?? 0, h1a: v.h1c ?? 0, h1c: v.h1b ?? 0, h1b: v.h2 - 4, f1: n('you_chip'), f2: n('c_app'), x1: n('c_count'), r1: n('zero'), r3: n('c_win'), w1: C.more ? n('c_more') : n('end'), e1: n('end') }[id];
+        const px = { h1: 96, h1a: 90, h1c: 90, h1b: 80, f1: 72, f2: 90, x1: 72, r1: 80, r3: 64, w1: 76, e1: 72 }[id];
+        if (id.startsWith('h1') && !C.opener) return null;
         if (!C.caps[id] || v[id] === undefined) return null;
-        return <Caption key={id} text={C.caps[id]} from={v[id]} to={until} px={C.lang === 'es' && px > 64 ? px - 6 : px} />;
+        // "a | b | c" = one chunk at a time, each starting at its share of the spoken line
+        const parts = C.caps[id].split(' | ');
+        const words = parts.map((x) => x.split(' ').length);
+        const total = words.reduce((x, y) => x + y, 0);
+        let acc = 0;
+        return parts.map((txt, j) => {
+          const st = j === 0 ? v[id] : v[id] + Math.round((D[id] * acc) / total);
+          acc += words[j];
+          const nx = j === parts.length - 1 ? until : v[id] + Math.round((D[id] * acc) / total);
+          return <Caption key={`${id}${j}`} text={txt} from={st} to={nx} px={C.lang === 'es' && px > 64 ? px - 6 : px} />;
+        });
       })}
 
-      <EndCard at={n('end')} question={C.endQ} lang={C.endLang} seed="t23-end" glow="#1d3f8f" audience="family" qpx={62} />
+      <EndCard at={n('end')} question={C.endQ} lang={C.endLang} seed="t23-end" glow="#1d3f8f" audience={C.party ? 'dual' : 'family'} qpx={62} />
 
       {/* ── SOUND ── */}
       <Audio src={staticFile('music/blink_bed.wav')} volume={(x) => (inR(x, n('c_count'), n('zero') + 4) ? 0.03 : ducked(x))} name="score" />
@@ -558,7 +588,7 @@ export const SharkScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Sfx name="fanfare" at={n('c_win')} volume={0.55} />
       <Sfx name="coin" at={v.w1 + Math.round(D.w1 * 0.55)} volume={0.7} />
       {C.more && <Sfx name="whoosh" at={n('c_more')} volume={0.45} />}
-      {C.opener?.screens && <><Sfx name="pop" at={v.h1b} volume={0.4} /><Sfx name="pop" at={v.h1b + Math.round(D.h1b * 0.5)} volume={0.4} /></>}
+      {C.opener?.beats && C.opener.beats.slice(1).map((x, i) => <Sfx key={`ob${i}`} name="pop" at={v[x.id] + Math.round((x.frac ?? 0) * D[x.id]) - 2} volume={0.45} />)}
     </AbsoluteFill>
   );
 };
