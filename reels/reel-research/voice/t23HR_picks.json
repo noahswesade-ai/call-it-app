@@ -1,0 +1,77 @@
+{
+ "h1": {
+  "heard": "In this party game,",
+  "match": true,
+  "sec": 1.04
+ },
+ "h1a": {
+  "heard": "Nobody bets on you.",
+  "match": true,
+  "sec": 1.1
+ },
+ "h1c": {
+  "heard": "So when you win, it's triple points.",
+  "match": true,
+  "sec": 1.84
+ },
+ "h1b": {
+  "heard": "And everyone who doubted you, in party mode, they drink.",
+  "match": true,
+  "sec": 3.0
+ },
+ "h2": {
+  "heard": "Like this, how many hairs are on the average human head?",
+  "match": true,
+  "sec": 2.59
+ },
+ "d1": {
+  "heard": "The friend who's been doing her hair for 40 minutes says, a million easily.",
+  "match": true,
+  "sec": 4.07
+ },
+ "g1": {
+  "heard": "And you with your buzz cut, 100,000.",
+  "match": false,
+  "sec": 2.38
+ },
+ "f1": {
+  "heard": "Everyone laughed and bet on her.",
+  "match": true,
+  "sec": 1.62
+ },
+ "f2": {
+  "heard": "Nobody bet on you.",
+  "match": true,
+  "sec": 1.17
+ },
+ "x1": {
+  "heard": "a third of the votes or fewer, you're the underdog, win this and it's triple.",
+  "match": true,
+  "sec": 4.03
+ },
+ "r1": {
+  "heard": "The answer is...",
+  "match": true,
+  "sec": 0.91
+ },
+ "r2": {
+  "heard": "About 100,000.",
+  "match": false,
+  "sec": 1.4
+ },
+ "w1": {
+  "heard": "You win triple points. And everyone who laughed, three sips each or three cups of soda.",
+  "match": true,
+  "sec": 5.03
+ },
+ "e1": {
+  "heard": "plus the wheel, dares, and questions you write yourself.",
+  "match": true,
+  "sec": 2.8
+ },
+ "e2": {
+  "heard": "It's free. Who in your group would never bet on you?",
+  "match": true,
+  "sec": 2.38
+ }
+}

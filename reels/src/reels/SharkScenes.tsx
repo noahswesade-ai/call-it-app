@@ -26,10 +26,14 @@ import TL_H from './t23H_timeline.json';
 import TL_NLA from './t23NLA_timeline.json';
 import TL_HB from './t23HB_timeline.json';
 import TL_P from './t23P_timeline.json';
+import TL_DI from './t23DI_timeline.json';
+import TL_HR from './t23HR_timeline.json';
+import TL_EL from './t23EL_timeline.json';
+import TL_HA from './t23HA_timeline.json';
 
 type T = typeof TL_A & Record<string, unknown>;
-type Cut = 'A' | 'LA' | 'B' | 'BLA' | 'C' | 'D' | 'CL' | 'CLLA' | 'N' | 'F' | 'K' | 'H' | 'NLA' | 'HB' | 'P';
-const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T, BLA: TL_BLA as unknown as T, C: TL_C as unknown as T, D: TL_D as unknown as T, CL: TL_CL as unknown as T, CLLA: TL_CLLA as unknown as T, N: TL_N as unknown as T, F: TL_F as unknown as T, K: TL_K as unknown as T, H: TL_H as unknown as T, NLA: TL_NLA as unknown as T, HB: TL_HB as unknown as T, P: TL_P as unknown as T };
+type Cut = 'A' | 'LA' | 'B' | 'BLA' | 'C' | 'D' | 'CL' | 'CLLA' | 'N' | 'F' | 'K' | 'H' | 'NLA' | 'HB' | 'P' | 'DI' | 'HR' | 'EL' | 'HA';
+const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T, BLA: TL_BLA as unknown as T, C: TL_C as unknown as T, D: TL_D as unknown as T, CL: TL_CL as unknown as T, CLLA: TL_CLLA as unknown as T, N: TL_N as unknown as T, F: TL_F as unknown as T, K: TL_K as unknown as T, H: TL_H as unknown as T, NLA: TL_NLA as unknown as T, HB: TL_HB as unknown as T, P: TL_P as unknown as T, DI: TL_DI as unknown as T, HR: TL_HR as unknown as T, EL: TL_EL as unknown as T, HA: TL_HA as unknown as T };
 let t: T = TLS.A;
 let v = t.vo as Record<string, number>;
 let D = t.dur as Record<string, number>;
@@ -38,7 +42,7 @@ const n = (k: string) => t[k] as number;
 const inR = (f: number, a: number, b: number) => f >= a && f < b;
 const pic = (f: string) => staticFile(`cast/${f}.png`);
 
-export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B', 'T23B-LA': 'BLA', 'T25-Mammoths': 'C', 'T24-ShortestWar': 'D', 'T25B-MammothLoops': 'CL', 'T25B-LA': 'CLLA', 'T28-NapoleonLoops': 'N', 'T29-FinlandLakes': 'F', 'T30A-Koala': 'K', 'T30B-HundredYears': 'H', 'T28-LA-Napoleon': 'NLA', 'T33A-Heartbeat': 'HB', 'T33B-InThisPartyGame': 'P' };
+export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B', 'T23B-LA': 'BLA', 'T25-Mammoths': 'C', 'T24-ShortestWar': 'D', 'T25B-MammothLoops': 'CL', 'T25B-LA': 'CLLA', 'T28-NapoleonLoops': 'N', 'T29-FinlandLakes': 'F', 'T30A-Koala': 'K', 'T30B-HundredYears': 'H', 'T28-LA-Napoleon': 'NLA', 'T33A-Heartbeat': 'HB', 'T33B-InThisPartyGame': 'P', 'T34A-Dice': 'DI', 'T34B-NobodyBetsOnYou': 'HR', 'T34-LA-Elefanta': 'EL', 'T34C-Hairs': 'HA' };
 export const SHARK_TOTALS: Record<string, number> = Object.fromEntries(Object.entries(SHARK_IDS).map(([id, c]) => [id, TLS[c].total]));
 
 const GOLD = '#FFC23D';
@@ -54,7 +58,7 @@ type Content = {
   lang: 'en' | 'es'; endLang: 'en' | 'la'; vo: string; dogIsHer: boolean;
   /** underwater extras (bubbles, splash); a dark box behind the question; fav bubble y; a small line under the question */
   under?: boolean; qBox?: boolean; favBubbleY?: number; qSub?: string; fmt?: (x: number) => string;
-  last?: boolean; opener?: { pic: string; pill?: string; beats?: { id: string; frac?: number; pic?: string; screen?: string }[] }; more?: string[]; party?: boolean;
+  last?: boolean; opener?: { pic: string; pill?: string; beats?: { id: string; frac?: number; pic?: string; screen?: string }[] }; more?: string[]; party?: boolean; twist?: boolean; youAreDog?: boolean;
 };
 const CONTENT: Record<Cut, Content> = {
   A: {
@@ -208,6 +212,47 @@ const CONTENT: Record<Cut, Content> = {
     caps: { f1: 'todos se rieron… y le apostaron a *mi tío*', f2: 'menos *tú.* 🤞', x1: 'porque si ella tiene razón… *ganas el triple de puntos*', r1: 'pista: *los británicos*', r3: 'normal para su época. *las caricaturas lo hicieron ver bajito* 🎩', w1: 'gana mi prima. ¿y tú? *triple de puntos.* pero ¿cómo lo sabía? 🤔' },
     endQ: 'Había visto su abrigo en un museo 🧥 ¿Tú qué adivinaste?', lang: 'es', endLang: 'la', vo: 't23_NLA', dogIsHer: true, qBox: true,
     opener: { pic: 't28_uncle', pill: 'tu tío jura que era bajito 🙄' },
+  },
+  DI: {
+    q: ['HOW', 'MANY', 'DOTS', 'ARE', 'ON', 'A', 'STANDARD', 'PAIR', 'OF', 'DICE?'], gold: ['DOTS', 'DICE?'], qpx: 92, hookPill: '🎲 guess before Grandpa 👇',
+    pics: { hook: 't34_dice', fav: 't34_grandpa', dog: 't34_soninlaw', laugh: 't34_famlaugh', win: 't34_famwin', xray: 't34_dice' },
+    favPill: 'GRANDPA 🎲', favBubble: '36. easy 😎', dogPill: 'THE SON-IN-LAW 🫠', dogBubble: '…42? 🤔', toFav: '→ GRANDPA', youToDog: 'YOU → HIM 🤞',
+    appDog: 'Ben', appFav: 'Grandpa', countLabel: '🎲 DOTS ON TWO DICE', from: 7, to: 42, finalStamp: '42 DOTS! 🎲',
+    favFace: [486, 512], dogFace: [500, 550], favLabel: 'GRANDPA', dogLabel: 'HIM', favGuess: '36', dogGuess: '42',
+    xrayStamp: '', winStamp: 'HE WINS 🏆', youPill: 'YOU: ×3 POINTS 🏆',
+    caps: { f1: 'everyone laughed… | and backed *Grandpa*', f2: 'except *you.* 🤞', r1: 'clue: | opposite sides *add up to 7*… | the answer is…', x0: 'and you? | *the only one* who backed him', x1: 'a third of the votes or fewer = *underdog* | so you win *×3 points*', w1: 'never bet against *the son-in-law* 😤' },
+    endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_DI', dogIsHer: false, qBox: true, twist: true,
+  },
+  HR: {
+    q: ['HOW', 'MANY', 'HAIRS', 'ARE', 'ON', 'THE', 'AVERAGE', 'HUMAN', 'HEAD?'], gold: ['HAIRS', 'HEAD?'], qpx: 96, hookPill: '🤔 guess along 👇',
+    pics: { hook: 't34_mirror', fav: 't34_mirror', dog: 't34_buzz', laugh: 't34_hrlaugh', win: 't34_hrwin', xray: 't34_mirror' },
+    favPill: 'HER 💇‍♀️', favBubble: 'a million, easily 💅', dogPill: 'YOU 🫵', dogBubble: '…100,000? 🤷', toFav: '→ HER', youToDog: 'NOBODY → YOU 😶',
+    appDog: 'You', appFav: 'Mia', countLabel: '💇 HAIRS ON A HEAD', from: 1000000, to: 100000, finalStamp: '≈ 100,000! 🎯',
+    favFace: [450, 720], dogFace: [560, 760], favLabel: 'HER', dogLabel: 'YOU', favGuess: '1,000,000', dogGuess: '100,000',
+    xrayStamp: '', winStamp: 'YOU WIN 🏆', youPill: 'YOU: ×3 · THEM: 3 SIPS 🥤',
+    caps: { h1: 'in this party game…', h1a: '*nobody* bets on you…', h1c: 'so when you win… | it’s *×3 points*', h1b: 'and everyone who doubted you? | in party mode… | *they drink* 🥤', f1: 'everyone laughed… | and bet on *her*', f2: '*nobody* bet on you 😶', x1: 'a third of the votes or fewer? | *you’re the underdog.* | win this… *it’s triple*', r1: 'the answer is…', r3: '', w1: 'you win. *×3 points.* | everyone who laughed? | *3 sips each*… | or 3 cups of soda 🥤', e1: 'plus *the wheel*, *dares*… | and *questions you write* ✍️' },
+    endQ: 'Who would NEVER bet on you? 👇', lang: 'en', endLang: 'en', vo: 't23_HR', dogIsHer: false, qBox: true, fmt: (x) => x.toLocaleString('en-US'),
+    opener: { pic: 't34_hrlaugh', beats: [{ id: 'h1', pic: 't34_hrlaugh' }, { id: 'h1a', pic: 't34_buzz' }, { id: 'h1c', screen: 'f2_the-upset' }, { id: 'h1b', pic: 't34_hrwin' }, { id: 'h1b', frac: 0.55, screen: 'f4a_betting-on-you' }] }, more: ['f3_the-wheel', 'f6a_stunt', 'f5b_your-own-questions'], party: true, youAreDog: true,
+  },
+  HA: {
+    q: ['HOW', 'MANY', 'HAIRS', 'ARE', 'ON', 'THE', 'AVERAGE', 'HUMAN', 'HEAD?'], gold: ['HAIRS', 'HEAD?'], qpx: 96, hookPill: '💇 guess before they answer 👇',
+    pics: { hook: 't34_mirror', fav: 't34_mirror', dog: 't34_buzz', laugh: 't34_hrlaugh', win: 't34_hrwin', xray: 't34_mirror' },
+    favPill: 'HER 💇‍♀️', favBubble: 'a million, easily 💅', dogPill: 'THE BUZZ CUT 🪒', dogBubble: '…100,000? 🤷', toFav: '→ HER', youToDog: 'YOU → HIM 🤞',
+    appDog: 'Leo', appFav: 'Mia', countLabel: '💇 HAIRS ON A HEAD', from: 1000000, to: 100000, finalStamp: '≈ 100,000! 🎯',
+    favFace: [450, 720], dogFace: [560, 760], favLabel: 'HER', dogLabel: 'BUZZ CUT', favGuess: '1,000,000', dogGuess: '100,000',
+    xrayStamp: '', winStamp: 'HE WINS 🏆', youPill: 'YOU: ×3 POINTS 🏆',
+    caps: { f1: 'everyone laughed… | and backed *her*', f2: 'except *you.* 🤞', r1: 'clue: | *blondes* have the most, | *redheads* the fewest… | the answer is…', x0: 'and you? | *the only one* who backed him', x1: 'a third of the votes or fewer = *underdog* | so you win *×3 points*', w1: 'never bet against *the buzz cut* 🪒' },
+    endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_HA', dogIsHer: false, qBox: true, twist: true, party: true, fmt: (x) => x.toLocaleString('en-US'),
+  },
+  EL: {
+    q: ['¿CUÁNTOS', 'MESES', 'DURA', 'EL', 'EMBARAZO', 'DE', 'UNA', 'ELEFANTA?'], gold: ['MESES', 'ELEFANTA?'], qpx: 92, hookPill: '🐘 adivina antes que la tía 👇',
+    pics: { hook: 't34_elephant', fav: 't34_tia', dog: 't34_primo', laugh: 't34_ellaugh', win: 't34_elwin', xray: 't34_elwin' },
+    favPill: 'LA TÍA · cuatro hijos 👶', favBubble: '¡9, como todas! 😤', dogPill: 'EL PRIMO 📺', dogBubble: '…¿dos años? 🤔', toFav: '→ TÍA', youToDog: 'TÚ → PRIMO 🤞',
+    appDog: 'Primo', appFav: 'Tía', countLabel: '🐘 MESES DE EMBARAZO', from: 9, to: 22, finalStamp: '¡22 MESES! 🐘',
+    favFace: [460, 858], dogFace: [371, 806], favLabel: 'LA TÍA', dogLabel: 'EL PRIMO', favGuess: '9', dogGuess: '24',
+    xrayStamp: '¡CRÍAS DE 100 KG! 🐘', winStamp: '¡GANA EL PRIMO! 🏆', youPill: 'TÚ: ×3 PUNTOS 🤞',
+    caps: { f1: 'todos se rieron… | y le apostaron a *la tía*', f2: 'menos *tú.* 🤞', x1: 'porque si él se acerca más… | *ganas el triple de puntos*', r1: 'pista: | *el embarazo más largo* | de todos los animales terrestres…', r3: 'casi dos años. | las crías nacen pesando *unos 100 kilos* 🐘', w1: 'gana el primo. | ¿y tú? *triple de puntos.* | pero ¿cómo lo sabía? 🤔' },
+    endQ: 'Lo vio en un documental 📺 ¿Tú qué adivinaste?', lang: 'es', endLang: 'la', vo: 't23_EL', dogIsHer: false, qBox: true,
   },
 };
 let C: Content = CONTENT.A;
@@ -445,8 +490,12 @@ const BETTORS: Record<Cut, [number, number, number][]> = {
   NLA: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
   HB: [[240, 1120, -8], [420, 990, 6], [850, 1080, -6], [240, 1560, 8], [560, 1560, 6]],
   P: [[240, 960, -8], [190, 1260, 6], [690, 1010, -6], [330, 1610, 8], [800, 900, 6]],
+  DI: [[170, 800, -8], [170, 1140, 6], [540, 770, -6], [870, 830, 8], [330, 1360, 6]],
+  HR: [[200, 1000, -8], [420, 1110, 6], [690, 1010, -6], [200, 1480, 8], [500, 1470, 6]],
+  EL: [[200, 1010, -8], [400, 900, 6], [710, 1000, -6], [200, 1300, 8], [430, 1460, 6]],
+  HA: [[200, 1000, -8], [420, 1110, 6], [690, 1010, -6], [200, 1480, 8], [500, 1470, 6]],
 };
-const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400], BLA: [800, 1400], C: [780, 1190], D: [780, 1300], CL: [780, 1190], CLLA: [780, 1190], N: [780, 1250], F: [780, 1250], K: [780, 1250], H: [780, 1250], NLA: [780, 1250], HB: [810, 1480], P: [780, 1250] };
+const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400], BLA: [800, 1400], C: [780, 1190], D: [780, 1300], CL: [780, 1190], CLLA: [780, 1190], N: [780, 1250], F: [780, 1250], K: [780, 1250], H: [780, 1250], NLA: [780, 1250], HB: [810, 1480], P: [780, 1250], DI: [800, 1090], HR: [800, 1180], EL: [830, 1260], HA: [800, 1180] };
 const FamilyShot: React.FC = () => {
   const f = useCurrentFrame();
   const chips = n('chips');
@@ -462,14 +511,15 @@ const FamilyShot: React.FC = () => {
 const AppShot: React.FC = () => {
   const f = useCurrentFrame();
   const a0 = n('c_app');
+  const b0 = C.twist ? n('c_win') : n('c_count');
   return (
     <>
-      <Scene file={C.pics.laugh} a={a0 - 30} b={n('c_count')} push={0.02} />
+      <Scene file={C.pics.laugh} a={a0 - 30} b={b0} push={0.02} />
       <AbsoluteFill style={{ background: 'rgba(16,4,36,.55)', backdropFilter: 'blur(10px)' }} />
-      <AppPhone screen="f1_bet-on-your-friends" push={lin(f, a0, n('c_count'), 1.0, 1.05)}>
+      <AppPhone screen="f1_bet-on-your-friends" push={lin(f, a0, b0, 1.0, 1.05)}>
         <AppReveal at={a0 - 3} alertAt={n('alert')} width={(494 - 4) * 1.6} party={false} lang={C.lang}
           a={{ name: C.appDog, animal: 'owl' }} b={{ name: C.appFav, animal: 'bear' }}
-          backA={[{ name: C.lang === 'es' ? 'Tú' : 'You', animal: 'fox' }]}
+          backA={C.youAreDog ? [] : [{ name: C.lang === 'es' ? 'Tú' : 'You', animal: 'fox' }]}
           backB={[{ name: 'Mom', animal: 'flamingo' }, { name: 'Leo', animal: 'dog' }, { name: 'Maya', animal: 'cat' }, { name: 'Sam', animal: 'panda' }, { name: 'Ava', animal: 'bunny' }]} />
       </AppPhone>
     </>
@@ -540,16 +590,16 @@ export const SharkScenes: React.FC<{ variant: string }> = ({ variant }) => {
       <Show a={0} b={n('c_dad')}><Hook /></Show>
       <Show a={n('c_dad')} b={n('c_gma')}><DadShot /></Show>
       <Show a={n('c_gma')} b={n('c_fam')}><GrandmaShot /></Show>
-      <Show a={n('c_fam')} b={n('c_app')}><FamilyShot /></Show>
-      <Show a={n('c_app')} b={n('c_count')}><AppShot /></Show>
-      <Show a={n('c_count')} b={n('c_xray')}><CountShot /></Show>
+      <Show a={n('c_fam')} b={C.twist ? n('c_count') : n('c_app')}><FamilyShot /></Show>
+      <Show a={n('c_app')} b={C.twist ? n('c_win') : n('c_count')}><AppShot /></Show>
+      <Show a={n('c_count')} b={C.twist ? n('c_app') : n('c_xray')}><CountShot /></Show>
       <Show a={n('c_xray')} b={n('c_win')}><XrayShot /></Show>
       <Show a={n('c_win')} b={C.more ? n('c_more') : n('end') + 10}><WinShot /></Show>
       {C.more && <Show a={n('c_more')} b={n('end')}><PhoneRun bg={C.pics.laugh} a={n('c_more')} b={n('end')} screens={C.more} cuts={[n('c_more'), v.e1 + Math.round(D.e1 * 0.3), v.e1 + Math.round(D.e1 * 0.55)]} /></Show>}
 
-      {(['h1', 'h1a', 'h1c', 'h1b', 'f1', 'f2', 'x1', 'r1', 'r3', 'w1', 'e1'] as const).map((id) => {
-        const until = { h1: v.h1a ?? 0, h1a: v.h1c ?? 0, h1c: v.h1b ?? 0, h1b: v.h2 - 4, f1: n('you_chip'), f2: n('c_app'), x1: n('c_count'), r1: n('zero'), r3: n('c_win'), w1: C.more ? n('c_more') : n('end'), e1: n('end') }[id];
-        const px = { h1: 96, h1a: 90, h1c: 90, h1b: 80, f1: 72, f2: 90, x1: 72, r1: 80, r3: 64, w1: 76, e1: 72 }[id];
+      {(['h1', 'h1a', 'h1c', 'h1b', 'f1', 'f2', 'x0', 'x1', 'r1', 'r3', 'w1', 'e1'] as const).map((id) => {
+        const until = { h1: v.h1a ?? 0, h1a: v.h1c ?? 0, h1c: v.h1b ?? 0, h1b: v.h2 - 4, f1: n('you_chip'), f2: C.twist ? n('c_count') : n('c_app'), x0: v.x1 ?? 0, x1: C.twist ? n('c_win') : n('c_count'), r1: n('zero'), r3: n('c_win'), w1: C.more ? n('c_more') : n('end'), e1: n('end') }[id];
+        const px = { h1: 96, h1a: 90, h1c: 90, h1b: 80, f1: 72, f2: 90, x0: 76, x1: 72, r1: C.twist || cut === 'EL' ? 62 : 80, r3: 64, w1: 76, e1: 72 }[id];
         if (id.startsWith('h1') && !C.opener) return null;
         if (!C.caps[id] || v[id] === undefined) return null;
         // "a | b | c" = one chunk at a time, each starting at its share of the spoken line

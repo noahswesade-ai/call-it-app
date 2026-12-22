@@ -1,0 +1,67 @@
+{
+ "h1": {
+  "heard": "\u00bfCu\u00e1ntos meses dura el embarazo de una elefanta?",
+  "match": true,
+  "sec": 2.83
+ },
+ "h2": {
+  "heard": "Adivina r\u00e1pido.",
+  "match": true,
+  "sec": 1.1
+ },
+ "d1": {
+  "heard": "La t\u00eda con cuatro hijos dice nueve como todas.",
+  "match": true,
+  "sec": 2.86
+ },
+ "g1": {
+  "heard": "Luego el primo de los documentales dice, dos a\u00f1os.",
+  "match": true,
+  "sec": 2.84
+ },
+ "f1": {
+  "heard": "Todos se rieron y le apostaron a la t\u00eda.",
+  "match": true,
+  "sec": 2.31
+ },
+ "f2": {
+  "heard": "Menos t\u00fa.",
+  "match": true,
+  "sec": 0.76
+ },
+ "x1": {
+  "heard": "Porque si \u00e9l se acerca m\u00e1s, ganas el triple de puntos.",
+  "match": true,
+  "sec": 3.23
+ },
+ "r1": {
+  "heard": "\u00bfUna pista es el embarazo m\u00e1s largo de todos los animales terrestres? La respuesta es...",
+  "match": true,
+  "sec": 5.25
+ },
+ "r2": {
+  "heard": "Unos 22 meses.",
+  "match": true,
+  "sec": 1.62
+ },
+ "r3": {
+  "heard": "Casi dos a\u00f1os, las cr\u00edas nacen pesando unos 100 kilos.",
+  "match": false,
+  "sec": 3.51
+ },
+ "w1": {
+  "heard": "Gana el primo y t\u00fa triple de puntos, pero como lo sab\u00eda.",
+  "match": true,
+  "sec": 3.36
+ },
+ "e1": {
+  "heard": "Lo vio en un documental, obviamente.",
+  "match": true,
+  "sec": 2.16
+ },
+ "e2": {
+  "heard": "Entonces, \u00bft\u00fa qu\u00e9 adivinaste?",
+  "match": true,
+  "sec": 1.71
+ }
+}

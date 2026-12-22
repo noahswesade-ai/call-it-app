@@ -1,0 +1,62 @@
+{
+ "h1": {
+  "heard": "How many dots are on a standard pair of dice?",
+  "match": true,
+  "sec": 2.12
+ },
+ "h2": {
+  "heard": "Quick guess.",
+  "match": true,
+  "sec": 0.71
+ },
+ "d1": {
+  "heard": "Grandpa, 60 years of board games, says 36.",
+  "match": false,
+  "sec": 3.12
+ },
+ "g1": {
+  "heard": "Then the son-in-law who has never won once says, 42.",
+  "match": true,
+  "sec": 2.87
+ },
+ "f1": {
+  "heard": "Everyone laughed and backed Grandpa.",
+  "match": true,
+  "sec": 1.98
+ },
+ "f2": {
+  "heard": "Except you.",
+  "match": true,
+  "sec": 0.78
+ },
+ "r1": {
+  "heard": "One clue, opposite sides always add up to seven. The answer is...",
+  "match": true,
+  "sec": 4.27
+ },
+ "r2": {
+  "heard": "42.",
+  "match": true,
+  "sec": 0.8
+ },
+ "x0": {
+  "heard": "And you, you were the only one who backed him.",
+  "match": true,
+  "sec": 2.1
+ },
+ "x1": {
+  "heard": "A third of the votes or fewer makes him the underdog, so you win triple points.",
+  "match": true,
+  "sec": 4.2
+ },
+ "w1": {
+  "heard": "Never bet against the son-in-law.",
+  "match": true,
+  "sec": 1.61
+ },
+ "e2": {
+  "heard": "So what did you guess?",
+  "match": true,
+  "sec": 1.18
+ }
+}

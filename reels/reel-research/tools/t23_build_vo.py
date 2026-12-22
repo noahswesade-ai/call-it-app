@@ -240,10 +240,73 @@ LINES = {
         ("e2", "It's free. Who's the underdog in your group?", "its free whos the underdog in your group"),
     ],
 
+    "DI": [
+        ("h1", "How many dots are on a standard pair of dice?", "how many dots are on a standard pair of dice"),
+        ("h2", "Quick, guess.", "quick guess"),
+        ("d1", "Grandpa, sixty years of board games, says… thirty-six.", "grandpa sixty years of board games says thirty six"),
+        ("g1", "Then the son-in-law who has never won once says… forty-two?", "then the son in law who has never won once says forty two"),
+        ("f1", "Everyone laughed… and backed Grandpa.", "everyone laughed and backed grandpa"),
+        ("f2", "Except… you.", "except you"),
+        ("r1", "One clue: opposite sides always add up to seven. The answer is…", "one clue opposite sides always add up to seven the answer is"),
+        ("r2", "Forty-two.", "forty two"),
+        ("x0", "And you? You were the only one who backed him.", "and you you were the only one who backed him"),
+        ("x1", "A third of the votes or fewer makes him the underdog… so you win triple points.", "a third of the votes or fewer makes him the underdog so you win triple points"),
+        ("w1", "Never bet against the son-in-law.", "never bet against the son in law"),
+        ("e2", "So… what did you guess?", "so what did you guess"),
+    ],
+    "HR": [
+        ("h1", "In this party game…", "in this party game"),
+        ("h1a", "nobody bets on you…", "nobody bets on you"),
+        ("h1c", "so when you win… it's triple points.", "so when you win its triple points"),
+        ("h1b", "And everyone who doubted you? In party mode… they drink.", "and everyone who doubted you in party mode they drink"),
+        ("h2", "Like this. How many hairs are on the average human head?", "like this how many hairs are on the average human head"),
+        ("d1", "The friend who's been doing her hair for forty minutes says… a million, easily.", "the friend whos been doing her hair for forty minutes says a million easily"),
+        ("g1", "And you, with your buzz cut… a hundred thousand?", "and you with your buzz cut a hundred thousand"),
+        ("f1", "Everyone laughed… and bet on her.", "everyone laughed and bet on her"),
+        ("f2", "Nobody… bet on you.", "nobody bet on you"),
+        ("x1", "A third of the votes or fewer? You're the underdog. Win this… and it's triple.", "a third of the votes or fewer youre the underdog win this and its triple"),
+        ("r1", "The answer is…", "the answer is"),
+        ("r2", "About a hundred thousand.", "about a hundred thousand"),
+        ("w1", "You win. Triple points. And everyone who laughed? Three sips each… or three cups of soda.", "you win triple points and everyone who laughed three sips each or three cups of soda"),
+        ("e1", "Plus the wheel, dares, and questions you write yourself.", "plus the wheel dares and questions you write yourself"),
+        ("e2", "It's free. Who in your group would never bet on you?", "its free who in your group would never bet on you"),
+    ],
+    "HA": [
+        ("h1", "How many hairs are on the average human head?", "how many hairs are on the average human head"),
+        ("h2", "Quick, guess.", "quick guess"),
+        ("d1", "The friend who's been doing her hair for forty minutes says… a million, easily.", "the friend whos been doing her hair for forty minutes says a million easily"),
+        ("g1", "Then the friend with the buzz cut says… a hundred thousand?", "then the friend with the buzz cut says a hundred thousand"),
+        ("f1", "Everyone laughed… and backed her.", "everyone laughed and backed her"),
+        ("f2", "Except… you.", "except you"),
+        ("r1", "One clue: blondes have the most, redheads the fewest. The answer is…", "one clue blondes have the most redheads the fewest the answer is"),
+        ("r2", "About a hundred thousand.", "about a hundred thousand"),
+        ("x0", "And you? You were the only one who backed him.", "and you you were the only one who backed him"),
+        ("x1", "A third of the votes or fewer makes him the underdog… so you win triple points.", "a third of the votes or fewer makes him the underdog so you win triple points"),
+        ("w1", "Never bet against the buzz cut.", "never bet against the buzz cut"),
+        ("e2", "So… what did you guess?", "so what did you guess"),
+    ],
+    "EL": [
+        ("h1", "¿Cuántos meses dura el embarazo de una elefanta?", "cuantos meses dura el embarazo de una elefanta"),
+        ("h2", "Adivina rápido.", "adivina rapido"),
+        ("d1", "La tía, con cuatro hijos, dice… ¡nueve, como todas!", "la tia con cuatro hijos dice nueve como todas"),
+        ("g1", "Luego el primo de los documentales dice… ¿dos años?", "luego el primo de los documentales dice dos anos"),
+        ("f1", "Todos se rieron… y le apostaron a la tía.", "todos se rieron y le apostaron a la tia"),
+        ("f2", "Menos… tú.", "menos tu"),
+        ("x1", "Porque si él se acerca más… ganas el triple de puntos.", "porque si el se acerca mas ganas el triple de puntos"),
+        ("r1", "Una pista: es el embarazo más largo de todos los animales terrestres. La respuesta es…", "una pista es el embarazo mas largo de todos los animales terrestres la respuesta es"),
+        ("r2", "Unos veintidós meses.", "unos veintidos meses"),
+        ("r3", "Casi dos años. Las crías nacen pesando unos cien kilos.", "casi dos anos las crias nacen pesando unos cien kilos"),
+        ("w1", "Gana el primo. ¿Y tú? Triple de puntos. Pero… ¿cómo lo sabía?", "gana el primo y tu triple de puntos pero como lo sabia"),
+        ("e1", "Lo vio en un documental… obviamente.", "lo vio en un documental obviamente"),
+        ("e2", "Entonces… ¿tú qué adivinaste?", "entonces tu que adivinaste"),
+    ],
+
 }
-VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart", "CL": "kokoro:af_heart", "CLLA": "kokoro-la:ef_dora", "N": "kokoro:af_heart", "F": "kokoro:af_heart", "K": "kokoro:af_heart", "H": "kokoro:af_heart", "NLA": "kokoro-la:ef_dora", "HB": "kokoro:af_heart", "P": "kokoro:af_heart"}
+VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart", "CL": "kokoro:af_heart", "CLLA": "kokoro-la:ef_dora", "N": "kokoro:af_heart", "F": "kokoro:af_heart", "K": "kokoro:af_heart", "H": "kokoro:af_heart", "NLA": "kokoro-la:ef_dora", "HB": "kokoro:af_heart", "P": "kokoro:af_heart", "DI": "kokoro:af_heart", "HR": "kokoro:af_heart", "EL": "kokoro-la:em_alex", "HA": "kokoro:af_heart"}
 LAST = ("K", "H")  # Test 30: answer is the last beat (no x-ray/explanation scene, no e1 joke)
-OPENER = ("NLA", "P")  # P = "In this party game…" pitch opener (Test 33)  # native Spanish opener line before the question (S4)
+OPENER = ("NLA", "P", "HR")
+PITCH = ("P", "HR")  # pitch reels: the extra features play on the phone before the end card
+TWIST = ("DI", "HA")  # Test 32: the x3 is revealed after the answer, as a twist  # P = "In this party game…" pitch opener (Test 33)  # native Spanish opener line before the question (S4)
 SPEED = {"h1": 1.05, "h2": 1.1, "r1": 0.95, "r2": 0.9}  # BLA d1 was re-taken at 0.95 ("La" was swallowed at 1.05)
 
 
@@ -269,6 +332,22 @@ def timeline(D, cut="A"):
     t["chips"] = v["f1"] + int(D["f1"] * 0.55)
     e = say("f2", e + 4)
     t["you_chip"] = v["f2"] + 4
+    if cut in TWIST:  # no rule before the answer: clue → answer → "and you?" → app takeover → payoff
+        t["c_count"] = max(e + 10, v["f1"] + HOLD(6))
+        e = say("r1", t["c_count"] + 4)
+        t["zero"] = e + 30
+        e = say("r2", t["zero"] + 2)
+        t["c_app"] = e + 10
+        e = say("x0", t["c_app"] + 4)
+        e = say("x1", e + 8)
+        t["alert"] = v["x1"] + int(D["x1"] * 0.35)
+        t["c_xray"] = t["c_win"] = e + 8
+        e = say("w1", t["c_win"] + 4)
+        t["end"] = max(e + 10, v["w1"] + HOLD(5))
+        e = say("e2", t["end"] + 8)
+        t["total"] = max(t["end"] + 100, e + 45)
+        t["dur"] = D
+        return t
     t["c_app"] = max(e + 10, v["f1"] + HOLD(6))
     e = say("x1", t["c_app"] + 4)
     t["alert"] = v["x1"] + int(D["x1"] * 0.4)
@@ -291,7 +370,7 @@ def timeline(D, cut="A"):
     else:
         t["c_xray"] = t["c_win"] = e + 4
     e = say("w1", t["c_win"] + 4)
-    if cut == "P":  # pitch: the extra features play on the phone before the end card
+    if cut in PITCH:  # pitch: the extra features play on the phone before the end card
         t["c_more"] = max(e + 8, v["w1"] + HOLD(6))
         e = say("e1", t["c_more"] + 4)
         t["end"] = e + 10
@@ -310,7 +389,7 @@ def timeline(D, cut="A"):
 def main():
     import mlx_whisper
     deacc = lambda x: "".join(c for c in unicodedata.normalize("NFD", x) if unicodedata.category(c) != "Mn")
-    alias = {"206": ["doscientos", "seis"], "300": ["trescientos"], "10,000": ["ten", "thousand"], "4,000": ["four", "thousand"], "4000": ["four", "thousand"], "40": ["forty"], "38": ["thirty", "eight"], "1896": ["eighteen", "ninety", "six"], "200": ["two", "hundred"], "0": ["zero"], "206": ["two", "hundred", "and", "six"], "300": ["three", "hundred"], "200.": ["two", "hundred"], "20": ["twenty"], "12": ["twelve"], "100": ["a", "hundred"], "120": ["a", "hundred", "and", "twenty"], "116": ["a", "hundred", "and", "sixteen"], "150": ["ciento", "cincuenta"], "170": ["ciento", "setenta"], "10,000": ["ten", "thousand"], "100,000": ["a", "hundred", "thousand"], "30": ["thirty"], "54": ["fifty", "four"], "54?": ["fifty", "four"], "70": ["seventy"]}
+    alias = {"206": ["doscientos", "seis"], "300": ["trescientos"], "10,000": ["ten", "thousand"], "4,000": ["four", "thousand"], "4000": ["four", "thousand"], "40": ["forty"], "38": ["thirty", "eight"], "1896": ["eighteen", "ninety", "six"], "200": ["two", "hundred"], "0": ["zero"], "206": ["two", "hundred", "and", "six"], "300": ["three", "hundred"], "200.": ["two", "hundred"], "20": ["twenty"], "12": ["twelve"], "100": ["a", "hundred"], "120": ["a", "hundred", "and", "twenty"], "116": ["a", "hundred", "and", "sixteen"], "150": ["ciento", "cincuenta"], "170": ["ciento", "setenta"], "10,000": ["ten", "thousand"], "100,000": ["a", "hundred", "thousand"], "30": ["thirty"], "54": ["fifty", "four"], "54?": ["fifty", "four"], "70": ["seventy"], "36": ["thirty", "six"], "42": ["forty", "two"], "42?": ["forty", "two"], "7": ["seven"], "1,000,000": ["a", "million"], "22": ["veintidos"], "9": ["nueve"], "100": ["a", "hundred"], "3": ["three"]}
     def norm(x):
         out = []
         for w in re.sub(r"[^a-z0-9' ]", " ", deacc(x.lower()).replace("-", " ")).replace("'", "").split():
@@ -331,7 +410,7 @@ def main():
                 nz = np.flatnonzero(np.abs(a) > 0.02 * np.abs(a).max())
                 a = a[max(0, nz[0] - int(0.04 * vo.SR)):] if len(nz) else a
             vo._write_wav(p, a)
-        heard = mlx_whisper.transcribe(str(p), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", **({"language": "es"} if cut in ("LA", "BLA", "CLLA", "NLA") else {"language": "en"}))["text"].strip()
+        heard = mlx_whisper.transcribe(str(p), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", **({"language": "es"} if cut in ("LA", "BLA", "CLLA", "NLA", "EL") else {"language": "en"}))["text"].strip()
         A[i] = a
         D[i] = int(np.ceil(len(a) / vo.SR * FPS))
         picks[i] = {"heard": heard, "match": norm(heard) == want.split(), "sec": round(len(a) / vo.SR, 2)}

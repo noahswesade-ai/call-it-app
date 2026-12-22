@@ -1,0 +1,62 @@
+{
+ "h1": {
+  "heard": "How many hairs are on the average human head?",
+  "match": true,
+  "sec": 2.24
+ },
+ "h2": {
+  "heard": "Quick guess.",
+  "match": true,
+  "sec": 0.71
+ },
+ "d1": {
+  "heard": "The friend who's been doing her hair for 40 minutes says, A million easily.",
+  "match": true,
+  "sec": 4.07
+ },
+ "g1": {
+  "heard": "Then the friend with the buzz cut says, 100,000.",
+  "match": false,
+  "sec": 2.92
+ },
+ "f1": {
+  "heard": "Everyone laughed and backed her.",
+  "match": true,
+  "sec": 1.59
+ },
+ "f2": {
+  "heard": "Except you.",
+  "match": true,
+  "sec": 0.78
+ },
+ "r1": {
+  "heard": "One clue, blondes have the most, redheads the fewest. The answer is...",
+  "match": true,
+  "sec": 4.17
+ },
+ "r2": {
+  "heard": "About 100,000.",
+  "match": false,
+  "sec": 1.4
+ },
+ "x0": {
+  "heard": "And you, you were the only one who backed him.",
+  "match": true,
+  "sec": 2.1
+ },
+ "x1": {
+  "heard": "A third of the votes or fewer makes him the underdog, so you win triple points.",
+  "match": true,
+  "sec": 4.2
+ },
+ "w1": {
+  "heard": "Never bet against the buzz cut.",
+  "match": true,
+  "sec": 1.65
+ },
+ "e2": {
+  "heard": "So what did you guess?",
+  "match": true,
+  "sec": 1.18
+ }
+}
