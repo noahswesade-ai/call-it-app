@@ -1,0 +1,62 @@
+{
+ "h1": {
+  "heard": "How much does a blue whale's heart weigh in kilograms?",
+  "match": true,
+  "sec": 2.74
+ },
+ "h2": {
+  "heard": "Quick guess.",
+  "match": true,
+  "sec": 0.71
+ },
+ "d1": {
+  "heard": "Your uncle carving the turkey says a thousand kilos. Easy.",
+  "match": true,
+  "sec": 3.75
+ },
+ "g1": {
+  "heard": "Then his quiet sister-in-law says, 180.",
+  "match": false,
+  "sec": 2.91
+ },
+ "f1": {
+  "heard": "Everyone laughed and backed him.",
+  "match": true,
+  "sec": 1.58
+ },
+ "f2": {
+  "heard": "Except you.",
+  "match": true,
+  "sec": 0.78
+ },
+ "r1": {
+  "heard": "One clue, it's about the size of a bumper car. The answer is...",
+  "match": true,
+  "sec": 3.65
+ },
+ "r2": {
+  "heard": "about 180 kilos.",
+  "match": false,
+  "sec": 1.77
+ },
+ "x0": {
+  "heard": "And you, you were the only one who backed her.",
+  "match": true,
+  "sec": 2.08
+ },
+ "x1": {
+  "heard": "A third of the votes or fewer makes her the underdog, so you win triple points.",
+  "match": true,
+  "sec": 4.1
+ },
+ "w1": {
+  "heard": "Never bet against the quiet one.",
+  "match": true,
+  "sec": 1.66
+ },
+ "e2": {
+  "heard": "So what did you guess?",
+  "match": true,
+  "sec": 1.18
+ }
+}

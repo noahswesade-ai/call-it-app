@@ -28,6 +28,7 @@ import { ExScenes, EX_IDS, exTotal } from './reels/ExScenes';
 import { TOWER_IDS, TowerScenes, TOWER_TOTALS } from './reels/TowerScenes';
 import { POPCORN_IDS, PopcornScenes, POPCORN_TOTALS } from './reels/PopcornScenes';
 import { SHARK_IDS, SharkScenes, SHARK_TOTALS } from './reels/SharkScenes';
+import { P3D_IDS, Party3D, P3D_TOTALS } from './reels/Party3D';
 import { SAM_IDS, SamScenes, samTotal } from './reels/SamScenes';
 import { SNACK_DURATION, SNACK_VARIANTS, SnackGuess } from './reels/SnackGuess';
 import { STRAIGHT_DURATION, STRAIGHT_VARIANTS, StraightFace } from './reels/StraightFace';
@@ -83,6 +84,11 @@ export const Root: React.FC = () => (
     <Folder name="Test23-SharkBones">
       {Object.keys(SHARK_IDS).map((id) => (
         <Composition key={id} id={id} component={SharkScenes} durationInFrames={SHARK_TOTALS[id]} {...v} defaultProps={{ variant: id }} />
+      ))}
+    </Folder>
+    <Folder name="Test35-Party3D">
+      {Object.keys(P3D_IDS).map((id) => (
+        <Composition key={id} id={id} component={Party3D} durationInFrames={P3D_TOTALS[id]} {...v} defaultProps={{ variant: id }} />
       ))}
     </Folder>
     <Folder name="Test18-TextYourEx">

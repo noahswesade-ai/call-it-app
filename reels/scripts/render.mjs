@@ -35,6 +35,8 @@ for (const composition of list) {
     jpegQuality: 95,
     audioCodec: 'aac',
     outputLocation: file,
+    // WebGL (three.js reels, Test 35) needs ANGLE in headless Chrome; harmless for 2D reels.
+    chromiumOptions: { gl: 'angle' },
     onProgress: ({ progress }) => {
       const p = Math.floor(progress * 10);
       if (p !== last) { last = p; process.stdout.write(`\r${composition.id}: ${p * 10}%  `); }

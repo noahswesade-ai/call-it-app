@@ -285,6 +285,20 @@ LINES = {
         ("w1", "Never bet against the buzz cut.", "never bet against the buzz cut"),
         ("e2", "So… what did you guess?", "so what did you guess"),
     ],
+    "WH": [
+        ("h1", "How much does a blue whale's heart weigh, in kilograms?", "how much does a blue whales heart weigh in kilograms"),
+        ("h2", "Quick, guess.", "quick guess"),
+        ("d1", "Your uncle, carving the turkey, says… a thousand kilos. Easy.", "your uncle carving the turkey says a thousand kilos easy"),
+        ("g1", "Then his quiet sister-in-law says… a hundred and eighty?", "then his quiet sister in law says a hundred and eighty"),
+        ("f1", "Everyone laughed… and backed him.", "everyone laughed and backed him"),
+        ("f2", "Except… you.", "except you"),
+        ("r1", "One clue: it's about the size of a bumper car. The answer is…", "one clue its about the size of a bumper car the answer is"),
+        ("r2", "About a hundred and eighty kilos.", "about a hundred and eighty kilos"),
+        ("x0", "And you? You were the only one who backed her.", "and you you were the only one who backed her"),
+        ("x1", "A third of the votes or fewer makes her the underdog… so you win triple points.", "a third of the votes or fewer makes her the underdog so you win triple points"),
+        ("w1", "Never bet against the quiet one.", "never bet against the quiet one"),
+        ("e2", "So… what did you guess?", "so what did you guess"),
+    ],
     "EL": [
         ("h1", "¿Cuántos meses dura el embarazo de una elefanta?", "cuantos meses dura el embarazo de una elefanta"),
         ("h2", "Adivina rápido.", "adivina rapido"),
@@ -302,11 +316,11 @@ LINES = {
     ],
 
 }
-VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart", "CL": "kokoro:af_heart", "CLLA": "kokoro-la:ef_dora", "N": "kokoro:af_heart", "F": "kokoro:af_heart", "K": "kokoro:af_heart", "H": "kokoro:af_heart", "NLA": "kokoro-la:ef_dora", "HB": "kokoro:af_heart", "P": "kokoro:af_heart", "DI": "kokoro:af_heart", "HR": "kokoro:af_heart", "EL": "kokoro-la:em_alex", "HA": "kokoro:af_heart"}
+VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart", "CL": "kokoro:af_heart", "CLLA": "kokoro-la:ef_dora", "N": "kokoro:af_heart", "F": "kokoro:af_heart", "K": "kokoro:af_heart", "H": "kokoro:af_heart", "NLA": "kokoro-la:ef_dora", "HB": "kokoro:af_heart", "P": "kokoro:af_heart", "DI": "kokoro:af_heart", "HR": "kokoro:af_heart", "EL": "kokoro-la:em_alex", "HA": "kokoro:af_heart", "WH": "kokoro:af_heart"}
 LAST = ("K", "H")  # Test 30: answer is the last beat (no x-ray/explanation scene, no e1 joke)
 OPENER = ("NLA", "P", "HR")
 PITCH = ("P", "HR")  # pitch reels: the extra features play on the phone before the end card
-TWIST = ("DI", "HA")  # Test 32: the x3 is revealed after the answer, as a twist  # P = "In this party game…" pitch opener (Test 33)  # native Spanish opener line before the question (S4)
+TWIST = ("DI", "HA", "WH")  # Test 32: the x3 is revealed after the answer, as a twist  # P = "In this party game…" pitch opener (Test 33)  # native Spanish opener line before the question (S4)
 SPEED = {"h1": 1.05, "h2": 1.1, "r1": 0.95, "r2": 0.9}  # BLA d1 was re-taken at 0.95 ("La" was swallowed at 1.05)
 
 

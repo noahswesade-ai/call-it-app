@@ -30,10 +30,11 @@ import TL_DI from './t23DI_timeline.json';
 import TL_HR from './t23HR_timeline.json';
 import TL_EL from './t23EL_timeline.json';
 import TL_HA from './t23HA_timeline.json';
+import TL_WH from './t23WH_timeline.json';
 
 type T = typeof TL_A & Record<string, unknown>;
-type Cut = 'A' | 'LA' | 'B' | 'BLA' | 'C' | 'D' | 'CL' | 'CLLA' | 'N' | 'F' | 'K' | 'H' | 'NLA' | 'HB' | 'P' | 'DI' | 'HR' | 'EL' | 'HA';
-const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T, BLA: TL_BLA as unknown as T, C: TL_C as unknown as T, D: TL_D as unknown as T, CL: TL_CL as unknown as T, CLLA: TL_CLLA as unknown as T, N: TL_N as unknown as T, F: TL_F as unknown as T, K: TL_K as unknown as T, H: TL_H as unknown as T, NLA: TL_NLA as unknown as T, HB: TL_HB as unknown as T, P: TL_P as unknown as T, DI: TL_DI as unknown as T, HR: TL_HR as unknown as T, EL: TL_EL as unknown as T, HA: TL_HA as unknown as T };
+type Cut = 'A' | 'LA' | 'B' | 'BLA' | 'C' | 'D' | 'CL' | 'CLLA' | 'N' | 'F' | 'K' | 'H' | 'NLA' | 'HB' | 'P' | 'DI' | 'HR' | 'EL' | 'HA' | 'WH';
+const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T, BLA: TL_BLA as unknown as T, C: TL_C as unknown as T, D: TL_D as unknown as T, CL: TL_CL as unknown as T, CLLA: TL_CLLA as unknown as T, N: TL_N as unknown as T, F: TL_F as unknown as T, K: TL_K as unknown as T, H: TL_H as unknown as T, NLA: TL_NLA as unknown as T, HB: TL_HB as unknown as T, P: TL_P as unknown as T, DI: TL_DI as unknown as T, HR: TL_HR as unknown as T, EL: TL_EL as unknown as T, HA: TL_HA as unknown as T, WH: TL_WH as unknown as T };
 let t: T = TLS.A;
 let v = t.vo as Record<string, number>;
 let D = t.dur as Record<string, number>;
@@ -42,7 +43,7 @@ const n = (k: string) => t[k] as number;
 const inR = (f: number, a: number, b: number) => f >= a && f < b;
 const pic = (f: string) => staticFile(`cast/${f}.png`);
 
-export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B', 'T23B-LA': 'BLA', 'T25-Mammoths': 'C', 'T24-ShortestWar': 'D', 'T25B-MammothLoops': 'CL', 'T25B-LA': 'CLLA', 'T28-NapoleonLoops': 'N', 'T29-FinlandLakes': 'F', 'T30A-Koala': 'K', 'T30B-HundredYears': 'H', 'T28-LA-Napoleon': 'NLA', 'T33A-Heartbeat': 'HB', 'T33B-InThisPartyGame': 'P', 'T34A-Dice': 'DI', 'T34B-NobodyBetsOnYou': 'HR', 'T34-LA-Elefanta': 'EL', 'T34C-Hairs': 'HA' };
+export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B', 'T23B-LA': 'BLA', 'T25-Mammoths': 'C', 'T24-ShortestWar': 'D', 'T25B-MammothLoops': 'CL', 'T25B-LA': 'CLLA', 'T28-NapoleonLoops': 'N', 'T29-FinlandLakes': 'F', 'T30A-Koala': 'K', 'T30B-HundredYears': 'H', 'T28-LA-Napoleon': 'NLA', 'T33A-Heartbeat': 'HB', 'T33B-InThisPartyGame': 'P', 'T34A-Dice': 'DI', 'T34B-NobodyBetsOnYou': 'HR', 'T34-LA-Elefanta': 'EL', 'T34C-Hairs': 'HA', 'T35A-WhaleHeart': 'WH' };
 export const SHARK_TOTALS: Record<string, number> = Object.fromEntries(Object.entries(SHARK_IDS).map(([id, c]) => [id, TLS[c].total]));
 
 const GOLD = '#FFC23D';
@@ -243,6 +244,16 @@ const CONTENT: Record<Cut, Content> = {
     xrayStamp: '', winStamp: 'HE WINS 🏆', youPill: 'YOU: ×3 POINTS 🏆',
     caps: { f1: 'everyone laughed… | and backed *her*', f2: 'except *you.* 🤞', r1: 'clue: | *blondes* have the most, | *redheads* the fewest… | the answer is…', x0: 'and you? | *the only one* who backed him', x1: 'a third of the votes or fewer = *underdog* | so you win *×3 points*', w1: 'never bet against *the buzz cut* 🪒' },
     endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_HA', dogIsHer: false, qBox: true, twist: true, party: true, fmt: (x) => x.toLocaleString('en-US'),
+  },
+  WH: {
+    q: ['HOW', 'MUCH', 'DOES', 'A', 'BLUE', 'WHALE’S', 'HEART', 'WEIGH,', 'IN', 'KG?'], gold: ['WHALE’S', 'HEART'], qpx: 92, hookPill: '🐋 guess before the uncle 👇',
+    pics: { hook: 't35_whale', fav: 't35_uncle', dog: 't35_sil', laugh: 't35_laugh', win: 't35_win', xray: 't35_whale' },
+    favPill: 'THE UNCLE 🦃', favBubble: '1,000 kg. easy 😎', dogPill: 'HIS QUIET SISTER-IN-LAW 🤫', dogBubble: '…180? 🤔', toFav: '→ UNCLE', youToDog: 'YOU → HER 🤞',
+    appDog: 'Anna', appFav: 'Uncle', countLabel: '🐋 HEART WEIGHT (KG)', from: 1000, to: 180, finalStamp: '≈ 180 KG! 🐋',
+    favFace: [461, 691], dogFace: [486, 768], favLabel: 'UNCLE', dogLabel: 'HER', favGuess: '1,000', dogGuess: '180',
+    xrayStamp: '', winStamp: 'SHE WINS 🏆', youPill: 'YOU: ×3 POINTS 🏆',
+    caps: { f1: 'everyone laughed… | and backed *the uncle*', f2: 'except *you.* 🤞', r1: 'clue: | about the size of *a bumper car* 🚗… | the answer is…', x0: 'and you? | *the only one* who backed her', x1: 'a third of the votes or fewer = *underdog* | so you win *×3 points*', w1: 'never bet against *the quiet one* 🤫' },
+    endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_WH', dogIsHer: true, qBox: true, twist: true, fmt: (x) => x.toLocaleString('en-US'),
   },
   EL: {
     q: ['¿CUÁNTOS', 'MESES', 'DURA', 'EL', 'EMBARAZO', 'DE', 'UNA', 'ELEFANTA?'], gold: ['MESES', 'ELEFANTA?'], qpx: 92, hookPill: '🐘 adivina antes que la tía 👇',
@@ -494,8 +505,9 @@ const BETTORS: Record<Cut, [number, number, number][]> = {
   HR: [[200, 1000, -8], [420, 1110, 6], [690, 1010, -6], [200, 1480, 8], [500, 1470, 6]],
   EL: [[200, 1010, -8], [400, 900, 6], [710, 1000, -6], [200, 1300, 8], [430, 1460, 6]],
   HA: [[200, 1000, -8], [420, 1110, 6], [690, 1010, -6], [200, 1480, 8], [500, 1470, 6]],
+  WH: [[150, 900, -8], [160, 1230, 6], [640, 880, -6], [930, 960, 8], [920, 1300, 6]],
 };
-const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400], BLA: [800, 1400], C: [780, 1190], D: [780, 1300], CL: [780, 1190], CLLA: [780, 1190], N: [780, 1250], F: [780, 1250], K: [780, 1250], H: [780, 1250], NLA: [780, 1250], HB: [810, 1480], P: [780, 1250], DI: [800, 1090], HR: [800, 1180], EL: [830, 1260], HA: [800, 1180] };
+const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400], BLA: [800, 1400], C: [780, 1190], D: [780, 1300], CL: [780, 1190], CLLA: [780, 1190], N: [780, 1250], F: [780, 1250], K: [780, 1250], H: [780, 1250], NLA: [780, 1250], HB: [810, 1480], P: [780, 1250], DI: [800, 1090], HR: [800, 1180], EL: [830, 1260], HA: [800, 1180], WH: [430, 1200] };
 const FamilyShot: React.FC = () => {
   const f = useCurrentFrame();
   const chips = n('chips');
