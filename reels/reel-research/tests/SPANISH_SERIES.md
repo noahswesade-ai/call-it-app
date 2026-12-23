@@ -32,6 +32,7 @@
 | S8 | **Ratio** | Two Spanish posts on one day (replacing one English) | Whether Spanish deserves more slots (LANGUAGE_PLAN §4) | ✅ |
 | S9 | **End ask** | "Etiqueta a quien…" vs "¿Quién…? 👇" | The comment/tag culture may differ | ✅ |
 | S10 | **Question type** (added 22 Dec) | Pick one of two pictured answers vs guess a number (T23A-LA, T23B-LA) | Tests the same idea as T34A on a second audience | ✅ |
+| S11 | **Occasion hook** (added 23 Dec) | "Pregunta esto en la cena de Nochebuena" before the question vs the bare question (T23A-LA, T23B-LA) | Tests the same idea as T36A on a second audience | ✅ |
 
 **How to read each one:**
 - Look at views, % past 3 s, % at 5 s and 10 s, follows per 1K and shares per 1K.
@@ -51,3 +52,4 @@
 | 19 Dec (proposed) | T31-LA-Minutos | S7: persona, friends at la previa (plain cups, points only) vs the family/neutral Spanish reels (T23A-LA, T23B-LA, T28-LA); same answer-mid format, accent, voice, 21:00 slot; only the persona hashtag swaps (#previa) | — |
 | 22 Dec (proposed) | T32-LA-Elefanta | S5: voice, male `kokoro-la:em_alex` (es-419) vs ef_dora in T23A-LA / T23B-LA / T25B-LA / T28-LA; same answer-mid format, accent, family persona, hashtags, 21:00 slot. Fallback if es-419 fails for em_alex: S9 end ask. S2 (01:30) still waits on the owner | — |
 | 23 Dec (proposed) | T34-LA-Oxford | S10: question type, pick-one (Oxford or the Aztec Empire) vs number-guess T23A-LA / T23B-LA; same answer-mid format, accent, ef_dora voice, family persona, ~22:15 slot. S2 (01:30) still waits on the owner | — |
+| 24 Dec (proposed) | T36-LA-Gallina | S11: occasion hook (Nochebuena dinner) vs T23A-LA / T23B-LA; same answer-mid format, accent, ef_dora voice, family persona; 14:00 slot so it lands before dinner. S2 (01:30) still waits on the owner | — |
