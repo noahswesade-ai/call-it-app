@@ -25,19 +25,19 @@ Put the text in the empty space at the top of each drawing. Use TikTok's white-b
 | 1 | YOUR real party photo | POV: you found the best pregame game and now nobody wants to leave for the club 😭 · second line, smaller: (it's so simple >>) |
 | 2 | `02_circle.png` | Everyone joins on their own phone 📱 |
 | 3 | `03_faceoff.png` | Every round, 2 friends get called up to face off 🥊 |
-| 4 | `04_wheel_app.png` (real app) | A wheel picks the challenge: dares, stunts, trivia… or how well you know each other 🎡 |
-| 5 | `05_straightface.png` | Like: take a sip with a straight face while the whole room tries to make you laugh 😐 |
-| 6 | `06_betting.png` | Everyone else bets on who'll win 👀 …and almost everyone picks the same guy |
+| 4 | `04_wheel_app.png` (real app) | Then a wheel picks the challenge… and some of them get spicy 🌶️ |
+| 5 | `05_blush.png` | Like this one: "Make the other person blush first. Compliments only." 😳 |
+| 6 | `06_betting.png` | Everyone bets on who cracks first 👀 …and almost everyone backs the cocky one |
 | 7 | `07_underdog_app.png` (real app) | If a third of the room or fewer backs someone, they're the UNDERDOG 🐶 |
-| 8 | `08_upset.png` | Underdog wins? Triple points 🏆 …and everyone who doubted him drinks 3 sips (or plays for points only) |
+| 8 | `08_upset.png` | The shy one wins 😳 Triple points 🏆 …and everyone who doubted him drinks 3 sips (or just points) |
 | 9 | `09_final.png` | Final round doubles everything. An underdog win there = ×6 🔥 |
 | 10 | `10_winner_app.png` (real app) | The game is called Underdog. Free on iPhone & Android ❤️ try it at your next pregame |
 
 ## Why it's built this way
 
-- **Hook = pregame, not drinking.** Slide 1 says "pregame" and "the club", so party/pregame viewers self-select. Sips first appear on slide 5 and only as part of a funny challenge. Points stay the main rule ("or plays for points only"), per the dual-positioning rule.
+- **Hook = pregame, not drinking.** Slide 1 says "pregame" and "the club", so party/pregame viewers self-select. Sips appear only on slide 8, as the payoff, and "(or just points)" keeps them optional, per the dual-positioning rule.
 - **Best real moments, word-for-word from the app:**
-  - The sip challenge is a real Party card: "Who can take a sip with the straightest face while the room tries to make them laugh?"
+  - Slide 5 is a real Spicy card, word for word: "Make the other person blush first — compliments only." The owner asked for a challenge a pregame player would actually want, not a safe one (23 Dec, v2), and only slide 5 was remade. The cocky one is sure to win and the shy one makes him blush, which is the underdog story. Spicy shows up once, as a moment, never as the theme.
   - Doubters drink the same ×3 in sips (`scoring.ts`: wrong calls drink the multiplier).
   - The final round is ×2, so an underdog win there is ×6 (app text: "believers score ×6, doubters drink ×6").
 - **One phrase per slide**, the same as the type-B rule.
