@@ -1,0 +1,266 @@
+/padconsole.es/reels/ posts=73 followers=1,184 N=44 | median=507 p25=312 p75=1518 recent30median=537 total=526818 n3x=11 n10x=6
+DfPsBNLgruM	360K	i2	710.1x
+Dgc7LcBuoIQ	75.6K	i1	149.1x
+DhDjGwlSmjS	21.7K	i6	42.8x
+Dfr8cYmiKfS	15K	i29	29.6x
+Dg-ZhBLi9xb	14.3K	i7	28.2x
+Dg0VTZ6havk	11.7K	i0	23.1x
+3-10x: DfpPtPjgaCg:2,619 DhGH5iBh_MA:2,173 Dfs3mC0E11g:2,090 DgAmb4PD5Bq:2,021 DfkmZMPHM_4:1,694
+/night_claw_werewolf/reels/ posts=122 followers=666 N=120 | median=253 p25=197 p75=1254 recent30median=192 total=472338 n3x=37 n10x=7
+DgKtCHRMLEC	377K	i80	1490.1x
+DfHPWXwRZQF	14.4K	i117	56.9x
+DgQY0w-hnXK	3,874	i72	15.3x
+DgQLGa0NrnH	3,861	i73	15.3x
+Dg5llfdob0f	3,146	i30	12.4x
+DhJCVG1i5eh	2,934	i12	11.6x
+Dfuq1Ghxe3v	2,533	i106	10.0x
+3-10x: 30 reels between 1,109 and 2,299 (DgNmXFlOwAr:2,299 DgIIO70id5G:2,096 DhDWbiEong3:1,848 ...)
+/whatsthatgame_/reels/ posts=42 followers=94.2K N=37 | median=105000 p25=41500 p75=389000 recent30median=170000 total=34149900 n3x=11 n10x=8
+DhIf3_JT4kK	9M	i1	85.7x
+Ddjq2LKM75z	7.8M	i31	74.3x
+Df-RP1FRMlb	4.4M	i12	41.9x
+DgOMi9aRZFR	2.8M	i9	26.7x
+DfQWH86MANU	2.3M	i18	21.9x
+DePFhI3sj-0	1.5M	i27	14.3x
+DhIfWjCzBtX	1.4M	i2	13.3x
+Dgzt2q7IiKk	1.2M	i5	11.4x
+3-10x(3): DfC_2h4RxyL:819K DfP5PTORVT4:389K Dgn3ketomP3:316K
+/blendinparty/reels/ posts=8 followers=4,455 N=8 | median=44200 p25=6284 p75=1600000 recent30median=239000 total=6002605 n3x=4 n10x=3
+Df-43D2NX26	2.4M	i7	54.3x
+Dg-Lj7UNpby	1.7M	i1	38.5x
+Dgmuz8dtwKz	1.6M	i3	36.2x
+Dgfp8vyNKNT	239K	i4	5.4x
+DgSWWkdNoEF	44.2K	i5	1.0x
+/playshotgun.game/reels/ posts=21 followers=5,489 N=20 | median=4022 p25=2750 p75=6872 recent30median=4283 total=370960 n3x=3 n10x=3
+Dgs0Uc5KQIk	132K	i6	32.8x
+DgkzhSZKrqB	97.5K	i7	24.2x
+DgfrDn4qpt_	68.8K	i8	17.1x
+Df2dzSGx84A	7,948	i16	2.0x
+DfxJvyexJCJ	7,701	i17	1.9x
+/picoboom.app/reels/ posts=365 followers=4,273 N=307 | median=2476 p25=416 p75=7057 recent30median=4754 total=35603673 n3x=76 n10x=46
+Dc0H9fBRR9z	9M	i172	3634.9x
+Dc-EPVdpU5X	4.5M	i164	1817.4x
+Dcxe_fzx9gS	3.8M	i174	1534.7x
+DXmEZzEkdGq	3.6M	i236	1454.0x
+Dc6BW-5JtvX	2.2M	i168	888.5x
+DSIF3yGkXC2	1.8M	i303	727.0x
+DaO6onWR03m	1.4M	i193	565.4x
+DeGhcxqRvd_	1.3M	i131	525.0x
+DXoHf5GkRoz	1.2M	i235	484.7x
+Df9o9y-qXwQ	874K	i59	353.0x
+Df1hnPtK2dT	841K	i65	339.7x
+DdsyhEGRNi0	582K	i147	235.1x
+Df4PDi2KyyG	388K	i64	156.7x
+DdDdcd3Rlww	365K	i160	147.4x
+DYwrmULAQ1i	251K	i218	101.4x
+DfWUaADPnQH	235K	i86	94.9x
+DeMhl-KJfYP	229K	i128	92.5x
+DZzsUUtR_tb	205K	i196	82.8x
+Df9o4YCK1zy	182K	i58	73.5x
+DXJbJ1ikc83	171K	i245	69.1x
+Dc2rvMqReG_	127K	i171	51.3x
+Dd3RM8ZRTXa	123K	i144	49.7x
+DdIkvYdxX0e	121K	i159	48.9x
+DfY9WlQx_i4	107K	i83	43.2x
+DgZeAlsxAxW	96.7K	i39	39.1x
+DdWc7GUJ0Qv	93.9K	i151	37.9x
+DdgKuaJxAfp	92.6K	i149	37.4x
+DeYePlexxvn	86.3K	i123	34.9x
+Dg_vgx3RGrp	75.6K	i17	30.5x
+DdyuyeopyIY	69.1K	i146	27.9x
+DhNPccUxw3_	57.8K	i6	23.3x
+DgzkpvTAswY	57.5K	i25	23.2x
+Dd8L0KGxy2W	56.7K	i140	22.9x
+DgFM_neKNnh	52.1K	i56	21.0x
+DeI_f7yxS6t	46.9K	i130	18.9x
+Des4ljYRBtf	45.8K	i112	18.5x
+DgFNdUqK3x6	44.7K	i53	18.1x
+DeB3DSDpvD6	43.5K	i135	17.6x
+DhNZZ6OgyZz	43.1K	i4	17.4x
+DZhwLJ0JpQ3	41.4K	i200	16.7x
+DhJP-nyJK7i	39.2K	i8	15.8x
+DdoCaNSxx_y	39.2K	i148	15.8x
+DgmrcWivH97	34.5K	i31	13.9x
+Dc8qEZWJx5F	29.4K	i165	11.9x
+Dd5ioj4xwit	27.9K	i143	11.3x
+DfoubX0xVis	25.2K	i71	10.2x
+3-10x(30): DgXVRdzonO6:21.2K Dd0bu-URqAL:21K DeToqs2Rz4v:20.6K DhPnbiBKeeM:19.3K DgKYTdmK0rF:17.4K DfG1VySxNpr:17.4K ...
+/pocketpartyapp/reels/ posts=491 followers=492K N=400 (of 491; scrape stopped at 400) | median=65200 p25=33500 p75=157000 recent30median=29200 total=197311277 n3x=84 n10x=37
+CuD9iYjJG2C	22.5M	i313	345.1x
+CskUU4wP2tD	13.5M	i320	207.1x
+CwEqcIxsuMA	13.3M	i302	204.0x
+CrPJQvaPh0g	11.8M	i326	181.0x
+CrhKkjqhA4P	9.9M	i325	151.8x
+C0VlQnchRDY	9.2M	i284	141.1x
+DSq5rrfk8KI	7.2M	i6	110.4x
+C8qcYtMJ1DG	7.1M	i195	108.9x
+C0vVTUpC7uf	5.6M	i282	85.9x
+C2tdiWPvJ0x	5.4M	i270	82.8x
+C6zthfqv_9q	4.9M	i228	75.2x
+C6FeObRssOC	4.8M	i240	73.6x
+CvGzbn_JtlP	4.8M	i308	73.6x
+C7nesYRMxLx	4.6M	i214	70.6x
+C8Qnn1ytAOm	2.9M	i202	44.5x
+CtgAR9zpKv-	2.8M	i315	42.9x
+C-wRQxnJuAV	2.7M	i162	41.4x
+C7GDI82tS10	2.7M	i225	41.4x
+CsaOCw7AZjI	2.4M	i321	36.8x
+C7dJWydvuNB	2.2M	i219	33.7x
+DRn96-2EjMA	2M	i9	30.7x
+DGmejvbKCwN	1.7M	i79	26.1x
+DBchi1ovkX2	1.7M	i120	26.1x
+C-guy4lA8t7	1.6M	i165	24.5x
+DAKRVmoPtpx	1.4M	i138	21.5x
+C-_uPwBqOee	1.4M	i159	21.5x
+C5KmQDLCE3C	1.4M	i253	21.5x
+CuYchVIvTEG	1.2M	i312	18.4x
+CoTFP6LAxzp	1.2M	i343	18.4x
+CvSL-whNz0E	1.1M	i306	16.9x
+C8lU4U6JtFg	1M	i196	15.3x
+C9vz3XoMrJA	994K	i178	15.2x
+DEvzM1PiZ2V	838K	i97	12.9x
+C_mUNOFoZFJ	757K	i150	11.6x
+Csp17hPtfrt	679K	i319	10.4x
+DJxuNB1zKLx	672K	i58	10.3x
+CtIuKeEgBRL	669K	i317	10.3x
+3-10x(47): C8yHpVMtYEq:644K C858JiPshha:617K DNhUSm2qlCF:588K Cvq4EjBtY7n:587K C5CvaE0PYN2:562K Cz7kxsCMkL6:562K ...
+/play.partygo/reels/ posts=76 followers=33 N=74 | median=1306 p25=269 p75=1855 recent30median=1992 total=124415 n3x=5 n10x=1
+DhBzyAusBgr	20.2K	i0	15.5x
+DgQKWWfTx7N	8,768	i50	6.7x
+DhJjZ6-Mz6R	8,244	i1	6.3x
+DhT_Nv0yF4X	6,554	i2	5.0x
+DhDpY7gNFEW	4,644	i13	3.6x
+/oneofusapp/reels/ posts=74 followers=776 N=73 | median=1938 p25=1396 p75=3368 recent30median=2092 total=995218 n3x=12 n10x=3
+DbwJy8ksuTa	393K	i46	202.8x
+Db9R-Z0MgIY	328K	i42	169.2x
+Dc9rh28scTy	68.1K	i27	35.1x
+DbgcQAHMOk_	18.3K	i51	9.4x
+DcuF8crsmea	16.3K	i31	8.4x
+3-10x(7): DdW-zINMiKv:14.4K DcmomRYMb82:9,929 DbcLIVRIapV:9,650 DavjeXhMkX0:7,056 Dcel8LHM7f8:6,485 Dc318KHMCuX:6,372 DcWy9QYMq-Z:6,364
+/partylab.app/reels/ posts=23 followers=1,789 N=23 | median=293 max 3,105 (weak; excluded)
+/double_it.app/reels/ posts=11 followers=1,093 N=11 | median=3183 p25=2153 p75=12100 recent30median=3183 total=1210275 n3x=4 n10x=3
+Dg70ruIM-dD	981K	i10	308.2x
+Dg-K_ZxMs6I	160K	i9	50.3x
+DhDeFMHM0tg	37.4K	i6	11.7x
+DhAwK56MxPd	12.1K	i8	3.8x
+DhP_X0DMBCf	6,529	i0	2.1x
+/headsorhush/reels/ posts=15 followers=208 N=14 | median=342 p25=268 p75=1882 recent30median=1120 total=325195 n3x=7 n10x=2
+DfnUBlnMwAq	307K	i11	897.7x
+Df2U87FMA_x	7,564	i8	22.1x
+DgvCmKHIVuw	2,261	i0	6.6x
+DgLj4UQOg8x	1,960	i2	5.7x
+DfpqhTyonjm	1,882	i10	5.5x
+3-10x(2): DfunZ9KsmQZ:1,528 DgI55ICoYII:1,120
+/playfahhhh/reels/ posts=38 followers=720 N=38 | median=8930 p25=2824 p75=27300 recent30median=14100 total=1664973 n3x=11 n10x=6
+DhK1eyuhZnz	247K	i11	27.7x
+DgxqAScI1D_	243K	i37	27.2x
+Dg2iMNeIGQs	219K	i30	24.5x
+DhFqNECxGF2	200K	i20	22.4x
+DhIQKRvh_X4	166K	i15	18.6x
+DhDGh81hOdI	137K	i23	15.3x
+3-10x(5): Dg-W8F2oPjD:85.1K DhOOYLyByWT:51.3K DhI2X0XII1q:48K DhFrSs6BHPY:41.5K DhJB_T5I08h:27.3K
+/whosaiditgame/reels/ posts=20 followers=18 N=20 | median=374 | top Dgn7zZvK9IB 14.1K (37.7x) (reserve)
+/getrumpus/ posts=134 followers=21.4K — reels grid returned no /reel/ links (not scraped)
+/insightgame.app/reels/ posts=109 followers=75.7K N=104 | median=17650 recent30median=64200 total=109998477 n3x=38 n10x=33
+DHdTahUo2IA	12.2M	i2	691.2x
+C-5F7f2tw7K	11.5M	i0	651.6x
+DFN8wypO7-Z	8.5M	i83	481.6x
+DC13S_jo89g	7.9M	i89	447.6x
+DQBcoZMDOnI	7.6M	i42	430.6x
+DHGiKbAsUYY	6.4M	i1	362.6x
+DbWAM-MMrri	5.6M	i10	317.3x
+DCZcLRaubhn	5.6M	i91	317.3x
+DBQ72gvOxsY	5.3M	i92	300.3x
+DMPxmyDMxfk	5.1M	i63	289.0x
+DFDkApCIE3I	4.3M	i85	243.6x
+DSxRhRjjMaU	3.7M	i28	209.6x
+DSVI-urDE-z	2.9M	i32	164.3x
+DP9QtnSDJSi	2.2M	i43	124.6x
+DSBTRYxDOUX	2.1M	i34	119.0x
+DOGISjrjPXU	2.1M	i53	119.0x
+DS4jNJbjKhM	1.9M	i27	107.6x
+DSXsHDBDO-N	1.9M	i31	107.6x
+DMIAk2AsTyg	1.7M	i67	96.3x
+DF5pVPRsCkt	1.6M	i80	90.7x
+DNTB-FzMgX5	1.5M	i55	85.0x
+DFGHo9GMVCj	1.4M	i84	79.3x
+DJ4Bz2AMfnm	879K	i70	49.8x
+DaOnJO-M8mp	874K	i15	49.5x
+DLiAtqyMN10	755K	i68	42.8x
+Dfp3mNTOtdC	647K	i5	36.7x
+DbK8lXwOkZi	557K	i11	31.6x
+DgaHtrbOIKq	463K	i3	26.2x
+DTzgtWhjEI2	349K	i24	19.8x
+DPyGr5sjHVV	349K	i45	19.8x
+DS7luo5jCcN	315K	i26	17.8x
+DScygxXjOoX	251K	i29	14.2x
+DXE_xk8DOCX	196K	i19	11.1x
+3-10x(5): DCpMLQmIv9S:128K DDO-Q-voE-I:111K DfonT2COCA8:78.1K DJl_aLTMdVv:60.9K DMfu7sbsKmK:59.5K
+/socialgamebox/reels/ posts=286 followers=59.1K N=284 | median=6377 p25=4275 p75=14400 recent30median=4979 total=46161159 n3x=51 n10x=27
+DeUk1Z5j2Ak	12.8M	i130	2007.2x
+DPX8VImAPM0	9.7M	i229	1521.1x
+DNq3ce4N-gr	4.7M	i235	737.0x
+DU8nXpnk6Wi	4.1M	i197	642.9x
+DPVWAciDpW0	3.1M	i230	486.1x
+DeJ2Oeqj_kX	2M	i139	313.6x
+Dd30d5llW4Q	2M	i153	313.6x
+DdKBl_DgiX_	2M	i170	313.6x
+Dey0SgXDnnP	601K	i118	94.2x
+DfnCJdIEoKV	421K	i83	66.0x
+DfKAmoOEW1R	321K	i100	50.3x
+DY4xQmxk2Ym	282K	i177	44.2x
+De184lsDUXZ	272K	i115	42.7x
+DgVaDw4BV-P	170K	i47	26.7x
+Dd6ZZ5rEcny	161K	i151	25.2x
+DetuF4YFC5d	142K	i122	22.3x
+DfxYmD7kRun	136K	i75	21.3x
+DWrLOf7CuDc	121K	i191	19.0x
+DVMAq66kq95	119K	i194	18.7x
+Dg2fGvuA9-d	114K	i22	17.9x
+DgAajgJGYnl	99.4K	i64	15.6x
+DexDnykiGWR	89.7K	i119	14.1x
+DerJ4FwDZMk	82.5K	i124	12.9x
+Dfe6cWLjq3W	81.9K	i90	12.8x
+DfXn1oDERCz	79.4K	i95	12.5x
+Dd9Zt7aAi0o	78K	i148	12.2x
+De9Jv9-DYs-	73.9K	i110	11.6x
+DXes2rYlNob	57.5K	i183	9.0x
+Dd_jEvOCDTQ	50.1K	i147	7.9x
+Dgz3pMjOpmD	46.3K	i24	7.3x
+De6f1cSk65K	45.1K	i112	7.1x
+Dgp_W4zhBT5	44.5K	i31	7.0x
+DgF_nG1CTR0	43.3K	i59	6.8x
+DgIknnZAVn3	42.8K	i57	6.7x
+Dfh8Bp0FX_y	39.1K	i87	6.1x
+DfFihgJkzNs	37.2K	i103	5.8x
+Dd_-ZiqFYxl	36.8K	i146	5.8x
+DfXNbAjkiUe	36.3K	i96	5.7x
+DYXYK_ZCv2t	35.5K	i180	5.6x
+DeO_1rGDZwb	33.3K	i135	5.2x
+DdjVAjBFRki	31.6K	i162	5.0x
+De7f7dkDPnm	28.6K	i111	4.5x
+DfDGPmvjBKp	25.9K	i105	4.1x
+DgiUn1rs_JW	23.7K	i37	3.7x
+DdouZNGArX0	22.9K	i160	3.6x
+De36Z41gh5I	22.6K	i114	3.5x
+DfpNP9nj1JF	21.7K	i82	3.4x
+DgDbkLgFfMY	21.4K	i61	3.4x
+Deb30K6n8By	20.7K	i125	3.2x
+DewJakMgM75	19.7K	i120	3.1x
+Dd8-SchCX-8	19.3K	i149	3.0x
+/nextround.official/reels/ posts=78 followers=640 N=78 | median=1600 p25=302 p75=2790 recent30median=315 total=1531125 n3x=15 n10x=11
+Df-MsOpDsgn	432K	i67	270.0x
+Df7n95HEtbx	184K	i69	115.0x
+DhGS2kvBOEg	182K	i10	113.8x
+DgIgDTqjSPd	151K	i59	94.4x
+Dfz5jEMFQf8	138K	i73	86.3x
+DgNpbsvhyiT	102K	i55	63.8x
+DgKbY5IBSU5	77.8K	i58	48.6x
+DgahbzIhVJU	63.4K	i44	39.6x
+DgF7FBkAn4H	34.2K	i61	21.4x
+DgZ4MLiz5P0	30K	i45	18.8x
+DgXTaC5K-If	18.8K	i47	11.8x
+DgSJ3-pBdzq	13.7K	i52	8.6x
+DgVXxmUiEVC	10.2K	i48	6.4x
+Df5DNHGgf0n	8,948	i71	5.6x
+DhIOeWIs7lq	4,814	i9	3.0x
