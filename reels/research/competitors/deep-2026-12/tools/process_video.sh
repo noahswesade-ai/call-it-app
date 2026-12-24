@@ -22,7 +22,9 @@ echo "duration $DUR" > probe.txt; $FF -i video.mp4 2>&1 | grep -E "Stream" >> pr
 [ -s audio.wav ] || $FF -loglevel error -y -i video.mp4 -ac 1 -ar 16000 audio.wav
 # whisper with word timestamps
 if [ ! -s transcript.json ]; then
+  LOCK=/private/tmp/claude-501/whisper.lock; n=0; until mkdir $LOCK 2>/dev/null; do sleep 2; n=$((n+1)); [ $n -gt 600 ] && rmdir $LOCK 2>/dev/null; done
   ~/.local/reeltools/bin/mlx_whisper audio.wav --model mlx-community/whisper-large-v3-turbo --word-timestamps True --output-format json --output-dir . --output-name transcript >/dev/null 2>&1 || true
+  rmdir $LOCK 2>/dev/null
 fi
 $PY -I - <<'PYEOF'
 import json,os
