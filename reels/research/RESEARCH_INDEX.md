@@ -100,6 +100,7 @@ Read this before you plan, script or build any reel, then open the files relevan
 | 3 Dec | Cartoon style replaces photoreal for Film U | owner-direction.md |
 | 3 Dec | Real viral or meme audio for organic posts; licensed audio before any paid ad; replaces "game sounds only" | owner-direction.md, PROOF-CHECK.md Decisions |
 | 3 Dec | Every reel teaches the full game loop to a cold viewer | owner-direction.md |
+| 24 Dec | The four competitor copies (U3, U1, U2, U4) are built in 3D (owner rule of 23 Dec), not the originals' flat 2D; they run 41–54 s, longer than the specs, because the free Kokoro voice speaks ~2.8 words/s. The wheel step is left out of U1/U2/U4 (the copied formats explain betting, not the wheel); U4 drops the "No more favourites" beat to save time and moves betting into the first line (5 s rule) | TOP4_UNDERDOG_REPLICAS.md; owner 23 Dec type-B rules; spending rule |
 
 | 4 Dec | Owner rule: always choose what the research shows is best, even over the owner's earlier instructions (spending, safety and legal content rules excepted) | owner, 4 Dec |
 | 4 Dec | Playbook conflicts decided by research: story reels 25–35 s opening on situation + stakes (C1); app UI by ~5 s, brand at the end (C2); native bar for POV/question hooks, staccato for situation hooks (C3); voiceover default (C4); films built free in code with the ChatGPT cast. STRATEGY §5 updated | REEL_PLAYBOOK.md §C |
