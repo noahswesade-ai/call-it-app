@@ -216,7 +216,33 @@ Order: **premise (circle, random player) → secret question → nice/nasty rang
 
 ## 15. What the comments reveal
 
-<<COMMENTS>>
+Source: TikTok comment API (`/api/comment/list`, ~100 comments fetched, sorted by likes), 25 Dec 2026. 3,448 comments total.
+
+| Likes | Replies | Comment (verbatim) |
+|---|---|---|
+| 84,629 | 7 | 10% plays 90% drama |
+| 40,311 | 18 | we aint making it past 1st round. |
+| 22,441 | 11 | This can destroy friendships 😭🙏 |
+| 12,694 | 14 | i dont have the friends for this |
+| 2,219 | 40 | Game name: Insight Difficulty:King Of Heart |
+| 1,468 | 12 | Is it a app or what |
+| 1,237 | 4 | i can play that in real life bro |
+| 862 | 0 | dont let the popular girl play ts 🥀 |
+| 804 | 3 | This game made so many big beefs in my friendgroup |
+| 715 | 2 | isn't this just paranoia? |
+| 708 | 0 | taking notes |
+| 422 | 1 | this is literally just paranoia😭😭 |
+| 413 | 2 | I just lost 10 friends |
+| 286 | 0 | Paranoia |
+
+**Themes.**
+1. **Drama as the product** — "10% plays 90% drama" (84.6K likes, 14 % of the video's 610.7K likes on a single comment) and "we aint making it past 1st round" (40.3K): the audience instantly projects the game onto their own friend group and jokes about the fallout. This is exactly the emotion the video sells.
+2. **Friendship-ruin humour** — "This can destroy friendships" (22.4K), "made so many big beefs", "I just lost 10 friends".
+3. **Self-deprecation / loneliness jokes** — "i dont have the friends for this" (12.7K) — a recurring top comment pattern across party-game videos; harmless but signals the video reached solo scrollers too.
+4. **App-name confusion** — "Game name: Insight Difficulty: King Of Heart" (2.2K, 40 replies) and "Is it a app or what" (1.5K): viewers had to work out the name; the pinned-style helper comment carries it. The caption "App name is insight!" exists because of this.
+5. **"It's just Paranoia / play it in real life"** — 4 comments, ≈2.6K likes: the known-game objection again, far weaker than the drama theme.
+
+**What viewers want:** to picture their own group's fallout; to know the name quickly. For Underdog: open with the social stakes ("your friends bet against you"), say the name early and on the end card, expect and welcome "you can do this without an app" comments.
 
 ## 16. Why it worked
 

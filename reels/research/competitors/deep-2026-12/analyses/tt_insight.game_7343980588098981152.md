@@ -194,7 +194,34 @@ Order: **setup (circle) → random player → secret question → mean/nice → 
 
 ## 15. What the comments reveal
 
-<<COMMENTS>>
+Source: TikTok comment API (`/api/comment/list`, top 100 comments by recency pages 0–50, sorted by likes), fetched 25 Dec 2026. 10,800 comments total.
+
+| Likes | Replies | Comment (verbatim) |
+|---|---|---|
+| 109,908 | 139 | but whats the point of the game? losing your friends? |
+| 24,809 | 22 | it's paranoia no? |
+| 18,812 | 10 | i will NOT be playing this😭😭😭 |
+| 9,455 | 10 | or just say paranoia game 🤷‍♀️ |
+| 4,243 | 28 | My toxic self wants to play this😭😭 |
+| 2,934 | 7 | Okay damn that's actually funny |
+| 2,486 | 1 | This is paranoia, a wicked game😭 |
+| 2,087 | 5 | wow love story they even have the plus sign |
+| 1,850 | 11 | sconsiglio (Italian: "I advise against it") |
+| 1,511 | 3 | στο χωριό μου το λέμε αναπτήρα (Greek: "in my village we call it 'lighter'") |
+| 1,496 | 12 | I wanna watch a movie based on this game!! |
+| 1,048 | 10 | This would be such a boring game |
+| 1,041 | 7 | That's paranoia💀 |
+| 915 | 7 | don't play this game unless u want to be more self conscious and lose good friends |
+| 862 | 3 | Как легко потерять друзей (Russian: "How easy it is to lose friends") |
+
+**Themes.**
+1. **"Friendship-destroyer" debate is the engine.** The #1 comment (110K likes, more than 6 % of all likes on the video) is a mock-outraged question about losing friends; #3, #14 and #15 say the same. The video's own line ("create problems with your friends") is echoed back and argued about — that argument is what pushes the comment count to 10.8K.
+2. **"You don't need an app / it's just Paranoia."** Comments #2, #4, #7, #13 (≈38K likes together) name the real-life game. This is the "known game in an app" objection; it did not hurt reach — the recognition ("I know this game!") is itself a reason to comment.
+3. **Guilty desire:** "My toxic self wants to play this" (4.2K) and "I wanna watch a movie based on this game" — viewers want the drama, not the mechanics.
+4. **International audience**: Italian, Greek, Russian comments in the top 15 — the flat-icon, near-wordless visual language travels.
+5. Almost no "what's the app called?" in the top 15: the name was clear from the end card / caption.
+
+**What viewers want:** permission to cause harmless drama in their group; a known game made frictionless. For Underdog: the "this will ruin friendships" reaction is the comment bait to aim for ("prove your friends wrong" / "your friends bet against you").
 
 ## 16. Why it worked
 
@@ -216,3 +243,17 @@ Order: **setup (circle) → random player → secret question → mean/nice → 
 - Same ring of icons: an arrow picks **two** players who move to the centre (face-off), a challenge box ("Who can name 10 countries fastest?"), every other icon throws a coin/arrow toward one of them, a bar shows 80 % vs 20 %, an "UNDERDOG" bubble pops on the 20 % player, he wins → glass shatter + "×3" + his backers' icons light up gold, doubters get 🍺 "3 sips" emojis; "final round ×2 = ×6" with the ▶▶ icon; real store page.
 - Lessons: one example line at ~10 s that is provocative; humour asides ("I think you get it"); friendship-danger close.
 - **Replicability: 5/5** (cheapest possible). **Game fit: 4/5** (icon language suits betting arrows/coins very well; Underdog needs one more beat for the multiplier).
+
+## Appendix: Instagram re-post of this creative (DHdTahUo2IA, 12.2M) — added by agent-R2, 25 Dec
+
+The account's **#1 Instagram video**, https://www.instagram.com/reel/DHdTahUo2IA/ (21 Mar 2025, 49.15 s, 720×1280 30 fps; **12.2M plays** = 691× the IG median of 17,650; **665,431 likes**, 631 comments per yt-dlp; caption "OMG, this is crazy 🤣🤣"), is this same creative re-posted one year later. Whisper output is word-for-word identical (same VO take, same timings within ±0.05 s). It is analysed here (the bigger-view platform: TikTok 29.3M) rather than in a separate file. Differences in the IG edit, measured on its frames:
+
+| Element | TikTok original (Mar 2024) | Instagram re-post (Mar 2025) |
+|---|---|---|
+| Framing | full-bleed peach (#EFC0AC-ish) background | the whole original video is **shrunk into a rounded-corner card** (≈ 82 % of frame width, corner radius ≈ 4 % of width, centred at y ≈ 47 %) on a **pure white** page, with an empty white strip top and bottom |
+| Added header | none | **"POV: how to lose / friends in 30 seconds?"** — two lines, left-aligned at x ≈ 6 %, y ≈ 14–19 %, black (#000) regular-weight geometric sans (Montserrat/Proxima-style, est.), lowercase sentence case, cap height ≈ 2 % of frame; static for 0–45.5 s. This is a classic TikTok/IG "POV" text-post header: it gives a **new hook** (a self-deprecating "how to lose friends" premise) to an otherwise identical video, and the joke "in 30 seconds" contradicts the 49 s length. |
+| Word-by-word white captions | centred, larger | same captions, now scaled down with the card |
+| End card (45.5–49.15 s) | App Store page with **1 rating**, v1.2.0 | **new screen recording**: App Store (French store, "Recherche" back button, dark mode) — "Insight - Play With Friends", "Explore Friendships and La…", **4.2K ratings, 4.7★, 17+, FR rating 18+**, Version 2.2.2 "Fix of a bug that prevented from launching a 'party mode' game from the packs", preview screenshots "THE MOST DANGEROUS PARTY GAME", "1 question to a random player"; white captions CALLED / INSIGHT / AVAILABLE / STORE / PLAY / FOR overlaid. The header disappears for the end card (full-screen recording). |
+| Social proof | 1 rating (weak) | 4.2K ratings at 4.7★ (strong) |
+
+**Lessons from the pair:** (1) Insight recycled its best TikTok to Instagram a year later and it became its best IG video too — proven creatives travel across platforms and time; (2) the only creative change was a **POV text header** on a white frame (the cheapest possible re-hook) plus an updated store page; (3) the "lose friends" framing is the same emotion that produced the 110K-like top TikTok comment ("whats the point of the game? losing your friends?") — Insight moved the audience's own reaction into the hook.

@@ -1,0 +1,11 @@
+# agent-R1 progress (socialgamebox IG+TT, blendinparty IG)
+- analyses/ig_socialgamebox_DeUk1Z5j2Ak.md done (12.8M)
+- analyses/ig_socialgamebox_DPX8VImAPM0.md done (9.7M)
+- analyses/ig_socialgamebox_DNq3ce4N-gr.md done (4.7M)
+- analyses/tt_socialgamebox_7515863913003584790.md done (8.5M)
+- analyses/tt_socialgamebox_7684341951096720673.md done (6.6M)
+- analyses/tt_socialgamebox_7608622395259243808.md done (4.5M)
+- analyses/ig_blendinparty_Df-43D2NX26.md done (2.4M)
+- analyses/ig_blendinparty_Dg-Lj7UNpby.md done (1.7M)
+- analyses/ig_blendinparty_Dgmuz8dtwKz.md done (1.6M)
+- competitor_ig_socialgamebox.md, competitor_tt_socialgamebox.md, competitor_ig_blendinparty.md done. agent-R1 finished 24 Dec 2026.

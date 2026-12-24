@@ -167,7 +167,29 @@ Same order as all Insight explainers (circle → random player → secret questi
 
 ## 15. What the comments reveal
 
-<<COMMENTS>>
+Source: TikTok comment API (`/api/comment/list`, ~100 comments fetched, sorted by likes), 25 Dec 2026. Only 295 comments in total on 8.5M views (comment rate 0.003 %) — consistent with paid/boosted distribution of a Polish localisation (est.).
+
+| Likes | Replies | Comment (verbatim, Polish) | English |
+|---|---|---|---|
+| 2,243 | 12 | ej.... to jest nawet fajne | hey… this is actually kind of fun |
+| 272 | 5 | w kółko się stoi jak gra się w chlebek | you stand in a circle like when you play "chlebek" (a known playground game) |
+| 268 | 0 | to jest tak zwana zapałka | this is the so-called "zapałka" (match) game |
+| 212 | 3 | Przypomnijcie mi kazdym razem gdy to widzicie | remind me every time you see this |
+| 174 | 3 | Mialo byc darmowe hak zwykle nie jest💀 | it was supposed to be free, but it usually isn't 💀 |
+| 114 | 0 | ej dobra pierwsza reklama która mnie zaciekawiła lol | ok, the first ad that actually got me interested lol |
+| 87 | 0 | 💀Travis szczota💀 | (in-joke / name) |
+| 36 | 0 | Zainstalowałem ale przypomniałem sobie że nie mam kolegów… | I installed it but then remembered I have no friends… |
+| 9 | 2 | POLECAM MEGA GRALAM W TO DZIS Z PRZYJACIOLMI BYLO MEGA SMIESZNIE | RECOMMEND, played it today with friends, it was super funny |
+| 6 / 4 / 3 / 3 / 3 | — | strings of @-tags + "trzeba w to zagrać" / "musimy zagrać" | "we have to play this" (friend tagging) |
+
+**Themes.**
+1. **It reads as an ad** — "the first ad that actually got me interested" (114) confirms viewers saw this as a promoted post; the very low comment and like rates (ER 0.7 %) fit a paid push rather than organic virality.
+2. **Mild positive surprise** — the top comment (2.2K) is "this is actually kind of fun", a lukewarm-positive tone, not the drama/outrage of the English winners.
+3. **Known-game recognition** (chlebek, zapałka) again.
+4. **Price suspicion** — "was supposed to be free but usually isn't" (174): free-to-play claims are checked.
+5. **Friend tagging** with "we have to play this" — the conversion behaviour we want, but at a tiny scale.
+
+**What it tells us:** the 8.5M here is not proof of organic pull; treat this video's view count as a weaker signal than its English sibling's (7343980588098981152: 10.8K comments).
 
 ## 16. Why it worked
 

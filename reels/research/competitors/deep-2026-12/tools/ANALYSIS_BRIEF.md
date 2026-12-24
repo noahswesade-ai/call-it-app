@@ -59,3 +59,12 @@ After each video, append one line to `STUDY/progress/<your-agent-name>.md` (crea
 
 ## Final message
 Return: files written, any videos that failed and why, the 3 videos from your set you think are most worth copying for Underdog and why (with numbers), and anything surprising.
+
+## RESUME SCOPE (25 Dec, after a usage-limit stop) — overrides the scope above
+The first run used up the usage window. Work tighter now:
+- **Full analyses only for the top 3 videos by views of each account** that do not already have a file in `analyses/` (check `ls analyses/`; never redo an existing file). Cross-posts: if the IG and TikTok top videos are the same creative, one file + a stub line in the other competitor file.
+- Keep each full analysis complete (all 18 headings) but efficient: read the contact sheets and the first 6 frames at full size; open other single frames only when you need to read text or colours. ~2,000–3,000 words.
+- **Light tier: do not process.** In the competitor file just list those videos with their numbers and caption (from `selection.json` / `winners.md`).
+- **Every account in your task needs `competitor_<platform>_<handle>.md`** (even if all its analyses were written earlier by another agent: read those files and summarise). Contents: numbers, what the median video looks like vs the winners (look at one median video's contact sheet if one is already downloaded, otherwise judge from captions/thumbnails in the grid data), patterns, ranked "worth copying for Underdog" list.
+- Explicit or sexual content in a competitor video: describe it briefly and clinically; do not quote graphic text at length (an earlier agent was stopped by a content filter).
+- The download queue for the remaining top-3 videos is running; same claim rule as before (`/private/tmp/claude-501/s/799381766779/scratchpad/data/claims/<id>`).

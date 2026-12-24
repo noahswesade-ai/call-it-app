@@ -1,0 +1,12 @@
+# agent-R2 progress (resume run, 25 Dec)
+- analyses/tt_insight.game_{7343980588098981152,7564068570724896022,7446744945081306390}.md: comments added (TikTok API via curl)
+- analyses/ig_whatsthatgame__Ddjq2LKM75z.md done (7.8M)
+- analyses/tt_insight.game_7343980588098981152.md: IG cross-post appendix for DHdTahUo2IA (12.2M) — no separate file
+- analyses/ig_insightgame.app_DHGiKbAsUYY.md done (6.4M) — substitutes for DFN8wypO7-Z (pixel-identical re-upload of C-5F7f2tw7K)
+- analyses/ig_double_it.app_Dg-K_ZxMs6I.md done (160K)
+- analyses/ig_double_it.app_DhDeFMHM0tg.md done (37.4K)
+- analyses/tt_picoboom.app_7635963367647169814.md done (553.7K)
+- analyses/tt_picoboom.app_7680506882070547714.md done PARTIAL (720K; photo carousel, cover only)
+- tt 7697175592231374102 (204.8K) = red Angel Gang Color Hunt: stub in competitor_tt_picoboom.app.md
+- competitor files written: ig_insightgame.app, tt_insight.game, ig_whatsthatgame_, ig_double_it.app, ig_picoboom.app, tt_picoboom.app
+- DONE
