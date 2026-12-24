@@ -1,7 +1,7 @@
 // U3 · "In this party game, everyone bets on their friends" (24 Dec 2026).
 // Format copy of the 951K / 899× "In this party game, everyone gets a secret mission" explainer
 // (TOP4_UNDERDOG_REPLICAS.md, Spec 3): night living room + full-bleed colour punch cards on hard cuts, one absurd
-// repeatable example ("toy boat"), the twist "everyone bets… nobody believes in anybody", a share CTA to the host.
+// repeatable example ("toy boat"), the twist "everyone bets… so every cheer comes with a bet: put your money (or your drink) where your mouth is", a share CTA to the host.
 // Our own cast, set, colours and sound. 3D per the owner's type-B rule. Real app screens on the phone.
 import React from 'react';
 import { AbsoluteFill, Easing, useCurrentFrame, useVideoConfig, staticFile } from 'remotion';
@@ -33,11 +33,12 @@ const S = {
   cyan: v.u9,
   green: wAt(t, 'u9', 'every', 1),
   lav: wAt(t, 'u9', 'every', 2),
-  sus: wAt(t, 'u9', 'is'),
+  sus: wAt(t, 'u9', 'comes'),
   nobody: v.u10,
   room2: v.u11,
   end: v.u12 - 8,
 };
+const PUT = [wAt(t, 'u10', 'money'), wAt(t, 'u10', 'drink'), wAt(t, 'u10', 'where'), wAt(t, 'u10', 'mouth')];
 type Mode = 'room' | 'phone1' | 'toy' | 'phones' | 'duel' | 'dog' | 'upset' | 'x3' | 'drink' | 'cyan' | 'green' | 'lav' | 'nobody';
 const SEGS: [number, Mode][] = [
   [0, 'room'], [S.phone1, 'phone1'], [S.toy, 'toy'], [S.phones, 'phones'], [S.duel, 'duel'], [S.dog, 'dog'], [S.upset, 'upset'], [S.x3, 'x3'],
@@ -124,13 +125,13 @@ const Room: React.FC<{ f: number }> = ({ f }) => {
   const sp = useSp();
   const susK = f >= S.sus && f < S.nobody;
   const eyesOf = (w: Who): Eyes => {
-    if (susK) return 'narrow';
+    if (susK) return 'happy';
     if (f >= S.room2 && w === 'jordan' && f > wAt(t, 'u11', 'hosting')) return 'happy';
-    if (f >= S.room1 && f < S.cyan && f > wAt(t, 'u8', 'everyone')) return 'narrow';
+    if (f >= S.room1 && f < S.cyan && f > wAt(t, 'u8', 'everyone')) return 'open';
     return 'open';
   };
   const gazeOf = (w: Who, i: number): [number, number] => {
-    if (susK || (f >= S.room1 && f < S.cyan)) return [Math.sin(f / 9 + i * 2) > 0 ? 1 : -1, 0];
+    if (susK || (f >= S.room1 && f < S.cyan)) return [Math.sin(f / 30 + i * 2) * 0.5, -0.2];
     if (f < 40) return [0, 0];
     return [Math.sin(f / 31 + i * 1.7) * 0.8, 0.2];
   };
@@ -194,7 +195,7 @@ const Room: React.FC<{ f: number }> = ({ f }) => {
         <Coin key={w} color={COL[w]} pos={V(seatX(w), 3.35 + Math.sin(f / 8 + i) * 0.07, -1.0)} spin={f / 6 + i} s={sp(everyoneAt + i * 3, 9) * 1.2} />
       ))}
       {susK && SOFA.map((w, i) => (
-        <Bubble key={w} text="!" bg="#FF5D5D" pos={V(seatX(w), 3.3, -0.9)} s={sp(S.sus + 2 + i * 2, 8)} scale={0.85} px={170} w={300} />
+        <Coin key={w} color={COL[w]} pos={V(seatX(w), 3.35 + Math.sin(f / 8 + i) * 0.07, -1.0)} spin={f / 5 + i} s={sp(S.sus + 2 + i * 2, 8) * 1.3} />
       ))}
       {f >= S.room2 && <PaperPlane k={L(f, S.room2 + 4, wAt(t, 'u11', 'hosting') + 2, 0, 1, Easing.inOut(Easing.quad))} />}
       {f >= S.room2 && <Crown pos={V(seatX('jordan'), 2.72 + (1 - sp(hostAt, 9)) * 1.5, -1.05)} s={sp(hostAt, 9) * 1.1} />}
@@ -217,7 +218,7 @@ const Studio: React.FC<{ mode: Mode; f: number }> = ({ mode, f }) => {
     : mode === 'cyan' ? [{ who: 'ava', x: -0.9, eyes: 'happy', rotY: 0.4 }, { who: 'maya', x: 0.9, gaze: [-0.8, 0], rotY: -0.4 }]
     : mode === 'green' ? [{ who: 'sam', x: -0.9, eyes: 'happy', rotY: 0.4 }, { who: 'leo', x: 0.9, gaze: [-0.8, 0], rotY: -0.4 }]
     : mode === 'lav' ? [{ who: 'leo', x: -0.95 + L(lt, 4, 12, 0, 0.42) - L(lt, 14, 24, 0, 0.42), eyes: 'happy', rotY: 0.6 }, { who: 'maya', x: 0.95 - L(lt, 4, 12, 0, 0.42) + L(lt, 14, 24, 0, 0.42), eyes: 'happy', rotY: -0.6 }]
-    : mode === 'nobody' ? (['ava', 'leo', 'jordan', 'maya', 'sam'] as Who[]).map((w, i) => ({ who: w, x: (i - 2) * 0.95, eyes: 'narrow' as Eyes, gaze: [Math.sin(lt / 7 + i * 2) > 0 ? 1 : -1, 0] as [number, number] }))
+    : mode === 'nobody' ? (['ava', 'leo', 'jordan', 'maya', 'sam'] as Who[]).map((w, i) => ({ who: w, x: (i - 2) * 0.95, eyes: 'happy' as Eyes, hop: Math.abs(Math.sin(lt / 6 + i)) * 0.15 }))
     : [];
   const sc = mode === 'nobody' ? 1.0 : mode === 'duel' ? 1.05 : 1.2;
   const yBase = 0;
@@ -254,13 +255,13 @@ const Studio: React.FC<{ mode: Mode; f: number }> = ({ mode, f }) => {
       {mode === 'cyan' && (
         <>
           <Bubble text="You got this!" bg="#ffffff" fg="#170530" pos={V(-0.4, 3.35, 0.3)} s={sp(S.cyan + 6, 9)} scale={1.05} px={80} w={640} />
-          <Bubble text="her bet: LEO" bg={COL.leo} pos={V(-0.9, 0.35, 1.2)} s={sp(S.cyan + 14, 9)} scale={0.75} tail={false} px={72} />
+          <Bubble text="her bet: MAYA ✓" bg={COL.maya} fg="#170530" pos={V(-0.45, 0.35, 1.2)} s={sp(S.cyan + 14, 9)} scale={0.75} tail={false} px={60} w={640} />
         </>
       )}
       {mode === 'green' && (
         <>
           <Bubble text="I believe in you!" bg="#ffffff" fg="#170530" pos={V(-0.3, 3.35, 0.3)} s={sp(S.green + 6, 9)} scale={1.05} px={70} w={720} />
-          <Bubble text="his bet: MAYA" bg={COL.maya} fg="#170530" pos={V(-0.9, 0.35, 1.2)} s={sp(S.green + 14, 9)} scale={0.75} tail={false} px={66} />
+          <Bubble text="his bet: LEO ✓" bg={COL.leo} pos={V(-0.45, 0.35, 1.2)} s={sp(S.green + 14, 9)} scale={0.75} tail={false} px={60} w={640} />
         </>
       )}
       {mode === 'lav' && lt >= 12 && <Bubble text="✋ ✋" bg="transparent" pos={V(0, 2.9, 0.5)} s={sp(S.lav + 12, 7)} scale={1.2} tail={false} px={120} />}
@@ -337,8 +338,8 @@ export const U3InThisPartyGame: React.FC = () => {
       <Stamp from={S.x3 + 1} to={S.drink} text="×3" bg="transparent" fg="#ffffff" y={430} size={300} rot={-4} glow="rgba(0,0,0,0.3)" />
       <PunchHead from={wAt(t, 'u6', 'drinks') - 1} to={S.room1} words={[['DRINK.', '#ffffff']]} y={420} size={160} />
       <Stamp from={wAt(t, 'u6', 'loses') - 1} to={S.room1} text="or lose the points" bg="#170530" fg="#ffffff" y={1250} size={50} rot={-2} pad="12px 26px" glow="rgba(0,0,0,0.3)" edge="#000" />
-      <Stamp from={S.sus + 1} to={S.nobody} text="SUSPICIOUS" bg="#ffffff" fg={colors.red} y={420} size={120} rot={-6} glow="rgba(255,93,93,0.5)" edge="#a33" />
-      <PunchHead from={S.nobody} to={S.room2} words={[['NOBODY', '#ffffff'], ['BELIEVES', colors.gold], ['IN ANYBODY.', '#ffffff']]} y={330} size={128} stagger={[S.nobody, wAt(t, 'u10', 'believes'), wAt(t, 'u10', 'in')]} />
+      <Stamp from={S.sus + 1} to={S.nobody} text="BACKED WITH A BET ✓" y={420} size={84} rot={-5} />
+      <PunchHead from={S.nobody} to={S.room2} words={[['MONEY…', '#ffffff'], ['OR DRINK…', colors.gold], ['WHERE YOUR', '#ffffff'], ['MOUTH IS.', colors.gold]]} y={300} size={104} stagger={PUT} />
       <Stamp from={wAt(t, 'u11', 'send')} to={S.end} text="📲 SEND THIS TO THE HOST" bg={colors.gold} fg={colors.ink} y={330} size={62} rot={-3} pad="14px 28px" />
       <Flash at={S.sus} len={7} max={0.6} />
       <Flash at={S.dog} len={6} max={0.5} />
@@ -365,8 +366,9 @@ export const U3InThisPartyGame: React.FC = () => {
       <Sx n="pop" at={S.cyan + 6} v={0.45} />
       <Sx n="pop" at={S.green + 6} v={0.45} />
       <Fx n="clatter" at={S.lav + 12} v={0.5} />
-      <Fx n="boom" at={S.sus} v={0.5} />
-      {[0, 1, 2].map((i) => <Fx key={i} n="thunk" at={[S.nobody, wAt(t, 'u10', 'believes'), wAt(t, 'u10', 'in')][i]} v={0.5} />)}
+      <Sx n="coin" at={S.sus} v={0.45} />
+      <Sx n="ding" at={S.sus + 4} v={0.35} />
+      {PUT.map((a, i) => <Fx key={i} n="thunk" at={a} v={0.5} />)}
       <Fx n="swoosh2" at={S.room2 + 4} v={0.5} />
       <Sx n="ding" at={wAt(t, 'u11', 'hosting')} v={0.5} />
       <Sx n="fanfare" at={S.end + 6} v={0.3} />
