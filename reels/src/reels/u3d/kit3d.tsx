@@ -354,7 +354,7 @@ export const Garland: React.FC<{ from: THREE.Vector3; to: THREE.Vector3; n?: num
 
 // ---------- 2D overlays ----------
 const SHADOW = '0 3px 0 rgba(0,0,0,0.5), 0 0 16px rgba(0,0,0,0.6), 0 2px 3px rgba(0,0,0,0.85)';
-const clean = (w: string) => w.replace(/^["“”'‘]+|["“”'‘.,:;!?…]+$/g, '').replace(/[“”]/g, '"');
+const clean = (w: string) => w.replace(/favor/gi, (m) => (m[0] === 'F' ? 'Favour' : 'favour')).replace(/^["“”'‘]+|["“”'‘.,:;!?…]+$/g, '').replace(/[“”]/g, '"');
 
 /** Insight/SGB style: one word at a time, ALL CAPS, white, soft shadow, no box. */
 export const OneWord: React.FC<{ t: TL; y: (f: number) => number; until: number; size?: number; gold?: string[] }> = ({ t, y, until, size = 70, gold = [] }) => {
