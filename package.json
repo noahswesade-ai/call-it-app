@@ -20,7 +20,6 @@
     "expo-linking": "~58.0.16",
     "expo-localization": "~58.0.5",
     "expo-router": "~58.0.30",
-    "expo-sensors": "~58.0.4",
     "expo-status-bar": "~58.0.4",
     "expo-store-review": "~58.0.3",
     "expo-tracking-transparency": "~58.1.0",

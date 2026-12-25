@@ -15,5 +15,5 @@ window.UNDERDOG = {
   // Google Analytics 4 Measurement ID (Admin → Data streams → Underdog). Empty = analytics and the cookie banner switched off.
   gaMeasurementId: 'G-QPNVNNVGWX',
   // Support / contact email shown in the footer and the creators page (empty = hidden).
-  contactEmail: '',
+  contactEmail: 'support@playunderdog.online',
 };

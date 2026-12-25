@@ -48,6 +48,8 @@ export const en = {
   'login.signUpNow': 'Sign up now',
   'login.haveAccount': 'Already have an account?',
   'login.terms': 'By creating an account you agree to the Terms and Privacy Policy.',
+  'legal.privacy': 'Privacy policy',
+  'legal.terms': 'Terms of use',
   'login.testMode': 'Test mode: accounts are saved on this phone only until the account server is connected.',
   'login.guest': 'continue as guest',
   'login.confirmEmail': 'Almost done: we sent you an email. Tap the link in it, then log in here.',

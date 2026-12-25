@@ -14,6 +14,7 @@ import { Button, Card, Dim, H2, Row, Screen, Toggle } from '@/ui/kit';
 import { Bob } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
 import { Icon, IconLabel } from '@/ui/Icon';
+import { LegalLinks } from '@/ui/LegalLinks';
 import { SELLING } from '@/monetize/store';
 import { openPremium } from '@/monetize/openPremium';
 
@@ -129,6 +130,7 @@ export default function Account() {
           <MyQuestionsList questions={shown} />
         )}
       </Card>
+      <LegalLinks />
     </Screen>
   );
 }

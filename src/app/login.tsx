@@ -12,6 +12,7 @@ import { Logo } from '@/ui/Logo';
 import { FadeIn } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
 import { GetTheApp } from '@/ui/GetTheApp';
+import { LegalLinks } from '@/ui/LegalLinks';
 import { WEB_GUEST } from '@/state/webGuest';
 
 /**
@@ -175,6 +176,7 @@ function LoginScreen() {
       <Pressable onPress={done} accessibilityRole="button" accessibilityLabel={t('login.guest')} style={styles.guest}>
         <Text style={styles.guestText}>{t('login.guest')}</Text>
       </Pressable>
+      <LegalLinks />
     </Screen>
   );
 }

@@ -43,6 +43,8 @@ export const fr: Strings = {
   'login.signUpNow': 'Inscris-toi',
   'login.haveAccount': 'Déjà un compte ?',
   'login.terms': 'En créant un compte, tu acceptes les Conditions et la Politique de confidentialité.',
+  'legal.privacy': 'Confidentialité',
+  'legal.terms': 'Conditions d’utilisation',
   'login.testMode': 'Mode test : les comptes sont enregistrés uniquement sur ce téléphone jusqu’à la connexion du serveur de comptes.',
   'login.guest': 'continuer en invité',
   'login.confirmEmail': 'Presque fini : on t’a envoyé un e-mail. Touche le lien, puis connecte-toi ici.',

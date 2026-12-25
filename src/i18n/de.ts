@@ -43,6 +43,8 @@ export const de: Strings = {
   'login.signUpNow': 'Jetzt registrieren',
   'login.haveAccount': 'Schon ein Konto?',
   'login.terms': 'Mit dem Erstellen eines Kontos stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu.',
+  'legal.privacy': 'Datenschutz',
+  'legal.terms': 'Nutzungsbedingungen',
   'login.testMode': 'Testmodus: Konten werden nur auf diesem Handy gespeichert, bis der Kontoserver verbunden ist.',
   'login.guest': 'als Gast weiter',
   'login.confirmEmail': 'Fast geschafft: Wir haben dir eine E-Mail geschickt. Tippe auf den Link und melde dich dann hier an.',

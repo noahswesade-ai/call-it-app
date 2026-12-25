@@ -433,3 +433,15 @@ dialog.apply[open] { animation: dlg 0.35s cubic-bezier(.34, 1.56, .64, 1); }
   .reveal { opacity: 1; transform: none; }
   .wheel { animation: none; }
 }
+
+/* ---------- Privacy policy ---------- */
+.policy { max-width: 780px; }
+.policy h1 { margin-bottom: 8px; }
+.policy h2 { font-size: 1.7rem; margin: 44px 0 12px; }
+.policy h3 { font-size: 1.15rem; margin: 24px 0 6px; color: var(--gold); }
+.policy p, .policy li { line-height: 1.65; color: #e8ddf5; }
+.policy > p { margin: 12px 0; }
+.policy ul { padding-left: 22px; margin: 10px 0; display: grid; gap: 8px; }
+.policy a { color: var(--gold); text-decoration: underline; overflow-wrap: anywhere; }
+.policy-short { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 194, 61, 0.4); border-radius: var(--radius); padding: 20px 24px; margin: 28px 0; }
+.policy-short h2 { margin-top: 0; }
