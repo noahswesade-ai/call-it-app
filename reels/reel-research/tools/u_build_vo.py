@@ -91,9 +91,69 @@ LINES = {
         ("d15", "Six friends. One question. Back it… or doubt it?", 8, 1.05),
         ("d16", "It's called Underdog. Free on the App Store and Google Play.", 8, 1.1),
     ],
+    # 25 Dec: competitor copies 5–8 (RANKED_BACKLOG #1, #2, #4, #6)
+    "U5": [
+        ("e1", "In this game, everyone bets on their friends.", 2, 1.08),
+        ("e2", "And the one nobody bets on… wins the most.", 8, 1.02),
+        ("e3", "Two friends face off. For points… or sips.", 12, 1.08),
+        ("e4", "Like: “Hold a mouthful of your drink while the room tries to crack you. First to laugh loses.”", 6, 1.1),
+        ("e5", "Everyone else bets on their phone.", 8, 1.08),
+        ("e6", "Then the bets flip.", 10, 1.0),
+        ("e7", "Five back Leo. One backs Maya.", 8, 1.05),
+        ("e8", "A third or less? She's the underdog.", 8, 1.05),
+        ("e9", "Maya wins. Triple points, for her and her one believer.", 10, 1.08),
+        ("e10", "Everyone who doubted her drinks. Or loses the points.", 6, 1.08),
+        ("e11", "Underdog. Free on the App Store and Google Play.", 12, 1.05),
+    ],
+    "U6": [
+        ("f1", "Cuatro amigos. Un sofá. Cero planes.", 2, 1.05),
+        ("f2", "Hasta que Sofía dice: ¡tengo una idea!", 8, 1.08),
+        ("f3", "Apostemos por nosotros. Por puntos… o por tragos.", 6, 1.08),
+        ("f4", "Un celular arma la partida. Los demás se unen con la app o desde el navegador.", 8, 1.12),
+        ("f5", "Ronda uno: rivalidad. Pulso, al mejor de tres.", 10, 1.08),
+        ("f6", "Ronda dos: nervios. Todos apuestan por Hugo… menos Pablo.", 10, 1.08),
+        ("f7", "Un tercio o menos apuesta por Carla: es la underdog.", 6, 1.08),
+        ("f8", "¡Y Carla gana!", 8, 1.0),
+        ("f9", "Triple de puntos para ella y para Pablo. Los demás, tres tragos.", 6, 1.1),
+        ("f10", "Ronda final: todo vale doble. ¡Por seis!", 10, 1.05),
+        ("f11", "Las tres y doce de la mañana. «Solo una partida», dijimos…", 12, 1.05),
+        ("f12", "¡Una ronda más!", 6, 1.0),
+        ("f13", "Underdog. Gratis en App Store y Google Play.", 12, 1.05),
+    ],
+    "U7": [
+        ("g1", "Everyone sits down in a circle… and bets on their friends.", 2, 1.1),
+        ("g2", "For points… or sips.", 6, 1.05),
+        ("g3", "Two players face off. The challenge?", 8, 1.08),
+        ("g4", "“Let the room read your last three Google searches. Most embarrassing wins.”", 6, 1.1),
+        ("g5", "Think about it.", 10, 0.98),
+        ("g6", "Who would you bet on in your group?", 4, 1.02),
+        ("g7", "Then comes the reveal.", 12, 1.0),
+        ("g8", "Four out of five bet on Leo. Only one backed Maya.", 6, 1.08),
+        ("g9", "Maya wins. She's the underdog: triple points for her and her one believer…", 8, 1.1),
+        ("g10", "and the other four drink. Or lose the points.", 4, 1.1),
+        ("g11", "Send this to the friends you'd play this with.", 10, 1.05),
+        ("g12", "It's called Underdog. Free on the App Store and Google Play.", 8, 1.08),
+    ],
+    "U8": [
+        ("h1", "Phone-free party night.", 2, 1.05),
+        ("h2", "It lasts four minutes.", 10, 1.0),
+        ("h3", "Because in this game, everyone bets on their friends…", 8, 1.12),
+        ("h4", "for points… or sips.", 2, 1.05),
+        ("h5", "Two friends face off. Tonight: “Never Have I Ever face-off. First to have done three loses.”", 8, 1.12),
+        ("h6", "Everyone else bets in secret.", 8, 1.1),
+        ("h7", "Five back Leo. One backs Maya.", 6, 1.08),
+        ("h8", "A third or less? Maya's the underdog.", 6, 1.08),
+        ("h9", "If she wins, she and her one believer get triple. Everyone who doubted her drinks.", 8, 1.12),
+        ("h10", "Final round? Double. That's six.", 8, 1.05),
+        ("h11", "So by round three, the quiet one nobody backed has won twice… and the whole table is drinking.", 10, 1.1),
+        ("h12", "She warned them.", 6, 0.95),
+        ("h13", "The app is called Underdog. Find it on the App Store and Google Play.", 12, 1.08),
+    ],
 }
 VOICE = "kokoro:am_michael"
-TAIL = {"U3": 66, "U1": 54, "U2": 60, "U4": 60}  # end-card hold after the last line (frames)
+TAIL = {"U3": 66, "U1": 54, "U2": 60, "U4": 60, "U5": 66, "U6": 66, "U7": 66, "U8": 66}
+VOICES = {"U5": "kokoro:af_heart", "U6": "kokoro-la:ef_dora"}  # others: VOICE
+LANGS = {"U6": "es"}  # end-card hold after the last line (frames)
 
 
 def main():
@@ -108,7 +168,7 @@ def main():
         if p.exists():
             a = vo._read_wav(p)
         else:
-            a = _gaps(vo.synth(text, VOICE, speed), vo.SR, 0.42)
+            a = _gaps(vo.synth(text, VOICES.get(cut, VOICE), speed), vo.SR, 0.42)
             nz = np.flatnonzero(np.abs(a) > 0.02 * np.abs(a).max())
             a = a[max(0, nz[0] - int(0.04 * vo.SR)):] if len(nz) else a
             vo._write_wav(p, a)
@@ -117,7 +177,7 @@ def main():
         t["vo"][i] = cur
         d = int(np.ceil(len(a) / vo.SR * FPS))
         t["dur"][i] = d
-        r = mlx_whisper.transcribe(str(p), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="en", word_timestamps=True)
+        r = mlx_whisper.transcribe(str(p), path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language=LANGS.get(cut, "en"), word_timestamps=True)
         heard = r["text"].strip()
         for seg in r["segments"]:
             for w in seg.get("words", []):
