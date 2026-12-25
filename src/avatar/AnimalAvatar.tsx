@@ -10,9 +10,10 @@ import { ACCESSORY_IMAGES, AVATAR_IMAGES, WORN_IMAGES } from './images';
 /**
  * Draws a player's animal with the right expression plus any accessories.
  *
- * Moods (each animal has three hand-drawn faces):
+ * Moods (each animal has four faces):
  *   neutral – lobby, choosing screens, waiting
  *   happy   – winning, correct calls, podium
+ *   defiant – the Underdog who just won
  *   sad     – losing, drinking, being the Underdog
  * "drink" and "nervous" are kept as aliases of sad so older call sites still work.
  *
@@ -23,7 +24,7 @@ import { ACCESSORY_IMAGES, AVATAR_IMAGES, WORN_IMAGES } from './images';
  * crop = [y0, y1, x0, x1] shows only part of the art (earrings); a 7th entry names a
  * variant of the art drawn instead (e.g. 'cups': just the headphone cups, in front).
  */
-export type Mood = 'neutral' | 'happy' | 'sad' | 'drink' | 'nervous';
+export type Mood = 'neutral' | 'happy' | 'sad' | 'drink' | 'nervous' | 'defiant';
 
 type Rect = [number, number, number, number, boolean, (number[] | null)?, string?];
 const FITS = FIT as unknown as Record<string, Record<string, Rect[]>>;
@@ -67,13 +68,14 @@ function PremiumBadge({ size }: { size: number }) {
 // Front-of-face drawing order (later = on top).
 const FRONT_ORDER: AccessorySlot[] = ['neck', 'mouth', 'eyes', 'ears', 'head'];
 
-function moodKey(mood: Mood): 'neutral' | 'happy' | 'sad' {
+function moodKey(mood: Mood): 'neutral' | 'happy' | 'sad' | 'defiant' {
+  if (mood === 'defiant') return 'defiant';
   if (mood === 'happy') return 'happy';
   if (mood === 'sad' || mood === 'drink' || mood === 'nervous') return 'sad';
   return 'neutral';
 }
 
-export function AnimalAvatar({ avatar, size = 64, mood = 'neutral', bare, premium }: Props) {
+function AnimalAvatarImpl({ avatar, size = 64, mood = 'neutral', bare, premium }: Props) {
   const m = moodKey(mood);
   const src = AVATAR_IMAGES[`${avatar.animal}-${m}`] ?? AVATAR_IMAGES[`dog-${m}`];
   const fits = FITS[avatar.animal] ?? FITS.dog;
@@ -103,6 +105,12 @@ export function AnimalAvatar({ avatar, size = 64, mood = 'neutral', bare, premiu
     </View>
   );
 }
+
+/** Redrawn only when the look, size or face changes, not on every update from the host. */
+export const AnimalAvatar = React.memo(
+  AnimalAvatarImpl,
+  (a, b) => a.size === b.size && a.mood === b.mood && a.bare === b.bare && a.premium === b.premium && (a.avatar === b.avatar || JSON.stringify(a.avatar) === JSON.stringify(b.avatar)),
+);
 
 function Layer({ id, rect, size }: { id: string; rect: Rect; size: number }) {
   const [l, t, w, h, , crop, variant] = rect;

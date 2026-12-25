@@ -1,3 +1,5 @@
+import { availableCategories } from '@/content/categories';
+import { winTimeline } from './winTimeline';
 import type { AvatarLoadout, Category, GameSettings, Outcome, Pick, Player, Question, Rng, WheelSlice } from './types';
 import { pairKey, pickChallengers, pickSubject } from './selection';
 import { scoreRound, underdogSide, type RoundScore } from './scoring';
@@ -114,7 +116,12 @@ export interface GameState {
   gameId?: string;
   /** Counts ad breaks the host started (ad-paid question swaps); each phone shows one per bump. */
   adBreak?: number;
+  /** What a free host opened with a video. Party and Spicy last one game, own questions as long as the room. */
+  unlocked?: Partial<Record<Unlockable, boolean>>;
 }
+
+/** Premium features that also open one by one, each on its own. */
+export type Unlockable = 'party' | 'spicy' | 'custom';
 
 export type Action =
   | { type: 'join'; player: Player }
@@ -123,6 +130,8 @@ export type Action =
   | { type: 'updatePlayer'; playerId: string; patch: { name?: string; avatar?: AvatarLoadout; premium?: boolean; accountId?: string } }
   | { type: 'updateSettings'; patch: Partial<GameSettings> }
   | { type: 'setHostPlaying'; playing: boolean }
+  /** The host watched a video to open one Premium feature. */
+  | { type: 'unlock'; feature: Unlockable }
   | { type: 'start'; now: number }
   | { type: 'tick'; now: number }
   | { type: 'next'; now: number }
@@ -241,8 +250,8 @@ export function playableBank(state: GameState): Question[] {
 }
 
 /** A lobby's own questions are a Premium feature (the host's Premium unlocks it for the room). */
-export function lobbyIsPremium(state: GameState): boolean {
-  return !!host(state)?.premium;
+export function isUnlocked(state: GameState, feature: Unlockable): boolean {
+  return !!host(state)?.premium || !!state.unlocked?.[feature];
 }
 
 /** "Only our questions" needs at least this many of the lobby's own questions in every selected category. */
@@ -261,7 +270,7 @@ function normPrompt(p: string): string {
 }
 
 function addCustomQuestions(state: GameState, qs: Question[], by?: string): GameState {
-  if (!lobbyIsPremium(state)) return state;
+  if (!isUnlocked(state, 'custom')) return state;
   const custom = [...(state.custom ?? [])];
   const seen = new Set(custom.map((q) => normPrompt(q.prompt)));
   for (const q of qs) {
@@ -453,7 +462,8 @@ function finishRound(state: GameState, outcome: Outcome, now: number): GameState
   return {
     ...state,
     phase: 'result',
-    phaseEndsAt: now + DURATIONS.result,
+    // An Underdog win gets its own full-screen moment first; the results keep their full time.
+    phaseEndsAt: now + DURATIONS.result + (winTimeline(score)?.total ?? 0),
     round: { ...r, outcome, score },
     totals,
   };
@@ -576,6 +586,10 @@ export function reduce(state: GameState, action: Action, rng: Rng = Math.random)
     case 'updateSettings':
       if (state.phase !== 'lobby') return state;
       return { ...state, settings: { ...state.settings, ...action.patch } };
+
+    case 'unlock':
+      if (state.phase !== 'lobby') return state;
+      return { ...state, unlocked: { ...state.unlocked, [action.feature]: true } };
 
     case 'setHostPlaying':
       if (state.phase !== 'lobby') return state;
@@ -764,7 +778,12 @@ export function reduce(state: GameState, action: Action, rng: Rng = Math.random)
 
     case 'backToLobby':
       if (state.phase === 'lobby') return state;
-      return { ...reduce(state, { type: 'rematch' }, rng), paused: undefined };
+      return {
+        ...reduce(state, { type: 'rematch' }, rng),
+        paused: undefined,
+        // Stopped before the end: what the host opened for this game stays open.
+        ...(state.phase !== 'podium' ? { settings: state.settings, unlocked: state.unlocked } : {}),
+      };
 
     case 'takeOver': {
       const old = state.hostId;
@@ -803,10 +822,20 @@ export function reduce(state: GameState, action: Action, rng: Rng = Math.random)
         usedPairs: [],
         recentCategories: [],
         regens: 0,
+        ...endUnlocks(state),
         // usedQuestions is kept so a rematch doesn't repeat questions.
       };
     }
   }
+}
+
+/** A free host's Party and Spicy are for one game: the next lobby starts without them. */
+function endUnlocks(state: GameState): Partial<GameState> {
+  if (host(state)?.premium) return {};
+  return {
+    unlocked: { custom: state.unlocked?.custom },
+    settings: { ...state.settings, mode: 'classic', spicy: false, categories: availableCategories('classic', false), onlyCustom: false },
+  };
 }
 
 /** Players sorted by points (ties: more correct bets, then challenge wins). */

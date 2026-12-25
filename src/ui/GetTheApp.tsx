@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Linking, StyleSheet, Text, View } from 'react-native';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { useT, type StringKey } from '@/i18n';
+import { SELLING } from '@/monetize/store';
 import { APP_STORE_URL } from '@/state/webGuest';
 import { Icon, type IconName } from './Icon';
 import { Logo } from './Logo';
@@ -12,7 +13,7 @@ import { colors, fonts } from './theme';
 const PERKS: [IconName, StringKey][] = [
   ['coins', 'web.perk1'],
   ['users', 'web.perk2'],
-  ['crown', 'web.perk3'],
+  ['crown', SELLING ? 'web.perk3' : 'web.perk3Free'],
   ['gift', 'web.perk4'],
 ];
 

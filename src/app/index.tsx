@@ -2,29 +2,50 @@ import { Redirect, router } from 'expo-router';
 import { useAccount } from '@/state/account';
 import { useT } from '@/i18n';
 import { launch } from '@/state/launch';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { useRoom } from '@/net/RoomProvider';
 import { AgeGate } from '@/room/Lobby';
-import { DEV_UNLOCK_PARTY } from '@/state/access';
+import { partyFree } from '@/state/access';
 import { shouldShowIntro } from '@/state/intro';
+import type { AvatarLoadout } from '@/game/types';
 import { useProfile } from '@/state/profile';
 import { CoinCounter } from '@/ui/Coin';
 import { Button, Dim, Screen } from '@/ui/kit';
-import { PopIn, SlideIn } from '@/ui/motion';
+import { Bob, PopIn, SlideIn } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
 import { Icon } from '@/ui/Icon';
 import { Logo } from '@/ui/Logo';
-import { openPremium } from '@/monetize/openPremium';
+import { prepareAds } from '@/monetize/ads';
+import { WEB_GUEST } from '@/state/webGuest';
+import { unlockWithAd } from '@/monetize/unlock';
 
 /** Clean wordmark: one weight, one colour, the accent kept for "dog". Fades in once. */
 /** The brand logo, large, as the hero of the home screen. */
 function HomeLogo() {
   return (
     <PopIn>
-      <Logo width={210} />
+      <Logo width={236} />
     </PopIn>
+  );
+}
+
+const FRIENDS: AvatarLoadout[] = [{ animal: 'frog' }, { animal: 'bear' }, { animal: 'cat' }, { animal: 'panda' }];
+
+/** Your animal with two friends, peeking over the first button. */
+function Peekers({ mine }: { mine: AvatarLoadout }) {
+  const [l, r] = FRIENDS.filter((f) => f.animal !== mine.animal);
+  return (
+    <View style={styles.peekers} pointerEvents="none">
+      {[l, mine, r].map((a, i) => (
+        <PopIn key={i} delay={450 + i * 110} from={0.2}>
+          <Bob amount={12} duration={1500 + i * 170} delay={i * 260}>
+            <AnimalAvatar avatar={a} size={i === 1 ? 108 : 90} mood="happy" />
+          </Bob>
+        </PopIn>
+      ))}
+    </View>
   );
 }
 
@@ -34,6 +55,14 @@ export default function Home() {
   const account = useAccount();
   const { hostRoom, onlineAvailable } = useRoom();
   const [ageGate, setAgeGate] = useState(false);
+  const [partyBusy, setPartyBusy] = useState(false);
+
+  // Load the first ads (and ask for consent where required), once past the opening screens.
+  const wantsAds = loaded && account.loaded && !profile.premium && !WEB_GUEST && profile.seenIntro && (launch.authDone || !!account.user);
+  const knownMinor = profile.birthYear !== undefined && new Date().getFullYear() - profile.birthYear < 18;
+  useEffect(() => {
+    if (wantsAds) void prepareAds({ minor: knownMinor });
+  }, [wantsAds, knownMinor]);
 
   if (!loaded || !account.loaded) return <Screen>{null}</Screen>;
   // Every app open: guests see sign up / log in first (state/launch.ts).
@@ -41,22 +70,30 @@ export default function Home() {
   if (!launch.authDone) return <Redirect href="/login" />;
   if (shouldShowIntro(profile.seenIntro)) return <Redirect href="/welcome" />;
 
-  const locked = !profile.premium && !DEV_UNLOCK_PARTY;
-  const trialAvailable = locked && !profile.partyTrialUsed;
+  // No Premium and the free Party game is used: a short video opens the next one.
+  const needsAd = !partyFree(profile);
+  const trialAvailable = !profile.premium && !needsAd;
 
-  const hostParty = () => {
-    const code = hostRoom({ mode: 'party' });
+  const hostParty = async () => {
+    if (needsAd) {
+      if (partyBusy) return;
+      setPartyBusy(true);
+      const open = await unlockWithAd();
+      setPartyBusy(false);
+      if (!open) return;
+    }
+    const code = hostRoom({ mode: 'party', partyUnlocked: needsAd });
     router.push({ pathname: '/room', params: { code } });
   };
 
   const onParty = () => {
-    if (locked && !trialAvailable) return openPremium('party');
+    // Age first: nobody under 18 is shown a video for Party mode.
     if (!profile.ageConfirmed) return setAgeGate(true);
-    hostParty();
+    void hostParty();
   };
 
   return (
-    <Screen scroll style={{ flexGrow: 1, justifyContent: 'space-between' }}>
+    <Screen scroll stage="home" style={{ flexGrow: 1, justifyContent: 'space-between' }}>
       <View style={styles.topBar}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Pressable onPress={() => router.push('/account')} style={styles.me} accessibilityRole="button" accessibilityLabel={t('acc.profileA11y')}>
@@ -86,7 +123,8 @@ export default function Home() {
         </SlideIn>
       </View>
 
-      <View style={{ gap: 16 }}>
+      <View style={{ gap: 15 }}>
+        <Peekers mine={profile.avatar} />
         <SlideIn from="left" delay={250}>
           <Button
             big
@@ -101,15 +139,16 @@ export default function Home() {
           />
         </SlideIn>
         <SlideIn from="right" delay={380}>
-          <Button big variant="secondary" icon="phone" label={t('home.join')} subtitle={t('home.joinSub')} disabled={!onlineAvailable} onPress={() => router.push('/join')} />
+          <Button big variant="cyan" icon="phone" label={t('home.join')} subtitle={t('home.joinSub')} disabled={!onlineAvailable} onPress={() => router.push('/join')} />
         </SlideIn>
         <SlideIn from="left" delay={510}>
           <Button
             big
             variant="party"
-            icon={locked && !trialAvailable ? 'lock' : 'beer'}
+            icon="beer"
+            loading={partyBusy}
             label={t('home.party')}
-            subtitle={t('home.partySub')}
+            subtitle={needsAd ? t(WEB_GUEST ? 'web.getApp' : 'lx.watchUnlock') : t('home.partySub')}
             sticker={trialAvailable ? t('home.partyTrial') : undefined}
             disabled={!onlineAvailable}
             onPress={onParty}
@@ -133,7 +172,7 @@ export default function Home() {
         onConfirm={() => {
           update({ ageConfirmed: true });
           setAgeGate(false);
-          hostParty();
+          void hostParty();
         }}
         onCancel={() => setAgeGate(false)}
       />
@@ -142,6 +181,7 @@ export default function Home() {
 }
 
 const styles = StyleSheet.create({
+  peekers: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: 14, marginBottom: -26 },
   help: {
     width: 40,
     height: 40,

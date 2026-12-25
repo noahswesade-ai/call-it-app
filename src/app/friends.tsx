@@ -92,7 +92,11 @@ export default function Friends() {
   const gift = async (f: Friend, viaAd: boolean) => {
     setBusy(f.id + (viaAd ? 'ad' : 'd'));
     try {
-      if (viaAd && !(await showRewardedAd())) return setBusy(undefined);
+      if (viaAd) {
+        const ad = await showRewardedAd();
+        if (ad === 'unavailable') setNote({ text: t('ad.none'), ok: false });
+        if (ad !== 'done') return setBusy(undefined);
+      }
       const r = await sendFriendGift(f.id, viaAd);
       setNote({ text: r === 'sent' ? t('friends.giftSent', { coins: FRIEND_GIFT_COINS, name: f.name }) : t('friends.giftWait'), ok: r === 'sent' });
       if (r === 'sent') tap('heavy');

@@ -29,7 +29,7 @@ export const es: Strings = {
   'login.titleLogin': 'Inicia sesión en Underdog',
   'login.titleSignup': 'Crea tu cuenta gratis',
   'login.why1': 'Conserva tus monedas, avatar y estadísticas en cualquier móvil',
-  'login.why2': 'Premium te acompaña si cambias de móvil',
+  'login.why2': 'Tu progreso te acompaña si cambias de móvil',
   'login.why3': 'Tus propias preguntas, guardadas para siempre',
   'login.email': 'Correo electrónico',
   'login.password': 'Contraseña',

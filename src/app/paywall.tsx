@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { i18nNow, t, type StringKey } from '@/i18n';
 import { localizeQuestion } from '@/content/translations';
 import { useEffect, useMemo, useState } from 'react';
@@ -13,7 +13,7 @@ import { ALL_QUESTIONS } from '@/content/questions';
 import type { Category } from '@/game/types';
 import type { PremiumReason } from '@/monetize/openPremium';
 import { WEB_GUEST } from '@/state/webGuest';
-import { PREMIUM_PRICE, STORE_IS_PLACEHOLDER, STORE_NOT_LIVE, purchasePremium, restorePurchases } from '@/monetize/store';
+import { PREMIUM_PRICE, SELLING, STORE_IS_PLACEHOLDER, STORE_NOT_LIVE, purchasePremium, restorePurchases } from '@/monetize/store';
 import { useProfile } from '@/state/profile';
 import { Background } from '@/ui/Background';
 import { Icon, type IconName } from '@/ui/Icon';
@@ -149,7 +149,12 @@ function Preview({ reason }: { reason: PremiumReason }) {
   );
 }
 
-export default function Paywall() {
+/** Nothing is for sale yet: an old link here just goes home. */
+export default function PaywallRoute() {
+  return SELLING ? <Paywall /> : <Redirect href="/" />;
+}
+
+function Paywall() {
   const { profile, update } = useProfile();
   const { reason: raw } = useLocalSearchParams<{ reason?: string }>();
   const reason: PremiumReason = raw && raw in HEADLINES ? (raw as PremiumReason) : 'general';

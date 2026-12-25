@@ -22,6 +22,7 @@ import { Button, Dim, Row, Screen, tap } from '@/ui/kit';
 import { Bob, PopIn } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
 import { Icon, IconLabel } from '@/ui/Icon';
+import { SELLING } from '@/monetize/store';
 import { openPremium } from '@/monetize/openPremium';
 
 type Tab = 'animal' | AccessorySlot;
@@ -66,7 +67,7 @@ export default function AvatarEditor() {
     const list: Cell[] =
       tab === 'animal'
         ? ANIMALS.map((a) => ({ key: itemKey('animal', a.id), id: a.id, name: a.name, tier: a.tier, price: a.price }))
-        : ACCESSORIES.filter((x) => x.slot === tab && (!x.adult || profile.ageConfirmed)).map((x) => ({
+        : ACCESSORIES.filter((x) => x.slot === tab && (!x.adult || profile.ageConfirmed) && (SELLING || !x.premiumOnly || profile.premium || owns(itemKey('accessory', x.id)))).map((x) => ({
             key: itemKey('accessory', x.id),
             id: x.id,
             name: x.name,
@@ -76,7 +77,7 @@ export default function AvatarEditor() {
             premiumOnly: x.premiumOnly,
           }));
     return list.sort((a, b) => a.price - b.price);
-  }, [tab, profile.ageConfirmed]);
+  }, [tab, profile.ageConfirmed, profile.premium, owns]);
 
   const slotOf = (c: Cell): Tab => (c.key.startsWith('animal:') ? 'animal' : (ACCESSORY_BY_ID[c.id]?.slot as Tab));
 

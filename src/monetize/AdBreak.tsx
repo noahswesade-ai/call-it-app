@@ -6,7 +6,8 @@ import { Button } from '@/ui/kit';
 import { PopIn, Pulse } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
 import { openPremium } from './openPremium';
-import { STORE_IS_PLACEHOLDER, showEndOfGameAd } from './store';
+import { adsLive } from './ads';
+import { SELLING, showEndOfGameAd } from './store';
 import { WEB_GUEST } from '@/state/webGuest';
 
 /** Seconds before the ad can be skipped (AdMob interstitials: the network decides; this is the placeholder). */
@@ -39,9 +40,9 @@ export function AdBreak({
   }, [onDone]);
 
   useEffect(() => {
-    if (STORE_IS_PLACEHOLDER || WEB_GUEST) return;
+    if (!adsLive() || WEB_GUEST) return;
     let done = false;
-    void showEndOfGameAd(false).finally(() => {
+    void showEndOfGameAd().finally(() => {
       if (!done) onDone();
     });
     return () => {
@@ -50,12 +51,12 @@ export function AdBreak({
   }, [onDone]);
 
   useEffect(() => {
-    if (!STORE_IS_PLACEHOLDER || left <= 0) return;
+    if (adsLive() || left <= 0) return;
     const t = setTimeout(() => setLeft((n) => n - 1), 1000);
     return () => clearTimeout(t);
   }, [left]);
 
-  if (!STORE_IS_PLACEHOLDER || WEB_GUEST) {
+  if (adsLive() || WEB_GUEST) {
     return (
       <View style={styles.wrap}>
         <Text style={styles.sub}>{t('ad.resultsComing')}</Text>
@@ -83,10 +84,12 @@ export function AdBreak({
       ) : (
         <Button big icon={doneIcon} label={doneLabel} onPress={onDone} />
       )}
-      <Pressable onPress={() => openPremium('ads')} accessibilityRole="button" style={styles.premium} hitSlop={8}>
-        <Icon name="crown" size={16} color={colors.gold} />
-        <Text style={styles.premiumText}>{t('ad.adFree')}</Text>
-      </Pressable>
+      {SELLING && (
+        <Pressable onPress={() => openPremium('ads')} accessibilityRole="button" style={styles.premium} hitSlop={8}>
+          <Icon name="crown" size={16} color={colors.gold} />
+          <Text style={styles.premiumText}>{t('ad.adFree')}</Text>
+        </Pressable>
+      )}
     </View>
   );
 }

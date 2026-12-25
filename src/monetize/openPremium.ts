@@ -1,4 +1,6 @@
 import { router } from 'expo-router';
+import { WEB_GUEST } from '@/state/webGuest';
+import { SELLING } from './store';
 
 /** Why the Premium screen was opened: it leads with the matching benefit. */
 export type PremiumReason =
@@ -19,5 +21,10 @@ export const premiumPrompts = { lastAt: 0 };
 
 export function openPremium(reason: PremiumReason = 'general') {
   premiumPrompts.lastAt = Date.now();
+  if (!SELLING) {
+    // Nothing to buy yet. The website still points to the app.
+    if (WEB_GUEST) router.push('/login');
+    return;
+  }
   router.push({ pathname: '/paywall', params: { reason } });
 }

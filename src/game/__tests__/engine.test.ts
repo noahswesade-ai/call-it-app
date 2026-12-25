@@ -1,6 +1,6 @@
 import { ALL_QUESTIONS } from '@/content/questions';
 import { availableCategories } from '@/content/categories';
-import { createGame, currentUnderdog, customOnlyStatus, DURATIONS, FREE_MAX_PLAYERS, inPressure, rankings, reduce, type GameState } from '../engine';
+import { createGame, currentUnderdog, customOnlyStatus, DURATIONS, FREE_MAX_PLAYERS, inPressure, isUnlocked, rankings, reduce, type GameState } from '../engine';
 import { seededRng } from '../rng';
 import type { GameSettings, Player } from '../types';
 
@@ -62,7 +62,7 @@ describe('engine', () => {
       expect(g.round!.number).toBe(r);
       g = reduce(g, { type: 'judge', by: g.round!.judgeId, outcome: 'A', now }, rng);
       expect(g.phase).toBe('result');
-      now += DURATIONS.result + 1;
+      now = g.phaseEndsAt! + 1; // longer when the Underdog wins (winTimeline)
       g = reduce(g, { type: 'tick', now }, rng);
     }
     expect(g.phase).toBe('podium');
@@ -580,5 +580,68 @@ describe('pause, kick and category odds', () => {
       const s = reduce(g, { type: 'start', now: 1 }, seededRng(seed));
       expect(s.round!.judgeId.startsWith('bot-')).toBe(false);
     }
+  });
+});
+
+describe('Party, Spicy and own questions are independent', () => {
+  it('Spicy works without Party, and Party without Spicy', () => {
+    expect(availableCategories('classic', true)).toContain('spicy');
+    expect(availableCategories('classic', true)).not.toContain('party');
+    expect(availableCategories('party', false)).toContain('party');
+    expect(availableCategories('party', false)).not.toContain('spicy');
+    expect(availableCategories('classic', false)).not.toContain('spicy');
+  });
+
+  it('a Classic + Spicy game plays through with no sips', () => {
+    const rng = seededRng(5);
+    let g = newGame(5, { mode: 'classic', spicy: true, categories: ['spicy'], rounds: 5 });
+    g = reduce(g, { type: 'start', now: 0 }, rng);
+    let now = 0;
+    for (let i = 0; i < 40 && g.phase !== 'podium'; i++) {
+      [g, now] = toChallenge(g, now, rng);
+      if (g.phase !== 'challenge') break;
+      expect(g.round!.category).toBe('spicy');
+      g = reduce(g, { type: 'judge', by: g.round!.judgeId, outcome: 'A', now: ++now }, rng);
+    }
+    expect(g.phase).toBe('podium');
+    expect(Object.values(g.totals).every((t) => t.sips === 0 && t.shots === 0)).toBe(true);
+  });
+
+  const q = { id: 'x1', category: 'geography' as const, type: 'SPOKEN_EXACT' as const, difficulty: 'M' as const, prompt: 'Our town?', answer: 'Here' };
+
+  it('each feature opens only itself', () => {
+    let g = newGame(3, { mode: 'classic', categories: availableCategories('classic', false) });
+    expect(reduce(g, { type: 'addCustom', question: q }).custom ?? []).toHaveLength(0);
+    g = reduce(g, { type: 'unlock', feature: 'spicy' });
+    expect(isUnlocked(g, 'spicy')).toBe(true);
+    expect(isUnlocked(g, 'party')).toBe(false);
+    expect(reduce(g, { type: 'addCustom', question: q }).custom ?? []).toHaveLength(0);
+    g = reduce(g, { type: 'unlock', feature: 'custom' });
+    expect(reduce(g, { type: 'addCustom', question: q }).custom).toHaveLength(1);
+  });
+
+  const played = (extra: Partial<Player> = {}) => {
+    let g = newGame(4, { mode: 'party', spicy: true, categories: availableCategories('party', true) }, extra);
+    for (const feature of ['party', 'spicy', 'custom'] as const) g = reduce(g, { type: 'unlock', feature });
+    return reduce(g, { type: 'start', now: 0 }, seededRng(1));
+  };
+
+  it('a video opens Party and Spicy for one game, own questions for the whole room', () => {
+    const g = reduce(played(), { type: 'rematch' });
+    expect(g.settings.mode).toBe('classic');
+    expect(g.settings.spicy).toBe(false);
+    expect(g.settings.categories).toEqual(availableCategories('classic', false));
+    expect(isUnlocked(g, 'party')).toBe(false);
+    expect(isUnlocked(g, 'spicy')).toBe(false);
+    expect(isUnlocked(g, 'custom')).toBe(true);
+  });
+
+  it('ending a game early keeps what was opened; Premium hosts always keep their settings', () => {
+    const early = reduce(played(), { type: 'backToLobby' });
+    expect(early.settings.mode).toBe('party');
+    expect(isUnlocked(early, 'spicy')).toBe(true);
+    const premium = reduce(played({ premium: true }), { type: 'rematch' });
+    expect(premium.settings.mode).toBe('party');
+    expect(premium.settings.spicy).toBe(true);
   });
 });

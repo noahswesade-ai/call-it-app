@@ -6,6 +6,7 @@ import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import type { GameState } from '@/game/engine';
 import type { Player } from '@/game/types';
 import { LANGUAGES, useI18n } from '@/i18n';
+import { SELLING } from '@/monetize/store';
 import { openPremium } from '@/monetize/openPremium';
 import { isBotId, useRoom } from '@/net/RoomProvider';
 import { useProfile } from '@/state/profile';
@@ -128,7 +129,7 @@ export function GameMenu({ state }: { state: GameState }) {
                       close();
                       router.push('/welcome');
                     })}
-                    {!profile.premium &&
+                    {SELLING && !profile.premium &&
                       item('crown', t('common.upgrade'), () => {
                         close();
                         openPremium('general');

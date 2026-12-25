@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
+import { setConnected } from './status';
 import type { ActionMessage, RoomTransport, StateMessage } from './transport';
 
 /**
@@ -53,6 +54,7 @@ export function createSupabaseTransport(code: string): RoomTransport {
   let requestCb: (() => void) | undefined;
   const queue: { event: string; payload: unknown }[] = [];
   let ready = false;
+  let wasReady = false;
 
   const channel = sb.channel(`room:${code}`, { config: { broadcast: { self: false, ack: false } } });
   channel
@@ -61,13 +63,25 @@ export function createSupabaseTransport(code: string): RoomTransport {
     .on('broadcast', { event: 'stateRequest' }, () => requestCb?.())
     .subscribe((status) => {
       if (status === 'SUBSCRIBED') {
+        if (!ready) setConnected(+1);
         ready = true;
         for (const m of queue.splice(0)) void channel.send({ type: 'broadcast', ...m });
+        // Back after losing the connection: catch up on anything missed.
+        if (wasReady) void channel.send({ type: 'broadcast', event: 'stateRequest', payload: {} });
+        wasReady = true;
+      } else {
+        // Lost the connection; the client reconnects by itself.
+        if (ready) setConnected(-1);
+        ready = false;
       }
     });
 
   const send = (event: string, payload: unknown) => {
-    if (!ready) queue.push({ event, payload });
+    if (!ready) {
+      // Heartbeats and old updates are worthless later; keep only the last few messages.
+      if (queue.length > 20) queue.shift();
+      queue.push({ event, payload });
+    }
     else void channel.send({ type: 'broadcast', event, payload });
   };
 
@@ -86,6 +100,8 @@ export function createSupabaseTransport(code: string): RoomTransport {
       requestCb = cb;
     },
     close: () => {
+      if (ready) setConnected(-1);
+      ready = false;
       void sb.removeChannel(channel);
     },
   };

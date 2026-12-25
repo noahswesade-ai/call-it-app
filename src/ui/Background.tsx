@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated';
-import { colors } from './theme';
+import { StageBackdrop } from './stage';
 import { useScreenSize } from '@/ui/screenSize';
 
 /** Little emojis floating gently up and down: devils for Spicy, drinks for Party. */
@@ -65,14 +65,23 @@ const FLOATERS: Partial<Record<Tint, string[]>> = {
 
 export type Tint = 'red' | 'green' | 'party' | 'spicy' | 'fire' | 'drinks' | 'drinksSpicy';
 
-export function Background({ tint }: { tint?: Tint }) {
+const TONES: Partial<Record<Tint, readonly [string, string, string]>> = {
+  red: ['#8A1F45', '#4F0F2B', '#290516'],
+  green: ['#17805A', '#0B4433', '#05241C'],
+  party: ['#7A1F78', '#410F52', '#1E0530'],
+  spicy: ['#7A1F78', '#410F52', '#1E0530'],
+  drinks: ['#7A1F78', '#410F52', '#1E0530'],
+  drinksSpicy: ['#7A1F78', '#410F52', '#1E0530'],
+  fire: ['#96330C', '#541A08', '#2A0B04'],
+};
+
+/** `stage`: 'home' = spotlights and a hill, 'show' = spotlights only. */
+export function Background({ tint, stage }: { tint?: Tint; stage?: 'home' | 'show' }) {
   const floaters = tint ? FLOATERS[tint] : undefined;
   const { width, height } = useScreenSize();
-  // A single solid colour (no gradients or moving shapes). Tints only swap the colour.
-  const bg =
-    tint === 'red' ? '#4A0E26' : tint === 'green' ? '#0C3A2C' : tint === 'party' || tint === 'spicy' || tint === 'drinks' || tint === 'drinksSpicy' ? '#3A0B48' : tint === 'fire' ? '#4A1608' : colors.bgBottom;
   return (
-    <View style={[StyleSheet.absoluteFill, { backgroundColor: bg }]} pointerEvents="none">
+    <View style={StyleSheet.absoluteFill} pointerEvents="none">
+      <StageBackdrop tones={tint && TONES[tint]} beams={!!stage} hill={stage === 'home'} />
       {floaters && DEVILS.map((d, i) => <Floater key={`base-${i}`} d={d} w={width} h={height} emoji={floaters[i % floaters.length]} />)}
       {/* Party + Spicy: every drink stays exactly where it is; devils pop up in extra spots. */}
       {tint === 'drinksSpicy' && EXTRA_DEVILS.map((d, i) => <PopFloater key={`devil-${i}`} d={d} w={width} h={height} emoji="😈" />)}

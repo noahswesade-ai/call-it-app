@@ -6,15 +6,16 @@ import { ALL_QUESTIONS } from '@/content/questions';
 import { randomStarterAvatar } from '@/avatar/catalog';
 import { createGame, reduce, type Action, type GameState } from '@/game/engine';
 import { randomId, roomCode } from '@/game/rng';
-import type { GameSettings, Player } from '@/game/types';
+import type { GameSettings, Pick, Player } from '@/game/types';
 import { useProfile } from '@/state/profile';
 import { broadcastAvailable, createBroadcastTransport } from './broadcastTransport';
 import { createSupabaseTransport, supabaseConfigured } from './supabase';
 import { useAccount } from '@/state/account';
 import { createRelayTransport, relayConfigured } from './relayTransport';
-import { publishable, type RoomTransport } from './transport';
+import type { RoomTransport } from './transport';
+import { beatMessage, betterOffset, diffMessage, fullMessage, receive, type SyncMessage } from './sync';
 import { compareStates } from './ordering';
-import { onRelayStatus } from './relayTransport';
+import { onOnlineStatus } from './status';
 
 /**
  * Runs a room on this phone.
@@ -33,7 +34,7 @@ interface RoomApi {
   connection?: Connection;
   /** Add this to Date.now() to get the host's clock. */
   clockOffset: number;
-  hostRoom: (opts: { practiceBots?: number; mode?: 'classic' | 'party' }) => string;
+  hostRoom: (opts: { practiceBots?: number; mode?: 'classic' | 'party'; partyUnlocked?: boolean }) => string;
   joinRoom: (code: string) => void;
   leaveRoom: () => void;
   dispatch: (action: Action) => void;
@@ -69,7 +70,10 @@ function saveSeen() {
   const ids = [...sessionSeen].slice(-SEEN_MAX);
   void AsyncStorage.setItem(SEEN_KEY, JSON.stringify(ids)).catch(() => {});
 }
-const PING_MS = 5000;
+const PING_MS = 8000;
+const BEAT_MS = 4000;
+/** Changes within this window travel together (five votes at once = one update). */
+const SEND_EVERY_MS = 50;
 /** A guest silent for this long is removed from the game. */
 const GONE_MS = 45_000;
 const CREATOR_GONE_MS = 180_000;
@@ -113,6 +117,9 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
   const botTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const isHostRef = useRef(false);
   const lastSeenRef = useRef<Record<string, number>>({});
+  const offsetRef = useRef<number | undefined>(undefined);
+  const betRef = useRef<Action | undefined>(undefined);
+  const [myBet, setMyBet] = useState<{ round?: number; pick: Pick }>();
   const joinLoopRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
 
   const me = useCallback(
@@ -142,12 +149,41 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  // Host: publish every change.
-  useEffect(() => {
-    if (isHost && state && transportRef.current) {
-      transportRef.current.publishState({ state: publishable(state), sentAt: Date.now() });
+  // Host: send every change as a small update; a full copy only when someone needs one.
+  const lastSentRef = useRef<GameState | undefined>(undefined);
+  const sendTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const wantFull = useRef(false);
+  const lastFullAt = useRef(0);
+  const flush = useCallback(() => {
+    sendTimer.current = undefined;
+    const s = stateRef.current;
+    const t = transportRef.current;
+    if (!s || !t || !isHostRef.current) return;
+    const last = lastSentRef.current;
+    if (wantFull.current || !last) {
+      wantFull.current = false;
+      lastFullAt.current = Date.now();
+      lastSentRef.current = s;
+      t.publishState(fullMessage(s, Date.now()));
+    } else if (last !== s) {
+      lastSentRef.current = s;
+      t.publishState(diffMessage(last, s, Date.now()));
     }
-  }, [isHost, state]);
+  }, []);
+  const scheduleSend = useCallback(
+    (delay: number) => {
+      if (!sendTimer.current) sendTimer.current = setTimeout(flush, delay);
+    },
+    [flush],
+  );
+  /** Someone asked for the whole game. Several phones asking at once get one shared answer. */
+  const sendFull = useCallback(() => {
+    wantFull.current = true;
+    scheduleSend(Math.max(0, Math.min(400, 400 - (Date.now() - lastFullAt.current))));
+  }, [scheduleSend]);
+  useEffect(() => {
+    if (isHost && state && transportRef.current) scheduleSend(SEND_EVERY_MS);
+  }, [isHost, state, scheduleSend]);
 
   // Guests: when did we last hear from the host? (The host re-sends the state every
   // few seconds as a heartbeat, so silence means the host's phone is away.)
@@ -178,11 +214,11 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
   // Is this phone connected to the relay? (Other transports count as always online.)
   const onlineRef = useRef(true);
   useEffect(() => {
-    if (connection !== 'relay') {
+    if (connection !== 'relay' && connection !== 'supabase') {
       onlineRef.current = true;
       return;
     }
-    return onRelayStatus((on) => {
+    return onOnlineStatus((on) => {
       onlineRef.current = on;
       if (on) lastStateAtRef.current = Date.now();
     });
@@ -246,9 +282,10 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
     if (!isHost) return;
     const t = setInterval(() => {
       if (stateRef.current && transportRef.current) {
-        transportRef.current.publishState({ state: publishable(stateRef.current), sentAt: Date.now() });
+        // Only if nothing is waiting to go out, or phones would think they missed an update.
+        if (!sendTimer.current && lastSentRef.current === stateRef.current) transportRef.current.publishState(beatMessage(stateRef.current, Date.now()));
       }
-    }, 4000);
+    }, BEAT_MS);
     return () => clearInterval(t);
   }, [isHost]);
 
@@ -297,21 +334,31 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
     }
   }, [isHost, state, applyLocal]);
 
+  /**
+   * The host's phone restarted and is asking to join its own room: it has forgotten the game,
+   * but we haven't. The first player in line hands it back, and it carries on as host.
+   */
+  const helpHostBackRef = useRef<(t: RoomTransport, a: Action) => void>(() => {});
+  helpHostBackRef.current = (transport, action) => {
+    const s = stateRef.current;
+    if (!s || isHostRef.current || action.type !== 'join' || action.player.id !== s.hostId) return;
+    const first = s.players.filter((p) => p.id !== s.hostId && !isBotId(p.id)).sort((a, b) => a.joinOrder - b.joinOrder)[0];
+    if (first?.id === profile.id) transport.publishState(fullMessage(s, Date.now() + (offsetRef.current ?? 0)));
+  };
+
   const attachHostHandlers = useCallback(
     (transport: RoomTransport) => {
       transport.onAction(({ action, from }) => {
-        if (!isHostRef.current) return; // handed hosting to someone else
+        if (!isHostRef.current) return helpHostBackRef.current(transport, action); // handed hosting to someone else
         if (from) lastSeenRef.current[from] = Date.now();
         if (action.type === 'ping') return;
         applyLocal(action);
       });
       transport.onStateRequest(() => {
-        if (isHostRef.current && stateRef.current) {
-          transport.publishState({ state: publishable(stateRef.current), sentAt: Date.now() });
-        }
+        if (isHostRef.current && stateRef.current) sendFull();
       });
     },
-    [applyLocal],
+    [applyLocal, sendFull],
   );
 
   /** Says goodbye to the room this phone is in (if any) and disconnects from it. Called before
@@ -322,7 +369,7 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
     if (t) {
       if (isHostRef.current && stateRef.current) {
         const next = reduce(stateRef.current, { type: 'leave', playerId: profile.id });
-        t.publishState({ state: publishable(next), sentAt: Date.now() });
+        t.publishState(fullMessage({ ...next, rev: (stateRef.current.rev ?? 0) + 1 }, Date.now()));
       } else {
         t.sendAction({ action: { type: 'leave', playerId: profile.id }, from: profile.id });
       }
@@ -331,6 +378,11 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
     botTimers.current.forEach(clearTimeout);
     botTimers.current = [];
     if (joinLoopRef.current) clearInterval(joinLoopRef.current);
+    clearTimeout(sendTimer.current);
+    sendTimer.current = undefined;
+    lastSentRef.current = undefined;
+    offsetRef.current = undefined;
+    betRef.current = undefined;
     transportRef.current = undefined;
     stateRef.current = undefined;
     isHostRef.current = false;
@@ -338,11 +390,12 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
   }, [profile.id]);
 
   const hostRoom = useCallback(
-    ({ practiceBots, mode = 'classic' }: { practiceBots?: number; mode?: 'classic' | 'party' }) => {
+    ({ practiceBots, mode = 'classic', partyUnlocked }: { practiceBots?: number; mode?: 'classic' | 'party'; partyUnlocked?: boolean }) => {
       dropRoom();
       const code = roomCode();
       const settings = { ...defaultSettings(), mode, categories: availableCategories(mode, false) };
       let game = createGame({ code, host: me(true), settings, bank: ALL_QUESTIONS });
+      if (partyUnlocked) game = reduce(game, { type: 'unlock', feature: 'party' });
       if (sessionSeen.size) game = reduce(game, { type: 'seen', ids: [...sessionSeen] });
       botsRef.current = new Set();
       if (practiceBots) {
@@ -370,7 +423,7 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
         setConnection(conn);
         if (transport) {
           attachHostHandlers(transport);
-          transport.onState((m) => handleStateRef.current(transport, m.state, m.sentAt));
+          transport.onState((m) => handleStateRef.current(transport, m));
         }
       }
       stateRef.current = game;
@@ -416,6 +469,7 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
       promoted = { ...promoted, rev: (s.rev ?? 0) + 1 };
       stateRef.current = promoted;
       isHostRef.current = true;
+      lastSentRef.current = undefined; // new host: everyone gets a full copy first
       lastSeenRef.current = {};
       setIsHost(true);
       setClockOffset(0);
@@ -426,9 +480,21 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
   );
 
   /** Every state message (guests and hosts both listen). */
-  const handleStateRef = useRef<(t: RoomTransport, s: GameState, sentAt: number) => void>(() => {});
-  handleStateRef.current = (transport, s, sentAt) => {
+  const handleStateRef = useRef<(t: RoomTransport, m: SyncMessage) => void>(() => {});
+  const lastAskRef = useRef(0);
+  handleStateRef.current = (transport, msg) => {
     const mine = stateRef.current;
+    const s = receive(mine, msg);
+    if (s === 'old') return;
+    if (s === 'missing') {
+      // We missed something: ask for a full copy (not more than twice a second).
+      if (Date.now() - lastAskRef.current > 500) {
+        lastAskRef.current = Date.now();
+        transport.requestState();
+      }
+      if (!isHostRef.current && mine && msg.kind !== 'full' && msg.hostId === mine.hostId) lastStateAtRef.current = Date.now();
+      return;
+    }
     // Newer, same or older than what we have? (Drops late, duplicate and stale copies,
     // and settles which phone is host if two ever claim it.)
     const cmp = mine ? compareStates(s, mine) : 1;
@@ -446,7 +512,12 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
     }
     if (cmp < 0) return; // older than what's on screen: ignore it
     lastStateAtRef.current = Date.now();
-    setClockOffset(sentAt - Date.now());
+    if (mine && mine.hostId !== s.hostId) offsetRef.current = undefined;
+    const offset = betterOffset(offsetRef.current, msg.sentAt - Date.now());
+    if (offset !== offsetRef.current) {
+      offsetRef.current = offset;
+      setClockOffset(offset);
+    }
     if (cmp === 0) return; // a heartbeat of the state we already show
     // Host migration: if the host left and we're next in line, take over.
     if (s.hostId === profile.id) return becomeHost(transport, s);
@@ -479,7 +550,8 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
       isHostRef.current = false;
       setIsHost(false);
       lastStateAtRef.current = Date.now();
-      transport.onState((m) => handleStateRef.current(transport, m.state, m.sentAt));
+      transport.onState((m) => handleStateRef.current(transport, m));
+      transport.onAction(({ action }) => helpHostBackRef.current(transport, action));
       startJoinLoop(transport);
     },
     [startJoinLoop, dropRoom],
@@ -494,8 +566,19 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
 
   const dispatch = useCallback(
     (action: Action) => {
-      if (isHostRef.current) applyLocal(action);
-      else transportRef.current?.sendAction({ action, from: profile.id });
+      if (isHostRef.current) return applyLocal(action);
+      transportRef.current?.sendAction({ action, from: profile.id });
+      if (action.type !== 'bet') return;
+      // Show my own vote straight away instead of waiting for the host's answer, and send it
+      // again if the host's answer never comes (a message lost on bad Wi-Fi).
+      betRef.current = action;
+      setMyBet({ round: stateRef.current?.round?.number, pick: action.pick });
+      let tries = 0;
+      const again = setInterval(() => {
+        const s = stateRef.current;
+        if (betRef.current !== action || s?.phase !== 'betting' || s.round?.bets[profile.id] === action.pick || ++tries > 4) return clearInterval(again);
+        transportRef.current?.sendAction({ action: { ...action, now: Date.now() }, from: profile.id });
+      }, 1200);
     },
     [applyLocal, profile.id],
   );
@@ -519,16 +602,27 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
     const transport = transportRef.current;
     if (!isHost || !state || !transport || state.hostId === profile.id) return;
     if (!state.players.some((p) => p.id === profile.id)) return; // we left: leaveRoom handles it
-    transport.publishState({ state: publishable(state), sentAt: Date.now() });
+    clearTimeout(sendTimer.current);
+    sendTimer.current = undefined;
+    lastSentRef.current = undefined;
+    transport.publishState(fullMessage(state, Date.now()));
     isHostRef.current = false;
     setIsHost(false);
     lastStateAtRef.current = Date.now();
     startJoinLoop(transport);
   }, [isHost, state, profile.id, startJoinLoop]);
 
+  // My vote as I tapped it, until the host's phone confirms it.
+  const shown = useMemo(() => {
+    const r = state?.round;
+    if (isHost || !state || !r || state.phase !== 'betting' || !myBet || myBet.round !== r.number) return state;
+    if (r.bets[profile.id] === myBet.pick || !r.bettors.includes(profile.id)) return state;
+    return { ...state, round: { ...r, bets: { ...r.bets, [profile.id]: myBet.pick } } };
+  }, [state, isHost, myBet, profile.id]);
+
   const api = useMemo<RoomApi>(
     () => ({
-      state,
+      state: shown,
       myId: profile.id,
       isHost,
       connection,
@@ -538,9 +632,9 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
       leaveRoom,
       dispatch,
       onlineAvailable: (supabaseConfigured() && process.env.EXPO_PUBLIC_ROOMS_VIA_SUPABASE === '1') || relayConfigured() || broadcastAvailable(),
-      hostAway: !isHost && !!state && state.phase !== 'lobby' && (stale || !!state.paused),
+      hostAway: !isHost && !!shown && shown.phase !== 'lobby' && (stale || !!shown.paused),
     }),
-    [state, profile.id, isHost, connection, clockOffset, hostRoom, joinRoom, leaveRoom, dispatch, stale],
+    [shown, profile.id, isHost, connection, clockOffset, hostRoom, joinRoom, leaveRoom, dispatch, stale],
   );
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;

@@ -10,7 +10,7 @@ export interface CategoryInfo {
   description: string;
   /** Only on the wheel in Party mode. */
   partyOnly?: boolean;
-  /** Only when the Spicy toggle is on. */
+  /** Only when the Spicy toggle is on (with or without Party mode). */
   spicyOnly?: boolean;
   /** Not yet playable in this build; hidden from the wheel. */
   comingSoon?: boolean;
@@ -28,7 +28,7 @@ const RAW: Raw[] = [
   { id: 'minigame', emoji: '🎮', color: '#00C2C7', comingSoon: true },
   { id: 'kyf', emoji: '👯', color: '#FFC83D' },
   { id: 'party', emoji: '🍻', color: '#FF4D4D', partyOnly: true },
-  { id: 'spicy', emoji: '🌶️', color: '#E0245E', partyOnly: true, spicyOnly: true },
+  { id: 'spicy', emoji: '🌶️', color: '#E0245E', spicyOnly: true },
 ];
 
 /** Label and description follow the phone's language (read each time they're shown). */

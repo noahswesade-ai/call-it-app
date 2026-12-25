@@ -1,14 +1,23 @@
 /**
  * Purchases and ads (PLAN.md §6–7).
  *
- * PLACEHOLDER: RevenueCat and AdMob need native modules (a development build,
+ * Ads are real in the phone app (ads.native.ts). PLACEHOLDER: purchases (RevenueCat) need native modules (a development build,
  * not Expo Go) and real account keys. Until those exist, every function here
  * simulates success so the whole app can be played and tested. When the owner
  * has created the accounts, replace the bodies below with the real SDK calls;
  * the rest of the app only talks to this file.
  */
 
+import { adsLive, interstitialAd, rewardedAd, type AdResult } from './ads';
+
 export const STORE_IS_PLACEHOLDER = true;
+
+/**
+ * Is anything for sale? While false, the app shows no prices, coin packs or Premium offers at
+ * all (Apple rejects buy buttons that don't work). Premium still comes from promo codes and
+ * gifts, and Party, Spicy and own questions each open with a video (unlock.ts).
+ */
+export const SELLING = !STORE_IS_PLACEHOLDER;
 
 export const PREMIUM_PRICE = '$4.99';
 
@@ -61,17 +70,17 @@ export async function purchaseTokenPack(_id: string): Promise<boolean> {
   return !STORE_IS_PLACEHOLDER;
 }
 
-export async function showRewardedAd(): Promise<boolean> {
-  // TODO(AdMob): RewardedAd.load() / show(); resolve true on EARNED_REWARD
-  return true;
+/** A video for a reward. 'unavailable' = no ad to show right now (never the player's fault). */
+export async function showRewardedAd(): Promise<AdResult> {
+  // Web preview and Expo Go have no ads: give the reward so the flow can be tested.
+  return adsLive() ? rewardedAd() : 'done';
 }
 
 /**
- * End-of-game interstitial (skippable after 5s). Shown once per game, only on a free
- * host's phone, after the last round and before the final standings (see AdBreak.tsx);
- * guests never see ads (see the Goals doc: growth & monetization).
+ * The skippable ad after the last round (only on a free host's phone, before the final
+ * standings) and for an extra question swap (see AdBreak.tsx). If no ad is available the
+ * game simply carries on.
  */
-export async function showEndOfGameAd(skip: boolean): Promise<void> {
-  if (skip) return;
-  // TODO(AdMob): InterstitialAd.load() / show()
+export async function showEndOfGameAd(): Promise<void> {
+  await interstitialAd();
 }

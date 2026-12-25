@@ -13,6 +13,7 @@ import { Icon, type IconName } from '@/ui/Icon';
 import { Button, tap } from '@/ui/kit';
 import { PopIn } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
+import { SELLING } from './store';
 import { openPremium, premiumPrompts, type PremiumReason } from './openPremium';
 
 /**
@@ -60,7 +61,7 @@ function useNudgeContext() {
   const inRoom = path === '/room' && !!state;
   const roomMenu = inRoom && (state!.phase === 'lobby' || state!.phase === 'podium');
   const onMenu = MENU_SCREENS.includes(path) || roomMenu;
-  const free = loaded && !profile.premium;
+  const free = SELLING && loaded && !profile.premium;
   return { path, phase: inRoom ? state!.phase : undefined, onMenu, free, introPending: shouldShowIntro(profile.seenIntro) };
 }
 
@@ -97,7 +98,7 @@ export function UpgradeButton() {
  */
 export function UpgradeSpace() {
   const { profile, loaded } = useProfile();
-  if (!loaded || profile.premium) return null;
+  if (!SELLING || !loaded || profile.premium) return null;
   return <View style={{ height: 26 }} />;
 }
 

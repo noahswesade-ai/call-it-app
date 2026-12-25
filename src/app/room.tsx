@@ -1,11 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { t } from '@/i18n';
 import { useEffect, useRef, useState } from 'react';
-import Animated, { ZoomIn, SlideInRight, FadeIn } from 'react-native-reanimated';
+import Animated, { SlideInRight, FadeIn } from 'react-native-reanimated';
 import { useRoom } from '@/net/RoomProvider';
 import { useProfile } from '@/state/profile';
 import { Lobby } from '@/room/Lobby';
 import { BetsReveal, Betting, Challenge, Matchup, Result, Spin, UnderdogOverlay, myResultTint } from '@/room/Phases';
+import { UnderdogWin, useUnderdogWin } from '@/room/UnderdogWin';
 import { Podium } from '@/room/Podium';
 import { TimerBar } from '@/room/TimerBar';
 import { ContinuePrompt, ContinueTapArea, waitsForHost } from '@/room/Continue';
@@ -13,6 +14,7 @@ import { actingHostId, host as hostOf } from '@/game/engine';
 import { preloadSounds } from '@/ui/sound';
 import { GameMenu } from '@/room/GameMenu';
 import { MidGameAdBreak } from '@/monetize/AdBreak';
+import { SELLING } from '@/monetize/store';
 import { WEB_GUEST } from '@/state/webGuest';
 
 const playerName = (s: { players: { id: string; name: string }[] }, id: string) => s.players.find((p) => p.id === id)?.name ?? t('ph.theHost');
@@ -28,6 +30,7 @@ import { Logo } from '@/ui/Logo';
 /** One screen for the whole game; each phase animates in as the host's state changes. */
 export default function Room() {
   const { state, myId, leaveRoom, joinRoom, isHost, dispatch, hostAway } = useRoom();
+  const win = useUnderdogWin(state);
   const [waitedLong, setWaitedLong] = useState(false);
   // The room code lives in the address (…/room?code=ABCD), so a copied address works
   // as an invite and a reloaded page reconnects to the same room (a host who reloads
@@ -101,7 +104,7 @@ export default function Room() {
     return (
       <Screen style={{ justifyContent: 'center' }}>
         <H1 style={{ textAlign: 'center' }}>{t('room.full')}</H1>
-        <Body style={{ textAlign: 'center' }}>{t('room.fullBody')}</Body>
+        <Body style={{ textAlign: 'center' }}>{t(SELLING ? 'room.fullBody' : 'room.fullBodyFree')}</Body>
         <Button label={t('join.back')} onPress={back} />
       </Screen>
     );
@@ -122,7 +125,8 @@ export default function Room() {
       case 'challenge':
         return <Challenge state={state} />;
       case 'result':
-        return <Result state={state} />;
+        // The full-screen Underdog moment plays first; the results wait behind it.
+        return win.showing ? null : <Result state={state} />;
       case 'podium':
         return <Podium state={state} />;
     }
@@ -133,22 +137,28 @@ export default function Room() {
       ? 'fire'
       : state.phase === 'result'
       ? myResultTint(state, myId)
-      : state.settings.mode === 'party' && (state.phase === 'lobby' || state.phase === 'podium')
-        ? state.settings.spicy
-          ? 'drinksSpicy'
-          : 'drinks'
+      : state.phase === 'lobby' || state.phase === 'podium'
+        ? state.settings.mode === 'party'
+          ? state.settings.spicy
+            ? 'drinksSpicy'
+            : 'drinks'
+          : state.settings.spicy
+            ? 'spicy'
+            : undefined
         : undefined;
   const entering =
-    state.phase === 'matchup' ? ZoomIn.duration(350) : state.phase === 'lobby' ? FadeIn.duration(300) : SlideInRight.duration(320);
+    state.phase === 'matchup' || state.phase === 'lobby' ? FadeIn.duration(300) : SlideInRight.duration(320);
 
   return (
     <Screen
       scroll
       style={{ flexGrow: 1 }}
       tint={tint}
+      stage={state.phase === 'matchup' && !isFinalRound(state) ? 'show' : undefined}
       overlay={
         <>
           {state.phase === 'betsReveal' && <UnderdogOverlay key={state.round?.number} state={state} />}
+          {win.showing && <UnderdogWin key={state.round?.number} state={state} onDone={win.done} />}
           {actingHostId(state) === myId && waitsForHost(state) && <ContinueTapArea state={state} onContinue={() => dispatch({ type: 'next', now: Date.now() })} />}
           {hostAway && <HostAway name={hostOf(state)?.name ?? t('ph.theHost')} />}
           {inRoom && <GameMenu state={state} />}
@@ -156,7 +166,7 @@ export default function Room() {
         </>
       }
       footer={
-        state.phaseEndsAt !== undefined && phaseDuration(state) ? (
+        win.showing ? undefined : state.phaseEndsAt !== undefined && phaseDuration(state) ? (
           <TimerBar key={`${state.phase}-${state.round?.number}`} endsAt={state.phaseEndsAt} total={phaseDuration(state)!} />
         ) : waitsForHost(state) ? (
           <ContinuePrompt state={state} isHost={actingHostId(state) === myId} hostName={playerName(state, actingHostId(state))} />

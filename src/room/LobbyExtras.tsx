@@ -10,73 +10,74 @@ import type { Category, Difficulty, Question, QuestionType } from '@/game/types'
 import { Button, LiftRing, Segmented, tap, useLift } from '@/ui/kit';
 import { PopIn, Pulse } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
-import { CUSTOM_ONLY_MIN, lobbyIsPremium, type GameState } from '@/game/engine';
+import { CUSTOM_ONLY_MIN, isUnlocked, type GameState } from '@/game/engine';
 import { router } from 'expo-router';
 import { useProfile } from '@/state/profile';
 import { MyQuestionsList } from './MyQuestions';
 import { isAllowedQuestion } from '@/content/moderation';
 import { useRoom } from '@/net/RoomProvider';
 import { Icon, IconLabel, type IconName } from '@/ui/Icon';
-import { openPremium } from '@/monetize/openPremium';
+import { unlockWithAd } from '@/monetize/unlock';
+import { WEB_GUEST } from '@/state/webGuest';
 
 /**
- * The two big Party / Spicy switches. Always on the lobby screen (never hidden in the
- * settings) so everyone sees what Premium unlocks: locked tiles glow and lead to the
- * paywall.
+ * The two big Party / Spicy switches, independent of each other. Always on the lobby screen.
+ * Without Premium, a locked one opens for a game with a short video.
  */
 export function ModeTiles({
   party,
   spicy,
-  locked,
-  premiumLock = locked,
+  partyLocked,
+  spicyLocked,
+  busy,
   interactive,
   onParty,
   onSpicy,
-  onLocked,
 }: {
   party: boolean;
   spicy: boolean;
-  locked: boolean;
-  /** Show the small lock badge (the room isn't Premium), even if a free trial game is left. */
-  premiumLock?: boolean;
+  /** Needs a video (or Premium) before it can be switched on. */
+  partyLocked: boolean;
+  spicyLocked: boolean;
+  /** A video is loading or playing. */
+  busy?: boolean;
   interactive: boolean;
   onParty?: (v: boolean) => void;
   onSpicy?: (v: boolean) => void;
-  onLocked?: () => void;
 }) {
   return (
     <View style={styles.tiles}>
       <Tile
         on={party}
-        locked={locked}
-        premiumLock={premiumLock}
-        interactive={interactive}
+        locked={partyLocked}
+        interactive={interactive && !busy}
         emoji=""
         icon="beer"
         title={t('home.party')}
         sub={t('lx.partySub')}
         colorsOn={['#B03A8C', '#5B2A9E']}
-        onPress={() => (locked ? onLocked?.() : onParty?.(!party))}
+        onPress={() => onParty?.(!party)}
       />
       <Tile
-        on={party && spicy}
-        locked={locked}
-        premiumLock={premiumLock}
-        interactive={interactive}
+        on={spicy}
+        locked={spicyLocked}
+        interactive={interactive && !busy}
         emoji="🌶️"
         title="Spicy"
         sub={t('lx.spicySub')}
         colorsOn={['#D8434F', '#8E1F4A']}
-        onPress={() => (locked ? onLocked?.() : onSpicy?.(!(party && spicy)))}
+        onPress={() => onSpicy?.(!spicy)}
       />
     </View>
   );
 }
 
+/** What opening a locked feature takes: a video in the app, the app itself on the website. */
+const unlockText = () => t(WEB_GUEST ? 'web.getApp' : 'lx.watchUnlock');
+
 function Tile({
   on,
   locked,
-  premiumLock,
   interactive,
   emoji,
   icon,
@@ -87,7 +88,6 @@ function Tile({
 }: {
   on: boolean;
   locked: boolean;
-  premiumLock?: boolean;
   interactive: boolean;
   emoji: string;
   icon?: IconName;
@@ -110,18 +110,13 @@ function Tile({
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.tileTitle}>{title}</Text>
-        <Text style={styles.tileSub}>{locked ? t('lx.unlock') : sub}</Text>
+        <Text style={styles.tileSub}>{locked ? unlockText() : sub}</Text>
       </View>
       <ModeSwitch on={on} locked={locked} />
-      {premiumLock && (
-        <View style={styles.tileLock} accessibilityLabel="Premium">
-          <Icon name="lock" size={11} color={colors.ink} strokeWidth={2.8} />
-        </View>
-      )}
     </View>
   );
-  const pulsing = locked || !on;
-  const tappable = interactive || locked;
+  const pulsing = interactive && !on;
+  const tappable = interactive;
   const { scaleStyle, ringStyle, handlers } = useLift(tappable);
   return (
     <Pressable
@@ -171,29 +166,38 @@ const KINDS: { value: QuestionType; label: string; hint: string }[] = [
 ];
 
 /**
- * "Add your own questions": on every lobby screen. In a Premium lobby (the host has
- * Premium) it opens the sheet; otherwise it's dimmed with a lock and leads to Premium.
+ * "Add your own questions": on every lobby screen, whatever the mode. Open when the host has
+ * Premium or watched a video for this room; until then the host's card offers the video.
  */
 export function AddQuestionButton({ state }: { state: GameState }) {
   const [open, setOpen] = useState(false);
-  const premium = lobbyIsPremium(state);
+  const { isHost, dispatch } = useRoom();
+  const [busy, setBusy] = useState(false);
+  const unlocked = isUnlocked(state, 'custom');
+  const onPress = async () => {
+    tap('medium');
+    if (unlocked) return setOpen(true);
+    setBusy(true);
+    const ok = await unlockWithAd();
+    setBusy(false);
+    if (!ok) return;
+    dispatch({ type: 'unlock', feature: 'custom' });
+    setOpen(true);
+  };
   const count = state.custom?.length ?? 0;
   const { scaleStyle, ringStyle, handlers } = useLift();
   return (
     <>
       <Pressable
         {...handlers}
-        onPress={() => {
-          tap('medium');
-          if (premium) setOpen(true);
-          else openPremium('custom');
-        }}
+        disabled={busy || (!unlocked && !isHost)}
+        onPress={() => void onPress()}
         accessibilityRole="button"
-        accessibilityLabel={premium ? t('lx.addOwn') : t('lx.addOwnPremium')}
+        accessibilityLabel={t('lx.addOwn')}
       >
         <Animated.View style={scaleStyle}>
           <LiftRing style={ringStyle} radius={20} />
-          <AddCard locked={!premium} count={count} />
+          <AddCard locked={!unlocked} isHost={isHost} count={count} />
         </Animated.View>
       </Pressable>
       <AddQuestionSheet state={state} visible={open} onClose={() => setOpen(false)} />
@@ -204,7 +208,7 @@ export function AddQuestionButton({ state }: { state: GameState }) {
 /** Examples that rotate inside the button: shows what "your own questions" feel like. */
 const EXAMPLES = ['lx.ex1', 'lx.ex2', 'lx.ex3', 'lx.ex4', 'lx.ex5'] as const;
 
-function AddCard({ locked, count }: { locked: boolean; count: number }) {
+function AddCard({ locked, isHost, count }: { locked: boolean; isHost: boolean; count: number }) {
   const [i, setI] = useState(0);
   const fade = useSharedValue(1);
   const sweep = useSharedValue(0);
@@ -242,7 +246,7 @@ function AddCard({ locked, count }: { locked: boolean; count: number }) {
         </Animated.View>
         {locked && (
           <View style={styles.addPremium}>
-            <IconLabel icon="crown" textStyle={styles.addPremiumText}>{t('lx.unlock')}</IconLabel>
+            <IconLabel icon={isHost ? 'unlock' : 'lock'} textStyle={styles.addPremiumText}>{isHost ? unlockText() : t('lx.hostUnlocks')}</IconLabel>
           </View>
         )}
       </View>

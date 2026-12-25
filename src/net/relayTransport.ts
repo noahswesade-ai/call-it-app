@@ -1,4 +1,5 @@
 import mqtt, { type MqttClient } from 'mqtt';
+import { setConnected } from './status';
 import type { ActionMessage, RoomTransport, StateMessage } from './transport';
 
 /**
@@ -22,7 +23,8 @@ const RELAY_URLS: string[] = String(process.env.EXPO_PUBLIC_RELAY_URL ?? '')
   .split(',')
   .map((s: string) => s.trim())
   .filter(Boolean);
-const PREFIX = 'underdog-party-game-v1';
+// v2: phones exchange small updates (sync.ts). Not readable by older copies of the game.
+const PREFIX = 'underdog-party-game-v2';
 
 export function relayConfigured(): boolean {
   return RELAY_URLS.length > 0;
@@ -31,19 +33,6 @@ export function relayConfigured(): boolean {
 type Envelope = { id: string; data: unknown };
 
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-
-/** Live count of connected brokers, for the lobby's online indicator. */
-let connectedCount = 0;
-const statusListeners = new Set<(online: boolean) => void>();
-function setConnected(delta: number) {
-  connectedCount = Math.max(0, connectedCount + delta);
-  statusListeners.forEach((l) => l(connectedCount > 0));
-}
-export function onRelayStatus(cb: (online: boolean) => void): () => void {
-  statusListeners.add(cb);
-  cb(connectedCount > 0);
-  return () => statusListeners.delete(cb);
-}
 
 export function createRelayTransport(code: string): RoomTransport {
   const base = `${PREFIX}/${code}`;
@@ -97,7 +86,8 @@ export function createRelayTransport(code: string): RoomTransport {
 
   return {
     kind: 'relay',
-    publishState: (msg) => send(topics.state, msg, true),
+    // Only full copies are kept by the server for late joiners; small updates aren't.
+    publishState: (msg) => send(topics.state, msg, msg.kind === 'full'),
     sendAction: (msg) => send(topics.action, msg),
     requestState: () => send(topics.hello, {}),
     onState: (cb) => {

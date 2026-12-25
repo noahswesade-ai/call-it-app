@@ -17,6 +17,7 @@ import { Haptics } from '@/ui/prefs';
 import { Background, type Tint } from './Background';
 import { useScreenSize } from './screenSize';
 import { A_COLOR as A, B_COLOR as B, colors, fonts } from './theme';
+import { INK } from './theme';
 import { bounce, Pulse } from '@/ui/motion';
 import { Icon, type IconName } from './Icon';
 
@@ -56,6 +57,7 @@ export function Screen({
   tint,
   footer,
   overlay,
+  stage,
 }: {
   children: React.ReactNode;
   scroll?: boolean;
@@ -65,11 +67,13 @@ export function Screen({
   footer?: React.ReactNode;
   /** Full-screen layer drawn above everything (e.g. the Underdog takeover). */
   overlay?: React.ReactNode;
+  /** Spotlights behind the content (home, player reveal). */
+  stage?: 'home' | 'show';
 }) {
   const pad = footer ? { paddingBottom: 90 } : null;
   return (
     <View style={{ flex: 1, backgroundColor: colors.bgBottom }}>
-      <Background tint={tint} />
+      <Background tint={tint} stage={stage} />
       <SafeAreaView style={{ flex: 1 }}>
         {scroll ? (
           <AutoFit style={[style, pad]}>{children}</AutoFit>
@@ -160,20 +164,20 @@ export function LiftRing({ style, radius = 16, color = colors.white }: { style: 
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'a' | 'b' | 'green' | 'cyan' | 'party';
 
-const VARIANTS: Record<Variant, { face: string; lip: string; text: string }> = {
-  primary: { face: colors.gold, lip: colors.goldLip, text: colors.ink },
-  secondary: { face: colors.surfaceHi, lip: '#250A45', text: colors.white },
-  ghost: { face: 'transparent', lip: 'transparent', text: colors.white },
-  danger: { face: colors.red, lip: colors.redLip, text: colors.white },
-  a: { face: colors.pink, lip: colors.pinkLip, text: colors.white },
-  b: { face: colors.cyan, lip: colors.cyanLip, text: colors.ink },
-  green: { face: colors.green, lip: colors.greenLip, text: colors.ink },
-  cyan: { face: colors.cyan, lip: colors.cyanLip, text: colors.ink },
-  // Party mode: a dark pink that leans purple, matching the logo's purple.
-  party: { face: '#9C2A7E', lip: '#5A0D45', text: colors.white },
+const VARIANTS: Record<Variant, { face: readonly [string, string, string]; lip: string; text: string }> = {
+  primary: { face: ['#FFD984', '#F0AE33', '#E29A20'], lip: '#8D5206', text: '#2A0B00' },
+  secondary: { face: ['#8A55D6', '#6231AE', '#53269A'], lip: '#2D1160', text: colors.white },
+  ghost: { face: ['transparent', 'transparent', 'transparent'], lip: 'transparent', text: colors.white },
+  danger: { face: ['#FF8080', '#E03A3A', '#CB2C2C'], lip: '#7A1414', text: colors.white },
+  a: { face: ['#FF8A9E', '#E8486A', '#D5385A'], lip: '#7D1730', text: colors.white },
+  b: { face: ['#4FB8F5', '#1F86D4', '#1873BD'], lip: '#0B3F74', text: colors.white },
+  green: { face: ['#7CF0BA', '#35CB89', '#25B577'], lip: '#0D6640', text: colors.ink },
+  cyan: { face: ['#4FB8F5', '#1F86D4', '#1873BD'], lip: '#0B3F74', text: colors.white },
+  party: { face: ['#FF7AB6', '#DD3F8D', '#C52F7A'], lip: '#74103F', text: colors.white },
 };
 
-const LIP = 6;
+const LIP = 12;
+const SMALL_LIP = 5;
 
 /** Game button with a slim darker lip: the face sinks onto it when pressed. */
 export function Button({
@@ -203,11 +207,12 @@ export function Button({
   big?: boolean;
 }) {
   const v = VARIANTS[variant];
+  const lip = small ? SMALL_LIP : LIP;
+  const radius = small ? 13 : 21;
+  const frame = small ? 3 : 4.5;
   const press = useSharedValue(0);
-  const faceStyle = useAnimatedStyle(() => ({ transform: [{ translateY: press.value * (LIP - 1) }] }));
+  const faceStyle = useAnimatedStyle(() => ({ transform: [{ translateY: press.value * (lip - 2) }] }));
   const ghost = variant === 'ghost';
-  const lip = small ? 4 : LIP;
-  const radius = small ? 12 : 16;
   const lifts = !small && !disabled;
   const { scaleStyle, ringStyle, handlers } = useLift(lifts);
 
@@ -234,24 +239,26 @@ export function Button({
       style={[{ opacity: disabled ? 0.45 : 1 }, style]}
     >
       <Animated.View style={scaleStyle}>
-        {lifts && <LiftRing style={ringStyle} radius={radius} color={variant === 'primary' ? colors.white : colors.gold} />}
-        <View style={[styles.lip, !ghost && styles.lipShadow, { backgroundColor: v.lip, borderRadius: radius, paddingBottom: ghost ? 0 : lip }]}>
+        {lifts && <LiftRing style={ringStyle} radius={radius + frame} color={variant === 'primary' ? colors.white : colors.gold} />}
+        <View style={ghost ? null : [styles.frame, !small && styles.frameBig, { padding: frame, borderRadius: radius + frame }]}>
+        <View style={[styles.lip, !ghost && small && styles.lipShadow, { backgroundColor: v.lip, borderRadius: radius, paddingBottom: ghost ? 0 : lip }]}>
           <Animated.View
             style={[
               styles.face,
               small && styles.faceSmall,
               big && styles.faceBig,
-              { backgroundColor: v.face, borderRadius: radius },
+              { backgroundColor: ghost ? 'transparent' : v.face[1], borderRadius: radius },
               ghost && styles.ghost,
               faceStyle,
             ]}
           >
             {!ghost && (
-              <LinearGradient
-                pointerEvents="none"
-                colors={['rgba(255,255,255,0.22)', 'rgba(255,255,255,0)']}
-                style={[styles.sheen, { borderTopLeftRadius: radius, borderTopRightRadius: radius }]}
-              />
+              <>
+                <LinearGradient pointerEvents="none" colors={v.face} locations={[0, 0.6, 1]} style={StyleSheet.absoluteFill} />
+                {/* Light catches the top edge, the bottom edge falls into shadow. */}
+                <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.edge, small && styles.edgeSmall, { borderRadius: radius }]} />
+                <LinearGradient pointerEvents="none" colors={['rgba(255,255,255,0.42)', 'rgba(255,255,255,0.03)']} style={small ? styles.glossSmall : styles.gloss} />
+              </>
             )}
             {loading ? (
               <ActivityIndicator color={v.text} />
@@ -265,6 +272,7 @@ export function Button({
               </>
             )}
           </Animated.View>
+        </View>
         </View>
         {sticker ? (
           <View pointerEvents="none" style={styles.stickerWrap}>
@@ -428,7 +436,12 @@ const styles = StyleSheet.create({
   stickerText: { color: colors.ink, fontFamily: fonts.display, fontSize: 14, letterSpacing: 0.3 },
   // Subtle depth: a soft shadow under the button, a slim darker lip, and a light top sheen.
   lipShadow: { shadowColor: '#000', shadowOpacity: 0.35, shadowRadius: 6, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
-  sheen: { position: 'absolute', left: 0, right: 0, top: 0, height: '55%' },
+  frame: { backgroundColor: INK, borderWidth: 1, borderColor: 'rgba(166,123,224,0.35)' },
+  frameBig: { shadowColor: '#000', shadowOpacity: 0.6, shadowRadius: 12, shadowOffset: { width: 0, height: 13 }, elevation: 10 },
+  edge: { borderTopWidth: 4, borderBottomWidth: 5, borderTopColor: 'rgba(255,255,255,0.6)', borderBottomColor: 'rgba(0,0,0,0.16)' },
+  edgeSmall: { borderTopWidth: 2, borderBottomWidth: 2.5 },
+  gloss: { position: 'absolute', left: 12, right: 12, top: 6, height: 17, borderRadius: 12 },
+  glossSmall: { position: 'absolute', left: 8, right: 8, top: 3, height: 10, borderRadius: 7 },
   face: {
     minHeight: 54,
     alignItems: 'center',

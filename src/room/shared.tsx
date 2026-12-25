@@ -20,6 +20,21 @@ export function useTimeLeft(endsAt: number | undefined): number {
   return Math.max(0, endsAt - (now + clockOffset));
 }
 
+/** Whole seconds left: redraws once a second instead of ten times. */
+export function useSecondsLeft(endsAt: number | undefined): number {
+  const { clockOffset } = useRoom();
+  const read = () => (endsAt === undefined ? 0 : Math.max(0, Math.ceil((endsAt - Date.now() - clockOffset) / 1000)));
+  const [secs, setSecs] = useState(read);
+  useEffect(() => {
+    setSecs(read());
+    if (endsAt === undefined) return;
+    const t = setInterval(() => setSecs(read()), 200);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [endsAt, clockOffset]);
+  return secs;
+}
+
 export function playerById(state: GameState, id: string | undefined): Player | undefined {
   return state.players.find((p) => p.id === id);
 }

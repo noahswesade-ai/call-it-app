@@ -1,7 +1,8 @@
+import { SELLING } from '@/monetize/store';
 import { openPremium } from '@/monetize/openPremium';
 import { t, useI18n } from '@/i18n';
 import { localizeQuestion } from '@/content/translations';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Haptics } from '@/ui/prefs';
@@ -17,8 +18,10 @@ import { Button, Dim, LiftRing, Pill, Row, tap, useLift } from '@/ui/kit';
 import { Bob, FadeIn, PopIn, Pulse, Shake, SlideIn, Sway, Wobble } from '@/ui/motion';
 import { A_COLOR, A_LIP, B_COLOR, B_LIP, colors, fonts } from '@/ui/theme';
 import { CountdownRing, DangerVignette, EmojiRain, GrowBar, Slam, Sunburst } from './fx';
-import { PlayerBadge, playerById, useTimeLeft } from './shared';
+import { PlayerBadge, playerById, useSecondsLeft, useTimeLeft } from './shared';
 import { Wheel } from './Wheel';
+import { css, FightCard, FramedText, nameSize, TagPill, VsBox } from '@/ui/stage';
+import { useScreenSize } from '@/ui/screenSize';
 import { CategoryIcon } from '@/content/CategoryIcon';
 import { UnderdogAlert, UnderdogTag, UnderdogVictory } from './Underdog';
 import { FinalUnderdogAlert } from './Jackpot';
@@ -105,57 +108,102 @@ function CategoryLine({ state }: { state: GameState }) {
   );
 }
 
-/** One challenger on a colored, tilted panel. */
-function Fighter({ state, id, side, size = 120, mood }: { state: GameState; id: string; side: 'A' | 'B'; size?: number; mood?: any }) {
-  const p = playerById(state, id);
-  const color = side === 'A' ? A_COLOR : B_COLOR;
-  return (
-    <View style={[styles.fighter, { backgroundColor: color, transform: [{ rotate: side === 'A' ? '-4deg' : '4deg' }] }]}>
-      <Bob amount={5} duration={700} delay={side === 'A' ? 0 : 200}>
-        {p && (
-          <Sway deg={4}>
-            <AnimalAvatar avatar={p.avatar} size={size} mood={mood} premium={p.premium} />
-          </Sway>
-        )}
-      </Bob>
-      <Text style={styles.fighterName} numberOfLines={1}>
-        {p?.premium ? '👑 ' : ''}
-        {p?.name}
-      </Text>
-    </View>
-  );
-}
-
-function VsBadge({ delay = 300 }: { delay?: number }) {
+function VsBadge({ delay = 300, size = 60 }: { delay?: number; size?: number }) {
   return (
     <PopIn delay={delay} from={0}>
-      <Wobble deg={8} duration={400}>
-        <View style={styles.vs}>
-          <Text style={styles.vsText}>VS</Text>
-        </View>
-      </Wobble>
+      <VsBox size={size} />
     </PopIn>
   );
 }
 
+/** The two challengers side by side on their cards. */
 function FaceOff({ state, size = 110, moodFor }: { state: GameState; size?: number; moodFor?: (id: string) => any }) {
   const [a, b] = state.round!.challengers;
+  const width = size * 1.3;
   return (
-    <View style={styles.faceoff}>
-      <SlideIn from="left" distance={220} style={{ flex: 1 }}>
-        <Fighter state={state} id={a} side="A" size={size} mood={moodFor?.(a)} />
+    <View style={[styles.faceoff, { justifyContent: 'center', gap: 14 }]}>
+      <SlideIn from="left" distance={220}>
+        <View style={{ transform: [{ rotate: '-3deg' }] }}>
+          <FightCard player={playerById(state, a)} side="A" width={width} mood={moodFor?.(a)} />
+        </View>
       </SlideIn>
       <View style={styles.vsWrap}>
-        <VsBadge />
+        <VsBadge size={size * 0.55} />
       </View>
-      <SlideIn from="right" distance={220} style={{ flex: 1 }}>
-        <Fighter state={state} id={b} side="B" size={size} mood={moodFor?.(b)} />
+      <SlideIn from="right" distance={220}>
+        <View style={{ transform: [{ rotate: '3deg' }] }}>
+          <FightCard player={playerById(state, b)} side="B" width={width} mood={moodFor?.(b)} />
+        </View>
       </SlideIn>
+    </View>
+  );
+}
+
+/** How long the player reveal takes (ms). */
+export const REVEAL_MS = 2700;
+
+/**
+ * Player reveal: the first challenger slams in huge in the middle, shrinks to their side; the
+ * second does the same; the cards clash and VS lands between them.
+ */
+function RevealCards({ state }: { state: GameState }) {
+  const [a, b] = state.round!.challengers;
+  const stage = Math.min(useScreenSize().width - 32, 400);
+  const width = Math.min(172, (stage - 16) / 2);
+  const height = width * 1.32;
+  const anims = useMemo(() => {
+    const dx = stage / 2 - width / 2;
+    const at = (x: number, y: number, scale: number, deg = 0, opacity = 1) => ({ opacity, transform: [{ translateX: x }, { translateY: y }, { scale }, { rotate: `${deg}deg` }] });
+    const card = (x: number, tilt: number, from: number) => ({
+      '0%': at(x, -10, 0.2, 0, 0),
+      ...(from ? { [`${from}%`]: at(x, -10, 0.2, 0, 0) } : null),
+      [`${from + 8}%`]: at(x, -10, 1.72),
+      [`${from + 12}%`]: at(x, -10, 1.56),
+      [`${from + 30}%`]: at(x, -10, 1.6),
+      [`${from + 39}%`]: at(0, 0, 1),
+      ...(from ? null : { '80%': at(0, 0, 1) }),
+      '84%': at(-Math.sign(tilt) * 12, 0, 1, -tilt),
+      '91%': at(0, 0, 1, tilt),
+      '100%': at(0, 0, 1, tilt),
+    });
+    return {
+      a: css(card(dx, -3, 0), REVEAL_MS),
+      b: css(card(-dx, 3, 41), REVEAL_MS),
+      vs: css({ '0%': { opacity: 0, transform: [{ scale: 4 }] }, '55%': { opacity: 1, transform: [{ scale: 0.88 }] }, '100%': { opacity: 1, transform: [{ scale: 1 }] } }, 360, { animationDelay: 2200 }),
+    };
+  }, [stage, width]);
+  useEffect(() => {
+    const timers = [
+      setTimeout(() => playSfx('whoosh'), 40),
+      setTimeout(() => tap('heavy'), 220),
+      setTimeout(() => playSfx('whoosh'), REVEAL_MS * 0.42),
+      setTimeout(() => tap('heavy'), REVEAL_MS * 0.49),
+      setTimeout(() => {
+        playSfx('land');
+        tap('heavy');
+      }, 2260),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, []);
+  return (
+    <View style={{ width: stage, height, alignSelf: 'center' }}>
+      <Animated.View style={[{ position: 'absolute', left: 0, top: 0 }, anims.a]}>
+        <FightCard player={playerById(state, a)} side="A" width={width} />
+      </Animated.View>
+      <Animated.View style={[{ position: 'absolute', right: 0, top: 0 }, anims.b]}>
+        <FightCard player={playerById(state, b)} side="B" width={width} />
+      </Animated.View>
+      <View pointerEvents="none" style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
+        <Animated.View style={anims.vs}>
+          <VsBox size={84} />
+        </Animated.View>
+      </View>
     </View>
   );
 }
 
 export function Matchup({ state }: { state: GameState }) {
+  const screenW = useScreenSize().width;
   const { myId } = useRoom();
   const r = state.round!;
   const mine = r.challengers.includes(myId);
@@ -165,23 +213,28 @@ export function Matchup({ state }: { state: GameState }) {
   }, [mine]);
   if (final) return <FinalRoundIntro state={state} mine={mine} />;
   return (
-    <View style={styles.stage}>
-      <View style={{ alignItems: 'center', justifyContent: 'center', height: 150 }}>
-        <Sunburst size={420} color="rgba(255,255,255,0.07)" />
-        <Slam text={t('ph.round', { n: r.number })} size={64} color={colors.white} />
-        <SlideIn from="bottom" delay={500}>
-          <Text style={styles.subHead}>{t('ph.ofTotal', { total: state.settings.rounds })}</Text>
-        </SlideIn>
-      </View>
-      <FaceOff state={state} moodFor={() => 'neutral'} />
-      <StandInNote state={state} />
-      {mine && (
-        <PopIn delay={900}>
-          <Pulse scale={1.1} duration={400}>
-            <Text style={styles.youreUp}>{t('ph.youreUp')}</Text>
-          </Pulse>
+    <View style={[styles.stage, { gap: 34 }]}>
+      <PopIn from={1.6} style={{ alignItems: 'center' }}>
+        <FramedText size={46} ring={5.5} drop={6}>
+          {t('ph.round', { n: r.number })}
+        </FramedText>
+        <Text style={styles.subHead}>{t('ph.ofTotal', { total: state.settings.rounds })}</Text>
+      </PopIn>
+      <RevealCards state={state} />
+      <View style={{ minHeight: 70, alignItems: 'center', justifyContent: 'center' }}>
+        <PopIn delay={REVEAL_MS - 80} from={0.3}>
+          {mine ? (
+            <Pulse scale={1.2} duration={420}>
+              <FramedText size={nameSize(t('ph.youreUp').replace(/⚡/g, '').trim(), 48, screenW - 40)} ring={5} drop={6} color="#FFD76B" lines={1}>
+                {t('ph.youreUp').replace(/⚡/g, '').trim()}
+              </FramedText>
+            </Pulse>
+          ) : (
+            <TagPill>{t('ph.whoBacking')}</TagPill>
+          )}
         </PopIn>
-      )}
+      </View>
+      <StandInNote state={state} />
     </View>
   );
 }
@@ -194,7 +247,7 @@ function StandInNote({ state }: { state: GameState }) {
   const orig = playerById(state, state.hostId)?.name ?? t('ph.theHostCap');
   const name = playerById(state, acting)?.name ?? t('ph.someone');
   return (
-    <SlideIn from="bottom" delay={1100}>
+    <SlideIn from="bottom" delay={REVEAL_MS}>
       <View style={[styles.standIn, acting === myId && styles.standInMe]}>
         <Text style={[styles.standInText, acting === myId && { color: colors.ink }]}>
           {acting === myId
@@ -366,12 +419,17 @@ function PickCard({ state, id, side, onPick, chosen, disabled }: { state: GameSt
   );
 }
 
+/** On its own, so only the ring redraws as time runs, not the whole betting screen. */
+function BettingRing({ state, danger }: { state: GameState; danger: boolean }) {
+  const left = useTimeLeft(state.phaseEndsAt);
+  return <CountdownRing msLeft={left} total={bettingMs(state)} danger={danger} size={danger ? 130 : 116} />;
+}
+
 export function Betting({ state }: { state: GameState }) {
   const { myId, dispatch } = useRoom();
   const r = state.round!;
-  const left = useTimeLeft(state.phaseEndsAt);
-  const secs = Math.ceil(left / 1000);
-  const pressure = left <= DURATIONS.bettingPressure;
+  const secs = useSecondsLeft(state.phaseEndsAt);
+  const pressure = secs * 1000 <= DURATIONS.bettingPressure;
   const canBet = r.bettors.includes(myId);
   const myBet = r.bets[myId];
   const lastSec = useRef(secs);
@@ -399,7 +457,7 @@ export function Betting({ state }: { state: GameState }) {
       <CategoryLine state={state} />
       <View style={{ alignItems: 'center' }}>
         <Shake trigger={pressure ? secs : 0} strength={pressure ? 6 : 0}>
-          <CountdownRing msLeft={left} total={bettingMs(state)} danger={pressure} size={pressure ? 130 : 116} />
+          <BettingRing state={state} danger={pressure} />
         </Shake>
       </View>
       <Text style={styles.dogHint}>{t('ph.dogHint')}</Text>
@@ -850,16 +908,18 @@ export function Challenge({ state }: { state: GameState }) {
                   dispatch({ type: 'regenQuestion', now: Date.now(), viaAd: true });
                 }}
               />
-              <Button
-                small
-                variant="ghost"
-                icon="crown"
-                label={t('ph.noAdsPremium')}
-                onPress={() => {
-                  tap('light');
-                  openPremium('regen');
-                }}
-              />
+              {SELLING && (
+                <Button
+                  small
+                  variant="ghost"
+                  icon="crown"
+                  label={t('ph.noAdsPremium')}
+                  onPress={() => {
+                    tap('light');
+                    openPremium('regen');
+                  }}
+                />
+              )}
             </>
           )}
           {q.custom && (
@@ -964,7 +1024,7 @@ export function Result({ state }: { state: GameState }) {
   const party = state.settings.mode === 'party';
   const winnerId = r.outcome === 'A' ? r.challengers[0] : r.outcome === 'B' ? r.challengers[1] : undefined;
   const me = playerById(state, myId);
-  const left = useTimeLeft(state.phaseEndsAt);
+  const left = useSecondsLeft(state.phaseEndsAt);
 
   useEffect(() => {
     if (r.outcome !== 'DRAW') playSfx('fanfare');
@@ -1163,11 +1223,11 @@ export function Result({ state }: { state: GameState }) {
         <Button
           variant="green"
           icon={isFinalRound(state) ? 'trophy' : undefined}
-          label={isFinalRound(state) ? t('ph.finalResults') : t('ph.nextRoundBtn', { n: Math.ceil(left / 1000) })}
+          label={isFinalRound(state) ? t('ph.finalResults') : t('ph.nextRoundBtn', { n: left })}
           onPress={() => dispatch({ type: 'next', now: Date.now() })}
         />
       ) : (
-        <Dim style={{ textAlign: 'center' }}>{t('ph.nextRoundIn', { n: Math.ceil(left / 1000) })}</Dim>
+        <Dim style={{ textAlign: 'center' }}>{t('ph.nextRoundIn', { n: left })}</Dim>
       )}
     </View>
   );

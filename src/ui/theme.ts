@@ -4,6 +4,9 @@
 // magenta for Party mode. A modern grotesque display face over a clean sans body.
 // Motion is calm by default and saved for moments that matter.
 
+/** Near-black frame colour of the chunky cards and buttons. */
+export const INK = '#12031F';
+
 export const fonts = {
   display: 'BricolageGrotesque_800ExtraBold',
   displaySemi: 'BricolageGrotesque_700Bold',

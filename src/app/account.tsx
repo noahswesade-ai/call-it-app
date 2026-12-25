@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { adPrivacyNeeded, openAdPrivacy } from '@/monetize/ads';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { CATEGORIES } from '@/content/categories';
@@ -13,10 +14,15 @@ import { Button, Card, Dim, H2, Row, Screen, Toggle } from '@/ui/kit';
 import { Bob } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
 import { Icon, IconLabel } from '@/ui/Icon';
+import { SELLING } from '@/monetize/store';
 import { openPremium } from '@/monetize/openPremium';
 
 /** "You": avatar, stats, Premium status and "My questions" (your personal question bank). */
 export default function Account() {
+  const [adPrivacy, setAdPrivacy] = useState(false);
+  useEffect(() => {
+    void adPrivacyNeeded().then(setAdPrivacy);
+  }, []);
   const { profile, update } = useProfile();
   const t = useT();
   const { lang, setLang } = useI18n();
@@ -63,7 +69,7 @@ export default function Account() {
         </Card>
       </Pressable>
 
-      {!profile.premium && (
+      {SELLING && !profile.premium && (
         <Pressable onPress={() => openPremium('general')}>
           <View style={styles.upsell}>
             <Text style={styles.upsellText}>{t('account.premiumUpsell')}</Text>
@@ -75,6 +81,7 @@ export default function Account() {
         <IconLabel icon="settings" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('account.thisPhone')}</IconLabel>
         <Toggle icon="sound" label={t('account.sound')} value={profile.soundOn !== false} onChange={(v) => update({ soundOn: v })} />
         <Toggle icon="vibrate" label={t('account.vibration')} value={profile.hapticsOn !== false} onChange={(v) => update({ hapticsOn: v })} />
+        {adPrivacy && <Button small variant="ghost" label={t('ad.privacy')} onPress={() => void openAdPrivacy()} />}
         <Text style={styles.langLabel}>{t('account.language')}</Text>
         <View style={styles.langs}>
           {LANGUAGES.map((l) => (

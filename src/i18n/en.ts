@@ -34,7 +34,7 @@ export const en = {
   'login.titleLogin': 'Log in to Underdog',
   'login.titleSignup': 'Create your free account',
   'login.why1': 'Keep your coins, avatar and stats on any phone',
-  'login.why2': 'Premium follows you if you change phones',
+  'login.why2': 'Your progress follows you if you change phones',
   'login.why3': 'Your own questions, saved forever',
   'login.email': 'Email',
   'login.password': 'Password',

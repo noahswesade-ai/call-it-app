@@ -1,4 +1,5 @@
-import type { Action, GameState } from '@/game/engine';
+import type { Action } from '@/game/engine';
+import type { SyncMessage } from './sync';
 
 /**
  * How phones in a room talk to each other. The host publishes the game state;
@@ -8,11 +9,8 @@ import type { Action, GameState } from '@/game/engine';
  *  - none: practice mode with bots on a single phone
  */
 
-export interface StateMessage {
-  state: GameState;
-  /** Host clock when sent, so guests can correct countdowns for clock differences. */
-  sentAt: number;
-}
+/** Host → everyone: a full copy, a small update or a heartbeat (see sync.ts). */
+export type StateMessage = SyncMessage;
 
 export interface ActionMessage {
   action: Action;
@@ -29,9 +27,4 @@ export interface RoomTransport {
   onAction(cb: (msg: ActionMessage) => void): void;
   onStateRequest(cb: () => void): void;
   close(): void;
-}
-
-/** The bank is large and only the host needs it, so it is stripped before publishing. */
-export function publishable(state: GameState): GameState {
-  return { ...state, bank: [] };
 }

@@ -1,12 +1,13 @@
 import { router } from 'expo-router';
 import { t } from '@/i18n';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { ACCESSORY_BY_ID, itemKey } from '@/avatar/catalog';
 import { ACCESSORY_IMAGES } from '@/avatar/images';
 import {
   AD_DAILY_CAP,
   AD_REWARD,
+  SELLING,
   STARTER_PACK,
   STORE_IS_PLACEHOLDER,
   TOKEN_PACKS,
@@ -27,6 +28,8 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 export default function Shop() {
   const { profile, addTokens, update } = useProfile();
+  const [adBusy, setAdBusy] = useState(false);
+  const [noAd, setNoAd] = useState(false);
   const adsToday = profile.adDay === today() ? profile.adCount : 0;
   const adsLeft = Math.max(0, AD_DAILY_CAP - adsToday);
 
@@ -34,7 +37,7 @@ export default function Shop() {
   // timer: time-pressure offers earn a PEGI risk label and feel pushy (Goals doc).
   const eligible = !profile.starterPackBought && profile.gamesPlayed >= STARTER_PACK.offerAfterGames;
   useEffect(() => {
-    if (eligible && !profile.starterOfferAt) update({ starterOfferAt: Date.now() });
+    if (SELLING && eligible && !profile.starterOfferAt) update({ starterOfferAt: Date.now() });
   }, [eligible, profile.starterOfferAt, update]);
   const showStarter = eligible;
   const starterItem = ACCESSORY_BY_ID[STARTER_PACK.accessory];
@@ -48,17 +51,17 @@ export default function Shop() {
       <UpgradeSpace />
       {WEB_GUEST ? (
         <Card style={{ alignItems: 'center', gap: 10 }}>
-          <Body style={{ textAlign: 'center' }}>{t('web.shopInApp')}</Body>
+          <Body style={{ textAlign: 'center' }}>{t(SELLING ? 'web.shopInApp' : 'web.shopInAppFree')}</Body>
           <Button icon="phone" label={t('web.getApp')} onPress={() => router.push('/login')} />
         </Card>
       ) : null}
-      {!WEB_GUEST && STORE_IS_PLACEHOLDER && (
+      {SELLING && !WEB_GUEST && STORE_IS_PLACEHOLDER && (
         <Card style={{ backgroundColor: 'rgba(80,50,10,0.6)' }}>
           <Dim>{t('shop.testMode')}</Dim>
         </Card>
       )}
 
-      {showStarter && (
+      {SELLING && showStarter && (
         <PopIn>
           <Pulse scale={1.02} duration={900}>
             <View style={styles.starter}>
@@ -98,18 +101,25 @@ export default function Shop() {
         <Button
           label={adsLeft > 0 ? t('shop.watch', { n: AD_REWARD }) : t('shop.tomorrow')}
           variant="secondary"
+          loading={adBusy}
           disabled={adsLeft === 0}
           onPress={async () => {
-            if (await showRewardedAd()) {
+            if (adBusy) return;
+            setAdBusy(true);
+            const ad = await showRewardedAd();
+            setAdBusy(false);
+            setNoAd(ad === 'unavailable');
+            if (ad === 'done') {
               addTokens(AD_REWARD);
               update({ adDay: today(), adCount: adsToday + 1 });
             }
           }}
         />
+        {noAd && <Dim style={{ textAlign: 'center' }}>{t('ad.none')}</Dim>}
       </Card>
 
-      <H2>{t('shop.packs')}</H2>
-      {TOKEN_PACKS.map((pack, i) => (
+      {SELLING && <H2>{t('shop.packs')}</H2>}
+      {SELLING && TOKEN_PACKS.map((pack, i) => (
         <PopIn key={pack.id} delay={i * 80}>
           <View style={[styles.pack, pack.tag === 'MOST POPULAR' && styles.popular, pack.tag === 'BEST VALUE' && styles.best]}>
             {pack.tag && <Text style={[styles.tag, pack.tag === 'BEST VALUE' && { backgroundColor: colors.green }]}>{pack.tag === 'BEST VALUE' ? t('shop.bestValue') : t('shop.popular')}</Text>}

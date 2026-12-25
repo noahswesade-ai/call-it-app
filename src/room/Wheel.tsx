@@ -179,7 +179,13 @@ export function Wheel({ slices, landOn, randomResult, difficulty, lockedSlice, d
   const enter = useSharedValue(0.6);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
+  const lastTick = useRef(0);
   const onTick = () => {
+    // At full speed slices pass faster than anyone can hear: limit clicks and buzzes, which
+    // used to pile up and make the start of the spin stutter.
+    const now = Date.now();
+    if (now - lastTick.current < 55) return;
+    lastTick.current = now;
     playTick();
     tap('light');
   };

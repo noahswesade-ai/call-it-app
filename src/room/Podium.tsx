@@ -25,6 +25,7 @@ import { Slam, Sunburst } from './fx';
 import { playerById } from './shared';
 import { bounce } from '@/ui/motion';
 import { Logo } from '@/ui/Logo';
+import { SELLING } from '@/monetize/store';
 import { openPremium } from '@/monetize/openPremium';
 
 const MEDALS = ['🥇', '🥈', '🥉'];
@@ -271,7 +272,7 @@ function PodiumReveal({ state }: { state: GameState }) {
             </View>
           )}
 
-          {party && !hostPremium && !profile.premium && (
+          {SELLING && party && !hostPremium && !profile.premium && (
             <PopIn delay={400}>
               <View style={styles.upsell}>
                 <Text style={styles.upsellTitle}>{t('pod.lovedParty')}</Text>
@@ -280,7 +281,7 @@ function PodiumReveal({ state }: { state: GameState }) {
               </View>
             </PopIn>
           )}
-          {party && hostPremium && !profile.premium && !isHost && (
+          {SELLING && party && hostPremium && !profile.premium && !isHost && (
             <PopIn delay={400}>
               <View style={styles.upsell}>
                 <Text style={styles.upsellTitle}>{t('pod.hostPartyYourself')}</Text>

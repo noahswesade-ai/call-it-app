@@ -8,13 +8,15 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { availableCategories, CATEGORIES, CATEGORY_BY_ID } from '@/content/categories';
-import { canJoin, challengerPool, CUSTOM_ONLY_MIN, customOnlyStatus, FREE_MAX_PLAYERS, FREE_ROUNDS, host, type GameState } from '@/game/engine';
+import { canJoin, challengerPool, CUSTOM_ONLY_MIN, customOnlyStatus, FREE_MAX_PLAYERS, FREE_ROUNDS, host, isUnlocked, type GameState } from '@/game/engine';
 import { notEveryoneWillPlay } from '@/game/selection';
 import type { Category, Difficulty, GameSettings, Mode } from '@/game/types';
 import { useRoom } from '@/net/RoomProvider';
-import { canHostParty, DEV_UNLOCK_PARTY } from '@/state/access';
+import { partyFree } from '@/state/access';
+import { SELLING } from '@/monetize/store';
+import { unlockWithAd } from '@/monetize/unlock';
 import { CategoryIcon } from '@/content/CategoryIcon';
-import { onRelayStatus } from '@/net/relayTransport';
+import { onOnlineStatus } from '@/net/status';
 import { useProfile } from '@/state/profile';
 import { Body, Button, Card, Dim, H2, Row, Segmented, Toggle, tap } from '@/ui/kit';
 import { Bob, PopIn, Pulse, SlideIn } from '@/ui/motion';
@@ -59,7 +61,7 @@ export function inviteLink(code: string): string {
 /** Small "online" pill so it's obvious whether this phone can reach the game server. */
 function RelayStatus() {
   const [online, setOnline] = useState(false);
-  useEffect(() => onRelayStatus(setOnline), []);
+  useEffect(() => onOnlineStatus(setOnline), []);
   return (
     <Row style={{ justifyContent: 'center' }}>
       <View style={[styles.statusPill, { borderColor: online ? colors.green : colors.red }]}>
@@ -279,32 +281,46 @@ export function Lobby({ state }: { state: GameState }) {
   const [showFriends, setShowFriends] = useState(false);
   useT(); // re-render when the language changes
   const { profile, update } = useProfile();
-  const [ageGateFor, setAgeGateFor] = useState<'party' | null>(null);
+  const [ageGateFor, setAgeGateFor] = useState<'party' | 'spicy' | null>(null);
   const [showSettings, setShowSettings] = useState(false);
   const s = state.settings;
   const hostPlayer = host(state);
   const hostPremium = !!hostPlayer?.premium;
-  const partyAllowed = hostPremium || canHostParty(profile);
+  const partyOpen = isUnlocked(state, 'party') || partyFree(profile);
+  const spicyOpen = isUnlocked(state, 'spicy');
+  const [adBusy, setAdBusy] = useState(false);
+  // Premium-only settings: hidden from free hosts while Premium can't be bought.
+  const showPremiumSettings = hostPremium || SELLING;
 
   const set = (patch: Partial<GameSettings>) => dispatch({ type: 'updateSettings', patch });
 
   const applyMode = (mode: Mode, spicy: boolean) => {
     const avail = availableCategories(mode, spicy);
     // Free hosts always have every category on; Premium keeps their toggles.
-    const categories = hostPremium ? avail.filter((c) => s.categories.includes(c) || CATEGORY_BY_ID[c].partyOnly) : avail;
+    const categories = hostPremium ? avail.filter((c) => s.categories.includes(c) || (c === 'party' && s.mode !== 'party') || (c === 'spicy' && !s.spicy)) : avail;
     if (s.onlyCustom && !customOnlyStatus(state, categories).ready) {
       setOnlyWarn(customOnlyStatus(state, categories).short);
       return set({ mode, spicy, categories, onlyCustom: false });
     }
     set({ mode, spicy, categories });
   };
-  const setMode = (mode: Mode) => {
-    if (mode === 'party') {
-      if (!partyAllowed) return openPremium('party');
-      if (!profile.ageConfirmed) return setAgeGateFor('party');
+  // Party and Spicy are separate switches: either one, both or neither.
+  const switchOn = async (what: 'party' | 'spicy') => {
+    if (!(what === 'party' ? partyOpen : spicyOpen)) {
+      if (adBusy) return;
+      setAdBusy(true);
+      const ok = await unlockWithAd();
+      setAdBusy(false);
+      if (!ok) return;
+      dispatch({ type: 'unlock', feature: what });
     }
-    applyMode(mode, s.spicy && mode === 'party');
+    if (what === 'party') applyMode('party', s.spicy);
+    else applyMode(s.mode, true);
   };
+  // Age first: nobody under 18 is shown a video for an 18+ mode.
+  const askFor = (what: 'party' | 'spicy') => (profile.ageConfirmed ? void switchOn(what) : setAgeGateFor(what));
+  const setParty = (v: boolean) => (v ? askFor('party') : applyMode('classic', s.spicy));
+  const setSpicy = (v: boolean) => (v ? askFor('spicy') : applyMode(s.mode, false));
   const toggleCategory = (c: Category) => {
     if (!hostPremium) return openPremium('categories');
     const on = s.categories.includes(c);
@@ -327,18 +343,6 @@ export function Lobby({ state }: { state: GameState }) {
   };
   const [handTo, setHandTo] = useState<{ id: string; name: string }>();
 
-  // Spicy can only be on in Party mode: switching it on turns Party on too.
-  const setSpicy = (v: boolean) => {
-    if (!v) return applyMode(s.mode, false);
-    if (!partyAllowed) return openPremium('spicy');
-    if (!profile.ageConfirmed) {
-      setPendingSpicy(true);
-      return setAgeGateFor('party');
-    }
-    applyMode('party', true);
-  };
-  const [pendingSpicy, setPendingSpicy] = useState(false);
-
   // A little pop whenever someone new joins.
   const prevCount = useRef(state.players.length);
   useEffect(() => {
@@ -346,7 +350,7 @@ export function Lobby({ state }: { state: GameState }) {
     prevCount.current = state.players.length;
   }, [state.players.length]);
 
-  const guestNeedsAgeGate = !isHost && s.mode === 'party' && !profile.ageConfirmed;
+  const guestNeedsAgeGate = !isHost && (s.mode === 'party' || s.spicy) && !profile.ageConfirmed;
   const pool = challengerPool(state);
   const link = inviteLink(state.code);
   const ready = pool.length >= 2;
@@ -393,7 +397,7 @@ export function Lobby({ state }: { state: GameState }) {
           </PopIn>
         </Pressable>
       </Modal>
-      {connection === 'relay' && <RelayStatus />}
+      {(connection === 'relay' || connection === 'supabase') && <RelayStatus />}
       {connection === 'broadcast' && (
         <Dim style={{ textAlign: 'center', fontSize: 13 }}>{t('lob.testMode')}</Dim>
       )}
@@ -431,8 +435,8 @@ export function Lobby({ state }: { state: GameState }) {
         </View>
         {state.players.length > 1 && <Dim style={{ fontSize: 12, textAlign: 'center' }}>{isHost ? t('lob.tapPlayerHost') : t('lob.tapPlayer')}</Dim>}
         {!canJoin(state) && isHost && (
-          <Pressable onPress={() => openPremium('players')}>
-            <Dim style={{ color: colors.gold }}>{t('lob.roomFull')}</Dim>
+          <Pressable disabled={!SELLING} onPress={() => openPremium('players')}>
+            <Dim style={{ color: colors.gold }}>{t(SELLING ? 'lob.roomFull' : 'lob.roomFullFree')}</Dim>
           </Pressable>
         )}
       </Card>
@@ -444,12 +448,12 @@ export function Lobby({ state }: { state: GameState }) {
             <ModeTiles
               party={s.mode === 'party'}
               spicy={s.spicy}
-              locked={!partyAllowed}
-              premiumLock={!hostPremium}
+              partyLocked={!partyOpen}
+              spicyLocked={!spicyOpen}
+              busy={adBusy}
               interactive
-              onParty={(v) => setMode(v ? 'party' : 'classic')}
+              onParty={setParty}
               onSpicy={setSpicy}
-              onLocked={() => openPremium('party')}
             />
             {s.mode === 'party' && (
               <View style={styles.sipRules}>
@@ -459,7 +463,7 @@ export function Lobby({ state }: { state: GameState }) {
             )}
             <Row style={{ justifyContent: 'space-between' }}>
               <Dim style={{ flex: 1 }}>
-                {t('lob.summary', { r: s.rounds, c: s.categories.length })}{s.mode === 'party' && s.spicy ? ' · 🌶️ Spicy' : ''}
+                {t('lob.summary', { r: s.rounds, c: s.categories.length })}{s.spicy ? ' · 🌶️ Spicy' : ''}
                 {!hostPlayer?.playing ? ' · ' + t('lob.onlyJudge') : ''}
               </Dim>
               <Button small variant="secondary" icon="settings" label={t('lob.moreSettings')} onPress={() => setShowSettings(true)} />
@@ -468,8 +472,8 @@ export function Lobby({ state }: { state: GameState }) {
         </SlideIn>
       ) : (
         <Card style={{ alignItems: 'center' }}>
-          <ModeTiles party={s.mode === 'party'} spicy={s.spicy} locked={s.mode !== 'party' && !profile.premium} interactive={false} onLocked={() => openPremium('party')} />
-          <Dim>{t('lob.roundsN', { n: s.rounds })}{s.mode !== 'party' && !profile.premium ? ' · ' + t('lob.tapLock') : ''}</Dim>
+          <ModeTiles party={s.mode === 'party'} spicy={s.spicy} partyLocked={false} spicyLocked={false} interactive={false} />
+          <Dim>{t('lob.roundsN', { n: s.rounds })}</Dim>
           <WaitingDots text={t('lob.waitingHost', { name: hostPlayer?.name ?? t('ph.theHost') })} />
         </Card>
       )}
@@ -484,7 +488,7 @@ export function Lobby({ state }: { state: GameState }) {
             label={ready ? t('lob.letsPlay') : t('lob.waitingPlayers')}
             disabled={!ready}
             onPress={() => {
-              if (s.mode === 'party' && !hostPremium) update({ partyTrialUsed: true });
+              if (s.mode === 'party' && !isUnlocked(state, 'party')) update({ partyTrialUsed: true });
               dispatch({ type: 'start', now: Date.now() });
             }}
           />
@@ -497,14 +501,16 @@ export function Lobby({ state }: { state: GameState }) {
           <View style={styles.sheet}>
            <ScrollView contentContainerStyle={{ gap: 10 }}>
             <IconLabel icon="settings" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('lob.settings')}</IconLabel>
-            <Toggle
-              icon="write"
-              label={t('lob.onlyOurs')}
-              hint={t('lob.onlyOursHint', { n: CUSTOM_ONLY_MIN })}
-              locked={!hostPremium}
-              value={!!s.onlyCustom}
-              onChange={setOnlyCustom}
-            />
+            {showPremiumSettings && (
+              <Toggle
+                icon="write"
+                label={t('lob.onlyOurs')}
+                hint={t('lob.onlyOursHint', { n: CUSTOM_ONLY_MIN })}
+                locked={!hostPremium}
+                value={!!s.onlyCustom}
+                onChange={setOnlyCustom}
+              />
+            )}
             <Toggle
               label={t('lob.imPlaying')}
               hint={t('lob.imPlayingHint')}
@@ -518,73 +524,81 @@ export function Lobby({ state }: { state: GameState }) {
               onChange={(n) => set({ betSeconds: n })}
             />
             <Dim style={{ fontSize: 12, marginTop: -4 }}>{t('lob.bettingHint')}</Dim>
-            <Body>{t('lob.rounds')}</Body>
-            <Segmented<number>
-              locked={!hostPremium}
-              options={[5, 10, 15, 20].map((n) => ({ value: n, label: String(n) }))}
-              value={s.rounds}
-              onChange={(n) => (hostPremium ? set({ rounds: n }) : n !== FREE_ROUNDS && openPremium('rounds'))}
-            />
+            {showPremiumSettings && (
+              <>
+                <Body>{t('lob.rounds')}</Body>
+                <Segmented<number>
+                  locked={!hostPremium}
+                  options={[5, 10, 15, 20].map((n) => ({ value: n, label: String(n) }))}
+                  value={s.rounds}
+                  onChange={(n) => (hostPremium ? set({ rounds: n }) : n !== FREE_ROUNDS && openPremium('rounds'))}
+                />
+              </>
+            )}
             {notEveryoneWillPlay(pool.length, s.rounds) && (
               <Dim>
                 {t('lob.notEveryone', { r: s.rounds, p: pool.length })}
               </Dim>
             )}
-            <Row style={{ gap: 6 }}>
-              <Body>{t('lob.categories')}</Body>
-              {hostPremium ? null : <Icon name="lock" size={15} color={colors.gold} />}
-            </Row>
-            <View style={styles.cats}>
-              {CATEGORIES.filter((c) => availableCategories(s.mode, s.spicy).includes(c.id)).map((c) => {
-                const on = s.categories.includes(c.id);
-                return (
-                  <Pressable
-                    key={c.id}
-                    accessibilityRole="switch"
-                    accessibilityState={{ checked: on }}
-                    onPress={() => {
-                      tap();
-                      toggleCategory(c.id);
-                    }}
-                    style={[styles.cat, { borderColor: c.color, backgroundColor: on ? c.color : 'transparent' }]}
-                  >
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-                      <CategoryIcon category={c.id} size={22} />
-                      <Text style={[styles.catText, on && { color: colors.ink }]}>{c.label}</Text>
-                    </View>
-                  </Pressable>
-                );
-              })}
-            </View>
-            <Row style={{ gap: 6 }}>
-              <Body>{t('lob.difficulty')}</Body>
-              {hostPremium ? null : <Icon name="lock" size={15} color={colors.gold} />}
-            </Row>
-            <View style={styles.cats}>
-              {DIFFS.map((d) => {
-                const chosen = s.difficulties?.length ? s.difficulties : DIFFS.map((x) => x.id);
-                const on = chosen.includes(d.id);
-                return (
-                  <Pressable
-                    key={d.id}
-                    accessibilityRole="switch"
-                    accessibilityState={{ checked: on }}
-                    accessibilityLabel={t('lob.diffA11y', { d: d.label })}
-                    onPress={() => {
-                      tap();
-                      if (!hostPremium) return openPremium('categories');
-                      if (on && chosen.length <= 1) return; // at least one stays on
-                      const next = on ? chosen.filter((x) => x !== d.id) : [...chosen, d.id];
-                      set({ difficulties: next.length === 3 ? [] : DIFFS.map((x) => x.id).filter((x) => next.includes(x)) });
-                    }}
-                    style={[styles.cat, { borderColor: d.color, backgroundColor: on ? d.color : 'transparent' }]}
-                  >
-                    <Text style={[styles.catText, on && { color: colors.ink }]}>{d.label}</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-            <Dim style={{ fontSize: 12 }}>{t('lob.diffHint')}</Dim>
+            {showPremiumSettings && (
+              <>
+                <Row style={{ gap: 6 }}>
+                  <Body>{t('lob.categories')}</Body>
+                  {hostPremium ? null : <Icon name="lock" size={15} color={colors.gold} />}
+                </Row>
+                <View style={styles.cats}>
+                  {CATEGORIES.filter((c) => availableCategories(s.mode, s.spicy).includes(c.id)).map((c) => {
+                    const on = s.categories.includes(c.id);
+                    return (
+                      <Pressable
+                        key={c.id}
+                        accessibilityRole="switch"
+                        accessibilityState={{ checked: on }}
+                        onPress={() => {
+                          tap();
+                          toggleCategory(c.id);
+                        }}
+                        style={[styles.cat, { borderColor: c.color, backgroundColor: on ? c.color : 'transparent' }]}
+                      >
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                          <CategoryIcon category={c.id} size={22} />
+                          <Text style={[styles.catText, on && { color: colors.ink }]}>{c.label}</Text>
+                        </View>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+                <Row style={{ gap: 6 }}>
+                  <Body>{t('lob.difficulty')}</Body>
+                  {hostPremium ? null : <Icon name="lock" size={15} color={colors.gold} />}
+                </Row>
+                <View style={styles.cats}>
+                  {DIFFS.map((d) => {
+                    const chosen = s.difficulties?.length ? s.difficulties : DIFFS.map((x) => x.id);
+                    const on = chosen.includes(d.id);
+                    return (
+                      <Pressable
+                        key={d.id}
+                        accessibilityRole="switch"
+                        accessibilityState={{ checked: on }}
+                        accessibilityLabel={t('lob.diffA11y', { d: d.label })}
+                        onPress={() => {
+                          tap();
+                          if (!hostPremium) return openPremium('categories');
+                          if (on && chosen.length <= 1) return; // at least one stays on
+                          const next = on ? chosen.filter((x) => x !== d.id) : [...chosen, d.id];
+                          set({ difficulties: next.length === 3 ? [] : DIFFS.map((x) => x.id).filter((x) => next.includes(x)) });
+                        }}
+                        style={[styles.cat, { borderColor: d.color, backgroundColor: on ? d.color : 'transparent' }]}
+                      >
+                        <Text style={[styles.catText, on && { color: colors.ink }]}>{d.label}</Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+                <Dim style={{ fontSize: 12 }}>{t('lob.diffHint')}</Dim>
+              </>
+            )}
             <HandOver state={state} myId={myId} target={handTo} onPick={setHandTo} onConfirm={() => {
               if (handTo) dispatch({ type: 'transferHost', to: handTo.id });
               setHandTo(undefined);
@@ -616,12 +630,12 @@ export function Lobby({ state }: { state: GameState }) {
         </View>
       </Modal>
       <AgeGate
-        visible={ageGateFor === 'party' || guestNeedsAgeGate}
+        visible={ageGateFor !== null || guestNeedsAgeGate}
         onConfirm={() => {
           update({ ageConfirmed: true });
-          if (ageGateFor === 'party') applyMode('party', pendingSpicy || s.spicy);
-          setPendingSpicy(false);
+          const what = ageGateFor;
           setAgeGateFor(null);
+          if (what) void switchOn(what);
         }}
         onCancel={() => {
           setAgeGateFor(null);

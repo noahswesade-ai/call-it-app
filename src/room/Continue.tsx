@@ -7,7 +7,7 @@ import { JACKPOT_SHOW_MS } from './Jackpot';
 import { tap } from '@/ui/kit';
 import { Pulse } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
-import { revealTimeline } from './Phases';
+import { REVEAL_MS, revealTimeline } from './Phases';
 
 /** Screens that wait for the host instead of running on a timer. */
 export function waitsForHost(state: GameState): boolean {
@@ -18,7 +18,7 @@ export function waitsForHost(state: GameState): boolean {
 function readyAfter(state: GameState): number {
   switch (state.phase) {
     case 'matchup':
-      return isFinalRound(state) ? 3600 : 1300;
+      return isFinalRound(state) ? 3600 : REVEAL_MS + 200;
     case 'spin':
       return 5400; // the wheel spins ~4.8s, then the category box pops in
     case 'betsReveal': {

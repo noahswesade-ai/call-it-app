@@ -5,7 +5,6 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withDelay,
-  withRepeat,
   withSequence,
   withSpring,
   withTiming,
@@ -19,6 +18,28 @@ export function bounce(toValue: number, duration = 380, overshoot = 1.8) {
   'worklet';
   // v2 style: a hint of overshoot, not a cartoon boing.
   return withTiming(toValue, { duration, easing: Easing.out(Easing.back(Math.min(overshoot, 1.1))) });
+}
+
+/**
+ * Endless idle motion (float, breathe, wobble, sway) runs as a CSS animation: the phone's own
+ * animation engine plays it, without any of our code running for every frame. With ten
+ * animals on screen the old version was a big part of the stutter, above all in browsers.
+ */
+type Loop = { from: ViewStyle; to: ViewStyle; ms: number; delay?: number };
+function useLoop({ from, to, ms, delay = 0 }: Loop, key: string) {
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  return React.useMemo(
+    () =>
+      ({
+        animationName: { from, to },
+        animationDuration: ms,
+        animationDelay: delay,
+        animationIterationCount: 'infinite',
+        animationDirection: 'alternate',
+        animationTimingFunction: 'ease-in-out',
+      }) as unknown as ViewStyle,
+    [key],
+  );
 }
 
 /** Gentle idle float. v2 style: half the travel, a little slower (calm, not bouncy). */
@@ -35,15 +56,8 @@ export function Bob({
   delay?: number;
   style?: StyleProp<ViewStyle>;
 }) {
-  const y = useSharedValue(0);
-  useEffect(() => {
-    y.value = withDelay(
-      delay,
-      withRepeat(withTiming(-amount * 0.5, { duration: duration * 1.4, easing: Easing.inOut(Easing.sin) }), -1, true),
-    );
-  }, [amount, duration, delay, y]);
-  const s = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
-  return <Animated.View style={[style, s]}>{children}</Animated.View>;
+  const loop = useLoop({ from: { transform: [{ translateY: 0 }] }, to: { transform: [{ translateY: -amount * 0.5 }] }, ms: duration * 1.4, delay }, `${amount}|${duration}|${delay}`);
+  return <Animated.View style={[style, loop]}>{children}</Animated.View>;
 }
 
 /** Repeating "breathing" scale. v2 style: a third of the old size change, slower. */
@@ -60,24 +74,14 @@ export function Pulse({
   active?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
-  const v = useSharedValue(1);
-  useEffect(() => {
-    v.value = active
-      ? withRepeat(withTiming(1 + (scale - 1) * 0.35, { duration: duration * 1.6, easing: Easing.inOut(Easing.sin) }), -1, true)
-      : withTiming(1);
-  }, [active, scale, duration, v]);
-  const s = useAnimatedStyle(() => ({ transform: [{ scale: v.value }] }));
-  return <Animated.View style={[style, s]}>{children}</Animated.View>;
+  const loop = useLoop({ from: { transform: [{ scale: 1 }] }, to: { transform: [{ scale: 1 + (scale - 1) * 0.35 }] }, ms: duration * 1.6 }, `${scale}|${duration}`);
+  return <Animated.View style={[style, active ? loop : null]}>{children}</Animated.View>;
 }
 
 /** Slight continuous wobble (rotation). */
 export function Wobble({ children, deg = 3, duration = 900, style }: { children: React.ReactNode; deg?: number; duration?: number; style?: StyleProp<ViewStyle> }) {
-  const r = useSharedValue(-deg * 0.4);
-  useEffect(() => {
-    r.value = withRepeat(withTiming(deg * 0.4, { duration, easing: Easing.inOut(Easing.sin) }), -1, true);
-  }, [deg, duration, r]);
-  const s = useAnimatedStyle(() => ({ transform: [{ rotate: `${r.value}deg` }] }));
-  return <Animated.View style={[style, s]}>{children}</Animated.View>;
+  const loop = useLoop({ from: { transform: [{ rotate: `${-deg * 0.4}deg` }] }, to: { transform: [{ rotate: `${deg * 0.4}deg` }] }, ms: duration }, `${deg}|${duration}`);
+  return <Animated.View style={[style, loop]}>{children}</Animated.View>;
 }
 
 /** Shakes whenever `trigger` changes. */
@@ -144,23 +148,10 @@ export function SlideIn({
  * moves organically rather than in lockstep.
  */
 export function Sway({ children, deg = 2, style }: { children: React.ReactNode; deg?: number; style?: StyleProp<ViewStyle> }) {
-  const seed = React.useMemo(() => ({ delay: Math.random() * 900, duration: 900 + Math.random() * 500 }), []);
-  const r = useSharedValue(0);
-  useEffect(() => {
-    r.value = withDelay(
-      seed.delay,
-      withRepeat(
-        withSequence(
-          withTiming(deg, { duration: seed.duration / 2, easing: Easing.inOut(Easing.sin) }),
-          withTiming(-deg, { duration: seed.duration, easing: Easing.inOut(Easing.sin) }),
-          withTiming(0, { duration: seed.duration / 2, easing: Easing.inOut(Easing.sin) }),
-        ),
-        -1,
-      ),
-    );
-  }, [deg, seed, r]);
-  const s = useAnimatedStyle(() => ({ transform: [{ rotate: `${r.value}deg` }] }));
-  return <Animated.View style={[style, s]}>{children}</Animated.View>;
+  // A negative delay starts each one partway through, so they're never in step.
+  const seed = React.useMemo(() => ({ delay: -Math.round(Math.random() * 1400), ms: Math.round(1000 + Math.random() * 500) }), []);
+  const loop = useLoop({ from: { transform: [{ rotate: `${-deg}deg` }] }, to: { transform: [{ rotate: `${deg}deg` }] }, ms: seed.ms, delay: seed.delay }, `${deg}`);
+  return <Animated.View style={[style, loop]}>{children}</Animated.View>;
 }
 
 /** Plain fade-in after an optional delay (no movement). */
