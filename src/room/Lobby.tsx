@@ -1,6 +1,5 @@
 import QRCode from 'react-native-qrcode-svg';
 import { shareOrCopy } from '@/ui/share';
-import * as Linking from 'expo-linking';
 import { Platform } from 'react-native';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
@@ -55,7 +54,9 @@ export function inviteLink(code: string): string {
     const base = window.location.pathname.replace(/\/(room|join|avatar|shop|paywall|welcome)?\/?$/, '');
     return `${window.location.origin}${base}/join?code=${code}`;
   }
-  return Linking.createURL('/join', { queryParams: { code } });
+  // From the phone app: the website, which works for everyone, with or without the app.
+  // (An underdog:// link would do nothing on a phone that doesn't have the app.)
+  return `https://playunderdog.online/play/?join=${code}`;
 }
 
 /** Small "online" pill so it's obvious whether this phone can reach the game server. */

@@ -1,0 +1,42 @@
+{
+  "cli": {
+    "version": ">=16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "base": {
+      "node": "24.22.0",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://bzvpxbbamtfghropxwnv.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_1kDZNG8bbigLtqzn_VOXmw_2mksAgzn",
+        "EXPO_PUBLIC_RELAY_URL": "wss://broker.hivemq.com:8884/mqtt,wss://test.mosquitto.org:8081",
+        "EXPO_PUBLIC_BUG_REPORT_URL": "https://script.google.com/macros/s/AKfycbwfnbYwBWbYP5NG3fmd4ljJc2V6g9qsU0Xeatb6cX-8Rb9WWmYdJy7NeuqAYC0EJxZT/exec"
+      }
+    },
+    "testflight": {
+      "extends": "base",
+      "distribution": "store",
+      "autoIncrement": true
+    },
+    "production": {
+      "extends": "base",
+      "distribution": "store",
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_ADS_LIVE": "1"
+      }
+    }
+  },
+  "submit": {
+    "testflight": {
+      "ios": {
+        "ascAppId": "6852224593"
+      }
+    },
+    "production": {
+      "ios": {
+        "ascAppId": "6852224593"
+      }
+    }
+  }
+}
