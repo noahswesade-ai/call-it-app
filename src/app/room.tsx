@@ -4,15 +4,17 @@ import { useEffect, useRef, useState } from 'react';
 import Animated, { SlideInRight, FadeIn } from 'react-native-reanimated';
 import { useRoom } from '@/net/RoomProvider';
 import { useProfile } from '@/state/profile';
-import { Lobby } from '@/room/Lobby';
-import { BetsReveal, Betting, Challenge, Matchup, Result, Spin, UnderdogOverlay, myResultTint } from '@/room/Phases';
+import { Lobby, SHORT } from '@/room/Lobby';
+import { useScreenSize } from '@/ui/screenSize';
+import { BetsReveal, Betting, Challenge, ChallengeIntro, introKeyOf, Matchup, Result, Spin, UnderdogOverlay, myResultTint } from '@/room/Phases';
 import { UnderdogWin, useUnderdogWin } from '@/room/UnderdogWin';
 import { Podium } from '@/room/Podium';
+import type { ViewRef } from '@/room/RuleIntro';
 import { TimerBar } from '@/room/TimerBar';
 import { WinnerSpotlight } from '@/room/WinnerSpotlight';
 import { ContinuePrompt, ContinueTapArea, waitsForHost } from '@/room/Continue';
 import { actingHostId, host as hostOf, rankings } from '@/game/engine';
-import { preloadSounds } from '@/ui/sound';
+import { preloadSounds, setInRound } from '@/ui/sound';
 import { GameMenu } from '@/room/GameMenu';
 import { MidGameAdBreak } from '@/monetize/AdBreak';
 import { SELLING } from '@/monetize/store';
@@ -32,6 +34,7 @@ import { Logo } from '@/ui/Logo';
 export default function Room() {
   const { state, myId, leaveRoom, joinRoom, isHost, dispatch, hostAway } = useRoom();
   const win = useUnderdogWin(state);
+  const short = useScreenSize().height < SHORT;
   const [waitedLong, setWaitedLong] = useState(false);
   // The room code lives in the address (…/room?code=ABCD), so a copied address works
   // as an invite and a reloaded page reconnects to the same room (a host who reloads
@@ -41,6 +44,10 @@ export default function Room() {
   const autoJoined = useRef(false);
   // The winner's spotlight at the end of the game (drawn here so it covers the whole screen).
   const [spot, setSpot] = useState<'off' | 'on' | 'done'>('off');
+  // Every challenge starts with its instructions filling the screen, on every phone.
+  const introKey = state ? introKeyOf(state) : '';
+  const [introSeen, setIntroSeen] = useState('');
+  const ruleRef = useRef<ViewRef>(null);
   const atPodium = state?.phase === 'podium';
   useEffect(() => {
     if (!atPodium) setSpot('off');
@@ -73,6 +80,13 @@ export default function Room() {
   useEffect(() => {
     if (state) preloadSounds();
   }, [!!state]);
+
+  // Menu clicks only sound outside of a round.
+  const playing = !!state && state.phase !== 'lobby' && state.phase !== 'podium';
+  useEffect(() => {
+    setInRound(playing);
+    return () => setInRound(false);
+  }, [playing]);
 
   useEffect(() => {
     const t = setTimeout(() => setWaitedLong(true), 6000);
@@ -130,7 +144,7 @@ export default function Room() {
       case 'betsReveal':
         return <BetsReveal state={state} />;
       case 'challenge':
-        return <Challenge state={state} />;
+        return <Challenge state={state} intro={introSeen !== introKey} ruleRef={ruleRef} />;
       case 'result':
         // The full-screen Underdog moment plays first; the results wait behind it.
         return win.showing ? null : <Result state={state} />;
@@ -159,12 +173,13 @@ export default function Room() {
   return (
     <Screen
       scroll
-      style={{ flexGrow: 1 }}
+      style={[{ flexGrow: 1 }, state.phase === 'lobby' && (short ? { paddingVertical: 6, paddingHorizontal: 12 } : { paddingTop: 6, paddingBottom: 8, paddingHorizontal: 14 })]}
       tint={tint}
       stage={state.phase === 'matchup' && !isFinalRound(state) ? 'show' : undefined}
       overlay={
         <>
           {state.phase === 'betsReveal' && <UnderdogOverlay key={state.round?.number} state={state} />}
+          {introKey !== '' && <ChallengeIntro key={introKey} state={state} target={ruleRef} onShrink={() => setIntroSeen(introKey)} />}
           {atPodium && spot === 'on' && <WinnerSpotlight winners={rankings(state).filter((r) => r.rank === 1).slice(0, 3).map((r) => r.player)} onDone={() => setSpot('done')} />}
           {win.showing && <UnderdogWin key={state.round?.number} state={state} onDone={win.done} />}
           {actingHostId(state) === myId && waitsForHost(state) && <ContinueTapArea state={state} onContinue={() => dispatch({ type: 'next', now: Date.now() })} />}

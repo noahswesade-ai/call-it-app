@@ -1,7 +1,8 @@
 import { router } from 'expo-router';
 import { t } from '@/i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Modal, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable } from '@/ui/Press';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import {
   ACCESSORIES,

@@ -22,13 +22,13 @@ import { playerById } from './shared';
 /** Pops from nothing with a little overshoot, at `at` ms. */
 function Pop({ at, from = 0, ms = 420, style, children }: { at: number; from?: number; ms?: number; style?: object; children: React.ReactNode }) {
   const anim = useMemo(
-    () => css({ '0%': { opacity: 0, transform: [{ scale: from }] }, '45%': { opacity: 1, transform: [{ scale: from > 1 ? 0.9 : 1.14 }] }, '100%': { opacity: 1, transform: [{ scale: 1 }] } }, ms, { animationDelay: at, animationTimingFunction: 'ease-out' }),
+    () => css({ '0%': { opacity: 0, transform: [{ scaleX: from }, { scaleY: from }] }, '45%': { opacity: 1, transform: [{ scaleX: from > 1 ? 0.9 : 1.14 }, { scaleY: from > 1 ? 0.9 : 1.14 }] }, '100%': { opacity: 1, transform: [{ scaleX: 1 }, { scaleY: 1 }] } }, ms, { animationDelay: at, animationTimingFunction: 'ease-out' }),
     [at, from, ms],
   );
   return <Animated.View style={[style, anim]}>{children}</Animated.View>;
 }
 
-const SPIN = css({ from: { transform: [{ scale: 2.2 }, { rotate: '0deg' }] }, to: { transform: [{ scale: 2.2 }, { rotate: '360deg' }] } }, 40000, { animationIterationCount: 'infinite', animationTimingFunction: 'linear' });
+const SPIN = css({ from: { transform: [{ scaleX: 2.2 }, { scaleY: 2.2 }, { rotate: '0deg' }] }, to: { transform: [{ scaleX: 2.2 }, { scaleY: 2.2 }, { rotate: '360deg' }] } }, 40000, { animationIterationCount: 'infinite', animationTimingFunction: 'linear' });
 const RAY = 640;
 
 /** Purple rays turning slowly behind the winner. Drawn small and scaled up to save memory. */
@@ -64,9 +64,9 @@ function Glow({ size, color, opacity }: { size: number; color: string; opacity: 
 
 // One blink of the black shape, then it bursts into the real animal. Everyone already knows who
 // won, so this is only a breath of suspense (winTimeline REVEAL).
-const beat = css({ '0%': { transform: [{ scale: 0.72 }] }, '45%': { transform: [{ scale: 0.82 }] }, '100%': { transform: [{ scale: 0.68 }] } }, 350);
+const beat = css({ '0%': { transform: [{ scaleX: 0.72 }, { scaleY: 0.72 }] }, '45%': { transform: [{ scaleX: 0.82 }, { scaleY: 0.82 }] }, '100%': { transform: [{ scaleX: 0.68 }, { scaleY: 0.68 }] } }, 350);
 const shadowOut = css({ from: { opacity: 1 }, to: { opacity: 0 } }, 90, { animationDelay: 350 });
-const heroIn = css({ '0%': { opacity: 0, transform: [{ scale: 0.68 }] }, '25%': { opacity: 1, transform: [{ scale: 1.28 }] }, '60%': { opacity: 1, transform: [{ scale: 0.96 }] }, '100%': { opacity: 1, transform: [{ scale: 1 }] } }, 520, { animationDelay: 330 });
+const heroIn = css({ '0%': { opacity: 0, transform: [{ scaleX: 0.68 }, { scaleY: 0.68 }] }, '25%': { opacity: 1, transform: [{ scaleX: 1.28 }, { scaleY: 1.28 }] }, '60%': { opacity: 1, transform: [{ scaleX: 0.96 }, { scaleY: 0.96 }] }, '100%': { opacity: 1, transform: [{ scaleX: 1 }, { scaleY: 1 }] } }, 520, { animationDelay: 330 });
 
 /** Faces with names; then a sticker slaps onto each one, one by one. */
 function Faces({ state, ids, kind, faceAt, stickerAt, width }: { state: GameState; ids: string[]; kind: 'points' | 'sips'; faceAt: WinTimeline['greenFace']; stickerAt: WinTimeline['greenSticker']; width: number }) {

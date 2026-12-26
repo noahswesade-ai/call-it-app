@@ -22,8 +22,8 @@ export function StreakFlame({ n, size = 15 }: { n: number; size?: number }) {
       true,
     );
   }, [glow, flicker]);
-  const halo = useAnimatedStyle(() => ({ opacity: glow.value, transform: [{ scale: 0.9 + glow.value * 0.35 }] }));
-  const flame = useAnimatedStyle(() => ({ transform: [{ scale: flicker.value }] }));
+  const halo = useAnimatedStyle(() => ({ opacity: glow.value, transform: [{ scaleX: 0.9 + glow.value * 0.35 }, { scaleY: 0.9 + glow.value * 0.35 }] }));
+  const flame = useAnimatedStyle(() => ({ transform: [{ scaleX: flicker.value }, { scaleY: flicker.value }] }));
   if (n < STREAK_MIN) return null;
   const hot = n >= 5;
   return (

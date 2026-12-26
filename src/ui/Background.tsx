@@ -48,7 +48,7 @@ function PopFloater({ d, w, h, emoji }: { d: (typeof DEVILS)[number]; w: number;
   useEffect(() => {
     s.value = withDelay(d.delay, withTiming(1, { duration: 420, easing: Easing.out(Easing.back(2.2)) }));
   }, [d.delay, s]);
-  const st = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
+  const st = useAnimatedStyle(() => ({ transform: [{ scaleX: s.value }, { scaleY: s.value }] }));
   return (
     <Animated.View style={[StyleSheet.absoluteFill, st]} pointerEvents="none">
       <Floater d={d} w={w} h={h} emoji={emoji} />

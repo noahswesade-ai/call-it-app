@@ -65,6 +65,8 @@ export function PlayerBadge({
   label,
   color,
   bob,
+  nameSize,
+  width,
 }: {
   player?: Player;
   size?: number;
@@ -72,6 +74,9 @@ export function PlayerBadge({
   label?: string;
   color?: string;
   bob?: boolean;
+  nameSize?: number;
+  /** Fixed width (tight grids): the name gets all of it, without the little symbol. */
+  width?: number;
 }) {
   if (!player) return null;
   const avatar = (
@@ -80,7 +85,7 @@ export function PlayerBadge({
     </Sway>
   );
   return (
-    <View style={{ alignItems: 'center', width: size + 24 }}>
+    <View style={{ alignItems: 'center', width: width ?? size + 24 }}>
       {bob ? (
         <Bob amount={Math.max(3, size / 16)} duration={800 + (player.id.charCodeAt(0) % 5) * 120} delay={(player.id.charCodeAt(1) % 7) * 90}>
           {avatar}
@@ -88,16 +93,26 @@ export function PlayerBadge({
       ) : (
         avatar
       )}
-      <Text style={[styles.name, color ? { color } : null, { fontSize: size > 90 ? 22 : 14 }]} numberOfLines={1}>
-        {player.isHost ? '🎙️ ' : player.premium ? '👑 ' : ''}
+      {width && label ? (
+        <View style={styles.tag}>
+          <Text style={styles.tagText} numberOfLines={1}>
+            {label.replace(/^[^A-Za-zÀ-ÿ]+/, '')}
+          </Text>
+        </View>
+      ) : null}
+      <Text style={[styles.name, color ? { color } : null, { fontSize: nameSize ?? (size > 90 ? 22 : 14) }]} numberOfLines={1}>
+        {width ? '' : player.isHost ? '🎙️ ' : player.premium ? '👑 ' : ''}
         {player.name}
       </Text>
-      {label ? <Text style={styles.label}>{label}</Text> : null}
+      {label && !width ? <Text style={styles.label}>{label}</Text> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   name: { color: colors.white, fontFamily: fonts.display, textAlign: 'center' },
+  // Sits over the avatar's lower edge, so everyone's name stays on one line across the row.
+  tag: { height: 15, marginTop: -13, marginBottom: -2, paddingHorizontal: 6, borderRadius: 8, backgroundColor: colors.gold, justifyContent: 'center' },
+  tagText: { color: colors.ink, fontFamily: fonts.bodyBold, fontSize: 10, lineHeight: 12 },
   label: { color: colors.gold, fontSize: 12, fontFamily: fonts.bodyBold },
 });

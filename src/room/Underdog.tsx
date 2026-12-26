@@ -55,7 +55,7 @@ function SirenBeams() {
   );
 }
 
-/** The giant ×3: slams in, then throbs forever. */
+/** The giant ×3: slams in and stays put (at exactly 100%, so it's sharp); its glow throbs. */
 function TimesThree({ delay }: { delay: number }) {
   const s = useSharedValue(4);
   const o = useSharedValue(0);
@@ -69,8 +69,8 @@ function TimesThree({ delay }: { delay: number }) {
     }, delay);
     return () => clearTimeout(t);
   }, [delay, s, o, pulse]);
-  const st = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ scale: s.value * pulse.value }, { rotate: '-3deg' }] }));
-  const halo = useAnimatedStyle(() => ({ opacity: o.value * (0.35 + (pulse.value - 1) * 4), transform: [{ scale: 0.8 + (pulse.value - 1) * 3 }] }));
+  const st = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ scaleX: s.value }, { scaleY: s.value }, { rotate: '-3deg' }] }));
+  const halo = useAnimatedStyle(() => ({ opacity: o.value * (0.35 + (pulse.value - 1) * 4), transform: [{ scaleX: 0.8 + (pulse.value - 1) * 3 }, { scaleY: 0.8 + (pulse.value - 1) * 3 }] }));
   return (
     <Animated.View style={st}>
       <View style={styles.x3Wrap}>
@@ -108,6 +108,7 @@ export function UnderdogAlert({
   useEffect(() => {
     const t = setTimeout(() => {
       setLive(true);
+      playSfx('dogbed');
       playSfx('underdog');
       setTimeout(() => {
         enter.value = withTiming(0, { duration: 350 });

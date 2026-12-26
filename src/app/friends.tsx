@@ -1,6 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable } from '@/ui/Press';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { useT } from '@/i18n';
 import { showRewardedAd } from '@/monetize/store';

@@ -1,7 +1,8 @@
 import { usePathname } from 'expo-router';
 import { t, useT, type StringKey } from '@/i18n';
 import { useEffect, useRef, useState } from 'react';
-import { AppState, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AppState, Modal, StyleSheet, Text, View } from 'react-native';
+import { Pressable } from '@/ui/Press';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { shouldShowIntro } from '@/state/intro';
 import { useRoom } from '@/net/RoomProvider';

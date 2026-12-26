@@ -57,6 +57,14 @@ const SFX = {
   land: require('../../assets/sounds/land.wav'),
   fanfare: require('../../assets/sounds/fanfare.wav'),
   underdog: require('../../assets/sounds/underdog.wav'),
+  dogbed: require('../../assets/sounds/dogbed.wav'),
+  tally: require('../../assets/sounds/tally.wav'),
+  clock1: require('../../assets/sounds/clock1.wav'),
+  clock2: require('../../assets/sounds/clock2.wav'),
+  click1: require('../../assets/sounds/click1.wav'),
+  click2: require('../../assets/sounds/click2.wav'),
+  on: require('../../assets/sounds/on.wav'),
+  off: require('../../assets/sounds/off.wav'),
   coin: require('../../assets/sounds/coin.wav'),
   lose: require('../../assets/sounds/lose.wav'),
   reveal: require('../../assets/sounds/reveal.wav'),
@@ -78,6 +86,14 @@ const sfxVolume: Record<Sfx, number> = {
   land: 0.4,
   fanfare: 0.35,
   underdog: 0.9,
+  dogbed: 0.7,
+  tally: 0.4,
+  clock1: 0.2,
+  clock2: 0.2,
+  click1: 0.3,
+  click2: 0.3,
+  on: 0.3,
+  off: 0.3,
   coin: 0.25,
   lose: 0.3,
   reveal: 0.35,
@@ -107,6 +123,23 @@ let popIndex = 0;
 /** A soft bubble as someone pops onto the screen. Three slightly different ones take turns. */
 export function playPop(level = 1) {
   playSfx((['pop1', 'pop2', 'pop3'] as const)[popIndex++ % 3], level);
+}
+
+/** One second passing while people vote: tick, tock. Barely there, a little firmer at the end. */
+export function playClock(second: number, level = 1) {
+  playSfx(second % 2 ? 'clock1' : 'clock2', level);
+}
+
+let inRound = false;
+/** During a round the menu clicks are silent, so they never get in the way of the game's sounds. */
+export function setInRound(v: boolean) {
+  inRound = v;
+}
+let clickIndex = 0;
+/** Pressing something outside of a round. Two slightly different clicks take turns. */
+export function playUi(kind: 'click' | 'on' | 'off' = 'click') {
+  if (inRound) return;
+  playSfx(kind === 'click' ? (clickIndex++ % 2 ? 'click2' : 'click1') : kind);
 }
 
 /** Call early (e.g. on game start) so the first tick isn't delayed by loading. */

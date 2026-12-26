@@ -1,6 +1,7 @@
 import { usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Modal, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable } from './Press';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useT } from '@/i18n';
 import { deviceInfo, flushBugReports, sendBugReport } from '@/net/bugReports';

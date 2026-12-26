@@ -1,16 +1,19 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { adPrivacyNeeded, openAdPrivacy } from '@/monetize/ads';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Pressable } from '@/ui/Press';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { CATEGORIES } from '@/content/categories';
 import { CategoryIcon } from '@/content/CategoryIcon';
 import type { Category } from '@/game/types';
 import { MyQuestionsList } from '@/room/MyQuestions';
+import { usePresence } from '@/net/presence';
+import { FaceStack } from '@/ui/FriendsOnline';
 import { useProfile } from '@/state/profile';
 import { LANGUAGES, useI18n, useT } from '@/i18n';
 import { useAccount } from '@/state/account';
-import { Button, Card, Dim, H2, Row, Screen, Toggle } from '@/ui/kit';
+import { Button, Card, Dim, Row, Screen, Toggle } from '@/ui/kit';
 import { Bob } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
 import { Icon, IconLabel } from '@/ui/Icon';
@@ -29,27 +32,34 @@ export default function Account() {
   const t = useT();
   const { lang, setLang } = useI18n();
   const [filter, setFilter] = useState<Category | 'all'>('all');
+  const [showMine, setShowMine] = useState(false);
+  const online = (usePresence().friends ?? []).filter((f) => f.online);
   const mine = profile.myQuestions ?? [];
   const used = CATEGORIES.filter((c) => mine.some((q) => q.category === c.id));
   const shown = filter === 'all' ? mine : mine.filter((q) => q.category === filter);
   const winRate = profile.gamesPlayed ? Math.round((profile.gamesWon / profile.gamesPlayed) * 100) : 0;
 
   return (
-    <Screen scroll>
-      <Row style={{ justifyContent: 'space-between' }}>
-        <Button small variant="ghost" label={t('common.back')} onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
+    <Screen long>
+      <Row style={{ gap: 12 }}>
+        <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={styles.back} accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={8}>
+          <Icon name="back" size={22} />
+        </Pressable>
+        <Text style={styles.title}>{t('prof.title')}</Text>
         {profile.premium ? <IconLabel icon="crown" textStyle={styles.premium}>PREMIUM</IconLabel> : null}
       </Row>
 
-      <View style={{ alignItems: 'center', gap: 6 }}>
-        <Pressable onPress={() => router.push('/avatar')} accessibilityLabel={t('account.customize')}>
+      <Card style={{ alignItems: 'center', borderRadius: 24, gap: 8 }}>
+        <Pressable onPress={() => router.push('/avatar')} accessibilityRole="button" accessibilityLabel={t('account.customize')}>
           <Bob amount={5} duration={900}>
-            <AnimalAvatar avatar={profile.avatar} size={110} mood="happy" premium={profile.premium} />
+            <AnimalAvatar avatar={profile.avatar} size={176} mood="happy" premium={profile.premium} />
           </Bob>
         </Pressable>
-        <Text style={styles.name}>{profile.name}</Text>
-        <Button small variant="secondary" icon="palette" label={t('account.customize')} onPress={() => router.push('/avatar')} />
-      </View>
+        <Text style={styles.name} numberOfLines={1} adjustsFontSizeToFit>
+          {profile.name}
+        </Text>
+        <Button icon="palette" label={t('account.customize')} style={{ alignSelf: 'stretch' }} onPress={() => router.push('/avatar')} />
+      </Card>
 
       <Row style={{ gap: 8 }}>
         <Stat label={t('common.games')} value={profile.gamesPlayed} />
@@ -58,7 +68,55 @@ export default function Account() {
         <Stat label={t('common.coins')} value={profile.tokens} />
       </Row>
 
-      <AccountCard />
+      {/* Friends: add friends, invite them to games, send gifts, compare stats. */}
+      <Pressable onPress={() => router.push('/friends')} accessibilityRole="button">
+        <Card style={styles.linkRow}>
+          {online.length ? <FaceStack avatars={online.map((f) => f.avatar)} /> : <Icon name="users" size={24} color={colors.gold} />}
+          <View style={{ flex: 1 }}>
+            <Text style={styles.linkTitle}>{t('account.friends')}</Text>
+            <Dim style={styles.linkSub}>{online.length ? t('prof.online', { n: online.length }) : t('account.friendsSub')}</Dim>
+          </View>
+          <Icon name="next" size={22} color={colors.gold} />
+        </Card>
+      </Pressable>
+
+      {/* My questions: opens in place. */}
+      <Card>
+        <Pressable onPress={() => setShowMine((v) => !v)} accessibilityRole="button" accessibilityState={{ expanded: showMine }} style={styles.linkRow}>
+          <Icon name="write" size={24} color={colors.gold} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.linkTitle}>{t('acc.myQuestions')}</Text>
+            <Dim style={styles.linkSub}>{t('prof.saved', { n: mine.length })}</Dim>
+          </View>
+          <Icon name="next" size={22} color={colors.gold} style={{ transform: [{ rotate: showMine ? '90deg' : '0deg' }] }} />
+        </Pressable>
+        {showMine && (
+          <>
+        {used.length > 0 && (
+          <View style={styles.filters}>
+            <Pressable accessibilityRole="button" onPress={() => setFilter('all')} style={[styles.filter, filter === 'all' && styles.filterOn]}>
+              <Text style={[styles.filterText, filter === 'all' && { color: colors.ink }]}>{t('acc.all')}</Text>
+            </Pressable>
+            {used.map((c) => {
+              const n = mine.filter((q) => q.category === c.id).length;
+              const on = filter === c.id;
+              return (
+                <Pressable key={c.id} accessibilityRole="button" accessibilityLabel={`${c.label}: ${n}`} onPress={() => setFilter(c.id)} style={[styles.filter, on && styles.filterOn]}>
+                  <CategoryIcon category={c.id} size={14} />
+                  <Text style={[styles.filterText, on && { color: colors.ink }]}>{n}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        )}
+        {mine.length === 0 ? (
+          <Dim style={{ textAlign: 'center', paddingVertical: 10 }}>{t('acc.noQuestions')}</Dim>
+        ) : (
+          <MyQuestionsList questions={shown} />
+        )}
+          </>
+        )}
+      </Card>
 
       {profile.developer && !!account.user && (
         <Card>
@@ -67,17 +125,6 @@ export default function Account() {
           <Dim style={{ fontSize: 13 }}>{t('account.devNote')}</Dim>
         </Card>
       )}
-
-      {/* Friends: add friends, invite them to games, send gifts, compare stats. */}
-      <Pressable onPress={() => router.push('/friends')} accessibilityRole="button">
-        <Card>
-          <Row style={{ justifyContent: 'space-between' }}>
-            <IconLabel icon="users" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('account.friends')}</IconLabel>
-            <Text style={styles.count}>›</Text>
-          </Row>
-          <Dim style={{ fontSize: 13 }}>{t('account.friendsSub')}</Dim>
-        </Card>
-      </Pressable>
 
       {SELLING && !profile.premium && (
         <Pressable onPress={() => openPremium('general')}>
@@ -102,43 +149,13 @@ export default function Account() {
               onPress={() => setLang(l.id)}
               style={[styles.lang, lang === l.id && styles.langOn]}
             >
-              <Text style={[styles.langText, lang === l.id && { color: colors.ink }]}>{l.label}</Text>
+              <Text style={[styles.langText, lang === l.id && { color: colors.gold }]}>{l.label}</Text>
             </Pressable>
           ))}
         </View>
       </Card>
 
-      <Card>
-        <Row style={{ justifyContent: 'space-between' }}>
-          <IconLabel icon="book" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('acc.myQuestions')}</IconLabel>
-          <Text style={styles.count}>{mine.length}</Text>
-        </Row>
-        <Dim style={{ fontSize: 13 }}>
-          {t('acc.myQuestionsBody')}
-        </Dim>
-        {used.length > 0 && (
-          <View style={styles.filters}>
-            <Pressable accessibilityRole="button" onPress={() => setFilter('all')} style={[styles.filter, filter === 'all' && styles.filterOn]}>
-              <Text style={[styles.filterText, filter === 'all' && { color: colors.ink }]}>{t('acc.all')}</Text>
-            </Pressable>
-            {used.map((c) => {
-              const n = mine.filter((q) => q.category === c.id).length;
-              const on = filter === c.id;
-              return (
-                <Pressable key={c.id} accessibilityRole="button" accessibilityLabel={`${c.label}: ${n}`} onPress={() => setFilter(c.id)} style={[styles.filter, on && styles.filterOn]}>
-                  <CategoryIcon category={c.id} size={14} />
-                  <Text style={[styles.filterText, on && { color: colors.ink }]}>{n}</Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        )}
-        {mine.length === 0 ? (
-          <Dim style={{ textAlign: 'center', paddingVertical: 10 }}>{t('acc.noQuestions')}</Dim>
-        ) : (
-          <MyQuestionsList questions={shown} />
-        )}
-      </Card>
+      <AccountCard />
       <LegalLinks />
     </Screen>
   );
@@ -186,10 +203,12 @@ function AccountCard() {
           />
         </View>
       ) : (
-        <Row style={{ gap: 8 }}>
-          <Button small variant="secondary" label={t('account.logOut')} style={{ flex: 1 }} onPress={() => void account.logOut()} />
-          <Button small variant="ghost" label={t('account.delete')} style={{ flex: 1 }} onPress={() => setConfirm(true)} />
-        </Row>
+        <>
+          <Button variant="secondary" icon="leave" label={t('account.logOut')} onPress={() => void account.logOut()} />
+          <Pressable onPress={() => setConfirm(true)} accessibilityRole="button" style={{ alignSelf: 'center', padding: 12 }}>
+            <Text style={styles.deleteLink}>{t('account.delete')}</Text>
+          </Pressable>
+        </>
       )}
     </Card>
   );
@@ -205,19 +224,24 @@ function Stat({ label, value }: { label: string; value: number | string }) {
 }
 
 const styles = StyleSheet.create({
-  langLabel: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 15, marginTop: 4 },
-  langs: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  lang: { borderRadius: 99, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.2)', paddingHorizontal: 12, paddingVertical: 7 },
-  langOn: { backgroundColor: colors.gold, borderColor: colors.gold },
-  langText: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 14 },
-  name: { color: colors.white, fontFamily: fonts.display, fontSize: 30 },
+  back: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.cardBorder, alignItems: 'center', justifyContent: 'center' },
+  title: { flex: 1, color: colors.white, fontFamily: fonts.display, fontSize: 25 },
+  linkRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  linkTitle: { color: colors.white, fontFamily: fonts.display, fontSize: 20 },
+  linkSub: { fontSize: 14, lineHeight: 18 },
+  deleteLink: { color: '#FF9D9D', fontFamily: fonts.bodyBold, fontSize: 15, textDecorationLine: 'underline' },
+  langLabel: { color: colors.white, fontFamily: fonts.bodySemi, fontSize: 16, marginTop: 4 },
+  langs: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  lang: { width: '48%', flexGrow: 1, minHeight: 48, borderRadius: 14, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' },
+  langOn: { borderColor: colors.gold, borderWidth: 2.5, backgroundColor: 'rgba(255,194,61,0.12)' },
+  langText: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 16 },
+  name: { color: colors.white, fontFamily: fonts.display, fontSize: 34, maxWidth: '100%' },
   premium: { color: colors.gold, fontFamily: fonts.display, fontSize: 16 },
-  stat: { flex: 1, alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 16, paddingVertical: 8 },
-  statValue: { color: colors.gold, fontFamily: fonts.display, fontSize: 22 },
-  statLabel: { color: colors.dim, fontFamily: fonts.bodyBold, fontSize: 11 },
+  stat: { flex: 1, alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 18, paddingVertical: 12 },
+  statValue: { color: colors.gold, fontFamily: fonts.display, fontSize: 26 },
+  statLabel: { color: colors.dim, fontFamily: fonts.bodyBold, fontSize: 13 },
   upsell: { borderWidth: 2, borderColor: colors.gold, borderRadius: 16, padding: 10, backgroundColor: 'rgba(255,201,60,0.12)' },
   upsellText: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 14, textAlign: 'center' },
-  count: { color: colors.gold, fontFamily: fonts.display, fontSize: 20 },
   filters: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   filter: { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 2, borderColor: 'rgba(255,255,255,0.3)', borderRadius: 99, paddingHorizontal: 10, paddingVertical: 3 },
   filterOn: { backgroundColor: colors.gold, borderColor: colors.gold },

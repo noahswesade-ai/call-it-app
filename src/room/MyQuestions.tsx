@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { t } from '@/i18n';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Pressable } from '@/ui/Press';
 import { CATEGORY_BY_ID, DIFFICULTY_LABEL } from '@/content/categories';
 import { CategoryIcon } from '@/content/CategoryIcon';
 import type { Question } from '@/game/types';

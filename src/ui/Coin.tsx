@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { t } from '@/i18n';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Pressable } from './Press';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -104,7 +105,7 @@ export function CoinCounter({ coins, onPress, size = 'md' }: { coins: number; on
     prev.current = coins;
   }, [coins, bump, gainY, gainO]);
 
-  const pill = useAnimatedStyle(() => ({ transform: [{ scale: bump.value }] }));
+  const pill = useAnimatedStyle(() => ({ transform: [{ scaleX: bump.value }, { scaleY: bump.value }] }));
   const gainStyle = useAnimatedStyle(() => ({ opacity: gainO.value, transform: [{ translateY: gainY.value }] }));
   const big = size === 'lg';
 

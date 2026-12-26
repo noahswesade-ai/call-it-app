@@ -1,8 +1,9 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { t } from '@/i18n';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Modal, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable } from '@/ui/Press';
 import { availableCategories, CATEGORIES } from '@/content/categories';
 import { CategoryIcon } from '@/content/CategoryIcon';
 import { randomId } from '@/game/rng';
@@ -21,10 +22,11 @@ import { unlockWithAd } from '@/monetize/unlock';
 import { WEB_GUEST } from '@/state/webGuest';
 
 /**
- * The two big Party / Spicy switches, independent of each other. Always on the lobby screen.
- * Without Premium, a locked one opens for a game with a short video.
+ * The Party / Spicy switches in the lobby's Settings box, independent of each other.
+ * Without Premium, a locked one opens for a game with a short video. Guests (not
+ * `interactive`) just see whether each one is on.
  */
-export function ModeTiles({
+export function ModeRows({
   party,
   spicy,
   partyLocked,
@@ -45,102 +47,38 @@ export function ModeTiles({
   onParty?: (v: boolean) => void;
   onSpicy?: (v: boolean) => void;
 }) {
-  return (
-    <View style={styles.tiles}>
-      <Tile
-        on={party}
-        locked={partyLocked}
-        interactive={interactive && !busy}
-        emoji=""
-        icon="beer"
-        title={t('home.party')}
-        sub={t('lx.partySub')}
-        colorsOn={['#B03A8C', '#5B2A9E']}
-        onPress={() => onParty?.(!party)}
-      />
-      <Tile
-        on={spicy}
-        locked={spicyLocked}
-        interactive={interactive && !busy}
-        emoji="🌶️"
-        title="Spicy"
-        sub={t('lx.spicySub')}
-        colorsOn={['#D8434F', '#8E1F4A']}
-        onPress={() => onSpicy?.(!spicy)}
-      />
-    </View>
-  );
-}
-
-/** What opening a locked feature takes: a video in the app, the app itself on the website. */
-const unlockText = () => t(WEB_GUEST ? 'web.getApp' : 'lx.watchUnlock');
-
-function Tile({
-  on,
-  locked,
-  interactive,
-  emoji,
-  icon,
-  title,
-  sub,
-  colorsOn,
-  onPress,
-}: {
-  on: boolean;
-  locked: boolean;
-  interactive: boolean;
-  emoji: string;
-  icon?: IconName;
-  title: string;
-  sub: string;
-  colorsOn: [string, string];
-  onPress: () => void;
-}) {
-  // A wide row: icon, name and description, and a clear on/off switch on the right.
-  const body = (
-    <View style={[styles.tile, on ? styles.tileOn : locked ? styles.tileLocked : styles.tileOff]}>
-      <LinearGradient
-        colors={on ? colorsOn : locked ? ['#3E1670', '#300F58'] : ['rgba(255,255,255,0.07)', 'rgba(255,255,255,0.03)']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={StyleSheet.absoluteFill}
-      />
-      <View style={styles.tileIcon}>
-        {icon ? <Icon name={icon} size={24} color={colors.white} /> : <Text style={styles.tileEmoji}>{emoji}</Text>}
-      </View>
-      <View style={{ flex: 1 }}>
-        <Text style={styles.tileTitle}>{title}</Text>
-        <Text style={styles.tileSub}>{locked ? unlockText() : sub}</Text>
-      </View>
-      <ModeSwitch on={on} locked={locked} />
-    </View>
-  );
-  const pulsing = interactive && !on;
-  const tappable = interactive;
-  const { scaleStyle, ringStyle, handlers } = useLift(tappable);
-  return (
+  const row = (title: string, icon: React.ReactNode, on: boolean, locked: boolean, onChange?: (v: boolean) => void) => (
     <Pressable
-      disabled={!tappable}
-      {...handlers}
+      disabled={!interactive || busy}
       accessibilityRole="switch"
       accessibilityState={{ checked: on }}
       accessibilityLabel={title}
+      hitSlop={4}
       onPress={() => {
         tap('medium');
-        onPress();
+        onChange?.(!on);
       }}
+      style={styles.modeRow}
     >
-      <Animated.View style={scaleStyle}>
-        <LiftRing style={ringStyle} radius={16} />
-        {pulsing ? (
-          <Pulse scale={1.015} duration={900}>
-            {body}
-          </Pulse>
-        ) : (
-          body
-        )}
-      </Animated.View>
+      <View style={{ width: 22, alignItems: 'center' }}>{icon}</View>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.modeTitle} numberOfLines={1}>
+          {title}
+        </Text>
+        {interactive && locked && !on ? (
+          <Text style={styles.modeSub} numberOfLines={WEB_GUEST ? 2 : 1} adjustsFontSizeToFit minimumFontScale={0.8}>
+            {t(WEB_GUEST ? 'web.getApp' : 'lobby.watchAd')}
+          </Text>
+        ) : null}
+      </View>
+      {interactive ? <ModeSwitch on={on} locked={locked && !on} /> : <Text style={[styles.modeState, on && { color: colors.green }]}>{t(on ? 'lobby.on' : 'lobby.off')}</Text>}
     </Pressable>
+  );
+  return (
+    <View style={{ gap: 6 }}>
+      {row('Party', <Icon name="beer" size={19} color={colors.gold} />, party, partyLocked, onParty)}
+      {row('Spicy', <Text style={{ fontSize: 16 }}>🌶️</Text>, spicy, spicyLocked, onSpicy)}
+    </View>
   );
 }
 
@@ -166,10 +104,10 @@ const KINDS: { value: QuestionType; label: string; hint: string }[] = [
 ];
 
 /**
- * "Add your own questions": on every lobby screen, whatever the mode. Open when the host has
+ * "Add your own questions" box: on every lobby screen, whatever the mode. Open when the host has
  * Premium or watched a video for this room; until then the host's card offers the video.
  */
-export function AddQuestionButton({ state }: { state: GameState }) {
+export function AddQuestionBox({ state, small }: { state: GameState; small?: boolean }) {
   const [open, setOpen] = useState(false);
   const { isHost, dispatch } = useRoom();
   const [busy, setBusy] = useState(false);
@@ -185,77 +123,72 @@ export function AddQuestionButton({ state }: { state: GameState }) {
     setOpen(true);
   };
   const count = state.custom?.length ?? 0;
-  const { scaleStyle, ringStyle, handlers } = useLift();
+  const action = unlocked ? t('lobby.write') : t(!isHost ? 'lx.hostUnlocks' : WEB_GUEST ? 'web.getApp' : 'lobby.watchAd');
   return (
     <>
       <Pressable
-        {...handlers}
+        style={styles.addBox}
         disabled={busy || (!unlocked && !isHost)}
         onPress={() => void onPress()}
         accessibilityRole="button"
-        accessibilityLabel={t('lx.addOwn')}
+        accessibilityLabel={`${t('lx.addOwn')}. ${action}`}
       >
-        <Animated.View style={scaleStyle}>
-          <LiftRing style={ringStyle} radius={20} />
-          <AddCard locked={!unlocked} isHost={isHost} count={count} />
-        </Animated.View>
+        <Text style={styles.addTitle}>{t('lx.addOwn')}</Text>
+        {small && !count ? null : (
+          <Text style={styles.addSub}>
+            {small ? '' : t('lobby.jokes') + ' '}
+            {count ? t('lobby.added', { n: count }) : ''}
+          </Text>
+        )}
+        <View style={{ flex: 1 }} />
+        {!unlocked && !isHost ? (
+          <IconLabel icon="lock" size={13} textStyle={styles.modeSub}>{action}</IconLabel>
+        ) : (
+          <BoxButton icon={unlocked ? 'write' : 'unlock'} label={action} color="pink" loading={busy} />
+        )}
       </Pressable>
       <AddQuestionSheet state={state} visible={open} onClose={() => setOpen(false)} />
     </>
   );
 }
 
-/** Examples that rotate inside the button: shows what "your own questions" feel like. */
-const EXAMPLES = ['lx.ex1', 'lx.ex2', 'lx.ex3', 'lx.ex4', 'lx.ex5'] as const;
-
-function AddCard({ locked, isHost, count }: { locked: boolean; isHost: boolean; count: number }) {
-  const [i, setI] = useState(0);
-  const fade = useSharedValue(1);
-  const sweep = useSharedValue(0);
-  useEffect(() => {
-    const id = setInterval(() => {
-      fade.value = withSequence(withTiming(0, { duration: 250 }), withTiming(1, { duration: 350 }));
-      setTimeout(() => setI((n) => (n + 1) % EXAMPLES.length), 250);
-    }, 3200);
-    sweep.value = withRepeat(withSequence(withTiming(0, { duration: 2400 }), withTiming(1, { duration: 1100, easing: Easing.inOut(Easing.quad) })), -1);
-    return () => clearInterval(id);
-  }, [fade, sweep]);
-  const fadeStyle = useAnimatedStyle(() => ({ opacity: fade.value }));
-  const sweepStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -160 + sweep.value * 720 }, { rotate: '20deg' }] }));
-  return (
-    <LinearGradient colors={[colors.gold, '#FF8A5C', colors.pink]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.addBorder}>
-      <View style={styles.addInner}>
-        <LinearGradient colors={['rgba(255,194,61,0.22)', 'rgba(255,92,122,0.12)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-        <Animated.View pointerEvents="none" style={[styles.addSweep, sweepStyle]} />
-        <View style={styles.addTop}>
-          <View style={styles.addIcon}>
-            <Icon name="write" size={22} color={colors.gold} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.addTitle}>{t('lx.addOwn')}</Text>
-            <Text style={styles.addSub}>
-              {count ? t('lx.countInLobby', { n: count }) : t('lx.crewJokes')}
-            </Text>
-          </View>
-          {!locked && <Text style={styles.addPlus}>＋</Text>}
-        </View>
-        <Animated.View style={[styles.addExample, fadeStyle]}>
-          <Text style={styles.addExampleText} numberOfLines={2}>
-            “{t(EXAMPLES[i])}”
-          </Text>
-        </Animated.View>
-        {locked && (
-          <View style={styles.addPremium}>
-            <IconLabel icon={isHost ? 'unlock' : 'lock'} textStyle={styles.addPremiumText}>{isHost ? unlockText() : t('lx.hostUnlocks')}</IconLabel>
-          </View>
+/**
+ * The button at the bottom of a half-width lobby box. Only its looks: the box around it (or
+ * `onPress`) does the pressing. The label shrinks a little before it would ever be cut off.
+ */
+export function BoxButton({ icon, label, color, loading, onPress }: { icon: IconName; label: string; color: 'violet' | 'pink'; loading?: boolean; onPress?: () => void }) {
+  const face = color === 'pink' ? (['#FF7AB6', '#DD3F8D', '#C52F7A'] as const) : (['#8A55D6', '#6231AE', '#53269A'] as const);
+  const body = (
+    <View style={[styles.boxBtnLip, { backgroundColor: color === 'pink' ? '#74103F' : '#2D1160' }]}>
+      <LinearGradient colors={face} style={styles.boxBtn}>
+        {loading ? (
+          <ActivityIndicator color={colors.white} />
+        ) : (
+          <>
+            <Icon name={icon} size={17} color={colors.white} strokeWidth={2.4} />
+            <View style={{ flexShrink: 1 }}>
+              <Text style={styles.boxBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                {label}
+              </Text>
+            </View>
+          </>
         )}
-      </View>
-      {locked && (
-        <View style={styles.lockCorner}>
-          <Icon name="lock" size={12} color={colors.ink} strokeWidth={2.6} />
-        </View>
-      )}
-    </LinearGradient>
+      </LinearGradient>
+    </View>
+  );
+  if (!onPress) return body;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={() => {
+        tap('medium');
+        onPress();
+      }}
+      style={({ pressed }) => (pressed ? { opacity: 0.8 } : null)}
+    >
+      {body}
+    </Pressable>
   );
 }
 
@@ -483,16 +416,14 @@ function AddQuestionSheet({ state, visible, onClose }: { state: GameState; visib
 }
 
 const styles = StyleSheet.create({
-  tiles: { gap: 10 },
-  tile: { borderRadius: 16, overflow: 'hidden', paddingVertical: 12, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1.5 },
-  tileOn: { borderColor: 'rgba(255,255,255,0.3)', shadowColor: colors.neon, shadowOpacity: 0.45, shadowRadius: 12, shadowOffset: { width: 0, height: 0 } },
-  tileOff: { borderColor: colors.cardBorder },
-  tileLocked: { borderColor: 'rgba(255,194,61,0.55)' },
-  tileIcon: { width: 40, height: 40, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.12)', alignItems: 'center', justifyContent: 'center' },
-  tileEmoji: { fontSize: 24 },
-  tileTitle: { color: colors.white, fontFamily: fonts.display, fontSize: 18, letterSpacing: -0.2 },
-  tileSub: { color: '#E2D8F2', fontFamily: fonts.bodySemi, fontSize: 12.5, marginTop: 1 },
-  tileLock: { position: 'absolute', top: 6, right: 6, width: 20, height: 20, borderRadius: 10, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
+  modeRow: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32 },
+  modeTitle: { color: colors.white, fontFamily: fonts.display, fontSize: 16 },
+  modeSub: { color: colors.dim, fontFamily: fonts.bodySemi, fontSize: 11, lineHeight: 13 },
+  modeState: { color: colors.dim, fontFamily: fonts.bodyBold, fontSize: 14 },
+  addBox: { flex: 1, backgroundColor: 'rgba(221,63,141,0.17)', borderRadius: 20, borderWidth: 1.5, borderColor: 'rgba(255,122,182,0.6)', padding: 12, gap: 6 },
+  boxBtnLip: { borderRadius: 14, paddingBottom: 4, borderWidth: 2, borderColor: '#12031F' },
+  boxBtn: { borderRadius: 12, minHeight: 42, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingHorizontal: 5, overflow: 'hidden', borderTopWidth: 1.5, borderTopColor: 'rgba(255,255,255,0.45)' },
+  boxBtnText: { color: colors.white, fontFamily: fonts.display, fontSize: 15 },
   switch: { width: 52, height: 30, borderRadius: 15, padding: 3, backgroundColor: 'rgba(255,255,255,0.22)', justifyContent: 'center' },
   knob: { width: 24, height: 24, borderRadius: 12, backgroundColor: colors.white, alignItems: 'center', justifyContent: 'center' },
   sheetBg: { flex: 1, backgroundColor: 'rgba(5,3,12,0.7)', justifyContent: 'flex-end' },
@@ -504,31 +435,8 @@ const styles = StyleSheet.create({
   cat: { borderWidth: 1.5, borderRadius: 99, paddingHorizontal: 10, paddingVertical: 5 },
   catText: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 13 },
   input: { backgroundColor: colors.white, borderRadius: 14, padding: 12, fontSize: 17, fontFamily: fonts.bodySemi, color: colors.ink },
-  addBorder: { borderRadius: 20, padding: 1.5 },
-  addInner: { borderRadius: 19, backgroundColor: '#341059', padding: 14, gap: 10, overflow: 'hidden' },
-  addSweep: { position: 'absolute', top: -40, bottom: -40, width: 60, backgroundColor: 'rgba(255,255,255,0.10)' },
-  addTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  addIcon: { width: 44, height: 44, borderRadius: 12, backgroundColor: 'rgba(255,194,61,0.18)', alignItems: 'center', justifyContent: 'center' },
-  addTitle: { color: colors.white, fontFamily: fonts.display, fontSize: 19, letterSpacing: -0.3 },
-  addSub: { color: '#E8DDF5', fontFamily: fonts.bodySemi, fontSize: 12.5, marginTop: 1 },
-  addPremium: { backgroundColor: colors.gold, borderRadius: 10, paddingVertical: 8, alignItems: 'center' },
-  addPremiumText: { color: colors.ink, fontFamily: fonts.display, fontSize: 15 },
-  addPlus: { color: colors.gold, fontFamily: fonts.display, fontSize: 28 },
-  addExample: { borderRadius: 12, backgroundColor: 'rgba(0,0,0,0.25)', paddingHorizontal: 12, paddingVertical: 9 },
-  addExampleText: { color: colors.white, fontFamily: fonts.bodySemi, fontStyle: 'italic', fontSize: 13.5, lineHeight: 18 },
-  lockCorner: {
-    position: 'absolute',
-    top: -8,
-    right: -6,
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    backgroundColor: colors.gold,
-    borderWidth: 2,
-    borderColor: colors.ink,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  addTitle: { color: colors.white, fontFamily: fonts.display, fontSize: 17, lineHeight: 20, letterSpacing: -0.2 },
+  addSub: { color: '#E8DDF5', fontFamily: fonts.bodySemi, fontSize: 12.5, lineHeight: 16 },
   blocked: { color: colors.red, fontFamily: fonts.bodyBold, fontSize: 14, textAlign: 'center' },
   lobbyRow: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 12, padding: 8 },
   lobbyPrompt: { flex: 1, color: colors.white, fontFamily: fonts.bodySemi, fontSize: 14 },

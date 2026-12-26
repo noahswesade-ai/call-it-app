@@ -140,28 +140,31 @@ const WheelFace = memo(function WheelFace({ all, landed, index }: { all: (WheelS
   );
 });
 
-/** The winning slice, redrawn on top: it grows out of the wheel and glows. */
+/** The winning slice, redrawn on top: it grows out of the wheel and glows. Drawn at its grown
+ * size, so it comes to rest at exactly 100% (anything else looks jagged on iOS). */
+const GROWN = 1.13;
+const BIG_SIZE = SIZE * GROWN;
 function WinningSlice({ index, n, color }: { index: number; n: number; color: string }) {
-  const grow = useSharedValue(1);
+  const grow = useSharedValue(1 / GROWN);
   const glow = useSharedValue(0);
   useEffect(() => {
-    grow.value = withTiming(1.13, { duration: 520, easing: Easing.out(Easing.back(2.4)) });
+    grow.value = withTiming(1, { duration: 520, easing: Easing.out(Easing.back(2.4)) });
     glow.value = withSequence(
       withTiming(1, { duration: 200 }),
       withRepeat(withTiming(0.45, { duration: 500, easing: Easing.inOut(Easing.sin) }), -1, true),
     );
   }, [grow, glow]);
-  const scaleStyle = useAnimatedStyle(() => ({ transform: [{ scale: grow.value }] }));
+  const scaleStyle = useAnimatedStyle(() => ({ transform: [{ scaleX: grow.value }, { scaleY: grow.value }] }));
   const glowStyle = useAnimatedStyle(() => ({ opacity: glow.value }));
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, scaleStyle]} pointerEvents="none">
+    <Animated.View style={[{ position: 'absolute', left: (SIZE - BIG_SIZE) / 2, top: (SIZE - BIG_SIZE) / 2, width: BIG_SIZE, height: BIG_SIZE }, scaleStyle]} pointerEvents="none">
       <Animated.View style={[StyleSheet.absoluteFill, glowStyle]}>
-        <Svg width={SIZE} height={SIZE}>
+        <Svg width={BIG_SIZE} height={BIG_SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`}>
           <Path d={arc(index, n, R)} fill="none" stroke={colors.gold} strokeWidth={18} strokeLinejoin="round" opacity={0.55} />
           <Path d={arc(index, n, R)} fill="none" stroke="#FFF6C8" strokeWidth={8} strokeLinejoin="round" />
         </Svg>
       </Animated.View>
-      <Svg width={SIZE} height={SIZE} style={StyleSheet.absoluteFill}>
+      <Svg width={BIG_SIZE} height={BIG_SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} style={StyleSheet.absoluteFill}>
         <Path d={arc(index, n, R)} fill={color} stroke={colors.ink} strokeWidth={3} />
       </Svg>
     </Animated.View>
@@ -248,7 +251,7 @@ export function Wheel({ slices, landOn, randomResult, difficulty, lockedSlice, d
   // The icon and the name share one line inside the box, so long names get smaller letters.
   const titleRoom = Math.min(useScreenSize().width, 480) - 32 - 46 - 60;
   const pointerStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${flick.value}deg` }] }));
-  const wheelIn = useAnimatedStyle(() => ({ transform: [{ scale: enter.value }] }));
+  const wheelIn = useAnimatedStyle(() => ({ transform: [{ scaleX: enter.value }, { scaleY: enter.value }] }));
   const mid = ((index + 0.5) / n) * 2 * Math.PI - Math.PI / 2;
 
   return (

@@ -2,7 +2,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import {
   ActivityIndicator,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -11,6 +10,7 @@ import {
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
+import { Pressable } from './Press';
 import { dismissOnTap } from './keyboard';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -54,6 +54,7 @@ export function tap(style: 'light' | 'medium' | 'heavy' = 'light') {
 export function Screen({
   children,
   scroll = false,
+  long = false,
   style,
   tint,
   footer,
@@ -62,6 +63,8 @@ export function Screen({
 }: {
   children: React.ReactNode;
   scroll?: boolean;
+  /** Everything at full size, and the page scrolls (instead of shrinking to fit). */
+  long?: boolean;
   style?: StyleProp<ViewStyle>;
   tint?: Tint;
   /** Pinned to the bottom of the screen above the content (e.g. the timer bar). */
@@ -76,7 +79,11 @@ export function Screen({
     <View style={{ flex: 1, backgroundColor: colors.bgBottom }} {...dismissOnTap}>
       <Background tint={tint} stage={stage} />
       <SafeAreaView style={{ flex: 1 }}>
-        {scroll ? (
+        {long ? (
+          <ScrollView style={{ flex: 1 }} contentContainerStyle={[styles.content, { paddingBottom: 60 }, style, pad]} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+            {children}
+          </ScrollView>
+        ) : scroll ? (
           <AutoFit style={[style, pad]}>{children}</AutoFit>
         ) : (
           <View style={[styles.content, { flex: 1 }, style, pad]}>{children}</View>
@@ -114,7 +121,7 @@ export function AutoFit({ children, style }: { children: React.ReactNode; style?
         <View
           style={[
             styles.content,
-            { minHeight: avail, position: 'absolute', top: 0, left: 0, right: 0, transform: [{ scale }], transformOrigin: 'top' },
+            { minHeight: avail, position: 'absolute', top: 0, left: 0, right: 0, transform: scale === 1 ? [] : [{ scaleX: scale }, { scaleY: scale }], transformOrigin: 'top' },
             style,
           ]}
           onLayout={(e) => setNatural(e.nativeEvent.layout.height)}
@@ -139,7 +146,7 @@ export function useLift(enabled = true) {
     const on = enabled && (state.current.hover || state.current.press);
     lift.value = withTiming(on ? 1 : 0, { duration: on ? 140 : 200 });
   };
-  const scaleStyle = useAnimatedStyle(() => ({ transform: [{ scale: 1 + 0.035 * lift.value }] }));
+  const scaleStyle = useAnimatedStyle(() => ({ transform: [{ scaleX: 1 + 0.035 * lift.value }, { scaleY: 1 + 0.035 * lift.value }] }));
   const ringStyle = useAnimatedStyle(() => ({ opacity: lift.value }));
   return {
     scaleStyle,
@@ -192,6 +199,7 @@ export function Button({
   icon,
   subtitle,
   big,
+  huge,
   sticker,
 }: {
   label: string;
@@ -206,6 +214,8 @@ export function Button({
   icon?: IconName;
   subtitle?: string;
   big?: boolean;
+  /** Even bigger lettering than `big` (the lobby's play button). */
+  huge?: boolean;
 }) {
   const v = VARIANTS[variant];
   const lip = small ? SMALL_LIP : LIP;
@@ -221,6 +231,7 @@ export function Button({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled || !!loading }}
       onHoverIn={handlers.onHoverIn}
       onHoverOut={handlers.onHoverOut}
       onPressIn={() => {
@@ -267,7 +278,7 @@ export function Button({
               <>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: small ? 6 : 8 }}>
                   {icon ? <Icon name={icon} size={small ? 16 : big ? 24 : 20} color={v.text} strokeWidth={2.4} /> : null}
-                  <Text style={[styles.buttonText, small && { fontSize: 15 }, big && { fontSize: 24 }, { color: v.text }]}>{label}</Text>
+                  <Text style={[styles.buttonText, small && { fontSize: 15 }, big && { fontSize: 24 }, huge && { fontSize: 31 }, { color: v.text }]}>{label}</Text>
                 </View>
                 {subtitle ? <Text style={[styles.subtitle, { color: v.text }]}>{subtitle}</Text> : null}
               </>

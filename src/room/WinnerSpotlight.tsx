@@ -69,7 +69,7 @@ export function WinnerSpotlight({ winners, onDone }: { winners: Player[]; onDone
     const e = p * p * (3 - 2 * p); // slow at each turn, quick in between
     const x = xs[leg] + (xs[leg + 1] - xs[leg]) * e;
     const y = ys[leg] + (ys[leg + 1] - ys[leg]) * e;
-    return { transform: [{ translateX: x - HOLE / 2 }, { translateY: y - HOLE / 2 }, { scale: zoom.value }] };
+    return { transform: [{ translateX: x - HOLE / 2 }, { translateY: y - HOLE / 2 }, { scaleX: zoom.value }, { scaleY: zoom.value }] };
   });
   // Big enough to cover the screen wherever the light is, even while it's zoomed out.
   const reach = Math.ceil(Math.max(w, h) * 1.8);

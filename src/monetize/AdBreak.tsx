@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { t } from '@/i18n';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Pressable } from '@/ui/Press';
 import { Icon, type IconName } from '@/ui/Icon';
 import { Button } from '@/ui/kit';
 import { PopIn, Pulse } from '@/ui/motion';

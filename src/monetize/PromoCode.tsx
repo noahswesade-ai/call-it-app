@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Modal, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable } from '@/ui/Press';
 import { useT } from '@/i18n';
 import { redeemPromo, type PromoResult } from '@/net/friends';
 import { useAccount } from '@/state/account';

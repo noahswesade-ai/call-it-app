@@ -27,7 +27,8 @@ import { UnderdogAlert, UnderdogTag, UnderdogVictory } from './Underdog';
 import { FinalUnderdogAlert } from './Jackpot';
 import { bounce } from '@/ui/motion';
 import { StreakFlame } from './Streak';
-import { playPop, playSfx } from '@/ui/sound';
+import { playClock, playPop, playSfx } from '@/ui/sound';
+import { RuleIntro, type ViewRef } from './RuleIntro';
 import { Icon } from '@/ui/Icon';
 
 function RoundHeader({ state }: { state: GameState }) {
@@ -68,11 +69,9 @@ export function HostPill({ state }: { state: GameState }) {
   const standIn = acting !== state.hostId;
   if (acting === myId) {
     return (
-      <Pulse scale={1.05} duration={700}>
-        <View style={[styles.hostPill, styles.hostPillMe]}>
-          <Text style={[styles.hostPillText, { color: colors.ink }]}>🎙️ {standIn ? t('ph.youHostRound') : t('ph.youHost')}</Text>
-        </View>
-      </Pulse>
+      <View style={[styles.hostPill, styles.hostPillMe]}>
+        <Text style={[styles.hostPillText, { color: colors.ink }]}>🎙️ {standIn ? t('ph.youHostRound') : t('ph.youHost')}</Text>
+      </View>
     );
   }
   return (
@@ -157,7 +156,7 @@ function RevealCards({ state }: { state: GameState }) {
   const height = width * 1.32;
   const anims = useMemo(() => {
     const dx = stage / 2 - width / 2;
-    const at = (x: number, y: number, scale: number, deg = 0, opacity = 1) => ({ opacity, transform: [{ translateX: x }, { translateY: y }, { scale }, { rotate: `${deg}deg` }] });
+    const at = (x: number, y: number, scale: number, deg = 0, opacity = 1) => ({ opacity, transform: [{ translateX: x }, { translateY: y }, { scaleX: scale }, { scaleY: scale }, { rotate: `${deg}deg` }] });
     const card = (x: number, tilt: number, from: number) => ({
       '0%': at(x, -10, 0.2, 0, 0),
       ...(from ? { [`${from}%`]: at(x, -10, 0.2, 0, 0) } : null),
@@ -173,11 +172,14 @@ function RevealCards({ state }: { state: GameState }) {
     return {
       a: css(card(dx, -3, 0), REVEAL_MS),
       b: css(card(-dx, 3, 41), REVEAL_MS),
-      vs: css({ '0%': { opacity: 0, transform: [{ scale: 4 }] }, '55%': { opacity: 1, transform: [{ scale: 0.88 }] }, '100%': { opacity: 1, transform: [{ scale: 1 }] } }, 360, { animationDelay: 2200 }),
+      vs: css({ '0%': { opacity: 0, transform: [{ scaleX: 4 }, { scaleY: 4 }] }, '55%': { opacity: 1, transform: [{ scaleX: 0.88 }, { scaleY: 0.88 }] }, '100%': { opacity: 1, transform: [{ scaleX: 1 }, { scaleY: 1 }] } }, 360, { animationDelay: 2200 }),
     };
   }, [stage, width]);
+  // When they've landed, swap the shrunk cards for ones drawn at that exact size (sharp on iOS).
+  const [settled, setSettled] = useState(false);
   useEffect(() => {
     const timers = [
+      setTimeout(() => setSettled(true), REVEAL_MS + 60),
       setTimeout(() => playPop(), 60),
       setTimeout(() => tap('heavy'), 220),
       setTimeout(() => playPop(), REVEAL_MS * 0.43),
@@ -191,12 +193,25 @@ function RevealCards({ state }: { state: GameState }) {
   }, []);
   return (
     <View style={{ width: stage, height, alignSelf: 'center' }}>
-      <Animated.View style={[styles.revealCard, { left: 0, width, height }, anims.a]}>
-        <FightCard player={playerById(state, a)} side="A" width={width * BIG} unit={BIG} />
-      </Animated.View>
-      <Animated.View style={[styles.revealCard, { right: 0, width, height }, anims.b]}>
-        <FightCard player={playerById(state, b)} side="B" width={width * BIG} unit={BIG} />
-      </Animated.View>
+      {settled ? (
+        <>
+          <View style={[styles.revealCard, { left: 0, width, height, transform: [{ rotate: '-3deg' }] }]}>
+            <FightCard player={playerById(state, a)} side="A" width={width} />
+          </View>
+          <View style={[styles.revealCard, { right: 0, width, height, transform: [{ rotate: '3deg' }] }]}>
+            <FightCard player={playerById(state, b)} side="B" width={width} />
+          </View>
+        </>
+      ) : (
+        <>
+          <Animated.View style={[styles.revealCard, { left: 0, width, height }, anims.a]}>
+            <FightCard player={playerById(state, a)} side="A" width={width * BIG} unit={BIG} />
+          </Animated.View>
+          <Animated.View style={[styles.revealCard, { right: 0, width, height }, anims.b]}>
+            <FightCard player={playerById(state, b)} side="B" width={width * BIG} unit={BIG} />
+          </Animated.View>
+        </>
+      )}
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
         <Animated.View style={anims.vs}>
           <VsBox size={84} />
@@ -322,8 +337,23 @@ function FinalRoundIntro({ state, mine }: { state: GameState; mine: boolean }) {
  * empty slot the category box will fill (slot 150 + gap 16 + half the players row). */
 const SPIN_LIFT = 141;
 const SPIN_SCALE = 1.35;
-/** Drawn at their biggest size and shrunk afterwards: enlarging them made faces and VS blurry. */
+/** Drawn at their biggest size while the wheel spins, then redrawn at the small one. */
 const SPIN_FACE = Math.round(76 * SPIN_SCALE);
+const DROP_MS = 480;
+
+/** The two players under the wheel. `k` is 1 for the small resting size. */
+function SpinPair({ state, k, mood, still }: { state: GameState; k: number; mood: 'happy' | 'neutral'; still?: boolean }) {
+  const [a, b] = state.round!.challengers;
+  const vs = <VsBox size={Math.round(60 * k)} />;
+  const badge = (id: string, color: string) => <PlayerBadge player={playerById(state, id)} size={Math.round(76 * k)} nameSize={15 * k} color={color} bob mood={mood} />;
+  return (
+    <Row style={{ justifyContent: 'center', gap: 4 }}>
+      {still ? badge(a, A_COLOR) : <SlideIn from="left" delay={250}>{badge(a, A_COLOR)}</SlideIn>}
+      {still ? vs : <PopIn delay={450} from={0}>{vs}</PopIn>}
+      {still ? badge(b, B_COLOR) : <SlideIn from="right" delay={250}>{badge(b, B_COLOR)}</SlideIn>}
+    </Row>
+  );
+}
 
 export function Spin({ state }: { state: GameState }) {
   const r = state.round!;
@@ -331,13 +361,20 @@ export function Spin({ state }: { state: GameState }) {
   // While the wheel spins the two players are big and central with calm faces; when the
   // category pops up they glide down to make room for it and light up.
   const [revealed, setRevealed] = useState(false);
+  // Down and small: from here they're drawn at exactly that size. Leaving them shrunk made
+  // iOS draw the faces and the VS box jagged for as long as the screen was up.
+  const [settled, setSettled] = useState(false);
   const drop = useSharedValue(0);
-  const playersStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: -SPIN_LIFT * (1 - drop.value) }, { scale: 1 - (1 - 1 / SPIN_SCALE) * drop.value }],
-  }));
+  const playersStyle = useAnimatedStyle(() => {
+    const k = 1 - (1 - 1 / SPIN_SCALE) * drop.value;
+    return { transform: [{ translateY: -SPIN_LIFT * (1 - drop.value) }, { scaleX: k }, { scaleY: k }] };
+  });
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
   const onReveal = () => {
     setRevealed(true);
-    drop.value = withTiming(1, { duration: 480, easing: Easing.out(Easing.cubic) });
+    drop.value = withTiming(1, { duration: DROP_MS, easing: Easing.out(Easing.cubic) });
+    timer.current = setTimeout(() => setSettled(true), DROP_MS + 40);
   };
   const mood = revealed ? 'happy' : 'neutral';
   return (
@@ -356,17 +393,15 @@ export function Spin({ state }: { state: GameState }) {
         onReveal={onReveal}
       />
       {/* Who's facing off, so everyone knows whose challenge the wheel is picking. */}
-      <Animated.View style={[{ zIndex: 1, marginVertical: -17 }, playersStyle]}>
-        <Row style={{ justifyContent: 'center', gap: 4 }}>
-          <SlideIn from="left" delay={250}>
-            <PlayerBadge player={playerById(state, r.challengers[0])} size={SPIN_FACE} color={A_COLOR} bob mood={mood} />
-          </SlideIn>
-          <VsBadge delay={450} size={Math.round(60 * SPIN_SCALE)} />
-          <SlideIn from="right" delay={250}>
-            <PlayerBadge player={playerById(state, r.challengers[1])} size={SPIN_FACE} color={B_COLOR} bob mood={mood} />
-          </SlideIn>
-        </Row>
-      </Animated.View>
+      <View style={{ zIndex: 1, marginVertical: -17, height: SPIN_FACE + 24, justifyContent: 'center' }}>
+        {settled ? (
+          <SpinPair key="small" state={state} k={1} mood={mood} still />
+        ) : (
+          <Animated.View key="big" style={playersStyle}>
+            <SpinPair state={state} k={SPIN_SCALE} mood={mood} />
+          </Animated.View>
+        )}
+      </View>
     </View>
   );
 }
@@ -444,6 +479,12 @@ export function Betting({ state }: { state: GameState }) {
     }
     lastSec.current = secs;
   }, [secs, pressure, canBet, myBet]);
+
+  // A very quiet clock, a touch firmer in the last ten seconds.
+  useEffect(() => {
+    if (secs > 0) playClock(secs, pressure ? (secs <= 3 ? 1.9 : 1.45) : 0.8);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [secs]);
 
   const voted = r.bettors.filter((id) => id in r.bets);
   const bet = (pick: Pick) => {
@@ -722,20 +763,41 @@ export function fillSubject(prompt: string, name: string | undefined): string {
 
 const isChallengeType = (state: GameState) => state.round!.question.type === 'HOST_JUDGED';
 
-export function Challenge({ state }: { state: GameState }) {
+/** Which instructions belong to this round. Changes after a swap only if the new one plays differently. */
+export function introKeyOf(state: GameState): string {
+  return state.phase === 'challenge' && state.round ? `${state.round.number}|${howToWin(state, '').text}` : '';
+}
+
+/**
+ * The round's instructions, big, over the whole screen of every phone (drawn by the room
+ * screen). The host's version also reminds them to read everything out loud.
+ */
+export function ChallengeIntro({ state, target, onShrink }: { state: GameState; target: React.RefObject<ViewRef | null>; onShrink: () => void }) {
+  const { myId } = useRoom();
+  const r = state.round!;
+  const acting = actingHostId(state);
+  const rule = howToWin(state, playerById(state, acting)?.name ?? t('ph.theHost'));
+  const type = r.question.type;
+  const note =
+    acting === myId
+      ? `💡 ${r.challengers.includes(myId) ? t('ph.tipPlaying') + ' ' : ''}${t(isChallengeType(state) ? 'ph.tipReadChallenge' : 'ph.tipReadQuestion')}${type === 'TURN_BASED' || type === 'HOST_JUDGED' ? '' : t('ph.tipSecret')}`
+      : undefined;
+  return <RuleIntro icon={rule.icon} text={rule.text} label={t('ph.howToWin')} note={note} target={target} onShrink={onShrink} />;
+}
+
+/** `intro`: the big instructions are up, so everything below the header waits (laid out, unseen). */
+export function Challenge({ state, intro, ruleRef }: { state: GameState; intro: boolean; ruleRef: React.RefObject<ViewRef | null> }) {
   const { myId, dispatch } = useRoom();
   const r = state.round!;
   const { lang } = useI18n();
   // Each phone shows the question in its own language (custom questions stay as written).
   const q = localizeQuestion(r.question, lang);
   const [revealed, setRevealed] = useState(false);
-  const [hintOpen, setHintOpen] = useState(true);
   const [subjectDraft, setSubjectDraft] = useState('');
   const [stallStart, setStallStart] = useState<number>();
   const stallLeft = useTimeLeft(stallStart !== undefined ? stallStart + 5000 : undefined);
   useEffect(() => {
     setRevealed(false);
-    setHintOpen(true);
   }, [q.id]);
   const subject = playerById(state, r.subjectId);
   const acting = actingHostId(state);
@@ -758,11 +820,14 @@ export function Challenge({ state }: { state: GameState }) {
     dispatch({ type: 'judge', by: myId, outcome, now: Date.now() });
   };
   const [a, b] = r.challengers;
-
   return (
+    <View style={{ flexGrow: 1 }}>
     <View style={{ gap: 14 }}>
       <RoundHeader state={state} />
       <CategoryLine state={state} />
+    </View>
+    {/* Hidden (but laid out, so the big card knows where to land) while the instructions are up. */}
+    <View key={intro ? 'intro' : 'play'} style={{ gap: 14, marginTop: 14, opacity: intro ? 0 : 1 }} pointerEvents={intro ? 'none' : 'auto'} accessibilityElementsHidden={intro} importantForAccessibility={intro ? 'no-hide-descendants' : 'auto'}>
       <Row style={{ justifyContent: 'center', gap: 6 }}>
         <SlideIn from="left" style={{ alignItems: 'center', gap: 4 }}>
           <PlayerBadge player={playerById(state, a)} size={isChallenger ? 72 : 64} color={A_COLOR} bob mood={dog === 'A' ? 'defiant' : 'neutral'} />
@@ -774,30 +839,16 @@ export function Challenge({ state }: { state: GameState }) {
           {dog === 'B' && <UnderdogTag mode={state.settings.mode} final={isFinalRound(state)} />}
         </SlideIn>
       </Row>
-      {/* The host's tip comes first: it's about reading out what follows. */}
-      {canJudge && hintOpen && (
-        <PopIn delay={150}>
-          <Pressable onPress={() => setHintOpen(false)} accessibilityRole="button" accessibilityLabel={t('ph.dismissTip')}>
-            <Pulse scale={1.03} duration={900}>
-              <View style={styles.hint}>
-                <Text style={styles.hintText}>
-                  💡 {isChallenger ? t('ph.tipPlaying') + ' ' : ''}{t(challengeType ? 'ph.tipReadChallenge' : 'ph.tipReadQuestion')}{q.type === 'TURN_BASED' || q.type === 'HOST_JUDGED' ? '' : t('ph.tipSecret')}
-                </Text>
-                <Icon name="close" size={16} color={colors.dim} />
-              </View>
-            </Pulse>
-          </Pressable>
-        </PopIn>
-      )}
-
-      <SlideIn from="top" distance={20}>
+      <View ref={ruleRef} collapsable={false}>
+      <FadeIn delay={260} duration={200}>
         <View style={[styles.rule, isChallenger && styles.ruleBig]}>
           <Text style={styles.ruleLabel}>{t('ph.howToWin')}</Text>
           <Text style={[styles.ruleText, isChallenger && styles.ruleTextBig]}>
             {rule.icon} {rule.text}
           </Text>
         </View>
-      </SlideIn>
+      </FadeIn>
+      </View>
 
       {isChallenger && !canJudge ? (
         // Challengers don't get to read ahead: they hear it from the host. (A host who is
@@ -949,6 +1000,7 @@ export function Challenge({ state }: { state: GameState }) {
         </Row>
       )}
     </View>
+    </View>
   );
 }
 
@@ -982,10 +1034,37 @@ export function myResultTint(state: GameState, myId: string): 'green' | 'red' | 
   return 'red';
 }
 
+const TALLY_MS = 800;
+
+/** "12 pts +3": starts at the old score, then this round's points are counted on. */
+function TallyPoints({ total, gained, at, color, plusColor }: { total: number; gained: number; at: number; color?: string; plusColor: string }) {
+  const [counting, setCounting] = useState(false);
+  useEffect(() => {
+    if (!gained) return;
+    const timer = setTimeout(() => setCounting(true), at);
+    return () => clearTimeout(timer);
+  }, [gained, at]);
+  const shown = useCountUp(counting || !gained ? total : total - gained, TALLY_MS);
+  return (
+    <Text style={[styles.rowVal, color ? { color } : null]}>
+      {t('ph.pts', { n: shown })}
+      {gained ? <Text style={{ color: plusColor }}>  +{gained}</Text> : null}
+    </Text>
+  );
+}
+
 function Standings({ state, delay = 500 }: { state: GameState; delay?: number }) {
   const rows = rankings(state).slice(0, 4);
   const max = Math.max(1, ...rows.map((r) => r.totals.points));
   const lastRound = state.round?.score?.perPlayer ?? {};
+  // Once every row is in, the new points are added to everyone at the same time, with one tally.
+  const tallyAt = delay + rows.length * 260 + 200;
+  const someoneScored = rows.some((r) => (lastRound[r.player.id]?.points ?? 0) > 0);
+  useEffect(() => {
+    if (!someoneScored) return;
+    const timer = setTimeout(() => playSfx('tally'), tallyAt);
+    return () => clearTimeout(timer);
+  }, [someoneScored, tallyAt]);
   return (
     <View style={styles.panel}>
       <Text style={styles.panelTitle}>{t('ph.standings')}</Text>
@@ -1007,17 +1086,14 @@ function Standings({ state, delay = 500 }: { state: GameState; delay?: number })
                   </Text>
                   <StreakFlame n={r.totals.streak ?? 0} />
                 </Row>
-                <Text style={[styles.rowVal, ink ? { color: ink } : null]}>
-                  {t('ph.pts', { n: r.totals.points })}
-                  {lastRound[r.player.id]?.points ? <Text style={{ color: lead ? '#0E6B3E' : colors.green }}>  +{lastRound[r.player.id].points}</Text> : null}
-                </Text>
+                <TallyPoints total={r.totals.points} gained={lastRound[r.player.id]?.points ?? 0} at={tallyAt} color={ink} plusColor={lead ? '#0E6B3E' : colors.green} />
               </Row>
               <GrowBar
                 pct={(r.totals.points / max) * 100}
                 color={lead ? colors.ink : colors.violet}
                 track={lead ? 'rgba(23,5,48,0.18)' : undefined}
                 height={8}
-                delay={delay + 150 + i * 260}
+                delay={tallyAt}
               />
             </View>
           </Row>
@@ -1354,19 +1430,6 @@ const styles = StyleSheet.create({
   listenEmoji: { fontSize: 54 },
   listenText: { color: colors.gold, fontFamily: fonts.display, fontSize: 34, textAlign: 'center' },
   listenSub: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 18, textAlign: 'center' },
-  hint: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: 'rgba(255,201,60,0.16)',
-    borderColor: colors.gold,
-    borderWidth: 1.5,
-    borderRadius: 14,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-  },
-  hintText: { flex: 1, color: colors.white, fontFamily: fonts.bodySemi, fontSize: 14 },
-  hintClose: { color: colors.dim, fontFamily: fonts.bodyBold, fontSize: 14 },
   qCard: {
     backgroundColor: colors.white,
     borderRadius: 24,

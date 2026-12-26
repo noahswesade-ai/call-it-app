@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { t } from '@/i18n';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Pressable } from '@/ui/Press';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { CategoryIcon } from '@/content/CategoryIcon';
 import { markIntroShown } from '@/state/intro';

@@ -53,7 +53,7 @@ function SecondTick({ value, danger, size }: { value: number; danger?: boolean; 
   useEffect(() => {
     s.value = bounce(1);
   }, [s]);
-  const st = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
+  const st = useAnimatedStyle(() => ({ transform: [{ scaleX: s.value }, { scaleY: s.value }] }));
   return (
     <Animated.Text style={[{ color: danger ? colors.red : colors.white, fontFamily: fonts.display, fontSize: size * 0.42 }, st]}>
       {value}
@@ -72,7 +72,7 @@ export function Slam({ text, color = colors.white, size = 56, delay = 0 }: { tex
     o.value = withDelay(delay, withTiming(1, { duration: 120 }));
     s.value = withDelay(delay, withTiming(1, { duration: 320, easing: Easing.out(Easing.cubic) }));
   }, [delay, s, o, r]);
-  const st = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ scale: s.value }, { rotate: `${r.value}deg` }] }));
+  const st = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ scaleX: s.value }, { scaleY: s.value }, { rotate: `${r.value}deg` }] }));
   return (
     <Animated.Text
       style={[
@@ -155,7 +155,7 @@ export function Sunburst({ size = 320, color = 'rgba(255,255,255,0.08)' }: { siz
   useEffect(() => {
     v.value = withRepeat(withTiming(1, { duration: 2600, easing: Easing.inOut(Easing.sin) }), -1, true);
   }, [v]);
-  const st = useAnimatedStyle(() => ({ opacity: 0.8 + 0.2 * v.value, transform: [{ scale: 0.96 + 0.06 * v.value }] }));
+  const st = useAnimatedStyle(() => ({ opacity: 0.8 + 0.2 * v.value, transform: [{ scaleX: 0.96 + 0.06 * v.value }, { scaleY: 0.96 + 0.06 * v.value }] }));
   const m = color.match(/rgba?\(([^)]+)\)/);
   const parts = m ? m[1].split(',').map((x) => x.trim()) : ['255', '255', '255', '0.1'];
   const rgb = `rgb(${parts[0]},${parts[1]},${parts[2]})`;

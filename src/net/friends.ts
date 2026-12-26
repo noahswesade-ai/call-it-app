@@ -85,6 +85,26 @@ export async function listFriends(): Promise<Friend[]> {
   }));
 }
 
+export interface FriendStatus {
+  id: string;
+  name: string;
+  avatar: AvatarLoadout;
+  premium: boolean;
+  online: boolean;
+  /** In the middle of a game right now (so not free for an invite). */
+  inGame: boolean;
+}
+
+/** Tells the server I'm here, and returns my friends with who's online. */
+export async function friendsOnline(playing: boolean): Promise<FriendStatus[]> {
+  const rows = await rpc<Record<string, unknown>[]>('friends_online', { playing });
+  return (rows ?? []).map((r) => ({ id: String(r.friend_id), name: String(r.name || 'Player'), avatar: avatarOf(r.avatar), premium: !!r.premium, online: !!r.online, inGame: !!r.in_game }));
+}
+
+export async function goOffline(): Promise<void> {
+  await rpc('go_offline');
+}
+
 export async function listRequests(): Promise<FriendRequest[]> {
   const rows = await rpc<Record<string, unknown>[]>('my_friend_requests');
   return (rows ?? []).map((r) => ({ id: Number(r.request_id), fromId: String(r.from_id), name: String(r.name || 'Player'), avatar: avatarOf(r.avatar) }));

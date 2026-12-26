@@ -1,8 +1,10 @@
 """Builds the game's sound effects into assets/sounds/ (original work, no licensing).
-Run:  ~/.local/reeltools/bin/python tools/make_sounds.py [samples-folder] [--effects]
+Run:  ~/.local/reeltools/bin/python tools/make_sounds.py [samples-folder] [--voice] [--extras] [--bed] [--beds] [--effects]
 
 The owner approved every effect on 26 Dec 2026 ("perfect"), and a rebuild does not reproduce
-all of them exactly. So a normal run only writes the UNDERDOG voice; --effects rewrites the rest.
+all of them exactly. So nothing is written unless asked for: --voice (UNDERDOG), --extras (menu
+clicks, clock, tally), --bed (the chosen Underdog background), --beds (all of them, into the
+samples folder), --effects (the approved effects; avoid).
 
 v3 sound design (owner, 25 Dec 2026): subtle and physical, like small real objects in a room,
 not electronic beeps. Air, wood, paper, bubbles, snare, claps and brass, all in the same soft
@@ -44,7 +46,8 @@ def room(x, wet=0.18, size=0.35, tail=0.4, dark=4500):
     y = np.concatenate([x, np.zeros(int(SR * tail))])
     return y + wet * fftconvolve(y, ir)[:len(y)]
 EFFECTS = '--effects' in sys.argv
-ARGS = [a for a in sys.argv[1:] if a != '--effects']
+EXTRAS = '--extras' in sys.argv
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 def save(name, x, peak=0.5, folder=None):
     if not folder and name != 'underdog' and not EFFECTS: return
     f = min(len(x), int(SR * 0.03)); x = x.copy(); x[-f:] *= np.linspace(1, 0, f)
@@ -172,7 +175,83 @@ VOICES = {
     'C3': ('ud_am_onyx_w6', dict(r=.82, octave=.3, wet=.26, size=1.6, drive=1.4)),    # slower, big echo
 }
 CHOSEN = 'C3'  # owner's pick, 26 Dec 2026
-if ARGS:
+# ---------- 26 Dec 2026: menus, voting clock, score tally, Underdog background ----------
+# Written by --extras; the approved effects above are left alone.
+def extra(name, x, peak): save(name, x, peak, OUT)
+
+def soft_click(f, d=.05): return modes([f, f * 2.3], [.012, .006], [1, .3], d) + .1 * filt(noise(d), 1500, 5000) * env(int(SR * d), .0006, .0025)
+if EXTRAS:
+    for i, f in enumerate((540, 610)): extra(f'click{i + 1}', room(soft_click(f), .1, .15, .06), .4)
+    for n, fs in (('on', (430, 645)), ('off', (560, 400))):                 # a small switch: up for on, down for off
+        b = buf(.16); place(b, soft_click(fs[0]), 0, .6); place(b, pop(fs[1], fs[1] * (1.25 if n == 'on' else .8), .05), .045, .8)
+        extra(n, room(b, .1, .15, .06), .4)
+    for n, f in (('clock1', 1050), ('clock2', 820)): extra(n, room(wood(f, .05, .5), .1, .15, .05), .35)
+    # Tally: beads clicking over on a counter, climbing and getting quicker, with a small bright end.
+    b = buf(1.25); n = 15
+    for i in range(n):
+        s = i / (n - 1); f = 520 * 2 ** (s * 1.0)
+        place(b, modes([f, f * 2.76], [.03, .012], [1, .25], .12) + .12 * filt(noise(.12), 1500, 6000) * env(int(SR * .12), .0006, .003), .8 * s ** .85, .45 + .4 * s)
+    place(b, modes([1046, 1568, 2093], [.16, .12, .07], [.7, .45, .2], .4), .84, .8)
+    extra('tally', room(b, .16, .3, .1), .42)
+
+# The Underdog reveal's background (4.2 s; the voice says "Underdog" over the first 1.6 s).
+BED = 4.2
+def boom(f=52, d=1.4, hit=.6):
+    t = T(d); x = np.sin(2 * np.pi * np.cumsum(f * (1 + 1.6 * np.exp(-t / .035))) / SR) * np.exp(-t / (d / 4))
+    return np.tanh(1.7 * x) + hit * filt(noise(d), 90, 900) * np.exp(-t / .05)
+def taiko(v=1): return v * (boom(74, .7, .9) + .5 * modes([148, 223, 317], [.12, .07, .04], [1, .6, .3], .7))
+def strings(notes, d, lvl):
+    """A tense string section: many slightly detuned bows, opening up as they get louder."""
+    n = int(SR * d); t = T(d); x = np.zeros(n)
+    for f in notes:
+        for _ in range(5):
+            k = f * (1 + rng.normal(0, .0035)); vib = 1 + .003 * np.sin(2 * np.pi * rng.uniform(4.6, 6.2) * t + rng.uniform(0, 6))
+            ph = np.cumsum(k * vib) / SR + rng.uniform(); x += 2 * (ph % 1) - 1
+    s = np.clip(lvl(t / d), 0, 1); lo, hi = filt(x, 110, 900), filt(x, 110, 3800)
+    return (lo * (1 - s) + hi * s) * s / len(notes) / 2.2
+def low_brass(f, d, grit=2.2):
+    t = T(d); x = sum((2 * ((np.cumsum(np.full(len(t), f * m * c)) / SR + rng.uniform()) % 1) - 1) * g for m, g in ((1, 1), (2, .6), (1.5, .4)) for c in (.996, 1, 1.004))
+    o = np.minimum(1, t / .05) * np.exp(-t / (d / 2.6)); y = filt(x, 40, 420) * (1 - o) + filt(x, 40, 1700) * o
+    return np.tanh(grit * y * o / 2.5)
+def crowd(d, lvl):
+    n = int(SR * d); t = T(d); x = np.zeros(n)
+    for f, w, g in ((480, 180, 1), (820, 260, .8), (1350, 420, .5), (2500, 900, .22)):
+        m = 1 + .35 * filt(rng.standard_normal(n), None, 6) / .02 * .02; x += g * filt(rng.standard_normal(n), f - w, f + w) * m
+    return x * lvl(t / d)
+def duck(x, depth=.45):                                                     # steps back while the voice speaks
+    t = np.arange(len(x)) / SR; g = 1 - depth * np.clip((t - .12) / .1, 0, 1) * np.clip((1.75 - t) / .35, 0, 1); return x * g
+def bed_heart():                                                            # heartbeat under rising strings
+    b = buf(BED); place(b, boom(48, 1.8), 0, 1.1)
+    for i, at in enumerate((.75, 1.45, 2.05, 2.55, 2.97, 3.3)): place(b, boom(58, .45, .25), at, .6 + .06 * i); place(b, boom(50, .4, .15), at + .16, .42 + .05 * i)
+    place(b, strings([110, 164.8, 220, 233.1, 329.6], 3.62, lambda s: .12 + .88 * s ** 1.7), .1, 1.1)
+    place(b, boom(44, .9, .9), 3.68, 1.3); return room(b, .3, .8, 0)
+def bed_drums():                                                            # war drums, faster and faster
+    b = buf(BED); hits = [0, .5, .75, 1.0, 1.5, 1.75, 2.0, 2.25, 2.5, 2.62, 2.75, 2.87, 3.0, 3.12, 3.25, 3.37, 3.45, 3.52]
+    for i, at in enumerate(hits): place(b, taiko(rng.uniform(.85, 1)), at, 1.15 if i in (0, 4, 8, 12) else .5 + .3 * at / 3.5)
+    place(b, low_brass(55, 1.5), 0, .4); place(b, breath(1.3, 200, 1600, .95), 2.35, .5)
+    place(b, taiko(1.2), 3.66, 1.35); place(b, boom(42, .8), 3.66, .8); return room(b, .32, 1.0, 0)
+def bed_trailer():                                                          # film trailer: huge low brass
+    b = buf(BED); place(b, low_brass(41.2, 1.9), 0, 1); place(b, boom(40, 1.6), 0, 1); place(b, low_brass(49, 1.5), 1.75, .95); place(b, boom(44, 1.2), 1.75, .8)
+    place(b, strings([196, 233.1, 293.7, 392], 1.8, lambda s: s ** 1.6), 1.9, .8); place(b, breath(1.5, 250, 2400, .96), 2.2, .5)
+    place(b, low_brass(55, .8, 3), 3.64, 1.1); place(b, boom(42, .8, 1), 3.64, 1.2); return room(b, .38, 1.3, 0)
+def bed_stadium():                                                          # stomp, stomp, clap, and a roaring crowd
+    b = buf(BED)
+    for bar in range(5):
+        a = bar * .78
+        for q in (0, .195): place(b, boom(62, .5, .7), a + q, .95)
+        for _ in range(9): place(b, clap(), a + .39 + rng.normal(0, .008), 1.5 + bar * .25)
+    c = crowd(BED, lambda s: .16 + .84 * np.clip((s - .3) / .6, 0, 1) ** 1.5); place(b, c / np.abs(c).max(), 0, .75)
+    return room(b, .3, 1.2, 0)
+BEDS = {'1': bed_heart, '2': bed_drums, '3': bed_trailer, '4': bed_stadium}
+BED_CHOSEN = '1'
+def bed(k):
+    x = duck(BEDS[k]())[:int(SR * BED)]; x = np.tanh(1.5 * x / np.abs(x).max()); t = np.arange(len(x)) / SR
+    return x * np.clip((BED - t) / .35, 0, 1)
+
+if ARGS and '--beds' not in sys.argv:
     for k, (n, o) in VOICES.items(): save(f'voice-{k}', giant(n, **o), .8, ARGS[0])
-save('underdog', giant(VOICES[CHOSEN][0], **VOICES[CHOSEN][1]), .8)
+if '--voice' in sys.argv: save('underdog', giant(VOICES[CHOSEN][0], **VOICES[CHOSEN][1]), .8)
+if '--bed' in sys.argv: extra('dogbed', bed(BED_CHOSEN), .75)
+if '--beds' in sys.argv:
+    for k in BEDS: save(f'bed-{k}', bed(k), .75, ARGS[0])
 print('ok')

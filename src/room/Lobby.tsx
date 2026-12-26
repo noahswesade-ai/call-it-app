@@ -3,7 +3,7 @@ import { shareOrCopy } from '@/ui/share';
 import { Platform } from 'react-native';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { availableCategories, CATEGORIES, CATEGORY_BY_ID } from '@/content/categories';
@@ -16,16 +16,18 @@ import { SELLING } from '@/monetize/store';
 import { unlockWithAd } from '@/monetize/unlock';
 import { CategoryIcon } from '@/content/CategoryIcon';
 import { onOnlineStatus } from '@/net/status';
+import { useScreenSize } from '@/ui/screenSize';
 import { useProfile } from '@/state/profile';
 import { Body, Button, Card, Dim, H2, Row, Segmented, Toggle, tap } from '@/ui/kit';
 import { Bob, PopIn, Pulse, SlideIn } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
 import { PlayerBadge } from './shared';
 import { isBotId } from '@/net/RoomProvider';
-import { AddQuestionButton, ModeTiles } from './LobbyExtras';
+import { AddQuestionBox, BoxButton, ModeRows } from './LobbyExtras';
 import { KeyboardSafe } from '@/ui/keyboard';
+import { Pressable } from '@/ui/Press';
 import { playPop } from '@/ui/sound';
-import { Icon, IconLabel } from '@/ui/Icon';
+import { Icon, IconLabel, type IconName } from '@/ui/Icon';
 import { Logo } from '@/ui/Logo';
 import { openPremium } from '@/monetize/openPremium';
 import { t, useT } from '@/i18n';
@@ -58,19 +60,6 @@ export function inviteLink(code: string): string {
   // From the phone app: the website, which works for everyone, with or without the app.
   // (An underdog:// link would do nothing on a phone that doesn't have the app.)
   return `https://playunderdog.online/play/?join=${code}`;
-}
-
-/** Small "online" pill so it's obvious whether this phone can reach the game server. */
-function RelayStatus() {
-  const [online, setOnline] = useState(false);
-  useEffect(() => onOnlineStatus(setOnline), []);
-  return (
-    <Row style={{ justifyContent: 'center' }}>
-      <View style={[styles.statusPill, { borderColor: online ? colors.green : colors.red }]}>
-        <IconLabel icon="dot" size={14} color={online ? colors.green : colors.red} textStyle={styles.statusText}>{online ? t('lob.online') : t('lob.connecting')}</IconLabel>
-      </View>
-    </Row>
-  );
 }
 
 /** Adults only: Party & Spicy. */
@@ -151,22 +140,46 @@ function WaitingDots({ text }: { text: string }) {
   );
 }
 
-function RoomCode({ code, practice }: { code: string; practice: boolean }) {
+/** The code, and the three ways to get friends in: a link, a QR code, or an invite to a friend. */
+function CodeCard({ code, connection, onShare, shared, onQr, onFriends }: { code: string; connection?: string; onShare: () => void; shared: boolean; onQr: () => void; onFriends: () => void }) {
+  const practice = connection === 'practice';
+  const live = connection === 'relay' || connection === 'supabase';
+  const [online, setOnline] = useState(false);
+  useEffect(() => onOnlineStatus(setOnline), []);
+  const small = useScreenSize().height < SHORT;
+  const way = (icon: IconName, label: string, onPress: () => void) => (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={() => (tap('light'), onPress())} style={({ pressed }) => [styles.way, small && { height: 40 }, pressed && { opacity: 0.6 }]}>
+      <Icon name={icon} size={17} color={colors.gold} strokeWidth={2.4} />
+      <Text style={styles.wayText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+        {label}
+      </Text>
+    </Pressable>
+  );
   return (
-    <View style={{ alignItems: 'center' }}>
-      <Logo width={84} style={{ marginBottom: 2 }} />
-      <Text style={styles.codeLabel}>{practice ? t('lob.practiceGame') : t('lob.roomCode')}</Text>
-      <Row style={{ gap: 6 }}>
+    <View style={[styles.half, small && styles.halfSmall, { alignItems: 'center' }]}>
+      {/* The dot shows whether this phone reaches the game server: green when friends can join. */}
+      <Row style={{ gap: 5 }}>
+        {live ? <View style={[styles.liveDot, { backgroundColor: online ? colors.green : colors.red }]} /> : null}
+        <Text style={styles.halfLabel}>{t(practice ? 'lobby.practice' : live && !online ? 'lobby.connecting' : 'lobby.code')}</Text>
+      </Row>
+      <Row style={{ gap: 4 }}>
         {code.split('').map((ch, i) => (
           <PopIn key={i} delay={i * 90}>
-            <Bob amount={3} duration={1100} delay={i * 150}>
-              <View style={[styles.codeTile, { transform: [{ rotate: `${(i % 2 ? 1 : -1) * 4}deg` }] }]}>
-                <Text style={styles.codeChar}>{ch}</Text>
-              </View>
-            </Bob>
+            <View style={[styles.codeTile, small && { height: 38 }]}>
+              <Text style={styles.codeChar}>{ch}</Text>
+            </View>
           </PopIn>
         ))}
       </Row>
+      {practice ? (
+        <View />
+      ) : (
+        <Row style={{ gap: 5, alignSelf: 'stretch' }}>
+          {way(shared ? 'check' : 'share', t('lobby.share'), onShare)}
+          {way('qr', 'QR', onQr)}
+          {way('users', t('home.friends'), onFriends)}
+        </Row>
+      )}
     </View>
   );
 }
@@ -176,6 +189,7 @@ function YouCard() {
   const { profile, update } = useProfile();
   const [name, setName] = useState(profile.name);
   const [editing, setEditing] = useState(!profile.namedByUser);
+  const small = useScreenSize().height < SHORT;
   const ring = useSharedValue(0);
   useEffect(() => {
     ring.value = withRepeat(withTiming(1, { duration: 900, easing: Easing.inOut(Easing.sin) }), -1, true);
@@ -190,21 +204,18 @@ function YouCard() {
   };
 
   return (
-    <SlideIn from="bottom">
-      <View style={styles.you}>
+    <View style={[styles.half, small && styles.halfSmall, styles.you]}>
+      <Row style={{ gap: 8 }}>
         <Pressable onPress={() => router.push('/avatar')} accessibilityRole="button" accessibilityLabel={t('lob.customizeA11y')}>
-          <Bob amount={5} duration={900}>
-            <AnimalAvatar avatar={profile.avatar} size={96} mood="happy" premium={profile.premium} />
+          <Bob amount={3} duration={900}>
+            <AnimalAvatar avatar={profile.avatar} size={editing ? 40 : small ? 52 : 58} mood="happy" premium={profile.premium} />
           </Bob>
-          <View style={styles.editBadge}>
-            <Icon name="palette" size={14} color={colors.ink} />
-          </View>
         </Pressable>
-        <View style={{ flex: 1, gap: 8 }}>
-          <Text style={styles.youLabel}>{t('lob.thatsYou')}</Text>
-          <View>
-            <Animated.View style={[styles.nameRing, ringStyle]} pointerEvents="none" />
-            {editing ? (
+        <View style={{ flex: 1, gap: 2 }}>
+          {editing ? <Text style={styles.youLabel}>{t('lob.yourName')}</Text> : null}
+          {editing ? (
+            <View>
+              <Animated.View style={[styles.nameRing, ringStyle]} pointerEvents="none" />
               <TextInput
                 value={name}
                 onChangeText={setName}
@@ -217,19 +228,88 @@ function YouCard() {
                 placeholderTextColor="#8A84A6"
                 style={styles.nameInput}
               />
-            ) : (
-              <Pressable onPress={() => setEditing(true)} style={styles.nameStatic}>
-                <Text style={styles.nameText} numberOfLines={1}>
-                  {profile.name}
-                </Text>
-                <Icon name="edit" size={16} color={colors.dim} />
-              </Pressable>
-            )}
-          </View>
-          <Button small variant="secondary" icon="palette" label={t('account.customize')} onPress={() => router.push('/avatar')} />
+            </View>
+          ) : (
+            <Pressable onPress={() => setEditing(true)} style={styles.nameStatic} accessibilityRole="button" accessibilityLabel={`${t('lob.yourName')}: ${profile.name}`}>
+              <Row style={{ gap: 5 }}>
+                <Text style={styles.youLabel}>{t('lobby.you')}</Text>
+                <Icon name="edit" size={12} color={colors.gold} />
+              </Row>
+              <Text style={styles.nameText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.65}>
+                {profile.name}
+              </Text>
+            </Pressable>
+          )}
         </View>
+      </Row>
+      <BoxButton icon="palette" label={t('lobby.customize')} color="violet" onPress={() => router.push('/avatar')} />
+    </View>
+  );
+}
+
+/** Below this screen height (iPhone SE and the like) the lobby uses tighter spacing. */
+export const SHORT = 740;
+const PER_ROW = 5;
+
+/**
+ * Everyone in the lobby, five to a row. The box takes whatever height is left on this phone,
+ * and the avatars are sized to fit it, so the lobby never needs to scroll or shrink.
+ */
+function PlayersBox({ state, small, popDelay, onPlayer, onInvite }: { state: GameState; small: boolean; popDelay: Record<string, number>; onPlayer: (id: string) => void; onInvite?: () => void }) {
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  const invite = onInvite && canJoin(state);
+  const cells = state.players.length + (invite ? 1 : 0);
+  const perRow = cells > 12 ? 7 : cells > 10 ? 6 : PER_ROW;
+  const rows = Math.max(1, Math.ceil(cells / perRow));
+  const cellW = Math.floor(box.w / perRow);
+  const cellH = Math.min(112, Math.floor(box.h / rows));
+  // The name under each avatar takes about 20.
+  const size = Math.max(26, Math.min(64, cellW - 8, cellH - 21));
+  return (
+    <View style={[styles.half, small && styles.halfSmall, { flex: 0, flexGrow: 1, gap: 4 }]}>
+      <Row style={{ justifyContent: 'space-between' }}>
+        <Text style={styles.boxTitle}>{t('lob.players')}</Text>
+        <Text style={styles.count}>
+          {state.players.length}
+          {host(state)?.premium ? '' : ` / ${FREE_MAX_PLAYERS}`}
+        </Text>
+      </Row>
+      <View style={{ flexGrow: 1, minHeight: rows * (rows > 2 ? 47 : small ? 56 : 62) }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
+        {box.w > 0 && (
+          <View style={styles.players}>
+            {state.players.map((p) => (
+              <PopIn key={p.id} delay={popDelay[p.id]} from={0.2} style={{ width: cellW, height: cellH, alignItems: 'center' }}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('lob.playerA11y', { name: p.name })}
+                  onPress={() => {
+                    tap('light');
+                    onPlayer(p.id);
+                  }}
+                >
+                  <PlayerBadge player={p} size={size} width={cellW} nameSize={13} bob label={p.isHost ? (p.playing ? t('lob.hostBadge') : t('lob.judgingBadge')) : undefined} />
+                  {p.accountId ? (
+                    <View style={[styles.accountDot, { right: (cellW - size) / 2 - 4 }]} accessibilityLabel={t('pp.account')}>
+                      <Icon name="verified" size={11} color={colors.ink} strokeWidth={2.6} />
+                    </View>
+                  ) : null}
+                </Pressable>
+              </PopIn>
+            ))}
+            {invite ? (
+              <Pressable accessibilityRole="button" accessibilityLabel={t('invite.button')} onPress={() => (tap('light'), onInvite())} style={{ width: cellW, height: cellH, alignItems: 'center' }}>
+                <View style={[styles.slot, { width: size - 4, height: size - 4, borderRadius: size, margin: 2 }]}>
+                  <Icon name="plus" size={20} color={colors.dim} />
+                </View>
+                <Text style={styles.slotText} numberOfLines={1}>
+                  {t('invite.send')}
+                </Text>
+              </Pressable>
+            ) : null}
+          </View>
+        )}
       </View>
-    </SlideIn>
+    </View>
   );
 }
 
@@ -274,11 +354,15 @@ function HandOver({
   );
 }
 
+/** Time between two avatars popping in (ms). */
+const POP_STEP = 120;
+
 export function Lobby({ state }: { state: GameState }) {
   const { isHost, dispatch, connection, leaveRoom, myId } = useRoom();
   // The player whose card is open (tap an avatar: stats, Add friend, Report; host: Remove).
   const [profileOf, setProfileOf] = useState<string>();
-  const [inviteMsg, setInviteMsg] = useState<string>();
+  const [shared, setShared] = useState(false);
+  const small = useScreenSize().height < SHORT;
   const [showQr, setShowQr] = useState(false);
   const [showFriends, setShowFriends] = useState(false);
   useT(); // re-render when the language changes
@@ -345,12 +429,28 @@ export function Lobby({ state }: { state: GameState }) {
   };
   const [handTo, setHandTo] = useState<{ id: string; name: string }>();
 
-  // A little pop whenever someone new joins.
-  const prevCount = useRef(state.players.length);
+  // A pop for every avatar as it appears: the ones already here one after another, then each
+  // new player the moment they join.
+  const popped = useRef(new Set<string>());
+  const popDelay = useRef<Record<string, number>>({});
+  const fresh = state.players.filter((p) => !(p.id in popDelay.current));
+  fresh.forEach((p, i) => (popDelay.current[p.id] = Math.min(i, 9) * POP_STEP));
+  const ids = state.players.map((p) => p.id).join(',');
   useEffect(() => {
-    if (state.players.length > prevCount.current) playPop();
-    prevCount.current = state.players.length;
-  }, [state.players.length]);
+    const now = state.players.filter((p) => !popped.current.has(p.id));
+    now.forEach((p) => {
+      popped.current.add(p.id);
+      setTimeout(() => playPop(1.7), popDelay.current[p.id] + 40);
+    });
+    // Someone who leaves and comes back pops again.
+    for (const id of [...popped.current]) {
+      if (!state.players.some((p) => p.id === id)) {
+        popped.current.delete(id);
+        delete popDelay.current[id];
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ids]);
 
   const guestNeedsAgeGate = !isHost && (s.mode === 'party' || s.spicy) && !profile.ageConfirmed;
   const pool = challengerPool(state);
@@ -358,27 +458,25 @@ export function Lobby({ state }: { state: GameState }) {
   const ready = pool.length >= 2;
 
   return (
-    <View style={{ gap: 16 }}>
-      <RoomCode code={state.code} practice={connection === 'practice'} />
-      {connection !== 'practice' && (
-        <Row style={{ justifyContent: 'center', gap: 8 }}>
-          <Button
-            small
-            variant="secondary"
-            icon={inviteMsg ? 'check' : 'share'}
-            label={inviteMsg ?? t('invite.shareLink')}
-            onPress={async () => {
-              const r = await shareOrCopy(t('lob.shareInvite', { code: state.code }), link);
-              setInviteMsg(r === 'copied' ? t('lob.linkCopied') : r === 'shared' ? t('lob.inviteSent') : undefined);
-              setTimeout(() => setInviteMsg(undefined), 2500);
-            }}
-          />
-          <Button small variant="secondary" icon="qr" label={t('lob.qr')} onPress={() => setShowQr(true)} />
-        </Row>
-      )}
-      {connection !== 'practice' && (
-        <Button small icon="users" label={t('invite.button')} onPress={() => setShowFriends(true)} style={{ alignSelf: 'center' }} />
-      )}
+    <View style={{ gap: small ? 7 : 10, flexGrow: 1 }}>
+      {/* The ☰ menu button sits left of the logo (GameMenu, drawn by the room screen). */}
+      <Logo width={small ? 44 : 62} style={{ alignSelf: 'center' }} />
+      <View style={[styles.two, { gap: small ? 7 : 10 }]}>
+        <YouCard />
+        <CodeCard
+          code={state.code}
+          connection={connection}
+          shared={shared}
+          onShare={async () => {
+            const r = await shareOrCopy(t('lob.shareInvite', { code: state.code }), link);
+            if (r !== 'copied' && r !== 'shared') return;
+            setShared(true);
+            setTimeout(() => setShared(false), 2500);
+          }}
+          onQr={() => setShowQr(true)}
+          onFriends={() => setShowFriends(true)}
+        />
+      </View>
       <InviteFriendsSheet
         visible={showFriends}
         onClose={() => setShowFriends(false)}
@@ -399,93 +497,34 @@ export function Lobby({ state }: { state: GameState }) {
           </PopIn>
         </Pressable>
       </Modal>
-      {(connection === 'relay' || connection === 'supabase') && <RelayStatus />}
-      {connection === 'broadcast' && (
-        <Dim style={{ textAlign: 'center', fontSize: 13 }}>{t('lob.testMode')}</Dim>
-      )}
+      {connection === 'broadcast' && <Dim style={{ textAlign: 'center', fontSize: 13 }}>{t('lob.testMode')}</Dim>}
 
-      <YouCard />
+      <PlayersBox state={state} small={small} popDelay={popDelay.current} onPlayer={setProfileOf} onInvite={connection === 'practice' ? undefined : () => setShowFriends(true)} />
 
-      <Card>
-        <Row style={{ justifyContent: 'space-between' }}>
-          <H2>{t('lob.players')}</H2>
-          <Text style={styles.count}>
-            {state.players.length}
-            {hostPremium ? '' : ` / ${FREE_MAX_PLAYERS}`}
-          </Text>
-        </Row>
-        <View style={styles.players}>
-          {state.players.map((p, i) => (
-            <PopIn key={p.id} delay={Math.min(i, 6) * 60}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t('lob.playerA11y', { name: p.name })}
-                onPress={() => {
-                  tap('light');
-                  setProfileOf(p.id);
-                }}
-              >
-                <PlayerBadge player={p} size={58} bob label={p.isHost ? (p.playing ? t('lob.hostBadge') : t('lob.judgingBadge')) : undefined} />
-                {p.accountId ? (
-                  <View style={styles.accountDot} accessibilityLabel={t('pp.account')}>
-                    <Icon name="verified" size={13} color={colors.ink} strokeWidth={2.6} />
-                  </View>
-                ) : null}
-              </Pressable>
-            </PopIn>
-          ))}
+      <View style={[styles.two, { gap: small ? 7 : 10 }]}>
+        <View style={[styles.half, small && styles.halfSmall, s.mode === 'party' && { borderColor: colors.neon, backgroundColor: 'rgba(42,10,74,0.75)' }]}>
+          <Text style={styles.boxTitle}>{t('lobby.settings')}</Text>
+          <ModeRows
+            party={s.mode === 'party'}
+            spicy={s.spicy}
+            partyLocked={!partyOpen}
+            spicyLocked={!spicyOpen}
+            busy={adBusy}
+            interactive={isHost}
+            onParty={setParty}
+            onSpicy={setSpicy}
+          />
+          {small && isHost ? null : <Dim style={{ fontSize: 12.5, lineHeight: 16 }}>{t('lobby.sum', { r: s.rounds, s: s.betSeconds ?? 30 })}</Dim>}
+          {isHost ? <BoxButton icon="settings" label={t('lobby.more')} color="violet" onPress={() => setShowSettings(true)} /> : null}
         </View>
-        {state.players.length > 1 && <Dim style={{ fontSize: 12, textAlign: 'center' }}>{isHost ? t('lob.tapPlayerHost') : t('lob.tapPlayer')}</Dim>}
-        {!canJoin(state) && isHost && (
-          <Pressable disabled={!SELLING} onPress={() => openPremium('players')}>
-            <Dim style={{ color: colors.gold }}>{t(SELLING ? 'lob.roomFull' : 'lob.roomFullFree')}</Dim>
-          </Pressable>
-        )}
-      </Card>
+        <AddQuestionBox state={state} small={small} />
+      </View>
 
       {isHost ? (
-        <SlideIn from="bottom" delay={150}>
-          <Card style={s.mode === 'party' ? { borderColor: colors.neon, backgroundColor: 'rgba(42,10,74,0.75)' } : undefined}>
-            <H2>{t('lob.settings')}</H2>
-            <ModeTiles
-              party={s.mode === 'party'}
-              spicy={s.spicy}
-              partyLocked={!partyOpen}
-              spicyLocked={!spicyOpen}
-              busy={adBusy}
-              interactive
-              onParty={setParty}
-              onSpicy={setSpicy}
-            />
-            {s.mode === 'party' && (
-              <View style={styles.sipRules}>
-                <Text style={styles.sipRulesText}>{t('lob.sipRule1')}</Text>
-                <Text style={styles.sipRulesText}>{t('lob.sipRule2')}</Text>
-              </View>
-            )}
-            <Row style={{ justifyContent: 'space-between' }}>
-              <Dim style={{ flex: 1 }}>
-                {t('lob.summary', { r: s.rounds, c: s.categories.length })}{s.spicy ? ' · 🌶️ Spicy' : ''}
-                {!hostPlayer?.playing ? ' · ' + t('lob.onlyJudge') : ''}
-              </Dim>
-              <Button small variant="secondary" icon="settings" label={t('lob.moreSettings')} onPress={() => setShowSettings(true)} />
-            </Row>
-          </Card>
-        </SlideIn>
-      ) : (
-        <Card style={{ alignItems: 'center' }}>
-          <ModeTiles party={s.mode === 'party'} spicy={s.spicy} partyLocked={false} spicyLocked={false} interactive={false} />
-          <Dim>{t('lob.roundsN', { n: s.rounds })}</Dim>
-          <WaitingDots text={t('lob.waitingHost', { name: hostPlayer?.name ?? t('ph.theHost') })} />
-        </Card>
-      )}
-
-      <AddQuestionButton state={state} />
-
-      {isHost && (
         <Pulse active={ready} scale={1.03} duration={700}>
           <Button
-            big
+            big={!small}
+            huge={ready}
             variant="green"
             label={ready ? t('lob.letsPlay') : t('lob.waitingPlayers')}
             disabled={!ready}
@@ -495,6 +534,10 @@ export function Lobby({ state }: { state: GameState }) {
             }}
           />
         </Pulse>
+      ) : (
+        <View style={styles.waitBox}>
+          <WaitingDots text={t('lob.waitingHost', { name: hostPlayer?.name ?? t('ph.theHost') })} />
+        </View>
       )}
       <PlayerSheet player={state.players.find((p) => p.id === profileOf)} state={state} onClose={() => setProfileOf(undefined)} />
 
@@ -503,6 +546,13 @@ export function Lobby({ state }: { state: GameState }) {
           <View style={styles.sheet}>
            <ScrollView contentContainerStyle={{ gap: 10 }}>
             <IconLabel icon="settings" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('lob.settings')}</IconLabel>
+            {s.mode === 'party' && (
+              <View style={styles.sipRules}>
+                <Text style={styles.sipRulesText}>{t('lob.sipRule1')}</Text>
+                <Text style={styles.sipRulesText}>{t('lob.sipRule2')}</Text>
+              </View>
+            )}
+            {!canJoin(state) && <Dim style={{ color: colors.gold }}>{t(SELLING ? 'lob.roomFull' : 'lob.roomFullFree')}</Dim>}
             {showPremiumSettings && (
               <Toggle
                 icon="write"
@@ -652,68 +702,45 @@ export function Lobby({ state }: { state: GameState }) {
 }
 
 const styles = StyleSheet.create({
-  codeLabel: { color: colors.dim, fontFamily: fonts.display, fontSize: 15, letterSpacing: 2, marginBottom: 6 },
+  two: { flexDirection: 'row', alignItems: 'stretch' },
+  half: { flex: 1, backgroundColor: colors.card, borderRadius: 20, borderWidth: 1.5, borderColor: colors.cardBorder, padding: 12, gap: 9, justifyContent: 'space-between' },
+  halfSmall: { padding: 9, gap: 6 },
+  halfLabel: { color: colors.dim, fontFamily: fonts.bodyBold, fontSize: 12.5 },
+  boxTitle: { color: colors.white, fontFamily: fonts.display, fontSize: 17 },
+  liveDot: { width: 8, height: 8, borderRadius: 4 },
   codeTile: {
-    width: 62,
-    height: 72,
-    borderRadius: 16,
+    width: 32,
+    height: 44,
+    borderRadius: 10,
     backgroundColor: colors.white,
     alignItems: 'center',
     justifyContent: 'center',
-    borderBottomWidth: 6,
+    borderBottomWidth: 4,
     borderBottomColor: '#C9B8F0',
   },
-  codeChar: { color: colors.ink, fontFamily: fonts.display, fontSize: 44 },
-  you: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-    backgroundColor: 'rgba(255,201,60,0.12)',
-    borderWidth: 2,
-    borderColor: 'rgba(255,201,60,0.5)',
-    borderRadius: 24,
-    padding: 14,
-  },
-  editBadge: {
-    position: 'absolute',
-    right: -2,
-    bottom: 2,
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: colors.gold,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: colors.ink,
-  },
-  youLabel: { color: colors.gold, fontFamily: fonts.display, fontSize: 14, letterSpacing: 1.5 },
-  nameRing: { position: 'absolute', top: -3, left: -3, right: -3, bottom: -3, borderRadius: 14, borderWidth: 2.5, borderColor: colors.gold },
-  nameInput: {
-    backgroundColor: colors.white,
-    color: colors.ink,
-    fontFamily: fonts.display,
-    fontSize: 22,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 12,
-  },
-  nameStatic: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  nameText: { color: colors.white, fontFamily: fonts.display, fontSize: 26, flexShrink: 1 },
-  statusPill: { borderWidth: 2, borderRadius: 99, paddingHorizontal: 12, paddingVertical: 4, backgroundColor: 'rgba(0,0,0,0.3)' },
-  statusText: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 13 },
+  codeChar: { color: colors.ink, fontFamily: fonts.display, fontSize: 25, lineHeight: 31 },
+  way: { flex: 1, height: 46, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.09)', borderWidth: 1, borderColor: colors.cardBorder, alignItems: 'center', justifyContent: 'center', gap: 1, paddingHorizontal: 2 },
+  wayText: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 11 },
+  you: { backgroundColor: 'rgba(255,201,60,0.12)', borderColor: 'rgba(255,201,60,0.5)' },
+  youLabel: { color: colors.gold, fontFamily: fonts.bodyBold, fontSize: 12.5 },
+  nameRing: { position: 'absolute', top: -3, left: -3, right: -3, bottom: -3, borderRadius: 12, borderWidth: 2.5, borderColor: colors.gold },
+  nameInput: { backgroundColor: colors.white, color: colors.ink, fontFamily: fonts.display, fontSize: 16, paddingHorizontal: 8, paddingVertical: 6, borderRadius: 10, width: '100%' },
+  nameStatic: { gap: 1 },
+  nameText: { color: colors.white, fontFamily: fonts.display, fontSize: 19 },
+  slot: { borderWidth: 2, borderStyle: 'dashed', borderColor: 'rgba(255,255,255,0.28)', alignItems: 'center', justifyContent: 'center' },
+  slotText: { color: colors.dim, fontFamily: fonts.bodyBold, fontSize: 12.5 },
+  waitBox: { borderRadius: 22, borderWidth: 1.5, borderColor: colors.cardBorder, backgroundColor: colors.card, minHeight: 60, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   sipRules: { backgroundColor: 'rgba(0,0,0,0.25)', borderRadius: 14, padding: 10, gap: 2 },
   sipRulesText: { color: colors.white, fontFamily: fonts.bodySemi, fontSize: 14 },
   count: { color: colors.gold, fontFamily: fonts.display, fontSize: 20 },
-  players: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
+  players: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, flexDirection: 'row', flexWrap: 'wrap', alignContent: 'space-evenly' },
   // Gold tick on avatars of players with an account (guests have none).
   accountDot: {
     position: 'absolute',
     top: 0,
-    right: 8,
-    width: 20,
-    height: 20,
-    borderRadius: 10,
+    width: 18,
+    height: 18,
+    borderRadius: 9,
     backgroundColor: colors.gold,
     borderWidth: 2,
     borderColor: colors.bgBottom,

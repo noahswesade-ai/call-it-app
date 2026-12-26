@@ -1,6 +1,7 @@
 import { router, usePathname } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AppState, StyleSheet, Text, View } from 'react-native';
+import { Pressable } from './Press';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { useT } from '@/i18n';
 import { markInviteSeen, pendingInvites, subscribeToInvites, type Invite } from '@/net/friends';

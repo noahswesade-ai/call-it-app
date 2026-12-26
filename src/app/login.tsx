@@ -1,7 +1,8 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useT, type StringKey } from '@/i18n';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable } from '@/ui/Press';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { PASSWORD_MIN, useAccount } from '@/state/account';
 import { launch } from '@/state/launch';

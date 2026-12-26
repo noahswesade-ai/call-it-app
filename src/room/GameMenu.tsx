@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable } from '@/ui/Press';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import type { GameState } from '@/game/engine';

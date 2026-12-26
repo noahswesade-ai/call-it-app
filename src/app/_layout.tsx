@@ -7,6 +7,7 @@ import { Platform, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ProfileProvider } from '@/state/profile';
 import { AccountProvider } from '@/state/account';
+import { PresenceProvider } from '@/net/presence';
 import { RoomProvider } from '@/net/RoomProvider';
 import { FollowGame } from '@/room/FollowGame';
 import { colors } from '@/ui/theme';
@@ -67,6 +68,7 @@ export default function RootLayout() {
       <ProfileProvider>
         <AccountProvider>
         <RoomProvider>
+        <PresenceProvider>
           <StatusBar style="light" />
           <FollowGame />
           <Stack
@@ -84,6 +86,7 @@ export default function RootLayout() {
           <Notifications />
           {/* Report-a-bug triangle, bottom-right on every screen. */}
           <BugReportButton />
+        </PresenceProvider>
         </RoomProvider>
         </AccountProvider>
       </ProfileProvider>

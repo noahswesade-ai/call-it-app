@@ -60,7 +60,10 @@ export function Bob({
   return <Animated.View style={[style, loop]}>{children}</Animated.View>;
 }
 
-/** Repeating "breathing" scale. v2 style: a third of the old size change, slower. */
+/**
+ * Repeating "breathing" nudge for things that want attention. iOS draws anything that isn't
+ * at exactly 100% size with jagged, blurry edges, so this is a small lift, never a resize.
+ */
 export function Pulse({
   children,
   scale = 1.06,
@@ -69,12 +72,14 @@ export function Pulse({
   style,
 }: {
   children: React.ReactNode;
+  /** How strong the nudge is (kept as a "scale" number: 1.05 is gentle, 1.2 is lively). */
   scale?: number;
   duration?: number;
   active?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
-  const loop = useLoop({ from: { transform: [{ scale: 1 }] }, to: { transform: [{ scale: 1 + (scale - 1) * 0.35 }] }, ms: duration * 1.6 }, `${scale}|${duration}`);
+  const lift = Math.min(5, 1.5 + (scale - 1) * 18);
+  const loop = useLoop({ from: { transform: [{ translateY: lift / 2 }] }, to: { transform: [{ translateY: -lift / 2 }] }, ms: duration * 1.6 }, `${scale}|${duration}`);
   return <Animated.View style={[style, active ? loop : null]}>{children}</Animated.View>;
 }
 
@@ -108,7 +113,7 @@ export function PopIn({ children, delay = 0, from = 0.85, style }: { children: R
     o.value = withDelay(delay, withTiming(1, { duration: 160 }));
     v.value = withDelay(delay, withTiming(1, { duration: 320, easing: Easing.out(Easing.cubic) }));
   }, [delay, v, o]);
-  const s = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ scale: v.value }] }));
+  const s = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ scaleX: v.value }, { scaleY: v.value }] }));
   return <Animated.View style={[style, s]}>{children}</Animated.View>;
 }
 

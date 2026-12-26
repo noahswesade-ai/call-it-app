@@ -3,7 +3,8 @@ import { useAccount } from '@/state/account';
 import { useT } from '@/i18n';
 import { launch } from '@/state/launch';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Pressable } from '@/ui/Press';
 import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { useRoom } from '@/net/RoomProvider';
 import { AgeGate } from '@/room/Lobby';
@@ -14,6 +15,10 @@ import { useProfile } from '@/state/profile';
 import { CoinCounter } from '@/ui/Coin';
 import { Button, Dim, Screen } from '@/ui/kit';
 import { Bob, PopIn, SlideIn } from '@/ui/motion';
+import { usePresence } from '@/net/presence';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useScreenSize } from '@/ui/screenSize';
+import { FriendsOnline } from '@/ui/FriendsOnline';
 import { colors, fonts } from '@/ui/theme';
 import { Icon } from '@/ui/Icon';
 import { Logo } from '@/ui/Logo';
@@ -23,10 +28,10 @@ import { unlockWithAd } from '@/monetize/unlock';
 
 /** Clean wordmark: one weight, one colour, the accent kept for "dog". Fades in once. */
 /** The brand logo, large, as the hero of the home screen. */
-function HomeLogo() {
+function HomeLogo({ width }: { width: number }) {
   return (
     <PopIn>
-      <Logo width={236} />
+      <Logo width={width} />
     </PopIn>
   );
 }
@@ -64,6 +69,19 @@ export default function Home() {
     if (wantsAds) void prepareAds({ minor: knownMinor });
   }, [wantsAds, knownMinor]);
 
+  // Everything at its true size: the logo takes the height this phone has left over, and the
+  // peeking animals stay away on the shortest phones. (Shrinking the whole page blurs it.)
+  const insets = useSafeAreaInsets();
+  const avail = useScreenSize().height - insets.top - insets.bottom;
+  const roomy = avail >= 830;
+  const isDev = !!profile.developer && !!account.user;
+  const pill = !!usePresence().friends;
+  // Two lines in English; a longer language can need three.
+  const [tagline, setTagline] = useState(54);
+  const spare = avail - (roomy ? 594 : 496) - (pill ? 62 : 0) - (isDev ? 44 : 0) - (tagline - 54);
+  const peek = spare >= 150;
+  const logo = Math.round(Math.max(96, Math.min(236, peek ? spare : spare + 92)));
+
   if (!loaded || !account.loaded) return <Screen>{null}</Screen>;
   // Every app open: guests see sign up / log in first (state/launch.ts).
   if (account.user) launch.authDone = true;
@@ -93,7 +111,7 @@ export default function Home() {
   };
 
   return (
-    <Screen scroll stage="home" style={{ flexGrow: 1, justifyContent: 'space-between' }}>
+    <Screen scroll stage="home" style={[{ flexGrow: 1, justifyContent: 'space-between' }, !roomy && { gap: 8, paddingVertical: 10 }]}>
       <View style={styles.topBar}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Pressable onPress={() => router.push('/account')} style={styles.me} accessibilityRole="button" accessibilityLabel={t('acc.profileA11y')}>
@@ -114,20 +132,23 @@ export default function Home() {
       </View>
 
       <View style={{ alignItems: 'center', gap: 6 }}>
-        <HomeLogo />
+        <HomeLogo width={logo} />
         <SlideIn from="bottom" delay={400}>
-          <Text style={styles.tagline}>
+          <Text style={styles.tagline} onLayout={(e) => setTagline(Math.round(e.nativeEvent.layout.height))}>
             {t('home.tagline1')}{'\n'}
             <Text style={{ color: colors.gold }}>{t('home.tagline2')}</Text>
           </Text>
         </SlideIn>
       </View>
 
-      <View style={{ gap: 15 }}>
-        <Peekers mine={profile.avatar} />
+      {/* Which friends have the app open, with one-tap invites. */}
+      <FriendsOnline />
+
+      <View style={{ gap: roomy ? 15 : 10 }}>
+        {peek ? <Peekers mine={profile.avatar} /> : null}
         <SlideIn from="left" delay={250}>
           <Button
-            big
+            big={roomy}
             icon="party"
             label={t('home.host')}
             subtitle={t('home.hostSub')}
@@ -139,11 +160,11 @@ export default function Home() {
           />
         </SlideIn>
         <SlideIn from="right" delay={380}>
-          <Button big variant="cyan" icon="phone" label={t('home.join')} subtitle={t('home.joinSub')} disabled={!onlineAvailable} onPress={() => router.push('/join')} />
+          <Button big={roomy} variant="cyan" icon="phone" label={t('home.join')} subtitle={t('home.joinSub')} disabled={!onlineAvailable} onPress={() => router.push('/join')} />
         </SlideIn>
         <SlideIn from="left" delay={510}>
           <Button
-            big
+            big={roomy}
             variant="party"
             icon="beer"
             loading={partyBusy}
@@ -157,7 +178,7 @@ export default function Home() {
       </View>
 
       {/* Practice with bots: Developer accounts only (the owner gives those). */}
-      {profile.developer && !!account.user && (
+      {isDev && (
         <Pressable
           onPress={() => {
             hostRoom({ practiceBots: 6 });

@@ -131,7 +131,7 @@ function Multi({
     transform: [
       { translateX: x.value + Math.sin(shake.value * 50) * 7 * Math.min(1, shake.value * 1.4) },
       { translateY: Math.cos(shake.value * 43) * 5 * Math.min(1, shake.value * 1.4) },
-      { scale: scale.value },
+      { scaleX: scale.value }, { scaleY: scale.value },
       { rotate: `${look === 'fire' ? -4 : 4}deg` },
     ],
   }));
@@ -252,10 +252,10 @@ export function FinalUnderdogAlert({
 
   const wholeSt = useAnimatedStyle(() => ({ opacity: whole.value }));
   const flashSt = useAnimatedStyle(() => ({ opacity: flash.value }));
-  const sixSt = useAnimatedStyle(() => ({ opacity: sixO.value, transform: [{ scale: sixS.value * pulse.value }, { rotate: '-3deg' }] }));
+  const sixSt = useAnimatedStyle(() => ({ opacity: sixO.value, transform: [{ scaleX: sixS.value * pulse.value }, { scaleY: sixS.value * pulse.value }, { rotate: '-3deg' }] }));
   const haloSt = useAnimatedStyle(() => ({
     opacity: sixO.value * (0.45 + (pulse.value - 1) * 5),
-    transform: [{ scale: 0.85 + (pulse.value - 1) * 4 }],
+    transform: [{ scaleX: 0.85 + (pulse.value - 1) * 4 }, { scaleY: 0.85 + (pulse.value - 1) * 4 }],
   }));
 
   if (!live) return null;
