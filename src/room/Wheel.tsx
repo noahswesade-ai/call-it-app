@@ -19,6 +19,8 @@ import { Confetti } from '@/ui/Confetti';
 import { Pill, tap } from '@/ui/kit';
 import { Bob, PopIn } from '@/ui/motion';
 import { playSfx, playTick } from '@/ui/sound';
+import { nameSize } from '@/ui/stage';
+import { useScreenSize } from '@/ui/screenSize';
 import { colors, fonts } from '@/ui/theme';
 
 interface Props {
@@ -243,6 +245,8 @@ export function Wheel({ slices, landOn, randomResult, difficulty, lockedSlice, d
   const spinStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${rotation.value}deg` }] }));
   const result = sliceInfo(landOn === 'random' ? randomResult : landOn);
   const landedInfo = sliceInfo(landOn);
+  // The icon and the name share one line inside the box, so long names get smaller letters.
+  const titleRoom = Math.min(useScreenSize().width, 480) - 32 - 46 - 60;
   const pointerStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${flick.value}deg` }] }));
   const wheelIn = useAnimatedStyle(() => ({ transform: [{ scale: enter.value }] }));
   const mid = ((index + 0.5) / n) * 2 * Math.PI - Math.PI / 2;
@@ -286,7 +290,7 @@ export function Wheel({ slices, landOn, randomResult, difficulty, lockedSlice, d
               <Bob amount={4} duration={700}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                   <CategoryIcon category={landOn === 'random' ? randomResult : landOn} size={52} />
-                  <Text style={styles.boxTitle}>{result.label}</Text>
+                  <Text style={[styles.boxTitle, { fontSize: nameSize(result.label, 34, titleRoom) }]} numberOfLines={1}>{result.label}</Text>
                 </View>
               </Bob>
               <Text style={styles.boxDesc}>{result.description}</Text>
@@ -322,6 +326,6 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   randomNote: { color: '#6B5A99', fontFamily: fonts.display, fontSize: 15 },
-  boxTitle: { color: colors.ink, fontFamily: fonts.display, fontSize: 34, textAlign: 'center' },
+  boxTitle: { color: colors.ink, fontFamily: fonts.display, fontSize: 34, textAlign: 'center', flexShrink: 1 },
   boxDesc: { color: '#4B3D73', fontFamily: fonts.bodySemi, fontSize: 17, textAlign: 'center' },
 });

@@ -1,113 +1,178 @@
-"""Synthesizes the game's sound effects (original, no licensing) into assets/sounds/.
-Run with a Python that has numpy:  python tools/make_sounds.py
+"""Builds the game's sound effects into assets/sounds/ (original work, no licensing).
+Run:  ~/.local/reeltools/bin/python tools/make_sounds.py [samples-folder] [--effects]
 
-v2 sound design: quiet, short and soft. Mallet / bell tones (sine plus a fast-fading
-overtone), gentle low-pass, no brass, sirens or square waves. Every file peaks well
-below full scale, and sound.ts plays them at low volume on top of that.
+The owner approved every effect on 26 Dec 2026 ("perfect"), and a rebuild does not reproduce
+all of them exactly. So a normal run only writes the UNDERDOG voice; --effects rewrites the rest.
+
+v3 sound design (owner, 25 Dec 2026): subtle and physical, like small real objects in a room,
+not electronic beeps. Air, wood, paper, bubbles, snare, claps and brass, all in the same soft
+room echo. Only the UNDERDOG voice is meant to grab attention.
+
+Voices (tools/voice-takes): Kokoro-82M, Apache-2.0, so commercial use is allowed. Never use
+macOS "say" voices here: Apple only licenses them for personal use.
 """
-import wave, numpy as np, os
-SR = 22050
-OUT = os.path.join(os.path.dirname(__file__), '..', 'assets', 'sounds')
-rng = np.random.default_rng(3)
+import os, sys
+import numpy as np, soundfile as sf
+from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
+SR = 44100
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, '..', 'assets', 'sounds')
+rng = np.random.default_rng(11)
 
-def t_(dur): return np.arange(int(SR * dur)) / SR
-
-def env(n, a=0.004, r=0.2):
+def T(d): return np.arange(int(SR * d)) / SR
+def noise(d): return rng.standard_normal(int(SR * d))
+def filt(x, lo=None, hi=None, order=2):
+    if lo and hi: s = butter(order, [lo, hi], 'band', fs=SR, output='sos')
+    elif lo: s = butter(order, lo, 'high', fs=SR, output='sos')
+    else: s = butter(order, hi, 'low', fs=SR, output='sos')
+    return sosfilt(s, x)
+def env(n, a, r):
     t = np.arange(n) / SR
-    return np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / max(r, 1e-4))
+    return np.minimum(1, t / a) * np.exp(-np.maximum(0, t - a) / r)
+def place(b, s, at, g=1.0):
+    i = int(at * SR); e = min(len(b), i + len(s))
+    if e > i: b[i:e] += s[:e - i] * g
+def buf(d): return np.zeros(int(SR * d))
+def modes(freqs, decays, gains, d):
+    """A struck object: a few uneven resonances that die at different speeds."""
+    t = T(d); return sum(g * np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) * np.exp(-t / r) for f, r, g in zip(freqs, decays, gains))
+def room(x, wet=0.18, size=0.35, tail=0.4, dark=4500):
+    """A small soft room: early echoes plus a short darkening tail."""
+    n = int(SR * size * 3); t = np.arange(n) / SR
+    ir = filt(rng.standard_normal(n), 180, dark) * np.exp(-t / (size / 2.2)); ir[:int(.008 * SR)] = 0
+    ir /= np.sqrt((ir ** 2).sum()) + 1e-9
+    y = np.concatenate([x, np.zeros(int(SR * tail))])
+    return y + wet * fftconvolve(y, ir)[:len(y)]
+EFFECTS = '--effects' in sys.argv
+ARGS = [a for a in sys.argv[1:] if a != '--effects']
+def save(name, x, peak=0.5, folder=None):
+    if not folder and name != 'underdog' and not EFFECTS: return
+    f = min(len(x), int(SR * 0.03)); x = x.copy(); x[-f:] *= np.linspace(1, 0, f)
+    x = filt(x, 35); x = x / (np.abs(x).max() + 1e-9) * peak
+    sf.write(os.path.join(folder or OUT, name + '.wav'), x, SR, subtype='PCM_16')
 
-def mallet(f, dur=0.6, r=0.18):
-    """Soft marimba-ish note: fundamental + a quick 4x overtone 'knock'."""
-    t = t_(dur); n = len(t)
-    return np.sin(2 * np.pi * f * t) * env(n, 0.003, r) + 0.18 * np.sin(2 * np.pi * f * 3.98 * t) * env(n, 0.001, r * 0.15)
+# ---------- small objects ----------
+def pop(f0, f1, d=0.055):
+    t = T(d); f = f0 + (f1 - f0) * (t / d) ** .6
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), .003, d / 3.2) + .12 * filt(noise(d), 900, 4000) * env(len(t), .001, .004)
+def wood(f=420, d=0.12, hard=.5):
+    return modes([f, f * 2.71, f * 4.9], [.022, .012, .006], [1, .35, .18], d) + hard * .25 * filt(noise(d), 700, 5200) * env(int(SR * d), .0006, .004)
+def breath(d, lo, hi, peak=.45):
+    n = noise(d); s = np.linspace(0, 1, len(n)); a, b = filt(n, lo, hi), filt(n, lo * 1.9, hi * 1.9)
+    shape = np.where(s < peak, s / peak, (1 - s) / (1 - peak)) ** 1.8
+    return (a * (1 - shape) + b * shape) * shape
+def clap():
+    d = .05; f = rng.uniform(900, 1900); return filt(noise(d), f * .7, f * 1.7) * env(int(SR * d), .0012, rng.uniform(.006, .013))
+def claps(d, per_s, fade_in=.15, fade_out=.7):
+    b = buf(d); at = 0
+    while at < d - .06:
+        g = min(1, .25 + at / fade_in) * min(1, max(0, (d - at) / fade_out)) ** 1.3
+        place(b, clap(), at, g * rng.uniform(.4, 1)); at += rng.exponential(1 / per_s)
+    return b
+def snare_hit(vel):
+    d = .14; t = T(d)
+    return vel * (.55 * modes([178, 286], [.045, .03], [1, .5], d) + .8 * filt(noise(d), 1100, 6500) * np.exp(-t / .035) * env(len(t), .001, .08))
+def roll(d, level, rate=27):
+    b = buf(d); at = 0; k = 0
+    while at < d - .1:
+        place(b, snare_hit((.82 if k % 2 else 1) * rng.uniform(.8, 1)), at, level(at / d)); at += 1 / rate * rng.uniform(.93, 1.07); k += 1
+    return b
 
-def bell(f, dur=1.0, r=0.45):
-    t = t_(dur); n = len(t)
-    return (np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * f * 2.0 * t) * np.exp(-t / (r * 0.5))) * env(n, 0.004, r)
+save('tick', wood(620, .06, .9), .34)
+save('ding', room(modes([1180, 1180 * 2.76, 1180 * 5.4], [.35, .12, .05], [1, .25, .08], .9), .3), .3)
+for i, (a, z) in enumerate([(330, 820), (380, 960), (290, 720)]): save(f'pop{i + 1}', room(pop(a, z), .12, .2, .1), .42)
+save('whoosh', room(breath(.5, 350, 1500), .15), .3)
+b = buf(.6); place(b, wood(260, .25, .5), 0); place(b, modes([98], [.07], [1], .3), 0, .8); place(b, wood(390, .2, .3), .085, .55)
+save('land', room(b, .22), .45)
+b = buf(.45); place(b, breath(.22, 900, 4200, .7), 0, 1); place(b, filt(noise(.05), 1200, 6000) * env(int(SR * .05), .0006, .008), .17, 1.1); place(b, wood(300, .1, .3), .172, .35)
+save('reveal', room(b, .15), .34)                                       # a card turned over
+b = buf(.5)
+for at, g, f in ((0, 1, 1), (.055, .7, 1.12), (.12, .4, .94)): place(b, modes([3120 * f, 4710 * f, 6890 * f, 8230 * f], [.09, .06, .04, .03], [.6, .5, .3, .15], .35), at, g)
+save('coin', room(b, .15), .22)                                         # small coins
+b = buf(.7); place(b, breath(.5, 180, 620, .2), 0, 1); place(b, modes([92, 131], [.1, .06], [1, .4], .4), .02, .8)
+save('lose', room(b, .2), .34)                                          # air going out of something
+save('fanfare', room(claps(1.5, 38, .12, 1.0), .35, .5, .3), .3)        # a few friends clapping
+save('drumroll', room(roll(1.25, lambda s: .3 + .7 * s ** 1.5), .2), .34)
 
-def glide(f0, f1, dur, a=0.05, r=0.3):
-    t = t_(dur); f = f0 + (f1 - f0) * (t / t[-1]) ** 1.5
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), a, r)
+# ---------- the winner's reveal: 5.2 s, in step with Podium.tsx (3rd .9 s, 2nd 2.0 s, winner 5.2 s) ----------
+END = 5.2
+def lvl(s):
+    t = s * END
+    return .16 + (.12 if t > .9 else 0) + (.12 if t > 2 else 0) + .6 * max(0, (t - 2.9) / (END - 2.9)) ** 1.6
+b = buf(END + .05); place(b, roll(END, lvl, 28), 0)
+for at in (.95, 2.05): place(b, modes([74, 121], [.16, .07], [1, .5], .6), at, .22)
+long = room(b, .2, .35, .35); save('finalroll', long[:int(SR * (END + .3))], .42)
 
-def lowpass(x, k=6):
-    return np.convolve(x, np.ones(k) / k, 'same')
+def brass(f, d, bright=1.0, att=.035):
+    """One trumpet note: harmonics open up as the player blows, a small scoop and late vibrato."""
+    t = T(d); n = len(t)
+    vib = 1 + .0055 * np.sin(2 * np.pi * 5.4 * t + rng.uniform(0, 6)) * np.clip((t - .22) / .25, 0, 1)
+    scoop = 1 - .022 * np.exp(-t / .018); wob = 1 + .0012 * filt(rng.standard_normal(n), None, 12)
+    ph = 2 * np.pi * np.cumsum(f * vib * scoop * wob) / SR
+    amp = np.minimum(1, t / att) * (.82 + .18 * np.exp(-t / .12)) * np.clip((d - t) / .07, 0, 1)
+    out = np.zeros(n)
+    for k in range(1, 19):
+        if f * k > 15000: break
+        form = np.exp(-((f * k - 1250) / 1500) ** 2) + .22 * np.exp(-f * k / 5000)
+        out += form * amp ** (1 + k * .16 / bright) * np.sin(k * ph + rng.uniform(0, .5))
+    return out + .02 * filt(rng.standard_normal(n), 1500, 6000) * amp
+def section(notes, d, **k):
+    x = np.zeros(int(SR * (d + .03)))
+    for f in notes:
+        for det, dl in ((1, 0), (1.0035, .011), (.997, .019)): place(x, brass(f * det, d, **k), dl, .5)
+    return x
+Bb4, D5, F5, Bb5, F4 = 466.16, 587.33, 698.46, 932.33, 349.23
+b = buf(2.1)
+for at, d in ((0, .13), (.15, .13), (.30, .13)): place(b, section([F4, Bb4], d, att=.014), at, .75)
+place(b, section([Bb4, D5, F5, Bb5], 1.35, bright=1.25), .46, .8)
+place(b, modes([66, 99], [.3, .12], [1, .4], 1), .46, 1.6)
+trumpet = room(b, .42, .9, .7); place(trumpet, claps(1.9, 45, .3, 1.2), .6, .9); save('trumpet', trumpet, .55)
+b = buf(2.4); place(b, section([Bb4, D5, F5, Bb5], 1.5, bright=1.3), .02, .7); place(b, modes([55, 82], [.45, .2], [1, .5], 1.5), 0, 2.4); place(b, claps(2.2, 60, .2, 1.4), .15, 1)
+save('jackpot', room(b, .45, 1, .6), .55)
+save('riser', room(breath(1.7, 200, 1300, .93), .2) , .34)
 
-def place(buf, snd, at):
-    i = int(at * SR); end = min(len(buf), i + len(snd)); buf[i:end] += snd[: end - i]
+# ---------- voices ----------
+def take(name):
+    a, sr = sf.read(os.path.join(HERE, 'voice-takes', name + '.wav')); a = a if a.ndim == 1 else a.mean(1)
+    k = np.nonzero(np.abs(a) > .012)[0]; return resample_poly(a[max(0, k[0] - 200):k[-1] + 900], 147, 80)  # 24 -> 44.1 kHz
+def shift(x, r):
+    """Tape-style: r > 1 is smaller and higher (a child), r < 1 bigger and deeper (a giant)."""
+    return np.interp(np.arange(0, len(x) - 1, r), np.arange(len(x)), x)
 
-def save(name, x, gain=0.5):
-    x = lowpass(x, 3)
-    fade = min(len(x), int(SR * 0.02)); x[-fade:] *= np.linspace(1, 0, fade)
-    x = x / (np.max(np.abs(x)) + 1e-9) * gain
-    with wave.open(os.path.join(OUT, name), 'w') as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype(np.int16).tobytes())
+b = buf(2.3)
+kids = [n[:-4] for n in sorted(os.listdir(os.path.join(HERE, 'voice-takes'))) if n.startswith('yay_')]
+for i in range(20):                                                     # a small group of children, not in unison
+    x = shift(take(kids[i % len(kids)]), rng.uniform(1.34, 1.62)); x = x / np.abs(x).max()
+    place(b, x, rng.uniform(0, .22), rng.uniform(.45, 1))
+b = filt(b, 320, 9000); place(b, claps(2.0, 30, .3, 1.2), .25, 2.2)
+yay = room(b, .4, .7, .35); n = len(yay); yay *= np.clip((n / SR - np.arange(n) / SR) / .8, 0, 1); save('yay', yay, .5)
 
-def buf(dur): return np.zeros(int(SR * dur))
-C5, D5, E5, G5, A5, C6, E6, G6 = 523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1318.5, 1568.0
-G4, C4, E4, A4 = 392.0, 261.63, 329.63, 440.0
+def giant(name, r, octave=.18, wet=.16, size=.9, drive=1.4):
+    x = shift(take(name), r); x = x / np.abs(x).max()
+    lvl = np.sqrt(np.maximum(1e-6, filt(x ** 2, None, 12))); x = x / np.maximum(lvl, .12) ** .3    # even out loudness
+    x = np.tanh(drive * x / np.abs(x).max()) / np.tanh(drive)
+    x = x * np.linspace(.72, 1.15, len(x))                                                          # builds up to DOG
+    y = x + octave * ring_down(x) + .3 * filt(x, 70, 200) + .35 * filt(x, 2200, 6500)               # chest, and crisp consonants
+    b = np.concatenate([y, np.zeros(int(.35 * SR))])
+    place(b, modes([46, 69], [.3, .12], [1, .4], 1.2), max(0, len(y) / SR - .75), .45)              # a low thump under DOG
+    return room(b, wet, size, .7, 3800)
+def ring_down(x):
+    """A quiet octave below: flips every other cycle of the voice's own low band."""
+    lo = filt(x, 60, 260); s = np.sign(lo); up = np.nonzero((s[1:] > 0) & (s[:-1] <= 0))[0]
+    f = np.ones(len(x)); sg = 1; last = 0
+    for u in up:
+        if u - last > SR / 260: sg = -sg; last = u
+        f[u:] = sg
+    return filt(np.abs(lo) * f, 28, 130) * 1.6
 
-# tick: a tiny soft wooden click for wheel pegs
-n = int(SR * 0.03); tick = np.sin(2 * np.pi * 1800 * t_(0.03)) * env(n, 0.0005, 0.006) + 0.3 * lowpass(rng.uniform(-1, 1, n), 4) * env(n, 0.0005, 0.003)
-save('tick.wav', tick, 0.35)
-
-# ding: one soft bell
-save('ding.wav', bell(C6, 0.8, 0.3), 0.4)
-
-# whoosh: short airy breath (wheel launch)
-n = int(SR * 0.45); x = lowpass(rng.uniform(-1, 1, n), 24); s = np.linspace(0, 1, n)
-save('whoosh.wav', x * np.sin(np.pi * s) ** 2, 0.3)
-
-# land: two soft mallet notes (wheel stops)
-b = buf(0.7); place(b, mallet(E5, 0.5), 0); place(b, mallet(A5, 0.6), 0.08)
-save('land.wav', b, 0.45)
-
-# fanfare (round result): a quick, light rising arpeggio
-b = buf(1.0)
-for i, f in enumerate([C5, E5, G5]): place(b, mallet(f, 0.5, 0.16), i * 0.075)
-place(b, bell(C6, 0.8, 0.35) * 0.8, 0.22)
-save('fanfare.wav', b, 0.45)
-
-# underdog: low soft thump, then a bright three-note lift
-b = buf(1.1)
-place(b, np.sin(2 * np.pi * 70 * t_(0.35)) * env(int(SR * 0.35), 0.002, 0.09), 0)
-for i, f in enumerate([G5, C6, E6]): place(b, bell(f, 0.7, 0.25) * 0.7, 0.12 + i * 0.09)
-save('underdog.wav', b, 0.45)
-
-# coin: two quick light pings
-b = buf(0.35); place(b, mallet(E6, 0.2, 0.05), 0); place(b, mallet(G6, 0.3, 0.08), 0.06)
-save('coin.wav', b, 0.3)
-
-# lose: two soft falling notes
-b = buf(0.8); place(b, mallet(E4, 0.5, 0.2), 0); place(b, mallet(C4, 0.6, 0.25), 0.16)
-save('lose.wav', b, 0.4)
-
-# reveal: soft upward glide with a gentle bell on top
-b = buf(0.6); place(b, glide(500, 900, 0.25, 0.03, 0.12) * 0.5, 0); place(b, bell(E6, 0.4, 0.15) * 0.5, 0.2)
-save('reveal.wav', b, 0.38)
-
-# podium: warm major chord, rolled
-b = buf(1.6)
-for i, f in enumerate([C5, E5, G5, C6]): place(b, bell(f, 1.3, 0.55) * 0.6, i * 0.06)
-save('podium.wav', b, 0.45)
-
-# pop: tiny blip (someone joins)
-save('pop.wav', glide(900, 600, 0.08, 0.002, 0.03), 0.3)
-
-# drumroll: soft, quick taps building gently (before the bets reveal)
-b = buf(1.2)
-for k in range(18):
-    at = k * 0.062; amp = 0.35 + 0.65 * k / 17
-    place(b, np.sin(2 * np.pi * 180 * t_(0.05)) * env(int(SR * 0.05), 0.001, 0.012) * amp, at)
-save('drumroll.wav', b, 0.35)
-
-# riser: a slow, soft tone lift (Jackpot build-up)
-n = int(SR * 1.6); s = np.linspace(0, 1, n)
-riser = glide(300, 700, 1.6, 1.2, 9) * (s ** 1.5) + 0.15 * lowpass(rng.uniform(-1, 1, n), 30) * s ** 2
-save('riser.wav', riser, 0.35)
-
-# jackpot: bright rolled chord with a soft shimmer
-b = buf(1.8)
-for i, f in enumerate([C5, E5, G5, C6, E6]): place(b, bell(f, 1.5, 0.6) * 0.55, i * 0.05)
-for k in range(5): place(b, bell(G6 * (1 + 0.5 * (k % 2)), 0.3, 0.08) * 0.2, 0.3 + k * 0.08)
-save('jackpot.wav', b, 0.5)
+# Owner, 26 Dec 2026: one connected word, "Underdog", in the deepest style (the old C).
+VOICES = {
+    'C1': ('ud_am_onyx_w4', dict(r=.82, octave=.12, wet=.12, size=.6, drive=1.2)),    # deep and clean, quick
+    'C2': ('ud_am_onyx_w4', dict(r=.78, octave=.45, wet=.14, size=.7, drive=2.6)),    # lowest, with a growl
+    'C3': ('ud_am_onyx_w6', dict(r=.82, octave=.3, wet=.26, size=1.6, drive=1.4)),    # slower, big echo
+}
+CHOSEN = 'C3'  # owner's pick, 26 Dec 2026
+if ARGS:
+    for k, (n, o) in VOICES.items(): save(f'voice-{k}', giant(n, **o), .8, ARGS[0])
+save('underdog', giant(VOICES[CHOSEN][0], **VOICES[CHOSEN][1]), .8)
 print('ok')

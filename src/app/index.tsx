@@ -156,16 +156,19 @@ export default function Home() {
         </SlideIn>
       </View>
 
-      <Pressable
-        onPress={() => {
-          hostRoom({ practiceBots: 6 });
-          router.push('/room');
-        }}
-        style={{ alignSelf: 'center', padding: 8 }}
-        accessibilityRole="button"
-      >
-        <Dim style={{ textDecorationLine: 'underline' }}>{t('home.practice')}</Dim>
-      </Pressable>
+      {/* Practice with bots: Developer accounts only (the owner gives those). */}
+      {profile.developer && !!account.user && (
+        <Pressable
+          onPress={() => {
+            hostRoom({ practiceBots: 6 });
+            router.push('/room');
+          }}
+          style={{ alignSelf: 'center', padding: 8 }}
+          accessibilityRole="button"
+        >
+          <Dim style={{ textDecorationLine: 'underline' }}>{t('home.practice')}</Dim>
+        </Pressable>
+      )}
 
       <AgeGate
         visible={ageGate}

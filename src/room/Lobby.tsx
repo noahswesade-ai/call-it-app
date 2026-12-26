@@ -23,7 +23,8 @@ import { colors, fonts } from '@/ui/theme';
 import { PlayerBadge } from './shared';
 import { isBotId } from '@/net/RoomProvider';
 import { AddQuestionButton, ModeTiles } from './LobbyExtras';
-import { playSfx } from '@/ui/sound';
+import { KeyboardSafe } from '@/ui/keyboard';
+import { playPop } from '@/ui/sound';
 import { Icon, IconLabel } from '@/ui/Icon';
 import { Logo } from '@/ui/Logo';
 import { openPremium } from '@/monetize/openPremium';
@@ -89,7 +90,7 @@ export function AgeGate({ visible, onConfirm, onCancel }: { visible: boolean; on
   const tooYoung = profile.birthYear !== undefined && thisYear - profile.birthYear < ADULT_AGE;
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
-      <View style={styles.modalBg}>
+      <KeyboardSafe style={styles.modalBg} onClose={onCancel}>
         <PopIn>
           <View style={styles.gate}>
             <Text style={{ fontSize: 54, textAlign: 'center' }}>🍻</Text>
@@ -131,7 +132,7 @@ export function AgeGate({ visible, onConfirm, onCancel }: { visible: boolean; on
             )}
           </View>
         </PopIn>
-      </View>
+      </KeyboardSafe>
     </Modal>
   );
 }
@@ -347,7 +348,7 @@ export function Lobby({ state }: { state: GameState }) {
   // A little pop whenever someone new joins.
   const prevCount = useRef(state.players.length);
   useEffect(() => {
-    if (state.players.length > prevCount.current) playSfx('pop');
+    if (state.players.length > prevCount.current) playPop();
     prevCount.current = state.players.length;
   }, [state.players.length]);
 

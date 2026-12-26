@@ -20,6 +20,8 @@ export interface Profile {
   tokens: number;
   owned: string[];
   premium: boolean;
+  /** Developer account (given by the owner, checked with the server on every open). */
+  developer?: boolean;
   partyTrialUsed: boolean;
   ageConfirmed: boolean;
   /** True once the first-launch "how to play" screen has been closed. */
@@ -83,7 +85,7 @@ function newProfile(): Profile {
     name: `${animal} ${10 + Math.floor(Math.random() * 90)}`,
     namedByUser: false,
     avatar,
-    tokens: 50, // a small welcome gift — coins should feel rare
+    tokens: 0, // everyone starts at zero: coins are earned
     owned: [...FREE_ITEMS],
     premium: false,
     premiumResetV1: true,

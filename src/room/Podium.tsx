@@ -28,11 +28,16 @@ import { Logo } from '@/ui/Logo';
 import { SELLING } from '@/monetize/store';
 import { openPremium } from '@/monetize/openPremium';
 
+import { SEARCH_MS } from './WinnerSpotlight';
+
 const MEDALS = ['🥇', '🥈', '🥉'];
 const STEP_H = [120, 86, 60];
 const STEP_COLOR = [colors.gold, '#D7DEE8', '#E39B5A'];
-// Reveal order: 3rd, then 2nd, then the winner.
-const REVEAL_AT = [3200, 2000, 900];
+// Reveal order: 3rd, then 2nd; then the lights go down and the spotlight finds the winner.
+// The drumroll (assets/sounds/finalroll) is as long as all of it: keep the two in step.
+const SPOTLIGHT_AT = 2900;
+const WINNER_AT = SPOTLIGHT_AT + SEARCH_MS;
+const REVEAL_AT = [WINNER_AT, 2000, 900];
 
 function Step({ rank, children, revealAt }: { rank: number; children: React.ReactNode; revealAt: number }) {
   const h = useSharedValue(0);
@@ -57,18 +62,24 @@ function Step({ rank, children, revealAt }: { rank: number; children: React.Reac
  * winner). Guests never see ads: they are tomorrow's hosts, and they play free
  * (Goals: growth & monetization).
  */
-export function Podium({ state }: { state: GameState }) {
+export function Podium({ state, spotlight }: { state: GameState; spotlight: SpotlightControl }) {
   const { isHost } = useRoom();
   const { profile } = useProfile();
   const [adDone, setAdDone] = useState(() => !isHost || profile.premium);
   if (!adDone) return <AdBreak onDone={() => setAdDone(true)} />;
-  return <PodiumReveal state={state} />;
+  return <PodiumReveal state={state} spotlight={spotlight} />;
 }
 
-function PodiumReveal({ state }: { state: GameState }) {
+/** The spotlight is drawn by the room screen, above everything; the podium says when. */
+export interface SpotlightControl {
+  start: () => void;
+  done: boolean;
+}
+
+function PodiumReveal({ state, spotlight }: { state: GameState; spotlight: SpotlightControl }) {
   const account = useAccount();
   useEffect(() => {
-    playSfx('podium');
+    playSfx('finalroll');
   }, []);
   const { myId, isHost, dispatch, leaveRoom } = useRoom();
   const { profile, recordGame, update } = useProfile();
@@ -81,18 +92,21 @@ function PodiumReveal({ state }: { state: GameState }) {
   const party = state.settings.mode === 'party';
   const hostPremium = !!host(state)?.premium;
 
-  // Reveal order: 3rd at 0.9s, 2nd at 2.0s, winner (with confetti) at 3.2s.
   const order = ranks.slice(0, 3);
-  const revealOf = (i: number) => REVEAL_AT[order.length === 3 ? i : i + (3 - order.length)] ?? 900;
+  // Anyone sharing first place waits for the spotlight too.
+  const revealOf = (i: number) => order[i].rank === 1 ? WINNER_AT : REVEAL_AT[order.length === 3 ? i : i + (3 - order.length)] ?? 900;
 
   useEffect(() => {
-    const t1 = setTimeout(() => setStage(1), 3400);
-    const t2 = setTimeout(() => setStage(2), 4400);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-    };
+    const id = setTimeout(spotlight.start, SPOTLIGHT_AT);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  useEffect(() => {
+    if (!spotlight.done) return;
+    setStage(1);
+    const id = setTimeout(() => setStage(2), 1000);
+    return () => clearTimeout(id);
+  }, [spotlight.done]);
 
   useEffect(() => {
     if (recorded.current || !mine) return;
@@ -161,7 +175,7 @@ function PodiumReveal({ state }: { state: GameState }) {
   return (
     <View style={{ gap: 16 }}>
       {stage >= 1 && <Confetti count={90} />}
-      <View style={{ alignItems: 'center', minHeight: 70, justifyContent: 'center' }}>
+      <View style={{ alignItems: 'center', minHeight: 70, justifyContent: 'center', paddingHorizontal: 52 }}>
         {stage === 0 ? (
           <Pulse scale={1.08} duration={300}>
             <Text style={styles.drumroll}>{t('pod.drumroll')}</Text>

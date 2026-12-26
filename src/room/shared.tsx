@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { AnimalAvatar, type Mood } from '@/avatar/AnimalAvatar';
+import { Easing, ReduceMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import type { GameState } from '@/game/engine';
 import type { Player } from '@/game/types';
 import { useRoom } from '@/net/RoomProvider';
@@ -33,6 +34,24 @@ export function useSecondsLeft(endsAt: number | undefined): number {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [endsAt, clockOffset]);
   return secs;
+}
+
+/**
+ * How much of a timed phase has passed (0 to 1), moving smoothly on the animation thread.
+ * It always runs, even with the phone's "reduce motion" on: a frozen timer would mislead.
+ */
+export function useTimeProgress(endsAt: number | undefined, total: number) {
+  const { clockOffset } = useRoom();
+  const v = useSharedValue(0);
+  // The host's clock is re-measured now and then; ignore changes too small to matter.
+  const offset = Math.round(clockOffset / 100) * 100;
+  useEffect(() => {
+    if (endsAt === undefined) return;
+    const left = Math.max(0, endsAt - Date.now() - offset);
+    v.value = Math.max(0, Math.min(1, 1 - left / total));
+    v.value = withTiming(1, { duration: left, easing: Easing.linear, reduceMotion: ReduceMotion.Never });
+  }, [endsAt, total, offset, v]);
+  return v;
 }
 
 export function playerById(state: GameState, id: string | undefined): Player | undefined {

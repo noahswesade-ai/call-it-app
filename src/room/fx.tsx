@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
+  useAnimatedProps,
   useAnimatedStyle,
   useSharedValue,
   withDelay,
@@ -13,19 +14,23 @@ import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { colors, fonts } from '@/ui/theme';
 import { bounce } from '@/ui/motion';
 import { useScreenSize } from '@/ui/screenSize';
+import { useSecondsLeft, useTimeProgress } from './shared';
 
-/** Circular countdown ring with the seconds in the middle. */
-export function CountdownRing({ msLeft, total, size = 120, danger }: { msLeft: number; total: number; size?: number; danger?: boolean }) {
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+
+/** Circular countdown ring with the seconds in the middle. The ring runs on the animation thread. */
+export function CountdownRing({ endsAt, total, size = 120, danger }: { endsAt: number | undefined; total: number; size?: number; danger?: boolean }) {
   const r = size / 2 - 9;
   const c = 2 * Math.PI * r;
-  const frac = Math.max(0, Math.min(1, msLeft / total));
-  const secs = Math.ceil(msLeft / 1000);
-  const color = danger ? colors.red : frac > 0.5 ? colors.green : colors.gold;
+  const progress = useTimeProgress(endsAt, total);
+  const secs = useSecondsLeft(endsAt);
+  const ring = useAnimatedProps(() => ({ strokeDashoffset: c * progress.value }), [c]);
+  const color = danger ? colors.red : secs * 1000 > total / 2 ? colors.green : colors.gold;
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
       <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
         <Circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(255,255,255,0.15)" strokeWidth={12} fill="rgba(20,4,40,0.5)" />
-        <Circle
+        <AnimatedCircle
           cx={size / 2}
           cy={size / 2}
           r={r}
@@ -34,7 +39,7 @@ export function CountdownRing({ msLeft, total, size = 120, danger }: { msLeft: n
           fill="none"
           strokeLinecap="round"
           strokeDasharray={`${c} ${c}`}
-          strokeDashoffset={c * (1 - frac)}
+          animatedProps={ring}
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
         />
       </Svg>
@@ -131,10 +136,12 @@ export function GrowBar({ pct, color, delay = 0, height = 18, track = 'rgba(255,
   useEffect(() => {
     w.value = withDelay(delay, withTiming(pct, { duration: 900, easing: Easing.out(Easing.cubic) }));
   }, [pct, delay, w]);
-  const st = useAnimatedStyle(() => ({ width: `${w.value}%` }));
+  // Slides a full-width bar into view instead of resizing it: no layout work per frame.
+  const [full, setFull] = useState(0);
+  const st = useAnimatedStyle(() => ({ transform: [{ translateX: -full * (1 - w.value / 100) }] }), [full]);
   return (
-    <View style={{ height, borderRadius: height / 2, backgroundColor: track, overflow: 'hidden', width: '100%' }}>
-      <Animated.View style={[{ height, borderRadius: height / 2, backgroundColor: color }, st]} />
+    <View onLayout={(e) => setFull(e.nativeEvent.layout.width)} style={{ height, borderRadius: height / 2, backgroundColor: track, overflow: 'hidden', width: '100%' }}>
+      {full > 0 && <Animated.View style={[{ width: '100%', height, borderRadius: height / 2, backgroundColor: color }, st]} />}
     </View>
   );
 }

@@ -334,7 +334,7 @@ function AddQuestionSheet({ state, visible, onClose }: { state: GameState; visib
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View style={styles.sheetBg}>
         <View style={styles.sheet}>
-          <ScrollView contentContainerStyle={{ gap: 10 }} keyboardShouldPersistTaps="handled">
+          <ScrollView automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" contentContainerStyle={{ gap: 10 }} keyboardShouldPersistTaps="handled">
             <IconLabel icon="write" size={22} gap={8} textStyle={styles.sheetTitle}>{t('lx.ownQuestions')}</IconLabel>
             <Segmented<'write' | 'mine' | 'lobby'>
               options={[

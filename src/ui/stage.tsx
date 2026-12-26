@@ -203,10 +203,10 @@ export function GoldBox(p: Omit<React.ComponentProps<typeof ToyBox>, 'faces' | '
 const FIGHT = { A: ['#FF8A9E', '#E23C5F'], B: ['#6FCDFA', '#1F86D4'] } as const;
 
 /** One challenger's card: red or blue, thick black frame, white outlined name. */
-export function FightCard({ player, side, width, mood = 'neutral' }: { player?: Player; side: 'A' | 'B'; width: number; mood?: React.ComponentProps<typeof AnimalAvatar>['mood'] }) {
+export function FightCard({ player, side, width, unit = 1, mood = 'neutral' }: { player?: Player; side: 'A' | 'B'; width: number; /** Thickens the frame when the card is drawn big and shrunk later. */ unit?: number; mood?: React.ComponentProps<typeof AnimalAvatar>['mood'] }) {
   if (!player) return null;
   return (
-    <ToyBox faces={FIGHT[side]} radius={width * 0.2} frame={6} drop={Math.min(13, width * 0.08)} style={{ width }} inner={{ alignItems: 'center', paddingTop: width * 0.09, paddingBottom: width * 0.03 }}>
+    <ToyBox faces={FIGHT[side]} radius={width * 0.2} frame={6 * unit} drop={Math.min(13 * unit, width * 0.08)} style={{ width }} inner={{ alignItems: 'center', paddingTop: width * 0.09, paddingBottom: width * 0.03 }}>
       <AnimalAvatar avatar={player.avatar} size={width * 0.82} mood={mood} premium={player.premium} />
       <FramedText size={nameSize(player.name, width * 0.16, width - 14)} lines={1}>
         {player.name}

@@ -190,7 +190,7 @@ export function FinalUnderdogAlert({
     const heavy = () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
     at(delay, () => {
       setLive(true);
-      playSfx('fanfare');
+      playSfx('land');
       [0, 150, 300].forEach((ms) => setTimeout(heavy, ms));
     }, timers);
     const D = (ms: number) => delay + ms;
@@ -301,7 +301,7 @@ export function FinalUnderdogAlert({
             <Text style={styles.smallPrintText}>{party ? t('jp.allSips6') : t('jp.all6')}</Text>
           </View>
           <View style={styles.dogRow}>
-            <AnimalAvatar avatar={underdog.avatar} size={54} mood="sad" />
+            <AnimalAvatar avatar={underdog.avatar} size={54} mood="defiant" />
             <Text style={styles.dogText}>
               {t('jp.ifWins', { name: underdog.name })}{'\n'}
               {party ? t('jp.believersSips6') : t('jp.believers6')}

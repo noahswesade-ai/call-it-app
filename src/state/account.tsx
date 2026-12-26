@@ -248,6 +248,9 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         kickOut('banned');
         return;
       }
+      // Developer account? (0007_developers.sql). No answer leaves things as they were.
+      const dev = await getSupabase()!.rpc('am_i_developer');
+      if (!dev.error && typeof dev.data === 'boolean') update({ developer: dev.data });
       const { data, error } = await getSupabase()!.rpc('claim_my_gifts');
       if (error || !Array.isArray(data) || data.length === 0) return;
       const rows = data as { premium: boolean | null; coins: number; note?: string | null }[];

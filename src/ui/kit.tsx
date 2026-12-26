@@ -11,6 +11,7 @@ import {
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
+import { dismissOnTap } from './keyboard';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Haptics } from '@/ui/prefs';
@@ -72,7 +73,7 @@ export function Screen({
 }) {
   const pad = footer ? { paddingBottom: 90 } : null;
   return (
-    <View style={{ flex: 1, backgroundColor: colors.bgBottom }}>
+    <View style={{ flex: 1, backgroundColor: colors.bgBottom }} {...dismissOnTap}>
       <Background tint={tint} stage={stage} />
       <SafeAreaView style={{ flex: 1 }}>
         {scroll ? (

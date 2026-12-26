@@ -39,7 +39,7 @@ function replay(p: AudioPlayer | undefined, volume = 1) {
 }
 
 /** One wheel-peg click. Rate-limited so a very fast spin doesn't turn into noise. */
-export function playTick(volume = 0.35) {
+export function playTick(volume = 0.25) {
   init();
   const now = Date.now();
   if (now - lastTick < 30) return;
@@ -49,7 +49,7 @@ export function playTick(volume = 0.35) {
 
 export function playDing() {
   init();
-  replay(ding, 0.45);
+  replay(ding, 0.35);
 }
 
 const SFX = {
@@ -60,39 +60,53 @@ const SFX = {
   coin: require('../../assets/sounds/coin.wav'),
   lose: require('../../assets/sounds/lose.wav'),
   reveal: require('../../assets/sounds/reveal.wav'),
-  podium: require('../../assets/sounds/podium.wav'),
-  pop: require('../../assets/sounds/pop.wav'),
+  pop1: require('../../assets/sounds/pop1.wav'),
+  pop2: require('../../assets/sounds/pop2.wav'),
+  pop3: require('../../assets/sounds/pop3.wav'),
   drumroll: require('../../assets/sounds/drumroll.wav'),
+  finalroll: require('../../assets/sounds/finalroll.wav'),
+  trumpet: require('../../assets/sounds/trumpet.wav'),
+  yay: require('../../assets/sounds/yay.wav'),
   riser: require('../../assets/sounds/riser.wav'),
   jackpot: require('../../assets/sounds/jackpot.wav'),
 } as const;
 export type Sfx = keyof typeof SFX;
 const sfxPlayers: Partial<Record<Sfx, AudioPlayer>> = {};
-// Quiet by design: background accents for a loud room, never the main event.
+// Quiet by design: they add life to what moves on screen. Only the UNDERDOG voice is loud.
 const sfxVolume: Record<Sfx, number> = {
-  whoosh: 0.35,
-  land: 0.45,
-  fanfare: 0.45,
-  underdog: 0.5,
-  coin: 0.35,
-  lose: 0.4,
-  reveal: 0.4,
-  podium: 0.5,
-  pop: 0.35,
-  drumroll: 0.35,
-  riser: 0.4,
-  jackpot: 0.5,
+  whoosh: 0.3,
+  land: 0.4,
+  fanfare: 0.35,
+  underdog: 0.9,
+  coin: 0.25,
+  lose: 0.3,
+  reveal: 0.35,
+  pop1: 0.4,
+  pop2: 0.4,
+  pop3: 0.4,
+  drumroll: 0.3,
+  finalroll: 0.5,
+  trumpet: 0.6,
+  yay: 0.55,
+  riser: 0.35,
+  jackpot: 0.55,
 };
 
-/** One-shot game sound (winner fanfare, Underdog stinger, podium…). */
-export function playSfx(name: Sfx) {
+/** One-shot game sound (tools/make_sounds.py). `level` turns this one time down further (0 to 1). */
+export function playSfx(name: Sfx, level = 1) {
   init();
   try {
     if (!sfxPlayers[name]) sfxPlayers[name] = createAudioPlayer(SFX[name]);
-    replay(sfxPlayers[name], sfxVolume[name]);
+    replay(sfxPlayers[name], sfxVolume[name] * level);
   } catch {
     // ignore
   }
+}
+
+let popIndex = 0;
+/** A soft bubble as someone pops onto the screen. Three slightly different ones take turns. */
+export function playPop(level = 1) {
+  playSfx((['pop1', 'pop2', 'pop3'] as const)[popIndex++ % 3], level);
 }
 
 /** Call early (e.g. on game start) so the first tick isn't delayed by loading. */

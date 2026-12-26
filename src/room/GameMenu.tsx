@@ -95,7 +95,7 @@ export function GameMenu({ state }: { state: GameState }) {
           </View>
           <SlideIn from="left" distance={30} style={[styles.panelWrap, { top: insets.top + 58 }, (view?.kind === 'players' || view?.kind === 'player') && { width: phone.width - 20 }]}>
             <Pressable onPress={() => {}} style={styles.panel}>
-              <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 2 }}>
+              <ScrollView automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 2 }}>
                 {view?.kind === 'menu' && (
                   <>
                     {item('users', t('menu.players'), () => setView({ kind: 'players' }), { right: String(state.players.length) })}

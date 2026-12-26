@@ -27,7 +27,7 @@ import { UnderdogAlert, UnderdogTag, UnderdogVictory } from './Underdog';
 import { FinalUnderdogAlert } from './Jackpot';
 import { bounce } from '@/ui/motion';
 import { StreakFlame } from './Streak';
-import { playSfx } from '@/ui/sound';
+import { playPop, playSfx } from '@/ui/sound';
 import { Icon } from '@/ui/Icon';
 
 function RoundHeader({ state }: { state: GameState }) {
@@ -139,6 +139,10 @@ function FaceOff({ state, size = 110, moodFor }: { state: GameState; size?: numb
   );
 }
 
+/** The cards are drawn at their big size and shrunk into place, so they're sharp throughout. */
+const BIG = 1.6;
+const SMALL = 1 / BIG;
+
 /** How long the player reveal takes (ms). */
 export const REVEAL_MS = 2700;
 
@@ -157,14 +161,14 @@ function RevealCards({ state }: { state: GameState }) {
     const card = (x: number, tilt: number, from: number) => ({
       '0%': at(x, -10, 0.2, 0, 0),
       ...(from ? { [`${from}%`]: at(x, -10, 0.2, 0, 0) } : null),
-      [`${from + 8}%`]: at(x, -10, 1.72),
-      [`${from + 12}%`]: at(x, -10, 1.56),
-      [`${from + 30}%`]: at(x, -10, 1.6),
-      [`${from + 39}%`]: at(0, 0, 1),
-      ...(from ? null : { '80%': at(0, 0, 1) }),
-      '84%': at(-Math.sign(tilt) * 12, 0, 1, -tilt),
-      '91%': at(0, 0, 1, tilt),
-      '100%': at(0, 0, 1, tilt),
+      [`${from + 8}%`]: at(x, -10, 1.07),
+      [`${from + 12}%`]: at(x, -10, 0.97),
+      [`${from + 30}%`]: at(x, -10, 1),
+      [`${from + 39}%`]: at(0, 0, SMALL),
+      ...(from ? null : { '80%': at(0, 0, SMALL) }),
+      '84%': at(-Math.sign(tilt) * 12, 0, SMALL, -tilt),
+      '91%': at(0, 0, SMALL, tilt),
+      '100%': at(0, 0, SMALL, tilt),
     });
     return {
       a: css(card(dx, -3, 0), REVEAL_MS),
@@ -174,9 +178,9 @@ function RevealCards({ state }: { state: GameState }) {
   }, [stage, width]);
   useEffect(() => {
     const timers = [
-      setTimeout(() => playSfx('whoosh'), 40),
+      setTimeout(() => playPop(), 60),
       setTimeout(() => tap('heavy'), 220),
-      setTimeout(() => playSfx('whoosh'), REVEAL_MS * 0.42),
+      setTimeout(() => playPop(), REVEAL_MS * 0.43),
       setTimeout(() => tap('heavy'), REVEAL_MS * 0.49),
       setTimeout(() => {
         playSfx('land');
@@ -187,11 +191,11 @@ function RevealCards({ state }: { state: GameState }) {
   }, []);
   return (
     <View style={{ width: stage, height, alignSelf: 'center' }}>
-      <Animated.View style={[{ position: 'absolute', left: 0, top: 0 }, anims.a]}>
-        <FightCard player={playerById(state, a)} side="A" width={width} />
+      <Animated.View style={[styles.revealCard, { left: 0, width, height }, anims.a]}>
+        <FightCard player={playerById(state, a)} side="A" width={width * BIG} unit={BIG} />
       </Animated.View>
-      <Animated.View style={[{ position: 'absolute', right: 0, top: 0 }, anims.b]}>
-        <FightCard player={playerById(state, b)} side="B" width={width} />
+      <Animated.View style={[styles.revealCard, { right: 0, width, height }, anims.b]}>
+        <FightCard player={playerById(state, b)} side="B" width={width * BIG} unit={BIG} />
       </Animated.View>
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
         <Animated.View style={anims.vs}>
@@ -318,6 +322,8 @@ function FinalRoundIntro({ state, mine }: { state: GameState; mine: boolean }) {
  * empty slot the category box will fill (slot 150 + gap 16 + half the players row). */
 const SPIN_LIFT = 141;
 const SPIN_SCALE = 1.35;
+/** Drawn at their biggest size and shrunk afterwards: enlarging them made faces and VS blurry. */
+const SPIN_FACE = Math.round(76 * SPIN_SCALE);
 
 export function Spin({ state }: { state: GameState }) {
   const r = state.round!;
@@ -327,7 +333,7 @@ export function Spin({ state }: { state: GameState }) {
   const [revealed, setRevealed] = useState(false);
   const drop = useSharedValue(0);
   const playersStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: -SPIN_LIFT * (1 - drop.value) }, { scale: SPIN_SCALE - (SPIN_SCALE - 1) * drop.value }],
+    transform: [{ translateY: -SPIN_LIFT * (1 - drop.value) }, { scale: 1 - (1 - 1 / SPIN_SCALE) * drop.value }],
   }));
   const onReveal = () => {
     setRevealed(true);
@@ -350,14 +356,14 @@ export function Spin({ state }: { state: GameState }) {
         onReveal={onReveal}
       />
       {/* Who's facing off, so everyone knows whose challenge the wheel is picking. */}
-      <Animated.View style={[{ zIndex: 1 }, playersStyle]}>
-        <Row style={{ justifyContent: 'center', gap: 6 }}>
+      <Animated.View style={[{ zIndex: 1, marginVertical: -17 }, playersStyle]}>
+        <Row style={{ justifyContent: 'center', gap: 4 }}>
           <SlideIn from="left" delay={250}>
-            <PlayerBadge player={playerById(state, r.challengers[0])} size={76} color={A_COLOR} bob mood={mood} />
+            <PlayerBadge player={playerById(state, r.challengers[0])} size={SPIN_FACE} color={A_COLOR} bob mood={mood} />
           </SlideIn>
-          <VsBadge delay={450} />
+          <VsBadge delay={450} size={Math.round(60 * SPIN_SCALE)} />
           <SlideIn from="right" delay={250}>
-            <PlayerBadge player={playerById(state, r.challengers[1])} size={76} color={B_COLOR} bob mood={mood} />
+            <PlayerBadge player={playerById(state, r.challengers[1])} size={SPIN_FACE} color={B_COLOR} bob mood={mood} />
           </SlideIn>
         </Row>
       </Animated.View>
@@ -419,10 +425,8 @@ function PickCard({ state, id, side, onPick, chosen, disabled }: { state: GameSt
   );
 }
 
-/** On its own, so only the ring redraws as time runs, not the whole betting screen. */
 function BettingRing({ state, danger }: { state: GameState; danger: boolean }) {
-  const left = useTimeLeft(state.phaseEndsAt);
-  return <CountdownRing msLeft={left} total={bettingMs(state)} danger={danger} size={danger ? 130 : 116} />;
+  return <CountdownRing endsAt={state.phaseEndsAt} total={bettingMs(state)} danger={danger} size={danger ? 130 : 116} />;
 }
 
 export function Betting({ state }: { state: GameState }) {
@@ -594,8 +598,13 @@ export function BetsReveal({ state }: { state: GameState }) {
   const pct = (n: number) => (total === 0 ? 0 : Math.round((n / total) * 100));
   const dog = currentUnderdog(state);
   const { VOTES_AT, VOTE_STEP, PCT_AT, CALLOUT_AT } = revealTimeline(state);
+  // A soft pop as each vote drops in, then a short roll while the percentages count up.
+  const votes = Math.max(side('A').length, side('B').length);
   useEffect(() => {
-    playSfx('drumroll');
+    const timers = Array.from({ length: votes }, (_, i) => setTimeout(() => playPop(0.5), VOTES_AT + i * VOTE_STEP + 60));
+    timers.push(setTimeout(() => playSfx('drumroll'), PCT_AT - 200));
+    return () => timers.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [r.number]);
 
   return (
@@ -756,12 +765,12 @@ export function Challenge({ state }: { state: GameState }) {
       <CategoryLine state={state} />
       <Row style={{ justifyContent: 'center', gap: 6 }}>
         <SlideIn from="left" style={{ alignItems: 'center', gap: 4 }}>
-          <PlayerBadge player={playerById(state, a)} size={isChallenger ? 72 : 64} color={A_COLOR} bob mood={dog === 'A' ? 'sad' : 'neutral'} />
+          <PlayerBadge player={playerById(state, a)} size={isChallenger ? 72 : 64} color={A_COLOR} bob mood={dog === 'A' ? 'defiant' : 'neutral'} />
           {dog === 'A' && <UnderdogTag mode={state.settings.mode} final={isFinalRound(state)} />}
         </SlideIn>
         <VsBadge delay={150} />
         <SlideIn from="right" style={{ alignItems: 'center', gap: 4 }}>
-          <PlayerBadge player={playerById(state, b)} size={isChallenger ? 72 : 64} color={B_COLOR} bob mood={dog === 'B' ? 'sad' : 'neutral'} />
+          <PlayerBadge player={playerById(state, b)} size={isChallenger ? 72 : 64} color={B_COLOR} bob mood={dog === 'B' ? 'defiant' : 'neutral'} />
           {dog === 'B' && <UnderdogTag mode={state.settings.mode} final={isFinalRound(state)} />}
         </SlideIn>
       </Row>
@@ -946,7 +955,10 @@ export function Challenge({ state }: { state: GameState }) {
 /** "+1" that pops in beside a supporter, then floats gently. */
 function PlusPoints({ points, delay }: { points: number; delay: number }) {
   useEffect(() => {
-    const t = setTimeout(() => tap('light'), delay);
+    const t = setTimeout(() => {
+      tap('light');
+      playPop(0.5);
+    }, delay);
     return () => clearTimeout(t);
   }, [delay]);
   return (
@@ -1027,10 +1039,11 @@ export function Result({ state }: { state: GameState }) {
   const left = useSecondsLeft(state.phaseEndsAt);
 
   useEffect(() => {
-    if (r.outcome !== 'DRAW') playSfx('fanfare');
+    // After the Underdog's own celebration, this screen comes in quietly.
+    if (r.outcome !== 'DRAW' && score.multiplier <= 1) playSfx('fanfare');
     const timer = setTimeout(() => {
-      if (!mine) return;
-      playSfx(mine.points > 0 ? 'coin' : mine.result === 'draw' ? 'pop' : 'lose');
+      if (!mine || mine.result === 'draw') return;
+      playSfx(mine.points > 0 ? 'coin' : 'lose');
     }, 1100);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1234,6 +1247,7 @@ export function Result({ state }: { state: GameState }) {
 }
 
 const styles = StyleSheet.create({
+  revealCard: { position: 'absolute', top: 0, alignItems: 'center', justifyContent: 'center' },
   codePill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(20,4,40,0.55)', borderRadius: 99, paddingHorizontal: 10, paddingVertical: 3, borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)' },
   codeLabel: { color: colors.dim, fontFamily: fonts.bodyBold, fontSize: 10, letterSpacing: 1 },
   codeText: { color: colors.gold, fontFamily: fonts.display, fontSize: 15, letterSpacing: 2 },

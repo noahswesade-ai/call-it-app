@@ -158,7 +158,7 @@ export function UnderdogAlert({
           <View style={styles.dogCard}>
             <Bob amount={6} duration={420}>
               <Sway deg={4}>
-                <AnimalAvatar avatar={underdog.avatar} size={96} mood="sad" />
+                <AnimalAvatar avatar={underdog.avatar} size={96} mood="defiant" />
               </Sway>
             </Bob>
             <View style={styles.dogTag}>

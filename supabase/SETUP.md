@@ -55,6 +55,13 @@ friend gifts. New commands (also in the Commands tab of the Google Doc):
 - `select end_promo('LAUNCH50');` and `select * from list_promos();`
 - `select * from open_reports();` player reports with emails; `select close_report(12, 'note');`
 
+### Developer accounts (once)
+SQL Editor → New → paste all of `supabase/migrations/0007_developers.sql` → Run. Then:
+- `select make_developer('friend@example.com');` they can switch Premium on and off on their
+  profile, and they are the only ones who see "Practice with bots".
+- `select remove_developer('friend@example.com');` back to a normal account (Premium off).
+- `select * from list_developers();`
+
 ### Player reports by email (update the Apps Script once)
 1. Open the Underdog Google Doc → Extensions → Apps Script.
 2. Select all the code, delete it, paste all of `tools/bug-report-script.gs`, press Save.

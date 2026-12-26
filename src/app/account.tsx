@@ -25,6 +25,7 @@ export default function Account() {
     void adPrivacyNeeded().then(setAdPrivacy);
   }, []);
   const { profile, update } = useProfile();
+  const account = useAccount();
   const t = useT();
   const { lang, setLang } = useI18n();
   const [filter, setFilter] = useState<Category | 'all'>('all');
@@ -58,6 +59,14 @@ export default function Account() {
       </Row>
 
       <AccountCard />
+
+      {profile.developer && !!account.user && (
+        <Card>
+          <IconLabel icon="settings" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('account.dev')}</IconLabel>
+          <Toggle icon="crown" label={t('account.devPremium')} value={profile.premium} onChange={(v) => update({ premium: v })} />
+          <Dim style={{ fontSize: 13 }}>{t('account.devNote')}</Dim>
+        </Card>
+      )}
 
       {/* Friends: add friends, invite them to games, send gifts, compare stats. */}
       <Pressable onPress={() => router.push('/friends')} accessibilityRole="button">

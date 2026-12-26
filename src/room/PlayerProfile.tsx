@@ -282,7 +282,7 @@ export function PlayerSheet({ player, state, onClose }: { player?: Player; state
         <SlideIn from="bottom" distance={60} style={{ width: '100%', maxWidth: 480 }}>
           <Pressable onPress={() => {}} style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]}>
             <View style={styles.grabber} />
-            <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 0 }}>
+            <ScrollView automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 0 }}>
               {player ? <PlayerProfileBody key={player.id} player={player} state={state} onClose={onClose} /> : null}
             </ScrollView>
           </Pressable>

@@ -13,7 +13,7 @@ import { Confetti } from '@/ui/Confetti';
 import { AutoFit, tap } from '@/ui/kit';
 import { FadeIn, Sway } from '@/ui/motion';
 import { useScreenSize } from '@/ui/screenSize';
-import { playSfx, type Sfx } from '@/ui/sound';
+import { playPop, playSfx } from '@/ui/sound';
 import { css, FramedText, GoldBox, GoldTimes, nameSize, ScoreSticker, ToyBox } from '@/ui/stage';
 import { fonts, INK } from '@/ui/theme';
 import { playerById } from './shared';
@@ -62,10 +62,11 @@ function Glow({ size, color, opacity }: { size: number; color: string; opacity: 
   );
 }
 
-// The black shape beats like a heart, then bursts into the real animal.
-const beat = css({ '0%': { transform: [{ scale: 0.72 }] }, '18%': { transform: [{ scale: 0.82 }] }, '36%': { transform: [{ scale: 0.74 }] }, '54%': { transform: [{ scale: 0.82 }] }, '72%': { transform: [{ scale: 0.74 }] }, '100%': { transform: [{ scale: 0.68 }] } }, 1500);
-const shadowOut = css({ from: { opacity: 1 }, to: { opacity: 0 } }, 90, { animationDelay: 1500 });
-const heroIn = css({ '0%': { opacity: 0, transform: [{ scale: 0.68 }] }, '25%': { opacity: 1, transform: [{ scale: 1.28 }] }, '60%': { opacity: 1, transform: [{ scale: 0.96 }] }, '100%': { opacity: 1, transform: [{ scale: 1 }] } }, 520, { animationDelay: 1480 });
+// One blink of the black shape, then it bursts into the real animal. Everyone already knows who
+// won, so this is only a breath of suspense (winTimeline REVEAL).
+const beat = css({ '0%': { transform: [{ scale: 0.72 }] }, '45%': { transform: [{ scale: 0.82 }] }, '100%': { transform: [{ scale: 0.68 }] } }, 350);
+const shadowOut = css({ from: { opacity: 1 }, to: { opacity: 0 } }, 90, { animationDelay: 350 });
+const heroIn = css({ '0%': { opacity: 0, transform: [{ scale: 0.68 }] }, '25%': { opacity: 1, transform: [{ scale: 1.28 }] }, '60%': { opacity: 1, transform: [{ scale: 0.96 }] }, '100%': { opacity: 1, transform: [{ scale: 1 }] } }, 520, { animationDelay: 330 });
 
 /** Faces with names; then a sticker slaps onto each one, one by one. */
 function Faces({ state, ids, kind, faceAt, stickerAt, width }: { state: GameState; ids: string[]; kind: 'points' | 'sips'; faceAt: WinTimeline['greenFace']; stickerAt: WinTimeline['greenSticker']; width: number }) {
@@ -117,7 +118,7 @@ export function useUnderdogWin(state: GameState | undefined): { showing: boolean
 }
 
 /**
- * "THE UNDERDOG DID IT!": darkness and a heartbeat, the winner bursts out, ×3 slams in, then
+ * "THE UNDERDOG DID IT!": a blink of darkness, the winner bursts out, ×3 slams in, then
  * everyone who scored gets a green sticker and (Party) everyone who drinks gets a red one.
  */
 export function UnderdogWin({ state, onDone }: { state: GameState; onDone: () => void }) {
@@ -135,12 +136,9 @@ export function UnderdogWin({ state, onDone }: { state: GameState; onDone: () =>
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
     const at = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms));
-    const sfx = (ms: number, name: Sfx) => at(ms, () => playSfx(name));
-    sfx(0, 'riser');
-    [200, 750].forEach((ms) => at(ms, () => tap('medium')));
     at(line.REVEAL, () => {
       setBurst(true);
-      playSfx('underdog');
+      playSfx('yay');
       tap('heavy');
     });
     at(line.TIMES + 150, () => tap('heavy'));
@@ -152,7 +150,7 @@ export function UnderdogWin({ state, onDone }: { state: GameState; onDone: () =>
     );
     line.drinkers.forEach((id, i) =>
       at(line.redSticker(i) + 130, () => {
-        playSfx('pop');
+        playPop(0.7);
         if (id === myId) tap('heavy');
       }),
     );
@@ -233,7 +231,7 @@ export function UnderdogWin({ state, onDone }: { state: GameState; onDone: () =>
   );
 }
 
-const darkOut = css({ '0%': { opacity: 0.94 }, '100%': { opacity: 0 } }, 350, { animationDelay: 1450 });
+const darkOut = css({ '0%': { opacity: 0.94 }, '100%': { opacity: 0 } }, 220, { animationDelay: 310 });
 
 /** Once every sticker is on, a tap moves this phone on to the results. */
 function TapToSkip({ after, onSkip }: { after: number; onSkip: () => void }) {

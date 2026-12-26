@@ -34,7 +34,7 @@ export function winTimeline(score: RoundScore | undefined): WinTimeline | undefi
   const gS = step(winners.length, 330, 2000);
   const rF = step(drinkers.length, 110, 700);
   const rS = step(drinkers.length, 330, 2400);
-  const greenPanel = 2700;
+  const greenPanel = 1550;
   const greenFaces = greenPanel + 200;
   const greenStickers = greenFaces + winners.length * gF + 350;
   const greenEnd = greenStickers + winners.length * gS + 250;
@@ -45,9 +45,9 @@ export function winTimeline(score: RoundScore | undefined): WinTimeline | undefi
   return {
     winners,
     drinkers,
-    REVEAL: 1500,
-    TITLE: 1700,
-    TIMES: 2200,
+    REVEAL: 350,
+    TITLE: 550,
+    TIMES: 1050,
     greenPanel,
     greenFace: (i) => greenFaces + i * gF,
     greenSticker: (i) => greenStickers + i * gS,

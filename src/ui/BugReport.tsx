@@ -7,6 +7,7 @@ import { deviceInfo, flushBugReports, sendBugReport } from '@/net/bugReports';
 import { useRoom } from '@/net/RoomProvider';
 import { useProfile } from '@/state/profile';
 import { Icon } from './Icon';
+import { KeyboardSafe } from './keyboard';
 import { Button, tap } from './kit';
 import { colors, fonts } from './theme';
 
@@ -90,11 +91,13 @@ export function BugReportButton() {
         </Pressable>
       )}
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-        <View style={styles.bg}>
-          <View style={styles.card}>
+        <KeyboardSafe style={styles.bg} cardStyle={styles.card} onClose={() => setOpen(false)}>
             <View style={styles.head}>
               <Icon name="feedback" size={20} color={colors.gold} />
               <Text style={styles.title}>{t('bug.title')}</Text>
+              <Pressable onPress={() => setOpen(false)} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('common.close')}>
+                <Icon name="close" size={24} color={colors.white} />
+              </Pressable>
             </View>
             {status === 'sent' || status === 'saved' ? (
               <Text style={styles.thanks}>{status === 'sent' ? t('bug.sent') : t('bug.saved')}</Text>
@@ -124,7 +127,6 @@ export function BugReportButton() {
                   placeholder={kind === 'bug' ? t('bug.placeholder') : t('bug.placeholderFeedback')}
                   placeholderTextColor="#8A84A6"
                   multiline
-                  autoFocus
                   maxLength={1000}
                   style={styles.input}
                 />
@@ -135,8 +137,7 @@ export function BugReportButton() {
                 </Pressable>
               </>
             )}
-          </View>
-        </View>
+        </KeyboardSafe>
       </Modal>
     </>
   );

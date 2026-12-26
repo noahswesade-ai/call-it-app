@@ -9,8 +9,9 @@ import { BetsReveal, Betting, Challenge, Matchup, Result, Spin, UnderdogOverlay,
 import { UnderdogWin, useUnderdogWin } from '@/room/UnderdogWin';
 import { Podium } from '@/room/Podium';
 import { TimerBar } from '@/room/TimerBar';
+import { WinnerSpotlight } from '@/room/WinnerSpotlight';
 import { ContinuePrompt, ContinueTapArea, waitsForHost } from '@/room/Continue';
-import { actingHostId, host as hostOf } from '@/game/engine';
+import { actingHostId, host as hostOf, rankings } from '@/game/engine';
 import { preloadSounds } from '@/ui/sound';
 import { GameMenu } from '@/room/GameMenu';
 import { MidGameAdBreak } from '@/monetize/AdBreak';
@@ -38,6 +39,12 @@ export default function Room() {
   const params = useLocalSearchParams<{ code?: string }>();
   const code = (params.code ?? '').toUpperCase();
   const autoJoined = useRef(false);
+  // The winner's spotlight at the end of the game (drawn here so it covers the whole screen).
+  const [spot, setSpot] = useState<'off' | 'on' | 'done'>('off');
+  const atPodium = state?.phase === 'podium';
+  useEffect(() => {
+    if (!atPodium) setSpot('off');
+  }, [atPodium]);
   const { loaded, profile } = useProfile();
   // Ad breaks the host started for an extra question swap: one per bump, on this phone
   // only if this player isn't Premium. Breaks from before this phone joined don't count.
@@ -128,7 +135,7 @@ export default function Room() {
         // The full-screen Underdog moment plays first; the results wait behind it.
         return win.showing ? null : <Result state={state} />;
       case 'podium':
-        return <Podium state={state} />;
+        return <Podium state={state} spotlight={{ start: () => setSpot('on'), done: spot === 'done' }} />;
     }
   })();
 
@@ -158,6 +165,7 @@ export default function Room() {
       overlay={
         <>
           {state.phase === 'betsReveal' && <UnderdogOverlay key={state.round?.number} state={state} />}
+          {atPodium && spot === 'on' && <WinnerSpotlight winners={rankings(state).filter((r) => r.rank === 1).slice(0, 3).map((r) => r.player)} onDone={() => setSpot('done')} />}
           {win.showing && <UnderdogWin key={state.round?.number} state={state} onDone={win.done} />}
           {actingHostId(state) === myId && waitsForHost(state) && <ContinueTapArea state={state} onContinue={() => dispatch({ type: 'next', now: Date.now() })} />}
           {hostAway && <HostAway name={hostOf(state)?.name ?? t('ph.theHost')} />}
