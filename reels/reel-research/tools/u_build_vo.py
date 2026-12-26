@@ -149,11 +149,68 @@ LINES = {
         ("h12", "She warned them.", 6, 0.95),
         ("h13", "The app is called Underdog. Find it on the App Store and Google Play.", 12, 1.08),
     ],
+    # 26 Dec: competitor copies 9–12 (RANKED_BACKLOG #9, #10, #11, #13)
+    "U9": [
+        ("i1", "Everyone at the table swears they'd win anything.", 2, 1.1),
+        ("i2", "Then the game begins.", 14, 1.0),
+        ("i3", "It's a party game where you bet on your friends. For points… or sips.", 6, 1.12),
+        ("i4", "Here's the catch.", 8, 1.0),
+        ("i5", "The fewer people who back you… the more you win.", 6, 1.08),
+        ("i6", "Each round, two friends face off. Like: “Thumb war, best of three!”", 8, 1.1),
+        ("i7", "Everyone else bets in secret, on their phone.", 6, 1.1),
+        ("i8", "If a third of the table or less backs you… you're the underdog.", 8, 1.1),
+        ("i9", "Win, and you and your backers get triple. Everyone who doubted you drinks.", 8, 1.12),
+        ("i10", "So by round five, Leo has bet against his girlfriend three times.", 10, 1.1),
+        ("i11", "She won all three.", 8, 1.0),
+        ("i12", "They're fine. Probably.", 10, 0.95),
+        ("i13", "Anyway, the game's called Underdog. It's on the App Store and Google Play.", 10, 1.1),
+        ("i14", "One phone hosts. Friends join with the app or a browser.", 4, 1.1),
+    ],
+    "U10": [
+        ("k1", "How to play Underdog… the game where you bet on your friends.", 2, 1.08),
+        ("k2", "One. Two friends face off in a challenge.", 10, 1.05),
+        ("k3", "Two. Everyone else bets on who wins. For points… or sips.", 10, 1.08),
+        ("k4", "Three. If a third of the room or less backs you… you're the underdog.", 10, 1.08),
+        ("k5", "Four. The underdog wins? Triple points, for them and every backer.", 10, 1.08),
+        ("k6", "Five. Everyone who doubted them drinks. Or loses the points.", 10, 1.08),
+        ("k7", "Six. Final round? Everything's doubled. That's six.", 10, 1.05),
+        ("k8", "Seven. One phone hosts. Friends join with the app or a browser.", 10, 1.08),
+        ("k9", "Save this for your next game night.", 10, 1.0),
+        ("k10", "Underdog. Free on the App Store and Google Play.", 8, 1.05),
+    ],
+    "U11": [
+        ("m1", "All players sit in a circle… to bet on each other.", 2, 1.08),
+        ("m2", "The game begins as follows.", 10, 1.02),
+        ("m3", "Two players are picked to face off in a challenge.", 12, 1.06),
+        ("m4", "The challenge can be silly… or spicy.", 8, 1.02),
+        ("m5", "For example: “Keep a straight face while the room tells terrible jokes. First to laugh loses.”", 8, 1.1),
+        ("m6", "Or: “Truth-off: what's your biggest red flag? Most honest answer wins.”", 8, 1.08),
+        ("m7", "Next, everyone else secretly bets on who will win. For points… or sips.", 12, 1.08),
+        ("m8", "Then the bets are revealed.", 10, 1.0),
+        ("m9", "Four out of five bet against Kai.", 6, 1.05),
+        ("m10", "Kai is the underdog.", 6, 1.0),
+        ("m11", "If he loses, the game moves on to the next round.", 10, 1.05),
+        ("m12", "But if he wins… this is where things explode.", 8, 1.02),
+        ("m13", "Kai and his one backer get triple points. Everyone who doubted him drinks.", 6, 1.1),
+        ("m14", "Final round? Double. That's six.", 8, 1.02),
+        ("m15", "It's called Underdog. Free on the App Store and Google Play.", 10, 1.08),
+    ],
+    "U12": [
+        ("n1", "¿Cómo se juega Underdog, el juego donde apuestas por tus amigos? Solo tres pasos.", 2, 1.08),
+        ("n2", "Paso uno. Un celular crea la partida y muestra un código.", 10, 1.05),
+        ("n3", "Paso dos. Tus amigos se unen con la app… o desde el navegador. Hasta diez personas.", 10, 1.08),
+        ("n4", "Paso tres. Dos amigos se enfrentan en un reto. Los demás apuestan quién gana. Por puntos… o por tragos.", 10, 1.1),
+        ("n5", "Si un tercio o menos apuesta por ti, eres el underdog.", 10, 1.05),
+        ("n6", "Y si ganas… ¡triple de puntos para ti y para quien creyó en ti!", 8, 1.05),
+        ("n7", "Los que dudaron de ti, beben.", 6, 1.0),
+        ("n8", "Crea la partida. Únanse. Apuesten.", 12, 1.0),
+        ("n9", "Underdog. Gratis en App Store y Google Play.", 10, 1.05),
+    ],
 }
 VOICE = "kokoro:am_michael"
-TAIL = {"U3": 66, "U1": 54, "U2": 60, "U4": 60, "U5": 66, "U6": 66, "U7": 66, "U8": 66}
-VOICES = {"U5": "kokoro:af_heart", "U6": "kokoro-la:ef_dora"}  # others: VOICE
-LANGS = {"U6": "es"}  # end-card hold after the last line (frames)
+TAIL = {"U3": 66, "U1": 54, "U2": 60, "U4": 60, "U5": 66, "U6": 66, "U7": 66, "U8": 66, "U9": 66, "U10": 66, "U11": 66, "U12": 66}
+VOICES = {"U5": "kokoro:af_heart", "U6": "kokoro-la:ef_dora", "U10": "kokoro:af_heart", "U12": "kokoro-la:ef_dora"}  # others: VOICE
+LANGS = {"U6": "es", "U12": "es"}  # end-card hold after the last line (frames)
 
 
 def main():
