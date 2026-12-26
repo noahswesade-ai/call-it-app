@@ -40,6 +40,7 @@ import { U8SheWarnedThem, U8_ID, U8_TOTAL } from './reels/u3d/U8SheWarnedThem';
 import { U9ByRoundFive, U9_ID, U9_TOTAL } from './reels/u3d/U9ByRoundFive';
 import { U10HowToPlay, U10_ID, U10_TOTAL } from './reels/u3d/U10HowToPlay';
 import { U11CircleExplodes, U11_ID, U11_TOTAL } from './reels/u3d/U11CircleExplodes';
+import { U12TresPasos, U12_ID, U12_TOTAL } from './reels/u3d/U12TresPasos';
 import { SAM_IDS, SamScenes, samTotal } from './reels/SamScenes';
 import { SNACK_DURATION, SNACK_VARIANTS, SnackGuess } from './reels/SnackGuess';
 import { STRAIGHT_DURATION, STRAIGHT_VARIANTS, StraightFace } from './reels/StraightFace';
@@ -119,6 +120,7 @@ export const Root: React.FC = () => (
       <Composition id={U9_ID} component={U9ByRoundFive} durationInFrames={U9_TOTAL} {...v} />
       <Composition id={U10_ID} component={U10HowToPlay} durationInFrames={U10_TOTAL} {...v} />
       <Composition id={U11_ID} component={U11CircleExplodes} durationInFrames={U11_TOTAL} {...v} />
+      <Composition id={U12_ID} component={U12TresPasos} durationInFrames={U12_TOTAL} {...v} />
     </Folder>
     <Folder name="Test35-Party3D">
       {Object.keys(P3D_IDS).map((id) => (

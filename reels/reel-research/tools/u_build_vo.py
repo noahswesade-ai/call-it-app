@@ -198,7 +198,7 @@ LINES = {
     "U12": [
         ("n1", "¿Cómo se juega Underdog, el juego donde apuestas por tus amigos? Solo tres pasos.", 2, 1.08),
         ("n2", "Paso uno. Un celular crea la partida y muestra un código.", 10, 1.05),
-        ("n3", "Paso dos. Tus amigos se unen con la app… o desde el navegador. Hasta diez personas.", 10, 1.08),
+        ("n3", "Paso dos. Tus amigos se unen con la aplicación… o desde el navegador. Hasta diez personas.", 10, 1.08),
         ("n4", "Paso tres. Dos amigos se enfrentan en un reto. Los demás apuestan quién gana. Por puntos… o por tragos.", 10, 1.1),
         ("n5", "Si un tercio o menos apuesta por ti, eres el underdog.", 10, 1.05),
         ("n6", "Y si ganas… ¡triple de puntos para ti y para quien creyó en ti!", 8, 1.05),
