@@ -107,7 +107,7 @@ const Scene: React.FC = () => {
         );
       })}
       {/* r3: phones up, beams to the TV, a check over each head */}
-      {f >= K.abro && f < K.reto && SOFA.map((w, i) => <Phone key={w} pos={seatOf(w).add(V(0, 2.1, 0.45))} rotX={-0.2} glow={1} s={sp(K.abro + 4 + i * 2, 9) * 1.2} screen="#FFC23D" />)}
+      {f >= K.abro && f < K.reto && SOFA.map((w, i) => <Phone key={w} pos={seatOf(w).add(V(0.22, 1.25, 0.75))} rotX={-0.5} glow={1} s={sp(K.abro + 4 + i * 2, 9) * 0.75} screen="#FFC23D" />)}
       {f >= K.unen && f < K.reto && SOFA.map((w, i) => <Dashes key={w} a={seatOf(w).add(V(0, 2.4, 0.45))} b={V(0, 5.2, -0.8)} k={L(f, K.unen + i * 2, K.unen + 12 + i * 2)} color="#61E0F3" n={10} arc={0.3} />)}
       {f >= K.listo - 6 && f < K.reto && SOFA.map((w, i) => <Bubble key={w} text="✓" bg="#2ee86b" fg="#ffffff" pos={seatOf(w).add(V(0, 3.0, 0))} s={sp(K.listo - 6 + i * 2, 8)} scale={0.6} px={130} w={200} />)}
       {/* r5: secret bets */}
@@ -204,7 +204,7 @@ export const U16EstaNoche: React.FC = () => {
       <Stamp from={K.abro + 4} to={K.reto} text="📱 app · 🌐 navegador" bg="#ffffff" fg={colors.ink} y={720} size={56} rot={-2} edge="#000" />
       <Stamp from={K.listo} to={K.reto} text="¡LISTO!" bg="#2ee86b" fg="#ffffff" y={860} size={80} rot={4} edge="#0d5a2a" glow="rgba(46,232,107,0.5)" />
       <Card from={K.pulso - 4} to={K.apuestas} tag="💪 FÍSICO" text="Pulso: ¡al mejor de 3!" bg="linear-gradient(160deg,#3da9ff,#2a6bff)" edge="#0d2d6b" y={300} size={76} w={760} tilt={-3} />
-      <Stamp from={K.pulso + 10} to={K.apuestas} text="¡PULSO!" bg="#ff3b3b" fg="#ffffff" y={560} x={300} size={70} rot={-10} edge="#6b0a0a" glow="rgba(255,60,60,0.5)" />
+      <Stamp from={K.pulso + 10} to={K.apuestas} text="¡PULSO!" bg="#ff3b3b" fg="#ffffff" y={720} x={330} size={70} rot={-10} edge="#6b0a0a" glow="rgba(255,60,60,0.5)" />
       <Stamp from={K.apuestas + 4} to={K.tercio} text="🤫 APUESTAS SECRETAS" bg="#0C0C0F" fg="#ffffff" y={360} size={64} rot={-3} edge="#000" />
       <BetBar from={K.tercio + 2} to={K.ganas + 4} y={300} a={['HUGO', 80]} b={['CARLA', 20]} tag="≤ 33%" tagAt={K.tercio + 24} />
       <Stamp from={K.underdog} to={K.ganas + 2} text="🐶 UNDERDOG" y={500} size={96} rot={-6} edge="#000" />
