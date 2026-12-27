@@ -4,6 +4,7 @@ import { ACCESSORY_BY_ID, ANIMAL_BY_ID, FREE_ITEMS, randomStarterAvatar, sanitiz
 import { randomId } from '@/game/rng';
 import { prefs } from '@/ui/prefs';
 import type { AvatarLoadout, Question } from '@/game/types';
+import type { BlockedPlayer } from '@/net/blocks';
 
 /**
  * The player's own profile, saved on the device (PLAN.md: "play instantly").
@@ -49,6 +50,8 @@ export interface Profile {
   birthYear?: number;
   /** The last games already counted in the stats (so a game is never counted twice). */
   recordedGames?: string[];
+  /** Players this player has blocked (net/blocks.ts). */
+  blocked?: BlockedPlayer[];
   /** Set once the play-test Premium switch's free Premium was cleared (19 Nov 2026). */
   premiumResetV1?: boolean;
 }
@@ -159,6 +162,8 @@ interface ProfileApi {
   profile: Profile;
   loaded: boolean;
   update: (patch: Partial<Profile>) => void;
+  /** Like update, but from the newest profile (for lists several things may change at once). */
+  change: (fn: (p: Profile) => Profile) => void;
   owns: (key: string) => boolean;
   /** Spends tokens on an item. Returns false if the player can't afford it. */
   buy: (key: string, price: number) => boolean;
@@ -199,6 +204,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
   }, [profile.soundOn, profile.hapticsOn]);
 
   const update = useCallback((patch: Partial<Profile>) => setProfile((p) => ({ ...p, ...patch })), []);
+  const change = useCallback((fn: (p: Profile) => Profile) => setProfile(fn), []);
   const owns = useCallback(
     (key: string) => {
       // Premium-only items (the Royal Crown) come with Premium and can't be bought.
@@ -246,8 +252,8 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
   const resetProfile = useCallback(() => setProfile((old) => ({ ...newProfile(), seenIntro: old.seenIntro, soundOn: old.soundOn, hapticsOn: old.hapticsOn })), []);
 
   const api = useMemo(
-    () => ({ profile, loaded, update, owns, buy, addTokens, recordGame, saveQuestions, removeQuestion, replaceProfile, resetProfile }),
-    [profile, loaded, update, owns, buy, addTokens, recordGame, saveQuestions, removeQuestion, replaceProfile, resetProfile],
+    () => ({ profile, loaded, update, change, owns, buy, addTokens, recordGame, saveQuestions, removeQuestion, replaceProfile, resetProfile }),
+    [profile, loaded, update, change, owns, buy, addTokens, recordGame, saveQuestions, removeQuestion, replaceProfile, resetProfile],
   );
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }

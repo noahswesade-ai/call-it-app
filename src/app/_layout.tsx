@@ -7,6 +7,7 @@ import { Platform, Pressable, Text, View, useWindowDimensions } from 'react-nati
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ProfileProvider } from '@/state/profile';
 import { AccountProvider } from '@/state/account';
+import { BlockSync } from '@/state/blocks';
 import { PresenceProvider } from '@/net/presence';
 import { RoomProvider } from '@/net/RoomProvider';
 import { FollowGame } from '@/room/FollowGame';
@@ -97,6 +98,7 @@ export default function RootLayout() {
           <GiftNotice />
           {/* Game invites and friend requests, on top of every screen. */}
           <Notifications />
+          <BlockSync />
           {/* Report-a-bug triangle, bottom-right on every screen. */}
           <BugReportButton />
         </PresenceProvider>

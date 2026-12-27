@@ -17,7 +17,9 @@ import {
   type FriendRequest,
 } from '@/net/friends';
 import { useAccount } from '@/state/account';
+import { useBlocks } from '@/state/blocks';
 import { Button, Card, Dim, H2, Row, Screen, tap } from '@/ui/kit';
+import { Icon } from '@/ui/Icon';
 import { shareOrCopy } from '@/ui/share';
 import { colors, fonts } from '@/ui/theme';
 
@@ -37,6 +39,8 @@ function untilText(at: number): string {
 export default function Friends() {
   const t = useT();
   const account = useAccount();
+  const { block } = useBlocks();
+  const [blocking, setBlocking] = useState<FriendRequest>();
   const [code, setCode] = useState<string>();
   const [friends, setFriends] = useState<Friend[]>();
   const [requests, setRequests] = useState<FriendRequest[]>([]);
@@ -79,7 +83,7 @@ export default function Friends() {
     setBusy('add');
     try {
       const r = await addFriend({ code: c });
-      const map = { sent: 'friends.sent', accepted: 'friends.accepted', already_friends: 'friends.already', not_found: 'friends.notFound', self: 'friends.self' } as const;
+      const map = { sent: 'friends.sent', accepted: 'friends.accepted', already_friends: 'friends.already', not_found: 'friends.notFound', self: 'friends.self', blocked: 'block.first' } as const;
       setNote({ text: t(map[r] ?? 'friends.error'), ok: r === 'sent' || r === 'accepted' });
       if (r === 'sent' || r === 'accepted') setInput('');
       tap(r === 'accepted' ? 'heavy' : 'light');
@@ -163,8 +167,32 @@ export default function Friends() {
               </Text>
               <Button small variant="green" label={t('friends.accept')} onPress={async () => (await respondToRequest(r.id, true), tap('heavy'), load())} />
               <Button small variant="ghost" label={t('friends.decline')} onPress={async () => (await respondToRequest(r.id, false), load())} />
+              <Pressable onPress={() => setBlocking(r)} hitSlop={8} accessibilityRole="button" accessibilityLabel={`${t('block.button')}: ${r.name}`}>
+                <Icon name="ban" size={20} color={colors.dim} />
+              </Pressable>
             </Row>
           ))}
+          {blocking ? (
+            <View style={styles.friend}>
+              <Text style={styles.name}>{t('block.title', { name: blocking.name })}</Text>
+              <Dim>{t('block.body')}</Dim>
+              <Row style={{ gap: 8 }}>
+                <Button small variant="secondary" label={t('common.cancel')} onPress={() => setBlocking(undefined)} style={{ flex: 1 }} />
+                <Button
+                  small
+                  variant="danger"
+                  label={t('block.button')}
+                  style={{ flex: 1 }}
+                  onPress={() => {
+                    block({ accountId: blocking.fromId, name: blocking.name, avatar: blocking.avatar });
+                    setRequests((rs) => rs.filter((x) => x.id !== blocking.id));
+                    setNote({ text: t('block.done', { name: blocking.name }), ok: true });
+                    setBlocking(undefined);
+                  }}
+                />
+              </Row>
+            </View>
+          ) : null}
         </Card>
       )}
 

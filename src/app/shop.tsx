@@ -13,6 +13,7 @@ import {
   TOKEN_PACKS,
   purchaseTokenPack,
   showRewardedAd,
+  PROMO_CODES,
 } from '@/monetize/store';
 import { useProfile } from '@/state/profile';
 import { UpgradeSpace } from '@/monetize/PremiumNudges';
@@ -141,7 +142,7 @@ export default function Shop() {
         </PopIn>
       ))}
       </>)}
-      <PromoCodeEntry />
+      {PROMO_CODES && <PromoCodeEntry />}
       <Button icon="palette" label={t('lob.customizeA11y')} variant="secondary" onPress={() => router.push('/avatar')} />
       <Button label={t('join.back')} variant="ghost" onPress={() => router.back()} />
     </Screen>

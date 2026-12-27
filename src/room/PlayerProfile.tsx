@@ -8,9 +8,11 @@ import type { GameState } from '@/game/engine';
 import type { Player } from '@/game/types';
 import { useT, type StringKey } from '@/i18n';
 import { addFriend, playerCard, respondToRequest, listRequests, type PlayerCard } from '@/net/friends';
+import { findBlocked } from '@/net/blocks';
 import { REPORT_CATEGORIES, sendPlayerReport, type ReportCategory } from '@/net/playerReports';
 import { isBotId, useRoom } from '@/net/RoomProvider';
 import { useAccount } from '@/state/account';
+import { useBlocks } from '@/state/blocks';
 import { useProfile } from '@/state/profile';
 import { Icon } from '@/ui/Icon';
 import { Button, Row, tap } from '@/ui/kit';
@@ -54,26 +56,30 @@ export function PlayerProfileBody({ player, state, onClose }: { player: Player; 
   const t = useT();
   const account = useAccount();
   const { profile } = useProfile();
-  const { myId, isHost, dispatch } = useRoom();
+  const { myId, isHost, dispatch, leaveRoom } = useRoom();
+  const { block, unblock, blocked } = useBlocks();
   const loggedIn = account.mode === 'cloud' && !!account.user;
   const [card, setCard] = useState<PlayerCard>();
   const [loading, setLoading] = useState(false);
-  const [step, setStep] = useState<'card' | 'report' | 'sent' | 'kick'>('card');
+  const [step, setStep] = useState<'card' | 'report' | 'sent' | 'kick' | 'block' | 'blocked'>('card');
   const [category, setCategory] = useState<ReportCategory>();
   const [details, setDetails] = useState('');
   const [busy, setBusy] = useState(false);
   const [friendNote, setFriendNote] = useState<string>();
   const me = player.id === myId;
   const bot = isBotId(player.id);
+  const entry = findBlocked(blocked, player);
+  const isBlocked = !!entry;
+  const [name] = useState(entry?.name ?? player.name);
 
   useEffect(() => {
-    if (!player.accountId || !loggedIn) return;
+    if (!player.accountId || !loggedIn || isBlocked) return;
     setLoading(true);
     playerCard(player.accountId)
       .then(setCard)
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, [player.accountId, loggedIn]);
+  }, [player.accountId, loggedIn, isBlocked]);
 
   const add = async () => {
     if (!player.accountId) return;
@@ -102,7 +108,7 @@ export function PlayerProfileBody({ player, state, onClose }: { player: Player; 
     await sendPlayerReport({
       category,
       details: details.trim(),
-      reported: { name: player.name, accountId: player.accountId },
+      reported: { name, accountId: player.accountId },
       reporter: { name: profile.name, accountId: loggedIn ? account.user!.id : undefined },
       roomCode: state.code,
       context: `room ${state.code} · phase ${state.phase}${state.round ? ` · round ${state.round.number}` : ''} · ${state.players.length} players`,
@@ -121,7 +127,7 @@ export function PlayerProfileBody({ player, state, onClose }: { player: Player; 
             <Icon name="back" size={22} color={colors.white} />
           </Pressable>
           <Text style={styles.title} numberOfLines={1}>
-            {t('pp.reportTitle', { name: player.name })}
+            {t('pp.reportTitle', { name })}
           </Text>
         </Row>
         <Text style={styles.dim}>{t('pp.reportWhy')}</Text>
@@ -174,7 +180,60 @@ export function PlayerProfileBody({ player, state, onClose }: { player: Player; 
         <Text style={styles.title}>{t('pp.thanks')}</Text>
         <Text style={[styles.dim, { textAlign: 'center' }]}>{isHost ? t('pp.thanksHost') : t('pp.thanksBody')}</Text>
         {isHost && !me ? <Button variant="secondary" label={t('pp.kick')} onPress={() => setStep('kick')} /> : null}
+        {!me && !isBlocked ? <Button variant="secondary" icon="ban" label={t('block.button')} onPress={() => setStep('block')} /> : null}
         <Button variant="ghost" label={t('common.close')} onPress={onClose} />
+      </View>
+    );
+  }
+
+  if (step === 'block') {
+    return (
+      <View style={styles.body}>
+        <Text style={[styles.title, { textAlign: 'center' }]}>{t('block.title', { name })}</Text>
+        <Text style={[styles.dim, { textAlign: 'center' }]}>
+          {t('block.body')}
+          {isHost ? ' ' + t('block.bodyHost') : ''}
+        </Text>
+        <Row>
+          <Button style={{ flex: 1 }} variant="secondary" label={t('common.cancel')} onPress={() => setStep('card')} />
+          <Button
+            style={{ flex: 1 }}
+            variant="danger"
+            label={t('block.button')}
+            onPress={() => {
+              tap('heavy');
+              block({ id: player.id, accountId: player.accountId, name, avatar: player.avatar });
+              setCard(undefined);
+              setFriendNote(undefined);
+              if (isHost) {
+                const theirs = (state.custom ?? []).filter((q) => q.addedBy === player.id).map((q) => q.id);
+                if (theirs.length) dispatch({ type: 'removeCustomMany', ids: theirs, by: myId, now: Date.now() });
+                dispatch({ type: 'kick', playerId: player.id });
+                onClose();
+              } else setStep('blocked');
+            }}
+          />
+        </Row>
+      </View>
+    );
+  }
+
+  if (step === 'blocked') {
+    return (
+      <View style={styles.body}>
+        <Text style={[styles.title, { textAlign: 'center' }]}>{t('block.done', { name })}</Text>
+        <Text style={[styles.dim, { textAlign: 'center' }]}>{t('block.leaveBody')}</Text>
+        <Button label={t('block.stay')} onPress={onClose} />
+        <Button
+          variant="ghost"
+          icon="leave"
+          label={t('block.leave')}
+          onPress={() => {
+            onClose();
+            leaveRoom();
+            router.replace('/');
+          }}
+        />
       </View>
     );
   }
@@ -227,7 +286,7 @@ export function PlayerProfileBody({ player, state, onClose }: { player: Player; 
         </Row>
       </View>
 
-      {bot ? null : !player.accountId ? (
+      {bot || isBlocked ? null : !player.accountId ? (
         <Text style={[styles.dim, { textAlign: 'center' }]}>{t('pp.guestBody')}</Text>
       ) : !loggedIn ? (
         <Text style={[styles.dim, { textAlign: 'center' }]}>{t('pp.logInToSee')}</Text>
@@ -244,7 +303,7 @@ export function PlayerProfileBody({ player, state, onClose }: { player: Player; 
         </View>
       ) : null}
 
-      {!me && !bot && player.accountId && loggedIn && s ? (
+      {!me && !bot && !isBlocked && player.accountId && loggedIn && s ? (
         s.friendship === 'friends' ? (
           <Button
             variant="secondary"
@@ -266,9 +325,26 @@ export function PlayerProfileBody({ player, state, onClose }: { player: Player; 
       {!me && !bot ? (
         <Row style={{ gap: 8 }}>
           <Button small variant="ghost" icon="report" label={t('pp.report')} onPress={() => setStep('report')} style={{ flex: 1 }} />
-          {isHost ? <Button small variant="ghost" icon="ban" label={t('pp.kick')} onPress={() => setStep('kick')} style={{ flex: 1 }} /> : null}
+          {isBlocked ? (
+            <Button
+              small
+              variant="secondary"
+              label={t('block.unblock')}
+              loading={busy}
+              onPress={async () => {
+                setBusy(true);
+                const ok = await unblock(entry!);
+                setBusy(false);
+                setFriendNote(ok ? undefined : t('friends.error'));
+              }}
+              style={{ flex: 1 }}
+            />
+          ) : (
+            <Button small variant="ghost" icon="ban" label={t('block.button')} onPress={() => setStep('block')} style={{ flex: 1 }} />
+          )}
         </Row>
       ) : null}
+      {!me && !bot && isHost ? <Button small variant="ghost" icon="leave" label={t('pp.kick')} onPress={() => setStep('kick')} /> : null}
     </View>
   );
 }

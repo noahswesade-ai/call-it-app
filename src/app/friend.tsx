@@ -5,6 +5,7 @@ import { AnimalAvatar } from '@/avatar/AnimalAvatar';
 import { useT, type StringKey } from '@/i18n';
 import { headToHead, listFriends, playerStats, removeFriend, type Friend, type HeadToHead, type PlayerStats } from '@/net/friends';
 import { useAccount } from '@/state/account';
+import { useBlocks } from '@/state/blocks';
 import { useProfile } from '@/state/profile';
 import { Button, Card, Dim, H2, Row, Screen } from '@/ui/kit';
 import { colors, fonts } from '@/ui/theme';
@@ -19,7 +20,8 @@ export default function FriendProfile() {
   const [mine, setMine] = useState<PlayerStats>();
   const [theirs, setTheirs] = useState<PlayerStats>();
   const [h2h, setH2h] = useState<HeadToHead>();
-  const [confirm, setConfirm] = useState(false);
+  const [confirm, setConfirm] = useState<'remove' | 'block'>();
+  const { block } = useBlocks();
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -112,23 +114,27 @@ export default function FriendProfile() {
 
       {confirm ? (
         <Card>
-          <Text style={styles.label}>{t('friend.removeConfirm', { name })}</Text>
+          <Text style={styles.label}>{confirm === 'block' ? `${t('block.title', { name })} ${t('block.body')}` : t('friend.removeConfirm', { name })}</Text>
           <Row style={{ gap: 8 }}>
-            <Button small variant="secondary" label={t('common.cancel')} onPress={() => setConfirm(false)} style={{ flex: 1 }} />
+            <Button small variant="secondary" label={t('common.cancel')} onPress={() => setConfirm(undefined)} style={{ flex: 1 }} />
             <Button
               small
-              variant="ghost"
-              label={t('friend.remove')}
+              variant={confirm === 'block' ? 'danger' : 'ghost'}
+              label={confirm === 'block' ? t('block.button') : t('friend.remove')}
               style={{ flex: 1 }}
               onPress={async () => {
-                if (id) await removeFriend(id).catch(() => {});
+                if (id && confirm === 'block') block({ accountId: id, name, avatar: friend?.avatar });
+                else if (id) await removeFriend(id).catch(() => {});
                 router.back();
               }}
             />
           </Row>
         </Card>
       ) : (
-        <Button small variant="ghost" label={t('friend.remove')} onPress={() => setConfirm(true)} />
+        <Row style={{ gap: 8 }}>
+          <Button small variant="ghost" label={t('friend.remove')} onPress={() => setConfirm('remove')} style={{ flex: 1 }} />
+          <Button small variant="ghost" icon="ban" label={t('block.button')} onPress={() => setConfirm('block')} style={{ flex: 1 }} />
+        </Row>
       )}
     </Screen>
   );

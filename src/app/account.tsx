@@ -13,6 +13,7 @@ import { FaceStack } from '@/ui/FriendsOnline';
 import { useProfile } from '@/state/profile';
 import { LANGUAGES, useI18n, useT } from '@/i18n';
 import { useAccount } from '@/state/account';
+import { useBlocks } from '@/state/blocks';
 import { Button, Card, Dim, Row, Screen, Toggle } from '@/ui/kit';
 import { Bob } from '@/ui/motion';
 import { colors, fonts } from '@/ui/theme';
@@ -155,9 +156,33 @@ export default function Account() {
         </View>
       </Card>
 
+      <BlockedCard />
       <AccountCard />
       <LegalLinks />
     </Screen>
+  );
+}
+
+/** Players you blocked, with Unblock. Only shown when there are any. */
+function BlockedCard() {
+  const t = useT();
+  const { blocked, unblock } = useBlocks();
+  const [error, setError] = useState(false);
+  if (!blocked?.length) return null;
+  return (
+    <Card>
+      <IconLabel icon="ban" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('block.list')}</IconLabel>
+      {blocked.map((b) => (
+        <View key={b.accountId ?? b.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <AnimalAvatar avatar={b.avatar ?? { animal: 'dog' }} size={36} bare />
+          <Text style={{ flex: 1, color: colors.white, fontFamily: fonts.bodyBold, fontSize: 16 }} numberOfLines={1}>
+            {b.name}
+          </Text>
+          <Button small variant="secondary" label={t('block.unblock')} onPress={async () => setError(!(await unblock(b)))} />
+        </View>
+      ))}
+      {error ? <Text style={{ color: colors.red, fontFamily: fonts.bodyBold }}>{t('friends.error')}</Text> : null}
+    </Card>
   );
 }
 

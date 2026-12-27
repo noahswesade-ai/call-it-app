@@ -1,3 +1,4 @@
+import { mergeBlocked } from '@/net/blocks';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
@@ -240,7 +241,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         if (cancelled) return;
       }
       if (cancelled) return;
-      if (saved) replaceProfile({ ...profile, ...saved, soundOn: profile.soundOn, hapticsOn: profile.hapticsOn } as Profile);
+      if (saved) replaceProfile({ ...profile, ...saved, blocked: mergeBlocked(saved.blocked, profile.blocked), soundOn: profile.soundOn, hapticsOn: profile.hapticsOn } as Profile);
       else await save(user, profile).catch(() => {});
       await AsyncStorage.removeItem(PULL_KEY).catch(() => {});
       setSynced(true);

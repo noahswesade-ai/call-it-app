@@ -110,7 +110,7 @@ export async function listRequests(): Promise<FriendRequest[]> {
   return (rows ?? []).map((r) => ({ id: Number(r.request_id), fromId: String(r.from_id), name: String(r.name || 'Player'), avatar: avatarOf(r.avatar) }));
 }
 
-export type AddFriendResult = 'sent' | 'accepted' | 'already_friends' | 'not_found' | 'self';
+export type AddFriendResult = 'sent' | 'accepted' | 'already_friends' | 'not_found' | 'self' | 'blocked';
 export async function addFriend(by: { code?: string; accountId?: string }): Promise<AddFriendResult> {
   return rpc<AddFriendResult>('send_friend_request', { code: by.code ?? null, target: by.accountId ?? null });
 }
@@ -121,6 +121,15 @@ export async function respondToRequest(id: number, accept: boolean): Promise<voi
 
 export async function removeFriend(id: string): Promise<void> {
   await rpc('remove_friend', { friend: id });
+}
+
+/** Ends the friendship and stops requests, invites and gifts both ways (0010_blocking.sql). */
+export async function blockPlayer(id: string): Promise<void> {
+  await rpc('block_player', { target: id });
+}
+
+export async function unblockPlayer(id: string): Promise<void> {
+  await rpc('unblock_player', { target: id });
 }
 
 export async function playerStats(id: string): Promise<PlayerStats> {

@@ -16,6 +16,8 @@ import { beatMessage, betterOffset, diffMessage, fullMessage, receive, type Sync
 import { compareStates } from './ordering';
 import { guestAction, isPlayableState, isSyncMessage, stepKey } from './guard';
 import { onOnlineStatus } from './status';
+import { findBlocked, hideBlocked } from './blocks';
+import { useT } from '@/i18n';
 
 /**
  * Runs a room on this phone.
@@ -108,6 +110,9 @@ function openTransport(code: string): { transport?: RoomTransport; connection: C
 export function RoomProvider({ children }: { children: React.ReactNode }) {
   const { profile } = useProfile();
   const account = useAccount();
+  const t = useT();
+  const blockedRef = useRef(profile.blocked);
+  blockedRef.current = profile.blocked;
   const [state, setState] = useState<GameState>();
   const [isHost, setIsHost] = useState(false);
   const [connection, setConnection] = useState<Connection>();
@@ -356,6 +361,10 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
         const s = stateRef.current;
         const safe = s && guestAction(s, from, action, Date.now(), at);
         if (!safe) return;
+        // Someone I blocked can't join a game I started.
+        if (safe.type === 'join' && s.creatorId === s.hostId && !s.players.some((p) => p.id === from) && findBlocked(blockedRef.current, safe.player)) {
+          return applyLocal({ type: 'kick', playerId: from });
+        }
         lastSeenRef.current[from] = Date.now();
         if (safe.type !== 'ping') applyLocal(safe);
       });
@@ -632,9 +641,13 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
     return { ...state, round: { ...r, bets: { ...r.bets, [profile.id]: myBet.pick } } };
   }, [state, isHost, myBet, profile.id]);
 
+  // Blocked players' names and questions are hidden on this phone only; the game itself is unchanged.
+  const hiddenName = t('block.hidden');
+  const seen = useMemo(() => shown && hideBlocked(shown, profile.blocked, hiddenName), [shown, profile.blocked, hiddenName]);
+
   const api = useMemo<RoomApi>(
     () => ({
-      state: shown,
+      state: seen,
       myId: profile.id,
       isHost,
       connection,
@@ -646,7 +659,7 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
       onlineAvailable: supabaseConfigured() || broadcastAvailable(),
       hostAway: !isHost && !!shown && shown.phase !== 'lobby' && (stale || !!shown.paused),
     }),
-    [shown, profile.id, isHost, connection, clockOffset, hostRoom, joinRoom, leaveRoom, dispatch, stale],
+    [seen, shown, profile.id, isHost, connection, clockOffset, hostRoom, joinRoom, leaveRoom, dispatch, stale],
   );
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;

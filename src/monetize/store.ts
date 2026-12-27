@@ -19,6 +19,13 @@ export const STORE_IS_PLACEHOLDER = true;
  */
 export const SELLING = !STORE_IS_PLACEHOLDER;
 
+/**
+ * The "Have a promo code?" box in the shop. Off: Apple doesn't allow codes that unlock paid
+ * features outside its own system (rule 3.1.1). Premium and coins can still be given to an
+ * account from the dashboard (the Commands tab).
+ */
+export const PROMO_CODES: boolean = false;
+
 export const PREMIUM_PRICE = '$4.99';
 
 /**

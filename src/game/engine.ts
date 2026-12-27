@@ -616,6 +616,10 @@ export function reduce(state: GameState, action: Action, rng: Rng = Math.random)
 
     case 'kick': {
       if (action.playerId === state.hostId) return state;
+      // Not in the room (a blocked player at the door): just keep them out.
+      if (!state.players.some((p) => p.id === action.playerId)) {
+        return state.kicked?.includes(action.playerId) ? state : { ...state, kicked: [...(state.kicked ?? []), action.playerId] };
+      }
       const left = reduce(state, { type: 'leave', playerId: action.playerId }, rng);
       return { ...left, kicked: [...(state.kicked ?? []), action.playerId] };
     }
