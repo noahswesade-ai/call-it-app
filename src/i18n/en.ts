@@ -109,6 +109,7 @@ export const en = {
   'account.devPremium': 'Premium on this account',
   'account.devNote': 'Only Developer accounts see this, and practice with bots on the home screen.',
   'account.sound': 'Sound effects',
+  'account.music': 'Music',
   'account.vibration': 'Vibration',
   'account.language': 'Language',
   'account.friends': 'Friends',

@@ -44,6 +44,8 @@ export interface Profile {
   /** Sound effects and vibration on this phone. */
   soundOn: boolean;
   hapticsOn: boolean;
+  /** Menu music on this phone (on unless switched off). */
+  musicOn?: boolean;
   /** When this phone last asked for an App Store / Play rating (ms). */
   reviewAskedAt?: number;
   /** Birth year from the neutral age check (Party / Spicy). */
@@ -249,7 +251,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
   );
 
   const replaceProfile = useCallback((p: Profile) => setProfile(normalizeProfile(p)), []);
-  const resetProfile = useCallback(() => setProfile((old) => ({ ...newProfile(), seenIntro: old.seenIntro, soundOn: old.soundOn, hapticsOn: old.hapticsOn })), []);
+  const resetProfile = useCallback(() => setProfile((old) => ({ ...newProfile(), seenIntro: old.seenIntro, soundOn: old.soundOn, hapticsOn: old.hapticsOn, musicOn: old.musicOn })), []);
 
   const api = useMemo(
     () => ({ profile, loaded, update, change, owns, buy, addTokens, recordGame, saveQuestions, removeQuestion, replaceProfile, resetProfile }),

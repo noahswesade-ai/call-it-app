@@ -103,6 +103,7 @@ export const de: Strings = {
   'account.devPremium': 'Premium für dieses Konto',
   'account.devNote': 'Nur Entwicklerkonten sehen das und das Üben mit Bots auf dem Startbildschirm.',
   'account.sound': 'Soundeffekte',
+  'account.music': 'Musik',
   'account.vibration': 'Vibration',
   'account.language': 'Sprache',
   'account.friends': 'Freunde',

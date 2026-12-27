@@ -8,6 +8,7 @@
  * the rest of the app only talks to this file.
  */
 
+import { withoutMusic } from '@/ui/musicHold';
 import { adsLive, interstitialAd, rewardedAd, type AdResult } from './ads';
 
 export const STORE_IS_PLACEHOLDER = true;
@@ -80,7 +81,7 @@ export async function purchaseTokenPack(_id: string): Promise<boolean> {
 /** A video for a reward. 'unavailable' = no ad to show right now (never the player's fault). */
 export async function showRewardedAd(): Promise<AdResult> {
   // Web preview and Expo Go have no ads: give the reward so the flow can be tested.
-  return adsLive() ? rewardedAd() : 'done';
+  return adsLive() ? withoutMusic(rewardedAd) : 'done';
 }
 
 /**
@@ -89,5 +90,5 @@ export async function showRewardedAd(): Promise<AdResult> {
  * game simply carries on.
  */
 export async function showEndOfGameAd(): Promise<void> {
-  await interstitialAd();
+  await withoutMusic(interstitialAd);
 }

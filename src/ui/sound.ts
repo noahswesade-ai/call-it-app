@@ -15,11 +15,22 @@ let tickIndex = 0;
 let ding: AudioPlayer | undefined;
 let lastTick = 0;
 
+let loudOnSilent = false;
+/**
+ * In a game, sounds play even when the phone's silent switch is on (party game!). On the menus
+ * the switch is respected, so opening the app somewhere quiet never plays music out loud.
+ */
+export function setGameAudio(inGame: boolean) {
+  if (loudOnSilent === inGame && ready) return;
+  loudOnSilent = inGame;
+  if (ready) void setAudioModeAsync({ playsInSilentMode: inGame, interruptionMode: 'mixWithOthers' }).catch(() => {});
+  else init();
+}
+
 function init() {
   if (ready) return;
   ready = true;
-  // Play sound effects even when the phone's silent switch is on (party game!).
-  setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
+  void setAudioModeAsync({ playsInSilentMode: loudOnSilent, interruptionMode: 'mixWithOthers' }).catch(() => {});
   try {
     tickPool = Array.from({ length: 4 }, () => createAudioPlayer(TICK));
     ding = createAudioPlayer(DING);

@@ -116,7 +116,7 @@ function friendly(message: string | undefined): string {
 
 /** What's saved to the account: the whole profile except settings that belong to this phone. */
 function toCloud(p: Profile): Partial<Profile> {
-  const { soundOn: _s, hapticsOn: _h, reviewAskedAt: _r, ...rest } = p;
+  const { soundOn: _s, hapticsOn: _h, musicOn: _m, reviewAskedAt: _r, ...rest } = p;
   return rest;
 }
 
@@ -241,7 +241,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         if (cancelled) return;
       }
       if (cancelled) return;
-      if (saved) replaceProfile({ ...profile, ...saved, blocked: mergeBlocked(saved.blocked, profile.blocked), soundOn: profile.soundOn, hapticsOn: profile.hapticsOn } as Profile);
+      if (saved) replaceProfile({ ...profile, ...saved, blocked: mergeBlocked(saved.blocked, profile.blocked), soundOn: profile.soundOn, hapticsOn: profile.hapticsOn, musicOn: profile.musicOn } as Profile);
       else await save(user, profile).catch(() => {});
       await AsyncStorage.removeItem(PULL_KEY).catch(() => {});
       setSynced(true);

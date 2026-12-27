@@ -138,6 +138,7 @@ export default function Account() {
       <Card>
         <IconLabel icon="settings" size={20} textStyle={{ color: colors.white, fontSize: 20, fontFamily: fonts.display }}>{t('account.thisPhone')}</IconLabel>
         <Toggle icon="sound" label={t('account.sound')} value={profile.soundOn !== false} onChange={(v) => update({ soundOn: v })} />
+        <Toggle icon="music" label={t('account.music')} value={profile.musicOn !== false} onChange={(v) => update({ musicOn: v })} />
         <Toggle icon="vibrate" label={t('account.vibration')} value={profile.hapticsOn !== false} onChange={(v) => update({ hapticsOn: v })} />
         {adPrivacy && <Button small variant="ghost" label={t('ad.privacy')} onPress={() => void openAdPrivacy()} />}
         <Text style={styles.langLabel}>{t('account.language')}</Text>

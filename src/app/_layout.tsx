@@ -15,6 +15,7 @@ import { colors } from '@/ui/theme';
 import { Logo } from '@/ui/Logo';
 import { BugReportButton } from '@/ui/BugReport';
 import { GiftNotice } from '@/ui/GiftNotice';
+import { MenuMusic } from '@/ui/music';
 import { Notifications } from '@/ui/Notifications';
 import { I18nProvider, t } from '@/i18n';
 import { WEB_GUEST } from '@/state/webGuest';
@@ -99,6 +100,7 @@ export default function RootLayout() {
           {/* Game invites and friend requests, on top of every screen. */}
           <Notifications />
           <BlockSync />
+          <MenuMusic />
           {/* Report-a-bug triangle, bottom-right on every screen. */}
           <BugReportButton />
         </PresenceProvider>

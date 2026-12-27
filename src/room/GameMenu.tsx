@@ -102,6 +102,7 @@ export function GameMenu({ state }: { state: GameState }) {
                     {item('users', t('menu.players'), () => setView({ kind: 'players' }), { right: String(state.players.length) })}
                     <View style={styles.sep} />
                     <Toggle icon="sound" label={t('account.sound')} value={profile.soundOn !== false} onChange={(v) => update({ soundOn: v })} />
+                    <Toggle icon="music" label={t('account.music')} value={profile.musicOn !== false} onChange={(v) => update({ musicOn: v })} />
                     <Toggle icon="vibrate" label={t('account.vibration')} value={profile.hapticsOn !== false} onChange={(v) => update({ hapticsOn: v })} />
                     <View style={styles.langs}>
                       <Icon name="globe" size={17} color={colors.dim} />
