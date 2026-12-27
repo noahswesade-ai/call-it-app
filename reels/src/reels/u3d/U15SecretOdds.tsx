@@ -41,16 +41,16 @@ const BETTORS = Object.keys(BACK) as Who[];
 const seatX = (i: number) => -2.2 + i * 0.88;
 const seatOf = (w: Who) => V(seatX(SEATS.indexOf(w)), 0, 0);
 const STAGE = { leo: V(-0.95, 0, 2.2), maya: V(0.95, 0, 2.2) };
-const HOST = V(0, 0, 6.0);
+const HOST = V(-1.75, 0, 6.4);
 
 const WIDE = { p: V(0, 3.7, 10.4), t: V(0, 1.55, 0.6) };
 const camKeys = (): Key[] => [
   [0, WIDE.p, WIDE.t, 50],
   [K.show - 1, WIDE.p, WIDE.t, 50],
-  [K.show, V(-0.9, 2.6, 6.2), V(-0.95, 1.9, 2.2), 44], // cut: Leo's attempt
-  [MAYA_AT - 1, V(-0.9, 2.6, 6.2), V(-0.95, 1.9, 2.2), 44],
-  [MAYA_AT, V(0.9, 2.6, 6.2), V(0.95, 1.9, 2.2), 44], // cut: Maya's attempt
-  [K.odds - 1, V(0.9, 2.6, 6.2), V(0.95, 1.9, 2.2), 44],
+  [K.show, V(-0.7, 3.3, 8.4), V(-0.95, 2.5, 2.2), 44], // cut: Leo's attempt
+  [MAYA_AT - 1, V(-0.7, 3.3, 8.4), V(-0.95, 2.5, 2.2), 44],
+  [MAYA_AT, V(0.7, 3.3, 8.4), V(0.95, 2.5, 2.2), 44], // cut: Maya's attempt
+  [K.odds - 1, V(0.7, 3.3, 8.4), V(0.95, 2.5, 2.2), 44],
   [K.odds, WIDE.p, WIDE.t, 50],
   [t.total, WIDE.p.clone().add(V(0, 0.2, 0.5)), WIDE.t, 50],
 ];
@@ -110,10 +110,10 @@ const Scene: React.FC = () => {
         const falling = w === 'leo' && f >= LEO_FALL;
         const ff = f - LEO_FALL;
         const wob = w === 'leo' && f >= K.show && f < LEO_FALL ? Math.sin(f / 2.6) * 0.35 : 0;
-        const p = STAGE[w as 'leo' | 'maya'].clone().add(V(falling ? ff * 0.04 : wob * 0.3, falling ? Math.max(0.2, 3.25 - ff * ff * 0.006) : 3.25, 0));
+        const p = STAGE[w as 'leo' | 'maya'].clone().add(V(falling ? ff * 0.04 : wob * 0.3, falling ? Math.max(0.2, 2.15 - ff * ff * 0.006) : 2.15, 0));
         return <Cup key={w} pos={p} tilt={falling ? Math.min(Math.PI * 0.6, ff * 0.12) : wob} s={sp(K.card + 8, 9) * 1.15} />;
       })}
-      {f >= LEO_FALL + 6 && f < K.odds && <Bubble text="💦 SPLASH" bg="#ffffff" fg="#170530" pos={STAGE.leo.clone().add(V(0.6, 1.2, 0.3))} s={sp(LEO_FALL + 6, 9)} scale={0.7} px={100} w={440} />}
+      {f >= LEO_FALL + 6 && f < MAYA_AT && <Bubble text="💦 SPLASH" bg="#ffffff" fg="#170530" pos={STAGE.leo.clone().add(V(0.6, 1.2, 0.3))} s={sp(LEO_FALL + 6, 9)} scale={0.7} px={100} w={440} />}
       {/* bet chips above every bettor: re-roll, then settle at ~1.5 s (the planted answer), come back on q6 */}
       {BETTORS.map((w, i) => {
         const showA = f >= K.secret - 6 && f < K.host;
@@ -123,7 +123,7 @@ const Scene: React.FC = () => {
         const pick = rolling ? ((Math.floor(f / 5) + i) % 2 ? 'leo' : 'maya') : BACK[w]!;
         const at = showA ? K.secret - 6 + i * 2 : K.odds + i * 4;
         const lose = won && pick === 'leo';
-        return <Bubble key={w + (showA ? 'a' : 'b')} text={pick === 'leo' ? 'LEO' : 'MAYA'} bg={lose ? '#ff4d6d' : pick === 'leo' ? colors.pink : colors.cyan} fg={pick === 'leo' || lose ? '#ffffff' : '#170530'} pos={seatOf(w).add(V(0, 2.95, 0))} s={sp(at, 8)} scale={0.62} px={100} w={380} />;
+        return <Bubble key={w + (showA ? 'a' : 'b')} text={pick === 'leo' ? 'LEO' : 'MAYA'} bg={lose ? '#ff4d6d' : pick === 'leo' ? colors.pink : colors.cyan} fg={pick === 'leo' || lose ? '#ffffff' : '#170530'} pos={seatOf(w).add(V(0, 2.95, 0))} s={sp(at, 8)} scale={1.0} px={100} w={380} />;
       })}
       {won && <Halo pos={STAGE.maya.clone().add(V(0, 2.3, -0.3))} color="#FFC23D" size={4 * sp(K.win, 10)} o={0.7} />}
       {won && (['maya', 'priya'] as Who[]).map((w, i) => <Bubble key={w} text="×3" bg="#FFC23D" fg="#170530" pos={(w === 'maya' ? STAGE.maya.clone() : seatOf('priya')).add(V(0, 3.9, 0))} s={sp(K.win + i * 4, 8)} scale={0.95} px={170} />)}
@@ -136,9 +136,9 @@ const Scene: React.FC = () => {
 const TypedCard: React.FC = () => {
   const f = useCurrentFrame();
   const text = 'Who can balance a full cup on their head the longest?';
-  if (f < K.host + 6 || f >= K.show) return null;
-  const n = Math.round(L(f, K.host + 12, K.card + 34, 0, text.length));
-  const s = Math.min(1, (f - K.host - 6) / 6) * L(f, K.show - 6, K.show, 1, 0);
+  if (f < K.host + 6 || f >= K.third) return null;
+  const n = Math.round(L(f, K.host + 12, K.card + 26, 0, text.length));
+  const s = Math.min(1, (f - K.host - 6) / 6) * L(f, K.third - 6, K.third, 1, 0);
   return (
     <div style={{ position: 'absolute', left: 110, width: 860, top: 430, opacity: s, transform: `scale(${0.9 + 0.1 * s})` }}>
       <div style={{ background: '#F0C868', borderRadius: 40, padding: '30px 40px', border: '6px solid #8a6a1c', boxShadow: '0 14px 0 #8a6a1c' }}>
@@ -159,7 +159,7 @@ const NameBox: React.FC<{ from: number; to: number; text: string; bg: string }> 
   const f = useCurrentFrame();
   if (f < from || f >= to) return null;
   const o = Math.min(1, (f - from) / 5) * L(f, to - 5, to, 1, 0);
-  return <div style={{ position: 'absolute', left: 540, top: 1230, transform: `translateX(-50%) scale(${0.8 + 0.2 * o})`, opacity: o, background: bg, color: colors.ink, fontFamily: fonts.display, fontWeight: 800, fontSize: 84, padding: '8px 46px', borderRadius: 22, border: '6px solid #170530' }}>{text}</div>;
+  return <div style={{ position: 'absolute', left: 540, top: 300, transform: `translateX(-50%) scale(${0.8 + 0.2 * o})`, opacity: o, background: bg, color: colors.ink, fontFamily: fonts.display, fontWeight: 800, fontSize: 84, padding: '8px 46px', borderRadius: 22, border: '6px solid #170530' }}>{text}</div>;
 };
 
 export const U15SecretOdds: React.FC = () => {
@@ -185,9 +185,9 @@ export const U15SecretOdds: React.FC = () => {
       <NameBox from={K.show + 4} to={MAYA_AT - 2} text="LEO" bg="#FF6B2C" />
       <NameBox from={MAYA_AT + 2} to={K.odds - 2} text="MAYA" bg="#5FD38A" />
       <Wash at={LEO_FALL + 2} len={18} color="#ff2d2d" />
-      <Stamp from={LEO_FALL + 4} to={MAYA_AT - 2} text="TOTAL DISASTER" bg="#ff4d6d" fg="#ffffff" y={420} size={76} rot={-4} edge="#6b0a26" glow="rgba(255,60,90,0.5)" />
+      <Stamp from={LEO_FALL + 4} to={MAYA_AT - 2} text="TOTAL DISASTER" bg="#ff4d6d" fg="#ffffff" y={480} size={76} rot={-4} edge="#6b0a26" glow="rgba(255,60,90,0.5)" />
       <Wash at={K.odds - 40} len={34} color="#2ee86b" />
-      <Stamp from={K.odds - 38} to={K.odds - 2} text="ABSOLUTELY FLAWLESS" bg="#5FD38A" fg={colors.ink} y={420} size={66} rot={3} edge="#145a2c" glow="rgba(60,230,120,0.5)" />
+      <Stamp from={K.odds - 38} to={K.odds - 2} text="ABSOLUTELY FLAWLESS" bg="#5FD38A" fg={colors.ink} y={480} size={66} rot={3} edge="#145a2c" glow="rgba(60,230,120,0.5)" />
       <Stamp from={K.odds + 4} to={K.win} text="👀 THE BETS FROM SECOND 2" bg="#ffffff" fg={colors.ink} y={330} size={52} rot={-2} edge="#000" />
       <Wash at={K.win} len={30} color="#2ee86b" />
       <Flash at={K.win} len={8} max={0.5} color="#FFC23D" />
