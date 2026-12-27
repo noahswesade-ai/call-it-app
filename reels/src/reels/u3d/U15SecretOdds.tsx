@@ -13,7 +13,7 @@ import { colors, fonts } from '../../brand/theme';
 import TL_U15 from '../uU15_timeline.json';
 import { Armchair, BetBar, Bubble, CamRig, Confetti, Cup, Flash, Glowy, Halo, L, OneWord, Stamp, Sx, useSp, V, Vignette, wAt, type Eyes, type Key, type TL, type Who } from './kit3d';
 
-const FIX: Record<string, string> = {};
+const FIX: Record<string, string> = { '3': 'Three', '4': 'four', 'for': 'For', 'you,': 'you…', 'Underdog,': 'Underdog.' };
 const raw = TL_U15 as TL;
 const t: TL = { ...raw, words: raw.words.map((w) => (FIX[w.w] ? { ...w, w: FIX[w.w] } : w)) };
 export const U15_ID = 'U15-SecretOdds';

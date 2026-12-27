@@ -12,7 +12,7 @@ import { colors, fonts } from '../../brand/theme';
 import TL_U16 from '../uU16_timeline.json';
 import { Armchair, BetBar, Bubble, CamRig, Card, Confetti, Crack, Cup, Dashes, Flash, Glowy, Halo, L, OneWord, Phone, Stamp, Sx, useSp, V, Vignette, wAt, type Eyes, type Key, type TL, type Who } from './kit3d';
 
-const FIX: Record<string, string> = {};
+const FIX: Record<string, string> = { O: '¡Oh!', pulso: 'Pulso:', 'tres.': '¡tres!', triple: '¡triple', 'Underdog,': 'Underdog.', 'reto,': 'reto.', 'enfrentan,': 'enfrentan.' };
 const raw = TL_U16 as TL;
 const t: TL = { ...raw, words: raw.words.map((w) => (FIX[w.w] ? { ...w, w: FIX[w.w] } : w)) };
 export const U16_ID = 'U16-EstaNoche-LA';
@@ -23,10 +23,10 @@ const K = {
   oh: v.r1, casa: wAt(t, 'r1', 'casa'), apostar: wAt(t, 'r1', 'apostar'),
   tragos: v.r2,
   abro: v.r3, unen: wAt(t, 'r3', 'unen'), listo: wAt(t, 'r3', 'listo.'),
-  reto: v.r4, pulso: wAt(t, 'r4', 'Pulso:'),
+  reto: v.r4, pulso: wAt(t, 'r4', 'pulso'),
   apuestas: v.r5, secreto: wAt(t, 'r5', 'secreto.'),
   tercio: v.r6, underdog: wAt(t, 'r6', 'underdog.'),
-  ganas: v.r7, triple: wAt(t, 'r7', '¡Triple'), beben: wAt(t, 'r7', 'beben.'),
+  ganas: v.r7, triple: wAt(t, 'r7', 'triple'), beben: wAt(t, 'r7', 'beben.'),
   luces: v.r8, doble: wAt(t, 'r8', 'doble.'),
   amigo: v.r9, confianza: wAt(t, 'r9', 'confianza'),
   sofa: v.r10,
@@ -218,7 +218,7 @@ export const U16EstaNoche: React.FC = () => {
       <Crack at={K.confianza + 10} len={10} />
       <Stamp from={K.sofa + 4} to={END} text="el mismo sofá 🛋️" bg="#ffffff" fg={colors.ink} y={700} size={58} rot={-3} edge="#000" />
       <Stamp from={K.sofa + 24} to={END} text="las mismas risas 😂" bg="#FFC23D" fg={colors.ink} y={830} size={58} rot={3} edge="#000" />
-      <OneWord t={t} y={subY} until={END} size={72} gold={['casa…', 'amigos.', 'tragos.', 'listo.', 'tres!', 'secreto.', 'underdog.', '¡Triple', 'beben.', 'doble.', 'confianza', 'risas.']} />
+      <OneWord t={t} y={subY} until={END} size={72} gold={['casa', 'amigos.', 'tragos.', 'listo.', '¡tres!', 'secreto.', 'underdog.', '¡triple', 'beben.', 'doble.', 'confianza', 'risas.']} />
       <EndCard at={END} question="¿A quién invitas a jugar esta noche? Etiquétalo 👇" seed="u16-end" glow="#442680" lang="la" audience="dual" qpx={56} />
       <Stamp from={END + 20} to={t.total + 1} text="GRATIS" y={600} x={860} size={60} rot={14} pad="8px 26px" />
 

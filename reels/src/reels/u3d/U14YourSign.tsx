@@ -12,7 +12,7 @@ import { colors, fonts } from '../../brand/theme';
 import TL_U14 from '../uU14_timeline.json';
 import { Armchair, BetBar, Bubble, CamRig, Card, Confetti, Cup, Dashes, Flash, Glowy, Halo, L, OneWord, RealPhone, Stamp, Sx, useSp, V, Vignette, wAt, type Eyes, type Key, type TL, type Who } from './kit3d';
 
-const FIX: Record<string, string> = {};
+const FIX: Record<string, string> = { "You're": 'Your', signed: 'sign', 'phone,': 'phone.', 'points,': 'points…', 'First,': 'First', 'Underdog,': 'Underdog.' };
 const raw = TL_U14 as TL;
 const t: TL = { ...raw, words: raw.words.map((w) => (FIX[w.w] ? { ...w, w: FIX[w.w] } : w)) };
 export const U14_ID = 'U14-YourSign';
@@ -36,16 +36,18 @@ const WALL = '#DDD6EE', FLOOR = '#C9A57A';
 const SOFA: Partial<Record<Who, number>> = { kai: -1.8, leo: -0.6, maya: 0.6, ava: 1.8 };
 const STAND: Partial<Record<Who, THREE_V>> = {};
 type THREE_V = ReturnType<typeof V>;
+let NOW = 0; // current frame, set by Scene (the host stands by the TV in set-up A)
 const posOf = (w: Who): THREE_V => {
   if (SOFA[w] !== undefined) return V(SOFA[w]!, 0, 0.1);
-  return ({ sam: V(2.15, 0, 2.6), priya: V(-2.15, 0, 2.6), zoe: V(1.2, 0, -1.0) } as Record<string, THREE_V>)[w];
+  if (w === 'sam' && NOW < K.hold) return V(-1.85, 0, 4.6);
+  return ({ sam: V(2.15, 0, 2.6), priya: V(-2.15, 0, 2.6), zoe: V(-1.2, 0, -1.0) } as Record<string, THREE_V>)[w];
 };
 const ALL: Who[] = ['kai', 'leo', 'maya', 'ava', 'sam', 'priya', 'zoe'];
 const DOUBTERS: Who[] = ['sam', 'priya', 'kai', 'ava'];
 void STAND;
 
 // two set-ups with hard cuts: A = from behind the sofa toward the TV wall; B = from the TV toward the sofa
-const A = { p: V(0.4, 3.0, -4.6), t: V(0.3, 2.7, 6) };
+const A = { p: V(-0.3, 5.6, -3.2), t: V(-0.6, 2.6, 6) };
 const B = { p: V(0, 2.7, 9.4), t: V(0, 1.45, 0.6) };
 const B2 = { p: V(0.2, 2.2, 6.4), t: V(0.1, 1.6, 0.2) }; // closer on the duel
 const cut = (keys: Key[], at: number, to: { p: THREE_V; t: THREE_V }, fov = 50) => { keys.push([at - 1, keys[keys.length - 1][1], keys[keys.length - 1][2], keys[keys.length - 1][3]]); keys.push([at, to.p, to.t, fov]); };
@@ -53,6 +55,7 @@ const camKeys = (): Key[] => {
   const k: Key[] = [[0, A.p, A.t, 50]];
   cut(k, K.hold, B);
   cut(k, K.back, B2, 48);
+  cut(k, K.crack, B);
   cut(k, K.triple, B);
   k.push([t.total, B.p.clone().add(V(0, 0.2, 0.6)), B.t, 50]);
   return k;
@@ -62,6 +65,7 @@ const phonePov = (f: number) => f >= K.bets && f < K.back;
 
 const Scene: React.FC = () => {
   const f = useCurrentFrame();
+  NOW = f;
   const sp = useSp();
   const won = f >= K.triple;
   const leoCracks = K.crack + 14;
@@ -97,7 +101,7 @@ const Scene: React.FC = () => {
         const p = posOf(w);
         const seated = SOFA[w] !== undefined;
         // host faces the TV in set-up A, the sofa otherwise
-        const ry = w === 'sam' && inA(f) ? 0.5 : seated ? 0 : Math.atan2(-p.x, -p.z + 0.6);
+        const ry = w === 'sam' && inA(f) ? Math.PI + 0.35 : seated ? 0 : Math.atan2(-p.x, -p.z + 0.6);
         const tease = f >= K.crack && f < K.triple && DOUBTERS.includes(w) ? Math.abs(Math.sin(f / 3.5 + i)) * 0.35 : 0;
         const cheer = won ? Math.abs(Math.sin(f / 5 + i)) * (w === 'maya' || w === 'zoe' ? 0.45 : 0.15) : 0;
         const hype = f < K.spin + 10 ? Math.abs(Math.sin(f / 5 + i)) * 0.12 : 0;
@@ -110,7 +114,7 @@ const Scene: React.FC = () => {
         );
       })}
       {/* the host's remote, arm up toward the TV */}
-      {f < K.hold && <mesh position={[2.15 + 0.35, 2.15, 2.6 + 0.55]} rotation={[0.9, 0.5, 0]}><boxGeometry args={[0.09, 0.42, 0.06]} /><meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.25} /></mesh>}
+      {f < K.hold && <mesh position={[-1.85 + 0.55, 1.45 + Math.abs(Math.sin(f / 6)) * 0.08, 4.6 - 0.35]} rotation={[0.5, 0, -0.3]}><boxGeometry args={[0.09, 0.42, 0.06]} /><meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.25} /></mesh>}
       {/* cups: mouthfuls held */}
       {f >= K.hold && f < K.triple + 30 && (['leo', 'maya'] as Who[]).map((w) => <Cup key={w} pos={posOf(w).add(V(w === 'leo' ? -0.45 : 0.45, 1.55, 0.45))} tilt={f < K.laugh ? -0.9 : 0} s={sp(K.hold + 4, 9) * 1.1} />)}
       {f >= K.laugh && f < K.triple && (['leo', 'maya'] as Who[]).map((w) => <Bubble key={w} text={w === 'leo' && f >= leoCracks ? 'PFFT 💦' : '🤐'} bg={w === 'leo' && f >= leoCracks ? '#ffffff' : 'transparent'} fg="#170530" pos={posOf(w).add(V(0, 3.05, 0.2))} s={sp(K.laugh, 9)} scale={w === 'leo' && f >= leoCracks ? 0.7 : 0.9} px={120} tail={false} w={360} />)}
@@ -163,7 +167,7 @@ export const U14YourSign: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: WALL }}>
       {f < END + 20 && (
-        <ThreeCanvas width={width} height={height} camera={{ fov: 50, position: [0.4, 3.0, -4.6], near: 0.1, far: 80 }} gl={{ antialias: true }}>
+        <ThreeCanvas width={width} height={height} camera={{ fov: 50, position: [-0.3, 5.6, -3.2], near: 0.1, far: 80 }} gl={{ antialias: true }}>
           <Scene />
         </ThreeCanvas>
       )}
