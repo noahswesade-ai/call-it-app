@@ -63,6 +63,9 @@ const LOCAL_ACCOUNTS = 'underdog.localAccounts.v1';
 const LOCAL_SESSION = `underdog.localSession.v1${PROFILE_KEY.slice('callit.profile.v1'.length)}`;
 type LocalAccount = { id: string; hash: string; data?: Partial<Profile> };
 
+/** Set from log-in until the account's saved profile has arrived, even if the app is closed in between. */
+const PULL_KEY = `underdog.pull.v1${PROFILE_KEY.slice('callit.profile.v1'.length)}`;
+
 async function readLocal(): Promise<Record<string, LocalAccount>> {
   try {
     return JSON.parse((await AsyncStorage.getItem(LOCAL_ACCOUNTS)) ?? '{}');
@@ -153,6 +156,9 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         // has expired, the saved login is still used; it refreshes once back online.
         const { data } = await sb.auth.getSession().catch(() => ({ data: { session: null } }));
         const u = data.session?.user ?? (await savedSessionUser());
+        // Closed before the saved profile arrived last time: fetch it now, before saving anything.
+        const waiting = !!u && (await AsyncStorage.getItem(PULL_KEY).catch(() => null)) === u.id;
+        if (waiting) pendingPull.current = true;
         if (!cancelled && u) setUser({ id: u.id, email: u.email ?? '' });
         sb.auth.onAuthStateChange((event, session) => {
           const su = session?.user;
@@ -172,7 +178,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       }
       if (!cancelled) {
         // Same phone as last time: its profile is the newest copy, so it's what gets saved.
-        setSynced(true);
+        if (!pendingPull.current) setSynced(true);
         setLoaded(true);
       }
     })().catch(() => setLoaded(true));
@@ -184,7 +190,8 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   const loadSaved = useCallback(
     async (u: AccountUser): Promise<Partial<Profile> | undefined> => {
       if (mode === 'cloud') {
-        const { data } = await getSupabase()!.from('profile_data').select('data').eq('user_id', u.id).maybeSingle();
+        const { data, error } = await getSupabase()!.from('profile_data').select('data').eq('user_id', u.id).maybeSingle();
+        if (error) throw new Error(error.message);
         const d = (data?.data ?? undefined) as Partial<Profile> | undefined;
         return d && Object.keys(d).length ? d : undefined;
       }
@@ -217,14 +224,32 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!user || !pendingPull.current || !profileLoaded) return;
     pendingPull.current = false;
+    let cancelled = false;
     (async () => {
-      const saved = await loadSaved(user).catch(() => undefined);
+      await AsyncStorage.setItem(PULL_KEY, user.id).catch(() => {});
+      // "Couldn't load it" is not "there's nothing saved": keep trying, and save nothing until
+      // it's here, or a bad connection at log-in would replace the account with an empty profile.
+      let saved: Partial<Profile> | undefined;
+      for (let wait = 1000; ; wait = Math.min(wait * 2, 30_000)) {
+        try {
+          saved = await loadSaved(user);
+          break;
+        } catch {
+          await new Promise((r) => setTimeout(r, wait));
+        }
+        if (cancelled) return;
+      }
+      if (cancelled) return;
       if (saved) replaceProfile({ ...profile, ...saved, soundOn: profile.soundOn, hapticsOn: profile.hapticsOn } as Profile);
       else await save(user, profile).catch(() => {});
+      await AsyncStorage.removeItem(PULL_KEY).catch(() => {});
       setSynced(true);
     })();
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, profileLoaded]);
+  }, [user?.id, profileLoaded]);
 
   // ----- While logged in: keep the account's copy up to date (debounced) -----
   useEffect(() => {
@@ -348,14 +373,14 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   );
 
   const logOut = useCallback(async () => {
-    if (user) await save(user, profile).catch(() => {});
+    if (user && synced) await save(user, profile).catch(() => {});
     selfLogout.current = true;
     if (mode === 'cloud') await getSupabase()!.auth.signOut().catch(() => {});
     else await AsyncStorage.removeItem(LOCAL_SESSION);
     setUser(null);
     // The account keeps its profile; this phone starts again as a guest.
     resetProfile();
-  }, [mode, user, profile, save, resetProfile]);
+  }, [mode, user, synced, profile, save, resetProfile]);
 
   const deleteAccount = useCallback(async (): Promise<AuthResult> => {
     if (!user) return { ok: false, error: 'Not logged in.' };

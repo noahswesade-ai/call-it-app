@@ -1,7 +1,7 @@
 import type { GameState } from '@/game/engine';
 
 /**
- * Which of two game states is newer? Phones receive states over several relay servers,
+ * Which of two game states is newer? Phones receive states over the internet,
  * so updates can arrive late, twice, out of order, or as an old "retained" copy after a
  * reconnect. Every state carries (epoch, rev):
  *  - epoch goes up whenever hosting moves to another phone,

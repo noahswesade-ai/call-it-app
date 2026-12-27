@@ -23,12 +23,27 @@ function clip(s, n) {
   return s.length > n ? s.slice(0, n) + '…' : s;
 }
 
+/**
+ * The address is public (the app and website send to it), so cap how much it accepts: anyone
+ * trying to flood the doc or your inbox stops at this many an hour.
+ */
+const MAX_PER_HOUR = { bug: 60, report: 30, creator: 20 };
+function tooMany(kind) {
+  const cache = CacheService.getScriptCache();
+  const key = kind + ':' + Math.floor(Date.now() / 3600000);
+  const n = Number(cache.get(key) || 0) + 1;
+  cache.put(key, String(n), 3700);
+  return n > MAX_PER_HOUR[kind];
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
+    if (!e || !e.postData || e.postData.contents.length > 20000) return ContentService.createTextOutput('too long');
     const r = JSON.parse(e.postData.contents || '{}');
     if (!r.text || String(r.text).trim().length < 2) return ContentService.createTextOutput('empty');
+    if (tooMany(r.kind === 'report' || r.kind === 'creator' ? r.kind : 'bug')) return ContentService.createTextOutput('busy');
     if (r.kind === 'report') return playerReport(r);
     if (r.kind === 'creator') return creatorApplication(r);
     const body = DocumentApp.openById(DOC_ID).getTab(TAB_ID).asDocumentTab().getBody();
@@ -88,7 +103,7 @@ function creatorApplication(r) {
   if (owner) {
     MailApp.sendEmail({
       to: owner,
-      replyTo: String(f.email || '').indexOf('@') > 0 ? String(f.email) : owner,
+      replyTo: /^[^\s@,;<>]+@[^\s@,;<>]+$/.test(String(f.email || '')) ? String(f.email) : owner,
       subject: '🎬 Underdog creator application: ' + clip(f.handle, 40) + ' (' + clip(f.platform, 20) + ', ' + clip(f.followers, 30) + ')',
       body: clip(r.text, 4000) + '\n\nReceived: ' + when + '\nAll applications: https://docs.google.com/document/d/' + DOC_ID + '/edit?tab=' + CREATORS_TAB_ID + '\n(Reply to this email to answer the applicant.)',
     });

@@ -9,7 +9,6 @@
       "env": {
         "EXPO_PUBLIC_SUPABASE_URL": "https://bzvpxbbamtfghropxwnv.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_1kDZNG8bbigLtqzn_VOXmw_2mksAgzn",
-        "EXPO_PUBLIC_RELAY_URL": "wss://broker.hivemq.com:8884/mqtt,wss://test.mosquitto.org:8081",
         "EXPO_PUBLIC_BUG_REPORT_URL": "https://script.google.com/macros/s/AKfycbwfnbYwBWbYP5NG3fmd4ljJc2V6g9qsU0Xeatb6cX-8Rb9WWmYdJy7NeuqAYC0EJxZT/exec"
       }
     },

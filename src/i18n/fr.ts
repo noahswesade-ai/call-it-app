@@ -4,6 +4,7 @@ import type { Strings } from './en';
 /** French (informal "tu", as is usual for party games). Mode names Party/Spicy stay as brand names. */
 export const fr: Strings = {
   'common.back': '← Retour',
+  'root.again': 'Réessayer',
   'common.done': 'Terminé',
   'common.cancel': 'Annuler',
   'common.close': 'Fermer',

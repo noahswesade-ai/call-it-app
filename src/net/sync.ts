@@ -18,9 +18,12 @@ export type SyncMessage =
 type Loose = Record<string, unknown>;
 const same = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
 
-/** The bank is large and only the host needs it, so it never leaves the host's phone. */
+/**
+ * The bank and everyone's "already seen" list are large and only the host needs them, so they
+ * never leave the host's phone. A phone that takes over uses its own (see becomeHost).
+ */
 export function publishable(state: GameState): GameState {
-  return { ...state, bank: [] };
+  return { ...state, bank: [], usedQuestions: [] };
 }
 
 export function fullMessage(state: GameState, sentAt: number): SyncMessage {
@@ -40,7 +43,7 @@ export function diffMessage(prev: GameState, next: GameState, sentAt: number): S
   const add: Record<string, unknown[]> = {};
   const del: string[] = [];
   for (const k of Object.keys(b)) {
-    if (k === 'bank' || k === 'rev' || a[k] === b[k]) continue;
+    if (k === 'bank' || k === 'usedQuestions' || k === 'rev' || a[k] === b[k]) continue;
     if (b[k] === undefined) {
       if (a[k] !== undefined) del.push(k);
       continue;

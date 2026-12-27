@@ -9,7 +9,8 @@
 #   SITE_BASE=/underdog-site bash tools/build-website.sh
 set -euo pipefail
 SITE_BASE="${SITE_BASE:-}"
-RELAY="wss://broker.hivemq.com:8884/mqtt,wss://test.mosquitto.org:8081"
+# Game rooms run through our Supabase project (address and public key are in eas.json).
+eval "$(node -p "const e=require('./eas.json').build.base.env; ['EXPO_PUBLIC_SUPABASE_URL','EXPO_PUBLIC_SUPABASE_ANON_KEY'].map(k=>'export '+k+'='+JSON.stringify(e[k])).join('\n')")"
 BUG_URL="$(cat tools/bug-report-url.txt 2>/dev/null || true)"
 # The App Store link, read from website/assets/js/config.js so it's set in one place.
 APP_STORE_URL="$(sed -n "s/^ *appStoreUrl: *'\(.*\)',.*/\1/p" website/assets/js/config.js)"
@@ -22,7 +23,7 @@ rm -f dist-site/README.md
 
 echo "▶ Building the guest-only game for /play/app/…"
 rm -rf dist-game
-EXPO_BASE_URL="$SITE_BASE/play/app" EXPO_PUBLIC_WEB_GUEST=1 EXPO_PUBLIC_RELAY_URL="$RELAY" \
+EXPO_BASE_URL="$SITE_BASE/play/app" EXPO_PUBLIC_WEB_GUEST=1 \
   EXPO_PUBLIC_BUG_REPORT_URL="$BUG_URL" EXPO_PUBLIC_APP_STORE_URL="$APP_STORE_URL" \
   EXPO_PUBLIC_WEB_URL="$SITE_BASE" \
   npx expo export -p web --output-dir dist-game >/dev/null
@@ -55,6 +56,16 @@ rm -rf dist-game
 } > dist-site/_redirects
 printf '{ "rewrites": [ { "source": "%s/play/app/:path*", "destination": "%s/play/app/index.html" } ] }\n' "$SITE_BASE" "$SITE_BASE" > dist-site/vercel.json
 cp dist-site/play/app/index.html dist-site/404.html
+# Browser protections (Netlify and Cloudflare Pages): other sites can't put ours in a frame,
+# files are never guessed to be another type, and addresses with codes aren't passed on.
+cat > dist-site/_headers <<'HEADERS'
+/*
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+HEADERS
 touch dist-site/.nojekyll
 if find dist-site -type d -name node_modules | grep -q .; then echo "❌ A node_modules folder is still in dist-site/: hosts will skip it."; exit 1; fi
 echo "✅ Built dist-site/ ($(du -sh dist-site | cut -f1)). Preview: node tools/serve-site.mjs"

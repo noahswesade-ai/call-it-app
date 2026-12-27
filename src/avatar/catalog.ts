@@ -170,7 +170,7 @@ export function randomStarterAvatar(rng: () => number = Math.random): AvatarLoad
 
 /** Repairs a saved loadout from an older version of the app (old animals, colors, slots). */
 export function sanitizeLoadout(l: Partial<AvatarLoadout> & Record<string, unknown>): AvatarLoadout {
-  const out: AvatarLoadout = { animal: ANIMAL_BY_ID[l.animal as string] ? (l.animal as string) : 'dog' };
+  const out: AvatarLoadout = { animal: Object.hasOwn(ANIMAL_BY_ID, String(l.animal)) ? (l.animal as string) : 'dog' };
   for (const slot of SLOTS) {
     const id = l[slot] as string | undefined;
     if (id && ACCESSORY_BY_ID[id]?.slot === slot) out[slot] = id;

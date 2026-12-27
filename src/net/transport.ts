@@ -15,10 +15,12 @@ export type StateMessage = SyncMessage;
 export interface ActionMessage {
   action: Action;
   from: string;
+  /** The round and screen the sender was looking at (stepKey in guard.ts). */
+  at?: string;
 }
 
 export interface RoomTransport {
-  readonly kind: 'supabase' | 'relay' | 'broadcast';
+  readonly kind: 'supabase' | 'broadcast';
   publishState(msg: StateMessage): void;
   sendAction(msg: ActionMessage): void;
   /** Guests call this to ask the host to re-send the state (on join / reconnect). */

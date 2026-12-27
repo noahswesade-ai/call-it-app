@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { t } from '@/i18n';
 import { StyleSheet, Text, View } from 'react-native';
 import { Pressable } from '@/ui/Press';
@@ -35,21 +35,25 @@ export function AdBreak({
   doneIcon?: IconName;
 }) {
   const [left, setLeft] = useState(SKIP_AFTER);
+  // The room redraws while the ad is up and hands over a new onDone each time; the ad must
+  // still be shown exactly once.
+  const doneRef = useRef(onDone);
+  doneRef.current = onDone;
   // The website's guest version has no ads.
   useEffect(() => {
-    if (WEB_GUEST) onDone();
-  }, [onDone]);
+    if (WEB_GUEST) doneRef.current();
+  }, []);
 
   useEffect(() => {
     if (!adsLive() || WEB_GUEST) return;
     let done = false;
     void showEndOfGameAd().finally(() => {
-      if (!done) onDone();
+      if (!done) doneRef.current();
     });
     return () => {
       done = true;
     };
-  }, [onDone]);
+  }, []);
 
   useEffect(() => {
     if (adsLive() || left <= 0) return;

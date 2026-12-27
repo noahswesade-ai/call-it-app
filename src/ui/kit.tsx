@@ -90,7 +90,9 @@ export function Screen({
         )}
         {footer ? (
           <View style={styles.footer} pointerEvents="box-none">
-            {footer}
+            <View style={styles.footerInner} pointerEvents="box-none">
+              {footer}
+            </View>
           </View>
         ) : null}
       </SafeAreaView>
@@ -103,6 +105,9 @@ export function Screen({
   );
 }
 
+/** Widest the content column gets (tablets). */
+const CONTENT_MAX = 560;
+
 /**
  * Lays content out at full phone height and, if it's taller than the screen, scales
  * it down so everything is visible at once. No page ever needs scrolling.
@@ -111,17 +116,27 @@ export function Screen({
  */
 export function AutoFit({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
   // Start from an estimate so the screen draws instantly; the real height arrives via onLayout.
-  const estimate = useScreenSize().height - 90;
-  const [avail, setAvail] = React.useState(estimate);
+  const screen = useScreenSize();
+  const [avail, setAvail] = React.useState(screen.height - 90);
+  // On an iPad the content is a centred column. (An absolutely placed view ignores alignSelf,
+  // so it would stick to the left edge.)
+  const [width, setWidth] = React.useState(screen.width);
+  const side = Math.max(0, (width - CONTENT_MAX) / 2);
   const [natural, setNatural] = React.useState(0);
   const scale = avail > 0 && natural > avail + 1 ? avail / natural : 1;
   return (
-    <View style={{ flex: 1, overflow: 'hidden' }} onLayout={(e) => setAvail(e.nativeEvent.layout.height)}>
+    <View
+      style={{ flex: 1, overflow: 'hidden' }}
+      onLayout={(e) => {
+        setAvail(e.nativeEvent.layout.height);
+        setWidth(e.nativeEvent.layout.width);
+      }}
+    >
       {avail > 0 && (
         <View
           style={[
             styles.content,
-            { minHeight: avail, position: 'absolute', top: 0, left: 0, right: 0, transform: scale === 1 ? [] : [{ scaleX: scale }, { scaleY: scale }], transformOrigin: 'top' },
+            { minHeight: avail, position: 'absolute', top: 0, left: side, right: side, transform: scale === 1 ? [] : [{ scaleX: scale }, { scaleY: scale }], transformOrigin: 'top' },
             style,
           ]}
           onLayout={(e) => setNatural(e.nativeEvent.layout.height)}
@@ -428,8 +443,9 @@ export function Segmented<T extends string | number>({
 }
 
 const styles = StyleSheet.create({
-  footer: { position: 'absolute', left: 0, right: 0, bottom: 22, paddingHorizontal: 18, maxWidth: 560, width: '100%', alignSelf: 'center' },
-  content: { padding: 18, gap: 14, maxWidth: 560, width: '100%', alignSelf: 'center' },
+  footer: { position: 'absolute', left: 0, right: 0, bottom: 22, alignItems: 'center' },
+  footerInner: { width: '100%', maxWidth: CONTENT_MAX, paddingHorizontal: 18 },
+  content: { padding: 18, gap: 14, maxWidth: CONTENT_MAX, width: '100%', alignSelf: 'center' },
   lip: {},
   stickerWrap: { position: 'absolute', top: -12, right: -6, transform: [{ rotate: '8deg' }] },
   sticker: {

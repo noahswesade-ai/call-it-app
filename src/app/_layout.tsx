@@ -3,7 +3,7 @@ import { PlusJakartaSans_500Medium, PlusJakartaSans_600SemiBold, PlusJakartaSans
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Platform, Text, View, useWindowDimensions } from 'react-native';
+import { Platform, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ProfileProvider } from '@/state/profile';
 import { AccountProvider } from '@/state/account';
@@ -15,7 +15,7 @@ import { Logo } from '@/ui/Logo';
 import { BugReportButton } from '@/ui/BugReport';
 import { GiftNotice } from '@/ui/GiftNotice';
 import { Notifications } from '@/ui/Notifications';
-import { I18nProvider } from '@/i18n';
+import { I18nProvider, t } from '@/i18n';
 import { WEB_GUEST } from '@/state/webGuest';
 import { PremiumNudges, UpgradeButton } from '@/monetize/PremiumNudges';
 
@@ -48,6 +48,19 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
         {children}
       </View>
       {WEB_GUEST ? null : <Text style={{ position: 'absolute', bottom: 8, color: '#6E5A99', fontSize: 12 }}>Phone preview · 390 wide</Text>}
+    </View>
+  );
+}
+
+/** Last resort if any screen crashes: never a blank page, and one tap starts again. */
+export function ErrorBoundary({ retry }: { error: Error; retry: () => Promise<void> }) {
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.bgBottom, alignItems: 'center', justifyContent: 'center', gap: 20, padding: 24 }}>
+      <Logo width={160} />
+      <Text style={{ color: colors.white, fontSize: 20, fontWeight: '700', textAlign: 'center' }}>{t('room.oops')}</Text>
+      <Pressable accessibilityRole="button" onPress={() => void retry()} style={{ backgroundColor: colors.gold, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 28 }}>
+        <Text style={{ color: colors.ink, fontSize: 18, fontWeight: '800' }}>{t('root.again')}</Text>
+      </Pressable>
     </View>
   );
 }

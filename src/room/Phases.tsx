@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Haptics } from '@/ui/prefs';
-import { AnimalAvatar } from '@/avatar/AnimalAvatar';
+import { AnimalAvatar, hatRise } from '@/avatar/AnimalAvatar';
 import { CATEGORY_BY_ID, DIFFICULTY_LABEL } from '@/content/categories';
 import { wheelSlices } from '@/content/picker';
 import { actingHostId, bettingMs, canRegen, currentUnderdog, DURATIONS, FREE_REGENS, host, isFinalRound, pendingBettors, rankings, type GameState } from '@/game/engine';
@@ -652,7 +652,8 @@ export function BetsReveal({ state }: { state: GameState }) {
     <View style={styles.stage}>
       <RoundHeader state={state} />
       <Slam text={t('ph.roomSpoken')} size={34} />
-      <Row style={{ alignItems: 'flex-start', gap: 10 }}>
+      {/* Room for tall hats, which stick out above the avatar. */}
+      <Row style={{ alignItems: 'flex-start', gap: 10, marginTop: 18 }}>
         {(['A', 'B'] as const).map((p, i) => {
           const color = p === 'A' ? A_COLOR : B_COLOR;
           const backers = side(p);
@@ -758,7 +759,7 @@ export function howToWin(state: GameState, actingName: string): { icon: string; 
 /** Puts the subject's name into a Know Your Friends prompt. With no name (never expected),
  * it still reads as English: "What is your friend’s middle name?". */
 export function fillSubject(prompt: string, name: string | undefined): string {
-  return prompt.replace(/\{S\}/g, name ?? t('game.yourFriend'));
+  return prompt.replace(/\{S\}/g, () => name ?? t('game.yourFriend'));
 }
 
 const isChallengeType = (state: GameState) => state.round!.question.type === 'HOST_JUDGED';
@@ -820,6 +821,8 @@ export function Challenge({ state, intro, ruleRef }: { state: GameState; intro: 
     dispatch({ type: 'judge', by: myId, outcome, now: Date.now() });
   };
   const [a, b] = r.challengers;
+  // Tall hats get their own room, so they never cover the category line above.
+  const hatRoom = Math.max(0, ...[a, b].map((id) => hatRise(playerById(state, id)?.avatar ?? { animal: 'dog' }))) * (isChallenger ? 72 : 64);
   return (
     <View style={{ flexGrow: 1 }}>
     <View style={{ gap: 14 }}>
@@ -828,7 +831,7 @@ export function Challenge({ state, intro, ruleRef }: { state: GameState; intro: 
     </View>
     {/* Hidden (but laid out, so the big card knows where to land) while the instructions are up. */}
     <View key={intro ? 'intro' : 'play'} style={{ gap: 14, marginTop: 14, opacity: intro ? 0 : 1 }} pointerEvents={intro ? 'none' : 'auto'} accessibilityElementsHidden={intro} importantForAccessibility={intro ? 'no-hide-descendants' : 'auto'}>
-      <Row style={{ justifyContent: 'center', gap: 6 }}>
+      <Row style={{ justifyContent: 'center', gap: 6, marginTop: hatRoom }}>
         <SlideIn from="left" style={{ alignItems: 'center', gap: 4 }}>
           <PlayerBadge player={playerById(state, a)} size={isChallenger ? 72 : 64} color={A_COLOR} bob mood={dog === 'A' ? 'defiant' : 'neutral'} />
           {dog === 'A' && <UnderdogTag mode={state.settings.mode} final={isFinalRound(state)} />}
@@ -1199,7 +1202,7 @@ export function Result({ state }: { state: GameState }) {
             <Row style={{ justifyContent: 'center' }}>
               {r.challengers.map((id, i) => (
                 <PopIn key={id} delay={i * 150}>
-                  <AnimalAvatar avatar={playerById(state, id)!.avatar} size={100} mood="nervous" />
+                  <AnimalAvatar avatar={playerById(state, id)?.avatar ?? { animal: 'dog' }} size={100} mood="nervous" />
                 </PopIn>
               ))}
             </Row>

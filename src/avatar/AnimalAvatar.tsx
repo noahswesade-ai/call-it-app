@@ -65,6 +65,18 @@ function PremiumBadge({ size }: { size: number }) {
   );
 }
 
+/** How far the tallest item sticks out above the avatar's square, as a share of its size (0 = nothing does). */
+export function hatRise(avatar: AvatarLoadout): number {
+  const fits = FITS[avatar.animal] ?? FITS.dog;
+  let rise = 0;
+  for (const slot of SLOTS) {
+    const id = avatar[slot];
+    if (!id || !Object.hasOwn(fits, id) || !ACCESSORY_IMAGES[id]) continue;
+    for (const [, top, , height, , crop] of fits[id]) rise = Math.max(rise, -(top + (crop ? crop[0] * height : 0)));
+  }
+  return rise;
+}
+
 // Front-of-face drawing order (later = on top).
 const FRONT_ORDER: AccessorySlot[] = ['neck', 'mouth', 'eyes', 'ears', 'head'];
 

@@ -22,6 +22,7 @@ const SHRINK_MS = 480;
  */
 export function RuleIntro({ icon, text, label, note, target, onShrink }: { icon: string; text: string; label: string; note?: string; target: React.RefObject<ViewRef | null>; onShrink: () => void }) {
   const screen = useScreenSize();
+  const side = Math.max(16, (screen.width - 528) / 2); // iPad: a centred card, not edge to edge
   const [height, setHeight] = useState(0);
   const [done, setDone] = useState(false);
   const enter = useSharedValue(0);
@@ -73,7 +74,7 @@ export function RuleIntro({ icon, text, label, note, target, onShrink }: { icon:
 
   if (done) return null;
   return (
-    <Animated.View pointerEvents="none" accessibilityLiveRegion="assertive" onLayout={(e) => setHeight(e.nativeEvent.layout.height)} style={[styles.card, { top, opacity: 0 }, st]}>
+    <Animated.View pointerEvents="none" accessibilityLiveRegion="assertive" onLayout={(e) => setHeight(e.nativeEvent.layout.height)} style={[styles.card, { top, left: side, right: side, opacity: 0 }, st]}>
       <Text style={styles.icon}>{icon}</Text>
       <Text style={styles.label}>{label}</Text>
       <Text style={[styles.text, { fontSize: size, lineHeight: Math.round(size * 1.2) }]}>{text}</Text>

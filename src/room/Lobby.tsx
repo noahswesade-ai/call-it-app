@@ -143,7 +143,7 @@ function WaitingDots({ text }: { text: string }) {
 /** The code, and the three ways to get friends in: a link, a QR code, or an invite to a friend. */
 function CodeCard({ code, connection, onShare, shared, onQr, onFriends }: { code: string; connection?: string; onShare: () => void; shared: boolean; onQr: () => void; onFriends: () => void }) {
   const practice = connection === 'practice';
-  const live = connection === 'relay' || connection === 'supabase';
+  const live = connection === 'supabase';
   const [online, setOnline] = useState(false);
   useEffect(() => onOnlineStatus(setOnline), []);
   const small = useScreenSize().height < SHORT;
@@ -733,7 +733,7 @@ const styles = StyleSheet.create({
   sipRules: { backgroundColor: 'rgba(0,0,0,0.25)', borderRadius: 14, padding: 10, gap: 2 },
   sipRulesText: { color: colors.white, fontFamily: fonts.bodySemi, fontSize: 14 },
   count: { color: colors.gold, fontFamily: fonts.display, fontSize: 20 },
-  players: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, flexDirection: 'row', flexWrap: 'wrap', alignContent: 'space-evenly' },
+  players: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, flexDirection: 'row', flexWrap: 'wrap', alignContent: 'flex-start' },
   // Gold tick on avatars of players with an account (guests have none).
   accountDot: {
     position: 'absolute',

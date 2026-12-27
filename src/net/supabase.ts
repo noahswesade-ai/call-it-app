@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
+import { randomId } from '@/game/rng';
+import { joiner, split } from './chunks';
 import { setConnected } from './status';
 import type { ActionMessage, RoomTransport, StateMessage } from './transport';
 
@@ -45,7 +47,16 @@ if (supabaseConfigured() && Platform.OS !== 'web') {
   });
 }
 
-/** Realtime room channel: the host broadcasts state, guests broadcast actions. */
+/** A broken message from another phone must never crash this one. */
+function quietly(f: () => void) {
+  try {
+    f();
+  } catch (e) {
+    if (__DEV__) console.warn('Ignored a bad room message', e);
+  }
+}
+
+/** Room channel (encrypted connection to our own Supabase project): the host broadcasts state, guests broadcast actions. */
 export function createSupabaseTransport(code: string): RoomTransport {
   const sb = getSupabase();
   if (!sb) throw new Error('Supabase is not configured');
@@ -55,11 +66,19 @@ export function createSupabaseTransport(code: string): RoomTransport {
   const queue: { event: string; payload: unknown }[] = [];
   let ready = false;
   let wasReady = false;
+  const stateParts = joiner();
+  const actionParts = joiner();
 
   const channel = sb.channel(`room:${code}`, { config: { broadcast: { self: false, ack: false } } });
   channel
-    .on('broadcast', { event: 'state' }, ({ payload }) => stateCb?.(payload as StateMessage))
-    .on('broadcast', { event: 'action' }, ({ payload }) => actionCb?.(payload as ActionMessage))
+    .on('broadcast', { event: 'state' }, ({ payload }) => {
+      const m = stateParts(payload);
+      if (m !== undefined) quietly(() => stateCb?.(m as StateMessage));
+    })
+    .on('broadcast', { event: 'action' }, ({ payload }) => {
+      const m = actionParts(payload);
+      if (m !== undefined && m !== null) quietly(() => actionCb?.(m as ActionMessage));
+    })
     .on('broadcast', { event: 'stateRequest' }, () => requestCb?.())
     .subscribe((status) => {
       if (status === 'SUBSCRIBED') {
@@ -75,6 +94,9 @@ export function createSupabaseTransport(code: string): RoomTransport {
         ready = false;
       }
     });
+  const sendAll = (event: string, data: unknown) => {
+    for (const w of split(data, randomId())) send(event, w);
+  };
 
   const send = (event: string, payload: unknown) => {
     if (!ready) {
@@ -87,8 +109,8 @@ export function createSupabaseTransport(code: string): RoomTransport {
 
   return {
     kind: 'supabase',
-    publishState: (msg) => send('state', msg),
-    sendAction: (msg) => send('action', msg),
+    publishState: (msg) => sendAll('state', msg),
+    sendAction: (msg) => sendAll('action', msg),
     requestState: () => send('stateRequest', {}),
     onState: (cb) => {
       stateCb = cb;

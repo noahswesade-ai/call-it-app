@@ -185,6 +185,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
         if (!raw) return;
         setProfile(normalizeProfile(JSON.parse(raw) as Partial<Profile>));
       })
+      .catch(() => {}) // unreadable: start with a fresh profile
       .finally(() => setLoaded(true));
   }, []);
 

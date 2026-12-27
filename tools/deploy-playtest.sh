@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Builds the play-test web version (Premium unlocked for everyone, internet relay
-# for multiplayer) and publishes it to GitHub Pages at
+# Builds the play-test web version (Premium unlocked for everyone, rooms over
+# Supabase) and publishes it to GitHub Pages at
 #   https://noahswesade-ai.github.io/call-it-app/
 # Usage (from the project folder):  bash tools/deploy-playtest.sh
 set -euo pipefail
 
 REPO="noahswesade-ai/call-it-app"
-# Several public brokers: every phone uses all of them, so one going down is harmless.
-RELAY="wss://broker.hivemq.com:8884/mqtt,wss://test.mosquitto.org:8081"
+# Game rooms run through our Supabase project (address and public key are in eas.json).
+eval "$(node -p "const e=require('./eas.json').build.base.env; ['EXPO_PUBLIC_SUPABASE_URL','EXPO_PUBLIC_SUPABASE_ANON_KEY'].map(k=>'export '+k+'='+JSON.stringify(e[k])).join('\n')")"
 
 echo "▶ Building…"
 rm -rf dist-web
 # Bug reports go to the Apps Script web app in tools/bug-report-url.txt (see tools/bug-report-script.gs).
 BUG_URL="$(cat tools/bug-report-url.txt 2>/dev/null || true)"
-EXPO_BASE_URL=/call-it-app EXPO_PUBLIC_RELAY_URL="$RELAY" EXPO_PUBLIC_PLAYTEST=1 EXPO_PUBLIC_BUG_REPORT_URL="$BUG_URL" \
+EXPO_BASE_URL=/call-it-app EXPO_PUBLIC_PLAYTEST=1 EXPO_PUBLIC_BUG_REPORT_URL="$BUG_URL" \
   npx expo export -p web --output-dir dist-web
 
 echo "▶ Publishing to the gh-pages branch…"

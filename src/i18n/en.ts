@@ -7,6 +7,7 @@ import { gameEn } from './game/en';
 export const en = {
   // Shared
   'common.back': '← Back',
+  'root.again': 'Try again',
   'common.done': 'Done',
   'common.cancel': 'Cancel',
   'common.close': 'Close',

@@ -4,6 +4,7 @@ import type { Strings } from './en';
 /** Spanish (neutral, for Spain and Latin America). Mode names Party/Spicy stay as brand names. */
 export const es: Strings = {
   'common.back': '← Atrás',
+  'root.again': 'Intentar de nuevo',
   'common.done': 'Listo',
   'common.cancel': 'Cancelar',
   'common.close': 'Cerrar',

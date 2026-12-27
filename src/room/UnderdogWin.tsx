@@ -3,7 +3,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Defs, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
-import { AnimalAvatar } from '@/avatar/AnimalAvatar';
+import { AnimalAvatar, hatRise } from '@/avatar/AnimalAvatar';
 import { AVATAR_IMAGES } from '@/avatar/images';
 import { DURATIONS, isFinalRound, type GameState } from '@/game/engine';
 import { winTimeline, type WinTimeline } from '@/game/winTimeline';
@@ -76,8 +76,10 @@ function Faces({ state, ids, kind, faceAt, stickerAt, width }: { state: GameStat
   const size = kind === 'points' ? (n <= 3 ? 80 : n <= 4 ? 66 : n <= 10 ? 50 : 38) : n <= 4 ? 60 : n <= 10 ? 48 : 38;
   const perRow = n <= 4 ? n : n <= 10 ? Math.min(5, Math.ceil(n / Math.ceil(n / 5))) : 7;
   const cell = Math.min(size + 34, (width - 26) / perRow);
+  // Room above each row for the tallest hat, so it never covers the panel's title or the names above.
+  const rise = Math.max(0, ...ids.map((id) => hatRise(playerById(state, id)?.avatar ?? { animal: 'dog' }))) * size;
   return (
-    <View style={styles.faces}>
+    <View style={[styles.faces, { paddingTop: rise, rowGap: 10 + rise }]}>
       {ids.map((id, i) => {
         const p = playerById(state, id);
         if (!p) return null;
@@ -186,7 +188,8 @@ export function UnderdogWin({ state, onDone }: { state: GameState; onDone: () =>
               {t('uw.title')}
             </FramedText>
           </Pop>
-          <View style={{ width: hero, height: hero, marginTop: 4 }}>
+          {/* A tall hat gets its own room, so it never covers the title. */}
+          <View style={{ width: hero, height: hero, marginTop: 4 + hatRise(winner.avatar) * hero }}>
             <Animated.View style={[StyleSheet.absoluteFill, shadowOut]}>
               <Animated.View style={beat}>
                 <Image source={AVATAR_IMAGES[`${winner.avatar.animal}-defiant`]} style={{ width: hero, height: hero, tintColor: '#000000' }} />
