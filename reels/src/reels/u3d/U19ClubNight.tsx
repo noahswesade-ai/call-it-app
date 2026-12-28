@@ -13,7 +13,7 @@ import { colors, fonts } from '../../brand/theme';
 import TL_U19 from '../uU19_timeline.json';
 import { Bubble, CamRig, Card, Confetti, Cup, Flash, Glowy, Halo, L, OneWord, Phone, RealPhone, Stamp, Sx, useSp, V, Vignette, wAt, type Eyes, type Key, type TL, type Who } from './kit3d';
 
-const FIX: Record<string, string> = { '4': 'Four', '5': 'five', 'Underdog,': 'Underdog.', 'wins,': 'wins…', 'it.': 'it.' };
+const FIX: Record<string, string> = { 'Challenge': 'challenge?', 'bets,': 'bets…', 'reveal,': 'reveal.', 'four': 'Four', 'wins,': 'wins…', 'spilling.': 'spilling!', 'Underdog,': 'Underdog.' };
 const raw = TL_U19 as TL;
 const t: TL = { ...raw, words: raw.words.map((w) => (FIX[w.w] ? { ...w, w: FIX[w.w] } : w)) };
 export const U19_ID = 'U19-ClubNight';
@@ -38,22 +38,24 @@ const END = K.cta - 2;
 const DANCE = K.underdog + 6; // Leo and Zoe dance through c8 and the gap before c9
 const LEO_SPILL = DANCE + 48;
 
-const R = 2.6;
-const ANG: Partial<Record<Who, number>> = { zoe: 180, leo: 0, kai: -60, sam: -120, ava: 120, priya: 60, maya: -180 };
+const R = 2.15;
+const ANG: Partial<Record<Who, number>> = { zoe: 150, priya: -150, sam: 90, kai: -90, leo: 30, ava: -30 };
 const SEATS: Who[] = ['zoe', 'kai', 'sam', 'leo', 'ava', 'priya'];
-const seat = (w: Who) => { const a = ((ANG[w] ?? 0) * Math.PI) / 180; return V(Math.sin(a) * R, 0, Math.cos(a) * R * 0.8); };
+const seat = (w: Who) => { const a = ((ANG[w] ?? 0) * Math.PI) / 180; return V(Math.sin(a) * R, 0, Math.cos(a) * R * 0.85); };
+const STAGE: Partial<Record<Who, THREE.Vector3>> = { leo: V(-0.95, 0, 2.9), zoe: V(0.95, 0, 2.9) };
 const BACK: Partial<Record<Who, 'leo' | 'zoe'>> = { kai: 'leo', sam: 'leo', ava: 'leo', maya: 'leo', priya: 'zoe' };
 // six seats around the table; Maya watches from the bar stool behind (the fifth bettor)
-const MAYA = V(2.2, 0, -2.6);
+const MAYA = V(0, 0, -2.9);
 const posOf = (w: Who) => (w === 'maya' ? MAYA : seat(w));
+const STAGE_K = (f: number) => Math.min(L(f, DANCE - 10, DANCE + 4), L(f, K.pay - 4, K.pay + 8, 1, 0));
 
-const W = { p: V(0, 6.6, 7.4), t: V(0, 0.9, 0) };
+const W = { p: V(0, 9.4, 7.6), t: V(0, 0.6, 0.2) };
 const camKeys = (): Key[] => [
   [0, W.p.clone().add(V(0, 0.6, 0.6)), W.t, 46],
   [K.pops, W.p, W.t, 46],
   [DANCE - 1, W.p, W.t, 46],
-  [DANCE, V(0, 3.6, 7.0), V(0, 1.6, 0), 46], // the dance-off, from the front
-  [K.win - 1, V(0, 3.6, 6.6), V(0, 1.6, 0), 46],
+  [DANCE, V(0, 3.9, 10.6), V(0, 1.7, 1.8), 46], // the dance-off, from the front
+  [K.win - 1, V(0, 3.8, 10.2), V(0, 1.7, 1.8), 46],
   [K.win, W.p, W.t, 46],
   [t.total, W.p.clone().add(V(0, 0.3, 0.5)), W.t, 46],
 ];
@@ -61,7 +63,7 @@ const camKeys = (): Key[] => [
 const Scene: React.FC = () => {
   const f = useCurrentFrame();
   const sp = useSp();
-  const dancing = f >= DANCE && f < K.win + 30;
+  const dancing = f >= DANCE && f < K.pay;
   const won = f >= K.win;
   const eyesOf = (w: Who): Eyes => {
     if (won) return w === 'zoe' || w === 'priya' ? 'happy' : w === 'leo' ? 'closed' : 'wide';
@@ -93,10 +95,11 @@ const Scene: React.FC = () => {
       <mesh position={[MAYA.x, 0.4, MAYA.z]}><cylinderGeometry args={[0.35, 0.35, 0.8, 20]} /><meshStandardMaterial color="#2a1238" /></mesh>
       {[...SEATS, 'maya' as Who].map((w, i) => {
         const pop = sp(-14 + i * 2.6, 10, 160, 0.7);
-        const p = posOf(w);
         const duel = w === 'leo' || w === 'zoe';
-        const standing = duel && dancing;
-        const ry = Math.atan2(center.x - p.x, center.z - p.z) + (standing ? (w === 'leo' ? Math.PI : 0) : 0);
+        const sk = duel ? STAGE_K(f) : 0;
+        const p = duel ? seat(w).lerp(STAGE[w]!, sk) : posOf(w);
+        const standing = duel && sk > 0.5;
+        const ry = standing ? 0 : Math.atan2(center.x - p.x, center.z - p.z);
         const sway = standing ? Math.sin(f / (w === 'zoe' ? 5 : 4)) * (w === 'zoe' ? 0.3 : 0.4) : 0;
         const hop = standing ? Math.abs(Math.sin(f / (w === 'zoe' ? 5 : 3.5))) * 0.22 : 0;
         const cheer = won ? Math.abs(Math.sin(f / 5 + i)) * (w === 'zoe' || w === 'priya' ? 0.45 : 0.1) : 0;
@@ -113,12 +116,12 @@ const Scene: React.FC = () => {
       })}
       {/* the drinks in hand for the dance-off */}
       {dancing && (['leo', 'zoe'] as Who[]).map((w) => {
-        const p = seat(w);
+        const p = STAGE[w]!.clone();
         const spill = w === 'leo' && f >= LEO_SPILL;
         const sw = Math.sin(f / (w === 'zoe' ? 5 : 4)) * (w === 'zoe' ? 0.3 : 0.5);
         return <Cup key={w} pos={p.clone().add(V(0.55 + sw * 0.4, 1.5 + Math.abs(sw) * 0.3, 0.3))} tilt={spill ? Math.min(2.2, (f - LEO_SPILL) * 0.2) : sw * 0.4} s={0.95} />;
       })}
-      {f >= LEO_SPILL + 2 && f < K.win && <Bubble text="💦 SPILL" bg="#ffffff" fg="#170530" pos={seat('leo').add(V(0.9, 2.5, 0.4))} s={sp(LEO_SPILL + 2, 9)} scale={0.7} px={96} w={360} />}
+      {f >= LEO_SPILL + 2 && f < K.win && <Bubble text="💦 SPILL" bg="#ffffff" fg="#170530" pos={STAGE.leo!.clone().add(V(0.2, 2.75, 0.3))} s={sp(LEO_SPILL + 2, 9)} scale={1.0} px={96} w={420} />}
       {/* foreshadow: the mirror ball next to Zoe */}
       {f >= 44 && f < K.pops + 20 && <Bubble text="🪩" bg="transparent" pos={seat('zoe').add(V(0.75, 2.7, 0))} s={sp(44, 9)} scale={1.1} px={150} tail={false} w={200} />}
       {/* secret picks: "•••" bubbles around the circle */}
@@ -129,9 +132,9 @@ const Scene: React.FC = () => {
         const lose = won && pick === 'leo';
         return <Bubble key={w + 'p'} text={pick === 'leo' ? 'LEO' : 'ZOE'} bg={lose ? '#ff4d6d' : pick === 'leo' ? colors.cyan : '#FFC23D'} fg={lose ? '#fff' : '#170530'} pos={posOf(w).add(V(0, 2.75 + (w === 'maya' ? 0.3 : 0), 0))} s={sp(K.four + i * 4, 8) * L(f, K.joke - 6, K.joke, 1, 0)} scale={0.9} px={100} w={330} />;
       })}
-      {f >= K.wedding && f < K.ask + 10 && <Bubble text="🪑💒" bg="transparent" pos={seat('zoe').add(V(0.9, 2.8, 0))} s={sp(K.wedding, 9)} scale={1.0} px={140} tail={false} w={360} />}
+      {f >= K.wedding && f < K.ask + 10 && <Bubble text="🪑💒" bg="transparent" pos={seat('zoe').add(V(0.4, 2.9, 0.3))} s={sp(K.wedding, 9)} scale={2.0} px={140} tail={false} w={360} />}
       {f >= K.ask + 4 && <Bubble text="👉" bg="transparent" pos={V(0, 1.55, 0.6)} s={sp(K.ask + 4, 9)} scale={1.3} px={170} tail={false} w={220} />}
-      {won && <Halo pos={seat('zoe').add(V(0, 2.0, 0))} color="#FFC23D" size={3.6 * sp(K.win, 10)} o={0.7} />}
+      {won && <Halo pos={(f < K.pay ? STAGE.zoe!.clone() : seat('zoe')).add(V(0, 2.0, 0))} color="#FFC23D" size={3.6 * sp(K.win, 10)} o={0.7} />}
       <Confetti at={K.win} until={K.joke} top={6} spread={5} center={V(0, 0, 0)} />
     </>
   );
@@ -164,7 +167,7 @@ export const U19ClubNight: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: 'linear-gradient(180deg,#ECADF6,#582574)' }}>
       {f < END + 20 && (
-        <ThreeCanvas width={width} height={height} camera={{ fov: 46, position: [0, 7.2, 8.0], near: 0.1, far: 80 }} gl={{ antialias: true }}>
+        <ThreeCanvas width={width} height={height} camera={{ fov: 46, position: [0, 10.0, 8.2], near: 0.1, far: 80 }} gl={{ antialias: true }}>
           <Scene />
         </ThreeCanvas>
       )}
@@ -177,9 +180,9 @@ export const U19ClubNight: React.FC = () => {
       <Stamp from={K.nobody} to={K.q} text="🤫 NOBODY KNOWS WHO BET ON WHO" bg="#0C0C0F" fg="#ffffff" y={430} size={46} rot={2} edge="#000" />
       <Label from={K.q} to={K.card} text="THE CHALLENGE:" />
       <Card from={K.card} to={K.reveal} tag="🥤 PARTY" text="Best dance move with a drink in hand (no spilling!) — the room votes." bg="linear-gradient(160deg,#ff5fa8,#c2185b)" edge="#5a0a2e" y={300} size={66} w={860} tilt={-3} />
-      <Stamp from={K.think} to={K.reveal} text="🤔 WHO WOULD YOU BET ON?" bg="#ffffff" fg={colors.ink} y={700} size={58} rot={2} edge="#000" />
+      <Stamp from={K.think} to={K.reveal} text="🤔 WHO WOULD YOU BET ON?" bg="#ffffff" fg={colors.ink} y={760} size={58} rot={2} edge="#000" />
       <RealPhone screen="f2_the-upset" from={K.reveal + 2} to={K.underdog} y={560} k={0.5} tilt={-3} />
-      <Stamp from={K.four} to={K.underdog} text="4 OF 5 BET ON LEO" bg="#4aa8ff" fg={colors.ink} y={330} size={66} rot={-3} edge="#000" />
+      <Stamp from={K.four} to={K.underdog} text="4 OF 5 BET ON LEO" bg="#4aa8ff" fg={colors.ink} y={330} size={54} rot={-3} edge="#000" />
       <Stamp from={K.underdog} to={K.win} text="🐶 ZOE = UNDERDOG" y={300} size={80} rot={-5} edge="#000" />
       <Stamp from={K.triple} to={K.win} text="UNDERDOG WINS = ×3" bg="#ffffff" fg={colors.ink} y={460} size={58} rot={3} edge="#000" />
       <BigCard at={K.win} len={14} text={'ZOE\nWINS ×3'} />

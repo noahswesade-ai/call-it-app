@@ -13,7 +13,7 @@ import { colors, fonts } from '../../brand/theme';
 import TL_U20 from '../uU20_timeline.json';
 import { Bubble, CamRig, Card, Confetti, Cup, Flash, Glowy, Halo, L, OneWord, RealPhone, Stamp, Sx, useSp, V, Vignette, wAt, type Eyes, type Key, type TL, type Who } from './kit3d';
 
-const FIX: Record<string, string> = { '4': 'Four', '5': 'five', 'Underdog,': 'Underdog.', 'wins,': 'wins…', 'it.': 'it.' };
+const FIX: Record<string, string> = { 'Challenge': 'challenge?', 'triple,': 'triple.', 'result,': 'result?', 'only': 'Only', 'Underdog,': 'Underdog.' };
 const raw = TL_U20 as TL;
 const t: TL = { ...raw, words: raw.words.map((w) => (FIX[w.w] ? { ...w, w: FIX[w.w] } : w)) };
 export const U20_ID = 'U20-InYourGroup';
