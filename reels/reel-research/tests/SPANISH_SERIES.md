@@ -1,5 +1,7 @@
 # Spanish test series (owner, 14 Dec 2026)
 
+> **PAUSED since 28 Dec 2026 (owner):** the owner is home in Austria for the holidays, so the day is now **4 English reels, no Spanish reel**. The series is paused, not dropped. The records show Spanish reels were often among the most-viewed, so resume only when the owner says so.
+
 **Why:** the Spanish reels are among the owner's most-viewed every time. Their viewers are spread across Spain, Argentina, Chile and the rest of South America, a much more diverse base than the English reels, which reach mostly European countries.
 
 **Rule:**

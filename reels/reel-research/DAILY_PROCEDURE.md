@@ -19,7 +19,7 @@ Research gate still applies before step 1: read `research/RESEARCH_INDEX.md`, `t
 5. **What we're trying to see**: the metric that decides it (e.g. retention at 5 s / 10 s, % past 3 s, shares per 1K), the size of gap that counts (≈20%), the read-out date, and our prediction per variant.
 6. **Implications**: what we will change in future reels for each possible result.
 7. **Scene-by-scene storyboard**: time, picture, on-screen text, voice-over line, sound, for every variant (shared parts written once).
-8. **The Spanish reel**: what it is, which Spanish-series variable it tests (see `tests/SPANISH_SERIES.md`), and the matched comparison.
+8. **The Spanish reel** (PAUSED since 28 Dec 2026, owner: 4 English reels a day instead; see `tests/SPANISH_SERIES.md`): what it is, which Spanish-series variable it tests (see `tests/SPANISH_SERIES.md`), and the matched comparison.
 9. **Schedule**: posting slot per reel (Madrid time) and how it fits the trial-reel cap.
 10. **Caption, hashtags and end-card question** per reel (draft). The final posting guide opens with copy-paste blocks: one caption and one pinned comment per language used that day.
 11. **Assets and cost**: what exists, what is new, and whether anything costs money (anything paid needs a separate spending yes).
