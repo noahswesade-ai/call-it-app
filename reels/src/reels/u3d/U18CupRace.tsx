@@ -40,7 +40,7 @@ const AVA_DONE = RACE0 + AVA_RATE * 6;
 const WALL = '#EFE4D4', FLOOR = '#C79C72';
 
 const PLAYERS = { kai: V(-0.85, 0, -0.25), ava: V(0.85, 0, -0.25) };
-const CROWD: Partial<Record<Who, THREE.Vector3>> = { leo: V(-2.45, 0, 0.7), sam: V(-2.25, 0, 1.9), maya: V(2.45, 0, 0.7), zoe: V(2.25, 0, 1.9), priya: V(0, 0, -1.7) };
+const CROWD: Partial<Record<Who, THREE.Vector3>> = { leo: V(-1.45, 0, 2.3), maya: V(1.45, 0, 2.3), sam: V(-1.6, 0, -1.3), zoe: V(1.6, 0, -1.3), priya: V(0, 0, -1.7) };
 const BACK: Partial<Record<Who, 'kai' | 'ava'>> = { leo: 'kai', sam: 'kai', maya: 'kai', zoe: 'kai', priya: 'ava' };
 const CROWD_W = Object.keys(CROWD) as Who[];
 const TABLE_Y = 1.06, TABLE_Z = 0.55;
@@ -56,12 +56,12 @@ const progress = (who: 'kai' | 'ava', f: number) => {
   if (who === 'ava') return Math.min(6, (f - RACE0) / AVA_RATE);
   if (f < KAI_TOPPLE) return Math.min(6, (f - RACE0) / KAI_RATE);
   if (f < KAI_TOPPLE + 14) return 0;
-  return Math.min(6, (f - KAI_TOPPLE - 14) / KAI_RATE);
+  return Math.min(4, (f - KAI_TOPPLE - 14) / KAI_RATE);
 };
 
-const W = { p: V(0, 3.0, 6.6), t: V(0, 1.45, 0.2) };
-const HOOK = { p: V(0, 2.5, 7.2), t: V(0, 1.6, 0) };
-const CU = (x: number) => ({ p: V(x, 2.0, 2.9), t: V(x, 1.4, 0.3) });
+const W = { p: V(0, 3.4, 8.8), t: V(0, 1.55, 0.2) };
+const HOOK = { p: V(0, 2.7, 9.0), t: V(0, 1.7, 0) };
+const CU = (x: number) => ({ p: V(x * 0.7, 2.7, 5.4), t: V(x, 1.6, 0.3) });
 const camKeys = (): Key[] => {
   const k: Key[] = [[0, HOOK.p, HOOK.t, 50], [K.card - 1, HOOK.p.clone().add(V(0, 0, -0.4)), HOOK.t, 50], [K.card, W.p, W.t, 50], [K.go - 1, W.p.clone().add(V(0, 0, -0.3)), W.t, 50]];
   const cuts: [number, number | null][] = [[K.go, null], [K.go + 22, -0.85], [K.go + 44, 0.85], [KAI_TOPPLE - 8, -0.85], [KAI_TOPPLE + 22, 0.85], [AVA_DONE - 4, null]];
@@ -141,8 +141,8 @@ const Scene: React.FC = () => {
           return <Cup key={w + j} pos={p.clone().add(V(0, tilt > 2 ? 0.34 : 0.1, 0))} tilt={tilt} s={sp(K.card + 6 + j, 8) * 0.95} color={w === 'kai' ? '#ff5a5a' : '#ff5a5a'} />;
         });
       })}
-      {f >= KAI_TOPPLE + 2 && f < KAI_TOPPLE + 40 && <Bubble text="NOOO 😱" bg="#ffffff" fg="#170530" pos={PLAYERS.kai.clone().add(V(-0.3, 2.6, 0.2))} s={sp(KAI_TOPPLE + 2, 9)} scale={0.7} px={96} w={420} />}
-      {f >= AVA_DONE && f < K.winner && <Bubble text="DONE ✅" bg="#5FD38A" fg="#170530" pos={PLAYERS.ava.clone().add(V(0.3, 2.6, 0.2))} s={sp(AVA_DONE, 9)} scale={0.75} px={96} w={380} />}
+      {f >= KAI_TOPPLE + 2 && f < KAI_TOPPLE + 40 && <Bubble text="NOOO 😱" bg="#ffffff" fg="#170530" pos={PLAYERS.kai.clone().add(V(-0.2, 2.45, 0.5))} s={sp(KAI_TOPPLE + 2, 9)} scale={0.95} px={96} w={460} />}
+      {f >= AVA_DONE && f < K.winner && <Bubble text="DONE ✅" bg="#5FD38A" fg="#170530" pos={PLAYERS.ava.clone().add(V(0.1, 2.75, 0.2))} s={sp(AVA_DONE, 9)} scale={1.0} px={96} w={420} />}
       {/* bet chips */}
       {CROWD_W.map((w, i) => {
         const show = (f >= K.bets && f < K.go) || (f >= K.ava && f < K.cta);
@@ -166,8 +166,8 @@ const HookText: React.FC = () => {
   const o = Math.min(1, f / 4) * L(f, K.spin - 6, K.spin, 1, 0);
   const st: React.CSSProperties = { WebkitTextStroke: '3px #170530', paintOrder: 'stroke fill' };
   return (
-    <div style={{ position: 'absolute', top: 300, left: 60, right: 60, textAlign: 'center', opacity: o, fontFamily: fonts.display, fontWeight: 800, fontSize: 82, lineHeight: 1.08, color: '#fff', textShadow: '0 6px 0 rgba(23,5,48,0.6)', ...st }}>
-      this is the <span style={{ color: '#FD6E02' }}>pre party game</span><br />we can't stop playing
+    <div style={{ position: 'absolute', top: 300, left: 60, right: 60, textAlign: 'center', opacity: o, fontFamily: fonts.display, fontWeight: 800, fontSize: 74, lineHeight: 1.1, color: '#fff', textShadow: '0 6px 0 rgba(23,5,48,0.6)', ...st }}>
+      this is the<br /><span style={{ color: '#FD6E02' }}>pre party game</span><br />we can't stop playing
     </div>
   );
 };
@@ -193,7 +193,7 @@ export const U18CupRace: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: WALL }}>
       {f < END + 20 && (
-        <ThreeCanvas width={width} height={height} camera={{ fov: 50, position: [0, 2.5, 7.2], near: 0.1, far: 80 }} gl={{ antialias: true }}>
+        <ThreeCanvas width={width} height={height} camera={{ fov: 50, position: [0, 2.7, 9.0], near: 0.1, far: 80 }} gl={{ antialias: true }}>
           <Scene />
         </ThreeCanvas>
       )}
