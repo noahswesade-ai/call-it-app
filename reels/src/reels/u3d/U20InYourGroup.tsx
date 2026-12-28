@@ -34,19 +34,19 @@ const K = {
 const END = K.cta - 2;
 const WIN = K.spot;
 
-const R = 2.6;
-const ANG: Partial<Record<Who, number>> = { priya: 150, leo: -150, kai: -80, sam: 80, ava: -20, maya: 20 };
+const R = 2.2;
+const ANG: Partial<Record<Who, number>> = { priya: 145, leo: -145, kai: -95, sam: 95, ava: -50, maya: 50 };
 const SEATS: Who[] = ['priya', 'leo', 'kai', 'sam', 'ava', 'maya'];
 const seat = (w: Who) => { const a = ((ANG[w] ?? 0) * Math.PI) / 180; return V(Math.sin(a) * R, 0, Math.cos(a) * R * 0.8); };
 const BACK: Partial<Record<Who, 'leo' | 'priya'>> = { kai: 'leo', ava: 'leo', maya: 'leo', sam: 'priya' };
 
-const W = { p: V(0, 6.6, 7.4), t: V(0, 0.9, 0) };
+const W = { p: V(0, 5.6, 7.6), t: V(0, 1.1, -0.4) };
 const camKeys = (): Key[] => [
   [0, W.p.clone().add(V(0, 0.6, 0.6)), W.t, 46],
   [K.rule, W.p, W.t, 46],
   [K.stares - 1, W.p, W.t, 46],
-  [K.stares, V(-0.6, 3.4, 1.2), V(-1.2, 1.5, -1.9), 44], // Leo just stares at his drink
-  [K.pay - 1, V(-0.6, 3.3, 1.0), V(-1.2, 1.5, -1.9), 44],
+  [K.stares, V(-0.2, 3.3, 3.4), V(-1.1, 1.7, -1.5), 44], // Leo just stares at his drink
+  [K.pay - 1, V(-0.25, 3.25, 3.1), V(-1.1, 1.7, -1.5), 44],
   [K.pay, W.p, W.t, 46],
   [t.total, W.p.clone().add(V(0, 0.3, 0.5)), W.t, 46],
 ];
@@ -98,9 +98,9 @@ const Scene: React.FC = () => {
       {/* "•••" secret bets */}
       {f >= K.secret + 4 && f < K.q && (Object.keys(BACK) as Who[]).map((w, i) => <Bubble key={w} text="•••" bg="#ffffff" fg="#170530" pos={seat(w).add(V(0, 2.75, 0))} s={sp(K.secret + 4 + i * 4, 8)} scale={0.6} px={110} w={240} />)}
       {/* the guesses */}
-      {f >= K.know && f < K.pay && <Bubble text="5 SIPS?" bg="#ffffff" fg="#170530" pos={seat('leo').add(V(0, 2.8, 0))} s={sp(K.know, 9)} scale={0.75} px={96} w={330} />}
-      {f >= K.know + 10 && f < K.pay && <Bubble text={f >= WIN ? '3 ✅' : '3!'} bg={f >= WIN ? '#5FD38A' : '#ffffff'} fg="#170530" pos={seat('priya').add(V(0, 2.8, 0))} s={sp(K.know + 10, 9)} scale={0.75} px={96} w={260} />}
-      {f >= K.stares + 4 && f < K.pay + 10 && <Bubble text="🥺" bg="transparent" pos={seat('leo').multiplyScalar(0.6).add(V(0.2, 1.55, 0.2))} s={sp(K.stares + 4, 9)} scale={1.0} px={150} tail={false} w={200} />}
+      {f >= K.know && f < K.pay && <Bubble text="5 SIPS?" bg="#ffffff" fg="#170530" pos={seat('leo').add(V(0, 2.8, 0))} s={sp(K.know, 9)} scale={1.1} px={90} w={440} />}
+      {f >= K.know + 10 && f < K.pay && <Bubble text={f >= WIN ? '3 ✅' : '3!'} bg={f >= WIN ? '#5FD38A' : '#ffffff'} fg="#170530" pos={seat('priya').add(V(0, 2.8, 0))} s={sp(K.know + 10, 9)} scale={1.1} px={96} w={300} />}
+      {f >= K.stares + 4 && f < K.pay + 10 && <Bubble text="🥺" bg="transparent" pos={seat('leo').multiplyScalar(0.75).add(V(0.35, 1.45, 0.3))} s={sp(K.stares + 4, 9)} scale={1.0} px={150} tail={false} w={200} />}
       {/* the bets, revealed */}
       {f >= K.only && (Object.keys(BACK) as Who[]).map((w, i) => {
         const pick = BACK[w]!;
@@ -153,7 +153,7 @@ export const U20InYourGroup: React.FC = () => {
       <Label from={K.q} to={K.card} text="THE CHALLENGE:" />
       <Card from={K.card} to={K.result} tag="🥤 PARTY" text="Who can guess the exact number of sips left in the other's drink? Closest guess wins." bg="linear-gradient(160deg,#7c5cff,#4a2bd6)" edge="#1b0e5a" y={300} size={62} w={880} tilt={-3} />
       <RealPhone screen="f2_the-upset" from={K.result + 2} to={K.spot} y={560} k={0.5} tilt={3} />
-      <Stamp from={K.only} to={K.spot} text="ONLY SAM BACKED PRIYA" bg="#FFC23D" fg={colors.ink} y={330} size={62} rot={-3} edge="#000" />
+      <Stamp from={K.only} to={K.spot} text="ONLY SAM BACKED PRIYA" bg="#FFC23D" fg={colors.ink} y={330} size={50} rot={-3} edge="#000" />
       <BigCard at={WIN} len={14} text={'PRIYA\nWINS ×3'} />
       <Flash at={WIN + 14} len={6} max={0.4} color="#FFC23D" />
       <Stamp from={K.stares} to={K.pay} text="LEO JUST STARES AT HIS DRINK" bg="#ffffff" fg={colors.ink} y={330} size={50} rot={2} edge="#000" />
