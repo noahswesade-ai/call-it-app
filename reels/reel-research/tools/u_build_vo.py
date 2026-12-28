@@ -254,10 +254,60 @@ LINES = {
         ("r10", "Pero al final de la noche: el mismo sofá, las mismas risas.", 12, 1.02),
         ("r11", "Underdog. Gratis en App Store y Google Play.", 10, 1.05),
     ],
+    "U17": [
+        ("s1", "Two friends face off. Everyone else secretly bets on who wins.", 2, 1.05),
+        ("s2", "For points… or sips.", 6, 1.0),
+        ("s3", "Then the host reads the challenge.", 8, 1.02),
+        ("s4", "Best impression of the most tipsy person you know. The room votes.", 30, 1.0),
+        ("s5", "If a third of the room or less backs you… you're the underdog. Win, and it's triple.", 10, 1.05),
+        ("s6", "Four of five back Leo.", 8, 1.0),
+        ("s7", "Then they perform.", 8, 1.0),
+        ("s8", "The room votes… Maya.", 150, 1.0),
+        ("s9", "Triple points for Maya and her one backer. Everyone else drinks.", 8, 1.08),
+        ("s10", "Underdog. Free on the App Store and Google Play.", 12, 1.05),
+    ],
+    "U18": [
+        ("t1", "This is the pre-party game we can't stop playing.", 2, 1.08),
+        ("t2", "Two friends face off, and everyone bets on who wins. Points… or sips.", 6, 1.08),
+        ("t3", "The host spins the wheel.", 8, 1.05),
+        ("t4", "Build a pyramid of six cups, knock it down and rebuild it. Fastest wins.", 8, 1.08),
+        ("t5", "Four of five bet on Kai. So Ava's the underdog.", 10, 1.05),
+        ("t6", "Go!", 10, 1.0),
+        ("t7", "And the winner is…", 130, 1.0),
+        ("t8", "Ava! The underdog wins. Triple points for her one backer… and everyone else drinks.", 14, 1.08),
+        ("t9", "Underdog. Free on the App Store and Google Play.", 12, 1.05),
+    ],
+    "U19": [
+        ("c1", "You and your friends sit in a circle.", 2, 1.05),
+        ("c2", "Then a challenge pops up. Two of you face off.", 8, 1.05),
+        ("c3", "Everyone else secretly bets. Points… or sips. Nobody knows who bet on who.", 8, 1.05),
+        ("c4", "The challenge?", 8, 1.0),
+        ("c5", "Best dance move with a drink in hand. No spilling! The room votes.", 6, 1.05),
+        ("c6", "Think about it. Who would you bet on?", 10, 1.0),
+        ("c7", "Then comes the reveal. Four of five bet on Leo.", 10, 1.05),
+        ("c8", "That makes Zoe the underdog. And if the underdog wins… it's triple.", 8, 1.05),
+        ("c9", "Zoe wins.", 40, 1.0),
+        ("c10", "Triple points for her one backer. Everyone else drinks.", 6, 1.05),
+        ("c11", "Last time she won this standing on a chair. At her cousin's wedding.", 10, 1.02),
+        ("c12", "What about you? Who's the underdog in your group?", 10, 1.0),
+        ("c13", "Underdog. Free on the App Store and Google Play.", 10, 1.05),
+    ],
+    "U20": [
+        ("d1", "Two friends face off. Everyone else bets in secret.", 2, 1.08),
+        ("d2", "Back the underdog, and it pays triple. Points… or sips.", 6, 1.08),
+        ("d3", "The challenge?", 8, 1.0),
+        ("d4", "Guess the exact number of sips left in the other's drink. Closest guess wins.", 4, 1.08),
+        ("d5", "You already know who you'd bet on.", 8, 1.05),
+        ("d6", "And the result? Only Sam backed Priya.", 10, 1.05),
+        ("d7", "Priya: spot on. Leo just stares at his drink.", 8, 1.05),
+        ("d8", "Triple for Priya and Sam. Everyone who doubted her… drinks.", 6, 1.08),
+        ("d9", "What about you? Who would you bet on?", 8, 1.0),
+        ("d10", "Underdog. Free on the App Store and Google Play.", 10, 1.05),
+    ],
 }
 VOICE = "kokoro:am_michael"
-TAIL = {"U3": 66, "U1": 54, "U2": 60, "U4": 60, "U5": 66, "U6": 66, "U7": 66, "U8": 66, "U9": 66, "U10": 66, "U11": 66, "U12": 66, "U13": 66, "U14": 66, "U15": 66, "U16": 66}
-VOICES = {"U5": "kokoro:af_heart", "U6": "kokoro-la:ef_dora", "U10": "kokoro:af_heart", "U12": "kokoro-la:ef_dora", "U15": "kokoro:af_heart", "U16": "kokoro-la:ef_dora"}  # others: VOICE
+TAIL = {"U3": 66, "U1": 54, "U2": 60, "U4": 60, "U5": 66, "U6": 66, "U7": 66, "U8": 66, "U9": 66, "U10": 66, "U11": 66, "U12": 66, "U13": 66, "U14": 66, "U15": 66, "U16": 66, "U17": 66, "U18": 66, "U19": 66, "U20": 66}
+VOICES = {"U5": "kokoro:af_heart", "U6": "kokoro-la:ef_dora", "U10": "kokoro:af_heart", "U12": "kokoro-la:ef_dora", "U15": "kokoro:af_heart", "U16": "kokoro-la:ef_dora", "U18": "kokoro:af_heart", "U19": "kokoro:af_heart"}  # others: VOICE
 LANGS = {"U6": "es", "U12": "es", "U16": "es"}  # end-card hold after the last line (frames)
 
 

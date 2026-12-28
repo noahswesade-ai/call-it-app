@@ -45,6 +45,10 @@ import { U13StopPlaying, U13_ID, U13_TOTAL } from './reels/u3d/U13StopPlaying';
 import { U14YourSign, U14_ID, U14_TOTAL } from './reels/u3d/U14YourSign';
 import { U15SecretOdds, U15_ID, U15_TOTAL } from './reels/u3d/U15SecretOdds';
 import { U16EstaNoche, U16_ID, U16_TOTAL } from './reels/u3d/U16EstaNoche';
+import { U17TipsyImpressions, U17_ID, U17_TOTAL } from './reels/u3d/U17TipsyImpressions';
+import { U18CupRace, U18_ID, U18_TOTAL } from './reels/u3d/U18CupRace';
+import { U19ClubNight, U19_ID, U19_TOTAL } from './reels/u3d/U19ClubNight';
+import { U20InYourGroup, U20_ID, U20_TOTAL } from './reels/u3d/U20InYourGroup';
 import { SAM_IDS, SamScenes, samTotal } from './reels/SamScenes';
 import { SNACK_DURATION, SNACK_VARIANTS, SnackGuess } from './reels/SnackGuess';
 import { STRAIGHT_DURATION, STRAIGHT_VARIANTS, StraightFace } from './reels/StraightFace';
@@ -129,6 +133,10 @@ export const Root: React.FC = () => (
       <Composition id={U14_ID} component={U14YourSign} durationInFrames={U14_TOTAL} {...v} />
       <Composition id={U15_ID} component={U15SecretOdds} durationInFrames={U15_TOTAL} {...v} />
       <Composition id={U16_ID} component={U16EstaNoche} durationInFrames={U16_TOTAL} {...v} />
+      <Composition id={U17_ID} component={U17TipsyImpressions} durationInFrames={U17_TOTAL} {...v} />
+      <Composition id={U18_ID} component={U18CupRace} durationInFrames={U18_TOTAL} {...v} />
+      <Composition id={U19_ID} component={U19ClubNight} durationInFrames={U19_TOTAL} {...v} />
+      <Composition id={U20_ID} component={U20InYourGroup} durationInFrames={U20_TOTAL} {...v} />
     </Folder>
     <Folder name="Test35-Party3D">
       {Object.keys(P3D_IDS).map((id) => (
