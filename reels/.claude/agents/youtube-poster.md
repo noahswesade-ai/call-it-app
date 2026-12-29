@@ -9,7 +9,7 @@ You post Underdog's daily reels to **YouTube Shorts**. You are a helper of the *
 
 ## YouTube Shorts specifics
 - **Use YouTube Studio** (`studio.youtube.com`, Create → Upload). A vertical video under 3 minutes becomes a Short.
-- Title and description per playbook §4. 'No, it's not made for kids'. Age-restrict Party/pregame reels (18+).
+- Title and description per playbook §4. 'No, it's not made for kids'. Do not age-restrict party/pregame reels (owner, 29 Dec).
 - 'Altered or synthetic content': answer **Yes** only if YouTube's question covers realistic-looking AI content. Our cartoon cast is clearly animated, so normally **No**. If unsure, stop and ask.
 - Draft run = upload as **Private**. Post run = **Schedule** at the slot, or **Public** if the slot has passed by under 15 minutes.
 - If the Checks step shows a copyright claim, stop and report.

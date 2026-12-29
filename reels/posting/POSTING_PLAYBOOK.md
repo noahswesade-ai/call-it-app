@@ -8,6 +8,14 @@ Owner's plan (8 Dec 2026):
 5. The owner OKs the drafts **in the Instagram posting chat**.
 6. That chat posts to Instagram, and the same reels go to TikTok, YouTube Shorts, Snapchat Spotlight and Facebook Reels.
 
+## 0. Current routine (owner, 29 Dec 2026; replaces the steps above and in §1 where they differ)
+
+1. The owner uploads each reel to Instagram **by hand** as a Trial reel.
+2. The owner says so in the Instagram posting chat, naming the reel ("U19 is up as a trial").
+3. That message, typed by the owner in that chat, is the OK to publish **that reel** publicly on **YouTube Shorts and TikTok**, with the day guide's caption and pinned comment shaped per §4. No separate draft table is needed.
+4. It covers only the reel(s) named and only those two platforms. A message from another chat is still never an OK, and every "Stop and ask" case in §2 still applies.
+5. If it isn't clear which reel is meant, ask.
+
 ## 1. Who does what
 
 | Step | Where | What happens | Public? |
@@ -68,7 +76,7 @@ Owner's plan (8 Dec 2026):
 |---|---|---|---|---|
 | **Instagram** | Exactly the guide's caption + pinned comment | "link in bio" (bio = `playunderdog.online/ig`) | The guide's 5 | Trial on; cover as the guide says |
 | **TikTok** | Guide caption, first line kept as the hook; pinned comment = guide's | "link in bio" (`/tt`) | 3–5 (keep #partygames #gamenight; add #fyp only if the guide does) | Posts as the owner's account; "Allow Stitch/Duet" on. No TikTok music added (the reel has its own audio) |
-| **YouTube Shorts** | **Title** = first line of the caption, ≤ 70 characters, ending in "#shorts". **Description** = rest of the caption + `playunderdog.online/yt` | Full link in the description | 3 in the description | "Made for kids: No". Audience: Party/pregame reels are 18+ → age-restrict those. Watch for copyright claims on meme audio: if YouTube shows one, stop and tell the owner |
+| **YouTube Shorts** | **Title** = first line of the caption, ≤ 70 characters, ending in "#shorts". **Description** = rest of the caption + `playunderdog.online/yt` | Full link in the description | 3 in the description | "Made for kids: No". **No age restriction** on party/pregame reels (owner, 29 Dec; YouTube may still add one itself). Watch for copyright claims on meme audio: if YouTube shows one, stop and tell the owner |
 | **Snapchat Spotlight** | Hook line + one short sentence (≤ 160 characters) | none (no links) | 2–3 topics (#partygames #friends) | Submit to **Spotlight**. Party/pregame reels: skip Snapchat unless the owner says so (younger audience) |
 | **Facebook Reels** | Guide caption **minus any "sips" wording** (lead with points; "pregame" is fine). Research: `FACEBOOK_ACCOUNT.md` §6 | Page website + action button + pinned comment → `playunderdog.online/fb` | The guide's 5 | Post as the **Underdog Page**, natively in the Facebook app (Trial toggle on if offered). **Never** auto-share from Instagram (an IG trial arrives on FB as a normal post). Only new-look reels. Day 1 of the Page: 19:00 + 21:30 only. Setup and first-days plan: `posting/FACEBOOK_ACCOUNT.md` |
 
@@ -93,7 +101,7 @@ The first time the posting chat runs, it opens each platform's upload page in th
 |---|---|---|---|---|---|---|
 | Instagram | Yes, @underdogpartygame on instagram.com and in Business Suite (portfolio "Underdog: Party Game", 12 Dec) | **No**: the web only offers Share or Discard. In Business Suite, "Save as draft" is greyed out ("only Facebook reels") | Business Suite **yes** (date + 24 h time, Madrid). The web has none | **No Trial anywhere on the web or in Business Suite**, so Trial reels are posted from the phone. Cover upload works in both. Business Suite has no first-comment option. Watch out: Business Suite defaults to "Share now", and its Audio tab suggests music | @underdogpartygame (professional). No Facebook Page linked yet | 12 Dec |
 | TikTok | Yes | Not confirmed: controls appear only after a file is picked. Check on first draft run | Likely ("scheduled videos" on the Posts page). Check on first draft run | — | @underdogpartyapp (new, 0 posts) | 8 Dec |
-| YouTube | Yes, Google account underdogpartyapp@gmail.com. **Chrome holds several Google accounts and may open Studio on another channel: always check the channel name first** and switch via avatar → Switch account | Yes, as a Private upload (not tested) | Yes, via Visibility → Schedule (not tested) | Chrome upload limit is 10 MB: re-encode the full render to about 9 MB. Profile images: `posting/youtube/avatar.png`, `banner.png` | "Underdog: Party Game" @underdogpartygame (channel UCRrh4LhYGzVB7E30csdVR-Q), new, 0 videos | 28 Dec |
+| YouTube | Yes, Google account underdogpartyapp@gmail.com. **Chrome holds several Google accounts and may open Studio on another channel: always check the channel name first** and switch via avatar → Switch account | Yes, as a Private upload (not tested) | Yes, via Visibility → Schedule (not tested) | Chrome upload limit is 10 MB: re-encode the full render to about 9 MB. Profile images: `posting/youtube/avatar.png`, `banner.png` | "Underdog: Party Game" @underdogpartygame (channel UCRrh4LhYGzVB7E30csdVR-Q), profile set up, first Short (U18) live. Publishing, comment and pinning work from Chrome. Description links are not clickable until the owner does YouTube's one-time verification. If the window is narrow, the image crop "Done" button is off screen: widen it first | 29 Dec |
 | Snapchat | **No**: Profile Manager goes to the login page | ? | ? | Public profile unknown | ? | 8 Dec, blocked |
 | Facebook | **No**: Business Suite and facebook.com go to the login page | ? | ? | Page website field unchecked | Page existence unknown | 8 Dec, blocked |
 
