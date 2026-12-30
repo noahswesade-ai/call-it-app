@@ -124,6 +124,8 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
   const isHostRef = useRef(false);
   /** The room this phone is in or joining: messages about any other room are ignored. */
   const codeRef = useRef('');
+  /** The player id this phone entered that room with (it changes when someone logs in). */
+  const joinedAsRef = useRef('');
   const lastSeenRef = useRef<Record<string, number>>({});
   const offsetRef = useRef<number | undefined>(undefined);
   const betRef = useRef<Action | undefined>(undefined);
@@ -441,6 +443,7 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
         }
       }
       codeRef.current = code;
+      joinedAsRef.current = profile.id;
       stateRef.current = game;
       isHostRef.current = true;
       setIsHost(true);
@@ -448,7 +451,7 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
       setState(game);
       return code;
     },
-    [me, attachHostHandlers, dropRoom],
+    [me, attachHostHandlers, dropRoom, profile.id],
   );
 
   /** Keep asking to join until the host's phone has us in the room. */
@@ -560,11 +563,16 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
   };
 
   const joinRoom = useCallback(
-    (code: string) => {
+    (raw: string) => {
+      const code = raw.toUpperCase();
+      // Already in this room, or on the way in (the join screen and the room screen both ask):
+      // joining again would say goodbye to the host right after saying hello.
+      if (transportRef.current && codeRef.current === code && joinedAsRef.current === profile.id) return;
       dropRoom();
-      const { transport, connection: conn } = openTransport(code.toUpperCase());
+      const { transport, connection: conn } = openTransport(code);
       if (!transport) return;
-      codeRef.current = code.toUpperCase();
+      codeRef.current = code;
+      joinedAsRef.current = profile.id;
       transportRef.current = transport;
       setConnection(conn);
       isHostRef.current = false;
@@ -574,7 +582,7 @@ export function RoomProvider({ children }: { children: React.ReactNode }) {
       transport.onAction(({ action }) => helpHostBackRef.current(transport, action));
       startJoinLoop(transport);
     },
-    [startJoinLoop, dropRoom],
+    [startJoinLoop, dropRoom, profile.id],
   );
 
   const leaveRoom = useCallback(() => {

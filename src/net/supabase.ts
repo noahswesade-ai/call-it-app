@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createClient, type RealtimeChannel, type SupabaseClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
 import { randomId } from '@/game/rng';
 import { joiner, split } from './chunks';
@@ -56,6 +56,14 @@ function quietly(f: () => void) {
   }
 }
 
+/**
+ * Rooms this phone has open, or is still closing. Supabase hands out ONE channel per room code:
+ * opening a room again while the old one is closing would return the old channel, which then
+ * closes under the new game (the player saw the lobby but stayed on "Connecting…" and was never
+ * in it). So a room is only opened again once the previous one is completely gone.
+ */
+const openRooms = new Map<string, () => Promise<void>>();
+
 /** Room channel (encrypted connection to our own Supabase project): the host broadcasts state, guests broadcast actions. */
 export function createSupabaseTransport(code: string): RoomTransport {
   const sb = getSupabase();
@@ -66,45 +74,72 @@ export function createSupabaseTransport(code: string): RoomTransport {
   const queue: { event: string; payload: unknown }[] = [];
   let ready = false;
   let wasReady = false;
+  let closing: Promise<void> | undefined;
+  let channel: RealtimeChannel | undefined;
   const stateParts = joiner();
   const actionParts = joiner();
 
-  const channel = sb.channel(`room:${code}`, { config: { broadcast: { self: false, ack: false } } });
-  channel
-    .on('broadcast', { event: 'state' }, ({ payload }) => {
+  const setReady = (on: boolean) => {
+    if (on !== ready) setConnected(on ? +1 : -1);
+    ready = on;
+  };
+
+  const open = () => {
+    if (closing) return;
+    const ch = sb.channel(`room:${code}`, { config: { broadcast: { self: false, ack: false } } });
+    channel = ch;
+    ch.on('broadcast', { event: 'state' }, ({ payload }) => {
       const m = stateParts(payload);
       if (m !== undefined) quietly(() => stateCb?.(m as StateMessage));
     })
-    .on('broadcast', { event: 'action' }, ({ payload }) => {
-      const m = actionParts(payload);
-      if (m !== undefined && m !== null) quietly(() => actionCb?.(m as ActionMessage));
-    })
-    .on('broadcast', { event: 'stateRequest' }, () => requestCb?.())
-    .subscribe((status) => {
-      if (status === 'SUBSCRIBED') {
-        if (!ready) setConnected(+1);
-        ready = true;
-        for (const m of queue.splice(0)) void channel.send({ type: 'broadcast', ...m });
-        // Back after losing the connection: catch up on anything missed.
-        if (wasReady) void channel.send({ type: 'broadcast', event: 'stateRequest', payload: {} });
-        wasReady = true;
-      } else {
-        // Lost the connection; the client reconnects by itself.
-        if (ready) setConnected(-1);
-        ready = false;
-      }
-    });
+      .on('broadcast', { event: 'action' }, ({ payload }) => {
+        const m = actionParts(payload);
+        if (m !== undefined && m !== null) quietly(() => actionCb?.(m as ActionMessage));
+      })
+      .on('broadcast', { event: 'stateRequest' }, () => requestCb?.())
+      .subscribe((status) => {
+        if (closing || channel !== ch) return;
+        if (status === 'SUBSCRIBED') {
+          setReady(true);
+          for (const m of queue.splice(0)) void ch.send({ type: 'broadcast', ...m });
+          // Back after losing the connection: catch up on anything missed.
+          if (wasReady) void ch.send({ type: 'broadcast', event: 'stateRequest', payload: {} });
+          wasReady = true;
+          return;
+        }
+        // Lost the connection; the client reconnects by itself, except after a full close.
+        setReady(false);
+        if (status === 'CLOSED') {
+          channel = undefined;
+          setTimeout(open, 1000);
+        }
+      });
+  };
+
+  const close = () => {
+    closing ??= (async () => {
+      setReady(false);
+      if (channel) await sb.removeChannel(channel).catch(() => {});
+      if (openRooms.get(code) === close) openRooms.delete(code);
+    })();
+    return closing;
+  };
+
+  const previous = openRooms.get(code);
+  openRooms.set(code, close);
+  if (previous) void previous().then(open);
+  else open();
+
   const sendAll = (event: string, data: unknown) => {
     for (const w of split(data, randomId())) send(event, w);
   };
 
   const send = (event: string, payload: unknown) => {
-    if (!ready) {
+    if (!ready || !channel) {
       // Heartbeats and old updates are worthless later; keep only the last few messages.
       if (queue.length > 20) queue.shift();
       queue.push({ event, payload });
-    }
-    else void channel.send({ type: 'broadcast', event, payload });
+    } else void channel.send({ type: 'broadcast', event, payload });
   };
 
   return {
@@ -121,10 +156,6 @@ export function createSupabaseTransport(code: string): RoomTransport {
     onStateRequest: (cb) => {
       requestCb = cb;
     },
-    close: () => {
-      if (ready) setConnected(-1);
-      ready = false;
-      void sb.removeChannel(channel);
-    },
+    close: () => void close(),
   };
 }
