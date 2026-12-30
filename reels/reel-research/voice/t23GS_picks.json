@@ -1,0 +1,62 @@
+{
+ "h1": {
+  "heard": "How long is a giraffe's tongue in inches?",
+  "match": true,
+  "sec": 1.9
+ },
+ "h2": {
+  "heard": "guess.",
+  "match": true,
+  "sec": 0.43
+ },
+ "d1": {
+  "heard": "Your brother-in-law says 10.",
+  "match": false,
+  "sec": 1.28
+ },
+ "g1": {
+  "heard": "Grandma says 20.",
+  "match": true,
+  "sec": 1.29
+ },
+ "f1": {
+  "heard": "Everyone backed him.",
+  "match": true,
+  "sec": 1.02
+ },
+ "f2": {
+  "heard": "Except you.",
+  "match": true,
+  "sec": 0.69
+ },
+ "r1": {
+  "heard": "The answer is...",
+  "match": true,
+  "sec": 0.85
+ },
+ "r2": {
+  "heard": "18 to 20 inches.",
+  "match": false,
+  "sec": 1.41
+ },
+ "x0": {
+  "heard": "And you.",
+  "match": true,
+  "sec": 0.51
+ },
+ "x1": {
+  "heard": "the only one who backed her, triple points.",
+  "match": true,
+  "sec": 2.13
+ },
+ "w1": {
+  "heard": "Never bet against Grandma.",
+  "match": true,
+  "sec": 1.43
+ },
+ "e2": {
+  "heard": "What did you guess?",
+  "match": true,
+  "sec": 0.77
+ }
+}

@@ -315,12 +315,55 @@ LINES = {
         ("e2", "Entonces… ¿tú qué adivinaste?", "entonces tu que adivinaste"),
     ],
 
+    "GT": [
+        ("h1", "How long is a giraffe's tongue, in inches?", "how long is a giraffes tongue in inches"),
+        ("h2", "Quick, guess.", "quick guess"),
+        ("d1", "Your brother-in-law, who went on one safari, says… ten. He's seen one.", "your brother in law who went on one safari says ten hes seen one"),
+        ("g1", "Then Grandma, a seamstress all her life, says… twenty?", "then grandma a seamstress all her life says twenty"),
+        ("f1", "Everyone laughed… and backed him.", "everyone laughed and backed him"),
+        ("f2", "Except… you.", "except you"),
+        ("r1", "One clue: it's about your elbow to your fingertips. The answer is…", "one clue its about your elbow to your fingertips the answer is"),
+        ("r2", "Eighteen to twenty inches!", "eighteen to twenty inches"),
+        ("x0", "And you? You were the only one who backed her.", "and you you were the only one who backed her"),
+        ("x1", "A third of the votes or fewer makes her the underdog… so you win triple points.", "a third of the votes or fewer makes her the underdog so you win triple points"),
+        ("w1", "Never bet against Grandma.", "never bet against grandma"),
+        ("e2", "So… what did you guess?", "so what did you guess"),
+    ],
+    "GH": [
+        ("h1", "Grandma said twenty… and the whole table laughed at her.", "grandma said twenty and the whole table laughed at her"),
+        ("h2", "How long is a giraffe's tongue, in inches? Guess.", "how long is a giraffes tongue in inches guess"),
+        ("d1", "Your brother-in-law, who went on one safari, says… ten. He's seen one.", "your brother in law who went on one safari says ten hes seen one"),
+        ("g1", "Grandma, a seamstress all her life, says… twenty.", "grandma a seamstress all her life says twenty"),
+        ("f1", "Everyone laughed… and backed him.", "everyone laughed and backed him"),
+        ("f2", "Except… you.", "except you"),
+        ("r1", "One clue: it's about your elbow to your fingertips. The answer is…", "one clue its about your elbow to your fingertips the answer is"),
+        ("r2", "Eighteen to twenty inches!", "eighteen to twenty inches"),
+        ("x0", "And you? You were the only one who backed her.", "and you you were the only one who backed her"),
+        ("x1", "A third of the votes or fewer makes her the underdog… so you win triple points.", "a third of the votes or fewer makes her the underdog so you win triple points"),
+        ("w1", "Never bet against Grandma.", "never bet against grandma"),
+        ("e2", "So… what did you guess?", "so what did you guess"),
+    ],
+    "GS": [
+        ("h1", "How long is a giraffe's tongue, in inches?", "how long is a giraffes tongue in inches"),
+        ("h2", "Guess.", "guess"),
+        ("d1", "Your brother-in-law says… ten.", "your brother in law says ten"),
+        ("g1", "Grandma says… twenty?", "grandma says twenty"),
+        ("f1", "Everyone backed him.", "everyone backed him"),
+        ("f2", "Except you.", "except you"),
+        ("r1", "The answer is…", "the answer is"),
+        ("r2", "Eighteen to twenty inches!", "eighteen to twenty inches"),
+        ("x0", "And you?", "and you"),
+        ("x1", "The only one who backed her… triple points.", "the only one who backed her triple points"),
+        ("w1", "Never bet against Grandma.", "never bet against grandma"),
+        ("e2", "What did you guess?", "what did you guess"),
+    ],
+
 }
-VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart", "CL": "kokoro:af_heart", "CLLA": "kokoro-la:ef_dora", "N": "kokoro:af_heart", "F": "kokoro:af_heart", "K": "kokoro:af_heart", "H": "kokoro:af_heart", "NLA": "kokoro-la:ef_dora", "HB": "kokoro:af_heart", "P": "kokoro:af_heart", "DI": "kokoro:af_heart", "HR": "kokoro:af_heart", "EL": "kokoro-la:em_alex", "HA": "kokoro:af_heart", "WH": "kokoro:af_heart"}
+VOICE = {"A": "kokoro:af_heart", "LA": "kokoro-la:ef_dora", "B": "kokoro:af_heart", "BLA": "kokoro-la:ef_dora", "C": "kokoro:af_heart", "D": "kokoro:af_heart", "CL": "kokoro:af_heart", "CLLA": "kokoro-la:ef_dora", "N": "kokoro:af_heart", "F": "kokoro:af_heart", "K": "kokoro:af_heart", "H": "kokoro:af_heart", "NLA": "kokoro-la:ef_dora", "HB": "kokoro:af_heart", "P": "kokoro:af_heart", "DI": "kokoro:af_heart", "HR": "kokoro:af_heart", "EL": "kokoro-la:em_alex", "HA": "kokoro:af_heart", "WH": "kokoro:af_heart", "GT": "kokoro:af_heart", "GH": "kokoro:af_heart", "GS": "kokoro:af_heart"}
 LAST = ("K", "H")  # Test 30: answer is the last beat (no x-ray/explanation scene, no e1 joke)
-OPENER = ("NLA", "P", "HR")
+OPENER = ("NLA", "P", "HR", "GH")
 PITCH = ("P", "HR")  # pitch reels: the extra features play on the phone before the end card
-TWIST = ("DI", "HA", "WH")  # Test 32: the x3 is revealed after the answer, as a twist  # P = "In this party game…" pitch opener (Test 33)  # native Spanish opener line before the question (S4)
+TWIST = ("DI", "HA", "WH", "GT", "GH", "GS")  # Test 32: the x3 is revealed after the answer, as a twist  # P = "In this party game…" pitch opener (Test 33)  # native Spanish opener line before the question (S4)
 SPEED = {"h1": 1.05, "h2": 1.1, "r1": 0.95, "r2": 0.9}  # BLA d1 was re-taken at 0.95 ("La" was swallowed at 1.05)
 
 
@@ -419,7 +462,7 @@ def main():
         if p.exists():
             a = vo._read_wav(p)
         else:
-            a = _gaps(vo.synth(text, VOICE[cut], SPEED.get(i, 1.05) * (1.06 if cut in LAST else 1)), vo.SR, 0.4)
+            a = _gaps(vo.synth(text, VOICE[cut], SPEED.get(i, 1.05) * (1.06 if cut in LAST else 1.08 if cut == "GS" else 1)), vo.SR, 0.4)
             if i == "h1":
                 nz = np.flatnonzero(np.abs(a) > 0.02 * np.abs(a).max())
                 a = a[max(0, nz[0] - int(0.04 * vo.SR)):] if len(nz) else a

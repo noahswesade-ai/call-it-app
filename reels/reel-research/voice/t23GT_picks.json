@@ -1,0 +1,62 @@
+{
+ "h1": {
+  "heard": "How long is a giraffe's tongue in inches?",
+  "match": true,
+  "sec": 1.94
+ },
+ "h2": {
+  "heard": "Quick guess.",
+  "match": true,
+  "sec": 0.71
+ },
+ "d1": {
+  "heard": "Your brother-in-law who went on one safari says 10. He's seen one.",
+  "match": false,
+  "sec": 3.6
+ },
+ "g1": {
+  "heard": "Then grandma, a seamstress all her life, says 20.",
+  "match": true,
+  "sec": 2.91
+ },
+ "f1": {
+  "heard": "Everyone laughed and backed him.",
+  "match": true,
+  "sec": 1.58
+ },
+ "f2": {
+  "heard": "Except you.",
+  "match": true,
+  "sec": 0.78
+ },
+ "r1": {
+  "heard": "One clue, it's about your elbow to your fingertips. The answer is...",
+  "match": true,
+  "sec": 3.85
+ },
+ "r2": {
+  "heard": "18 to 20 inches.",
+  "match": false,
+  "sec": 1.52
+ },
+ "x0": {
+  "heard": "And you, you were the only one who backed her.",
+  "match": true,
+  "sec": 2.08
+ },
+ "x1": {
+  "heard": "A third of the votes or fewer makes her the underdog, so you win triple points.",
+  "match": true,
+  "sec": 4.1
+ },
+ "w1": {
+  "heard": "Never bet against grandma.",
+  "match": true,
+  "sec": 1.52
+ },
+ "e2": {
+  "heard": "So what did you guess?",
+  "match": true,
+  "sec": 1.18
+ }
+}

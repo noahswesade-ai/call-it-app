@@ -31,10 +31,13 @@ import TL_HR from './t23HR_timeline.json';
 import TL_EL from './t23EL_timeline.json';
 import TL_HA from './t23HA_timeline.json';
 import TL_WH from './t23WH_timeline.json';
+import TL_GT from './t23GT_timeline.json';
+import TL_GH from './t23GH_timeline.json';
+import TL_GS from './t23GS_timeline.json';
 
 type T = typeof TL_A & Record<string, unknown>;
-type Cut = 'A' | 'LA' | 'B' | 'BLA' | 'C' | 'D' | 'CL' | 'CLLA' | 'N' | 'F' | 'K' | 'H' | 'NLA' | 'HB' | 'P' | 'DI' | 'HR' | 'EL' | 'HA' | 'WH';
-const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T, BLA: TL_BLA as unknown as T, C: TL_C as unknown as T, D: TL_D as unknown as T, CL: TL_CL as unknown as T, CLLA: TL_CLLA as unknown as T, N: TL_N as unknown as T, F: TL_F as unknown as T, K: TL_K as unknown as T, H: TL_H as unknown as T, NLA: TL_NLA as unknown as T, HB: TL_HB as unknown as T, P: TL_P as unknown as T, DI: TL_DI as unknown as T, HR: TL_HR as unknown as T, EL: TL_EL as unknown as T, HA: TL_HA as unknown as T, WH: TL_WH as unknown as T };
+type Cut = 'A' | 'LA' | 'B' | 'BLA' | 'C' | 'D' | 'CL' | 'CLLA' | 'N' | 'F' | 'K' | 'H' | 'NLA' | 'HB' | 'P' | 'DI' | 'HR' | 'EL' | 'HA' | 'WH' | 'GT' | 'GH' | 'GS';
+const TLS: Record<Cut, T> = { A: TL_A as T, LA: TL_LA as unknown as T, B: TL_B as unknown as T, BLA: TL_BLA as unknown as T, C: TL_C as unknown as T, D: TL_D as unknown as T, CL: TL_CL as unknown as T, CLLA: TL_CLLA as unknown as T, N: TL_N as unknown as T, F: TL_F as unknown as T, K: TL_K as unknown as T, H: TL_H as unknown as T, NLA: TL_NLA as unknown as T, HB: TL_HB as unknown as T, P: TL_P as unknown as T, DI: TL_DI as unknown as T, HR: TL_HR as unknown as T, EL: TL_EL as unknown as T, HA: TL_HA as unknown as T, WH: TL_WH as unknown as T, GT: TL_GT as unknown as T, GH: TL_GH as unknown as T, GS: TL_GS as unknown as T };
 let t: T = TLS.A;
 let v = t.vo as Record<string, number>;
 let D = t.dur as Record<string, number>;
@@ -43,7 +46,7 @@ const n = (k: string) => t[k] as number;
 const inR = (f: number, a: number, b: number) => f >= a && f < b;
 const pic = (f: string) => staticFile(`cast/${f}.png`);
 
-export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B', 'T23B-LA': 'BLA', 'T25-Mammoths': 'C', 'T24-ShortestWar': 'D', 'T25B-MammothLoops': 'CL', 'T25B-LA': 'CLLA', 'T28-NapoleonLoops': 'N', 'T29-FinlandLakes': 'F', 'T30A-Koala': 'K', 'T30B-HundredYears': 'H', 'T28-LA-Napoleon': 'NLA', 'T33A-Heartbeat': 'HB', 'T33B-InThisPartyGame': 'P', 'T34A-Dice': 'DI', 'T34B-NobodyBetsOnYou': 'HR', 'T34-LA-Elefanta': 'EL', 'T34C-Hairs': 'HA', 'T35A-WhaleHeart': 'WH' };
+export const SHARK_IDS: Record<string, Cut> = { 'T23A-SharkBones': 'A', 'T23A-LA': 'LA', 'T23B-NewbornBones': 'B', 'T23B-LA': 'BLA', 'T25-Mammoths': 'C', 'T24-ShortestWar': 'D', 'T25B-MammothLoops': 'CL', 'T25B-LA': 'CLLA', 'T28-NapoleonLoops': 'N', 'T29-FinlandLakes': 'F', 'T30A-Koala': 'K', 'T30B-HundredYears': 'H', 'T28-LA-Napoleon': 'NLA', 'T33A-Heartbeat': 'HB', 'T33B-InThisPartyGame': 'P', 'T34A-Dice': 'DI', 'T34B-NobodyBetsOnYou': 'HR', 'T34-LA-Elefanta': 'EL', 'T34C-Hairs': 'HA', 'T35A-WhaleHeart': 'WH', 'T43A-Giraffe': 'GT', 'T43B-GiraffeDrama': 'GH', 'T43C-GiraffeShort': 'GS' };
 export const SHARK_TOTALS: Record<string, number> = Object.fromEntries(Object.entries(SHARK_IDS).map(([id, c]) => [id, TLS[c].total]));
 
 const GOLD = '#FFC23D';
@@ -61,6 +64,8 @@ type Content = {
   under?: boolean; qBox?: boolean; favBubbleY?: number; qSub?: string; fmt?: (x: number) => string;
   last?: boolean; opener?: { pic: string; pill?: string; beats?: { id: string; frac?: number; pic?: string; screen?: string }[] }; more?: string[]; party?: boolean; twist?: boolean; youAreDog?: boolean;
 };
+const FAVF: [number, number] = [612, 880];
+const DOGF: [number, number] = [545, 915];
 const CONTENT: Record<Cut, Content> = {
   A: {
     q: ['HOW', 'MANY', 'BONES', 'DOES', 'A', 'SHARK', 'HAVE?'], gold: ['BONES', 'SHARK'], qpx: 112, hookPill: '🤔 guess before Grandma answers 👇',
@@ -264,6 +269,36 @@ const CONTENT: Record<Cut, Content> = {
     xrayStamp: '¡CRÍAS DE 100 KG! 🐘', winStamp: '¡GANA EL PRIMO! 🏆', youPill: 'TÚ: ×3 PUNTOS 🤞',
     caps: { f1: 'todos se rieron… | y le apostaron a *la tía*', f2: 'menos *tú.* 🤞', x1: 'porque si él se acerca más… | *ganas el triple de puntos*', r1: 'pista: | *el embarazo más largo* | de todos los animales terrestres…', r3: 'casi dos años. | las crías nacen pesando *unos 100 kilos* 🐘', w1: 'gana el primo. | ¿y tú? *triple de puntos.* | pero ¿cómo lo sabía? 🤔' },
     endQ: 'Lo vio en un documental 📺 ¿Tú qué adivinaste?', lang: 'es', endLang: 'la', vo: 't23_EL', dogIsHer: false, qBox: true,
+  },
+  GT: {
+    q: ['HOW', 'LONG', 'IS', 'A', 'GIRAFFE’S', 'TONGUE,', 'IN', 'INCHES?'], gold: ['GIRAFFE’S', 'TONGUE,'], qpx: 96, hookPill: '🦒 guess before midnight 👇',
+    pics: { hook: 't43_hook', fav: 't43_fav', dog: 't43_gma', laugh: 't43_laugh', win: 't43_win', xray: 't43_hook' },
+    favPill: 'THE BROTHER-IN-LAW · ONE SAFARI 🧢', favBubble: '10. I’ve seen one 😎', dogPill: 'GRANDMA · SEAMSTRESS 🧵', dogBubble: '…20? 🤔', toFav: '→ HIM', youToDog: 'YOU → GRANDMA 🤞',
+    appDog: 'Grandma', appFav: 'Tom', countLabel: '👅 TONGUE (INCHES)', from: 10, to: 19, finalStamp: '18–20 INCHES! 🦒',
+    favFace: FAVF, dogFace: DOGF, favLabel: 'HIM', dogLabel: 'GRANDMA', favGuess: '10', dogGuess: '20',
+    xrayStamp: '', winStamp: 'GRANDMA WINS 🏆', youPill: 'YOU: ×3 POINTS 🏆',
+    caps: { f1: 'everyone laughed… | and backed *him*', f2: 'except *you.* 🤞', r1: 'clue: | about *your elbow to your fingertips* 💪… | the answer is…', x0: 'and you? | *the only one* who backed her', x1: 'a third of the votes or fewer = *underdog* | so you win *×3 points*', w1: 'never bet against *Grandma* 🧵' },
+    endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_GT', dogIsHer: true, qBox: true, twist: true,
+  },
+  GH: {
+    q: ['HOW', 'LONG', 'IS', 'A', 'GIRAFFE’S', 'TONGUE,', 'IN', 'INCHES?'], gold: ['GIRAFFE’S', 'TONGUE,'], qpx: 96, hookPill: '🦒 guess before midnight 👇',
+    pics: { hook: 't43_hook', fav: 't43_fav', dog: 't43_gma', laugh: 't43_laugh', win: 't43_win', xray: 't43_hook' },
+    favPill: 'THE BROTHER-IN-LAW · ONE SAFARI 🧢', favBubble: '10. I’ve seen one 😎', dogPill: 'GRANDMA · SEAMSTRESS 🧵', dogBubble: '…20? 🤔', toFav: '→ HIM', youToDog: 'YOU → GRANDMA 🤞',
+    appDog: 'Grandma', appFav: 'Tom', countLabel: '👅 TONGUE (INCHES)', from: 10, to: 19, finalStamp: '18–20 INCHES! 🦒',
+    favFace: FAVF, dogFace: DOGF, favLabel: 'HIM', dogLabel: 'GRANDMA', favGuess: '10', dogGuess: '20',
+    xrayStamp: '', winStamp: 'GRANDMA WINS 🏆', youPill: 'YOU: ×3 POINTS 🏆',
+    caps: { f1: 'everyone laughed… | and backed *him*', f2: 'except *you.* 🤞', r1: 'clue: | about *your elbow to your fingertips* 💪… | the answer is…', x0: 'and you? | *the only one* who backed her', x1: 'a third of the votes or fewer = *underdog* | so you win *×3 points*', w1: 'never bet against *Grandma* 🧵' },
+    endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_GH', dogIsHer: true, qBox: true, twist: true, opener: { pic: 't43_laugh', pill: 'grandma said 20… 😂' },
+  },
+  GS: {
+    q: ['HOW', 'LONG', 'IS', 'A', 'GIRAFFE’S', 'TONGUE,', 'IN', 'INCHES?'], gold: ['GIRAFFE’S', 'TONGUE,'], qpx: 96, hookPill: '🦒 guess before midnight 👇',
+    pics: { hook: 't43_hook', fav: 't43_fav', dog: 't43_gma', laugh: 't43_laugh', win: 't43_win', xray: 't43_hook' },
+    favPill: 'THE BROTHER-IN-LAW · ONE SAFARI 🧢', favBubble: '10. I’ve seen one 😎', dogPill: 'GRANDMA · SEAMSTRESS 🧵', dogBubble: '…20? 🤔', toFav: '→ HIM', youToDog: 'YOU → GRANDMA 🤞',
+    appDog: 'Grandma', appFav: 'Tom', countLabel: '👅 TONGUE (INCHES)', from: 10, to: 19, finalStamp: '18–20 INCHES! 🦒',
+    favFace: FAVF, dogFace: DOGF, favLabel: 'HIM', dogLabel: 'GRANDMA', favGuess: '10', dogGuess: '20',
+    xrayStamp: '', winStamp: 'GRANDMA WINS 🏆', youPill: 'YOU: ×3 POINTS 🏆',
+    caps: { f1: 'everyone backed *him*', f2: 'except *you.* 🤞', r1: 'the answer is…', x0: 'and you?', x1: '*the only one* who backed her… | *×3 points*', w1: 'never bet against *Grandma* 🧵' },
+    endQ: 'What did YOU guess? Be honest 👇', lang: 'en', endLang: 'en', vo: 't23_GS', dogIsHer: true, qBox: true, twist: true,
   },
 };
 let C: Content = CONTENT.A;
@@ -484,6 +519,8 @@ const GrandmaShot: React.FC = () => (
   </>
 );
 
+const BETG: [number, number, number][] = [[150, 830, -8], [370, 1060, 6], [130, 1240, -6], [930, 900, 8], [940, 1250, 6]];
+const YOUG: [number, number] = [690, 1430];
 // family_laugh.png faces → canvas (x*1.25-100, y*1.25)
 const BETTORS: Record<Cut, [number, number, number][]> = {
   A: [[300, 760, -8], [1000, 880, 8], [200, 1170, 6], [620, 1130, -6], [200, 1560, 8]],
@@ -506,8 +543,9 @@ const BETTORS: Record<Cut, [number, number, number][]> = {
   EL: [[200, 1010, -8], [400, 900, 6], [710, 1000, -6], [200, 1300, 8], [430, 1460, 6]],
   HA: [[200, 1000, -8], [420, 1110, 6], [690, 1010, -6], [200, 1480, 8], [500, 1470, 6]],
   WH: [[150, 900, -8], [160, 1230, 6], [640, 880, -6], [930, 960, 8], [920, 1300, 6]],
+  GT: BETG, GH: BETG, GS: BETG,
 };
-const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400], BLA: [800, 1400], C: [780, 1190], D: [780, 1300], CL: [780, 1190], CLLA: [780, 1190], N: [780, 1250], F: [780, 1250], K: [780, 1250], H: [780, 1250], NLA: [780, 1250], HB: [810, 1480], P: [780, 1250], DI: [800, 1090], HR: [800, 1180], EL: [830, 1260], HA: [800, 1180], WH: [430, 1200] };
+const YOU_AT: Record<Cut, [number, number]> = { A: [720, 1250], LA: [720, 1250], B: [800, 1400], BLA: [800, 1400], C: [780, 1190], D: [780, 1300], CL: [780, 1190], CLLA: [780, 1190], N: [780, 1250], F: [780, 1250], K: [780, 1250], H: [780, 1250], NLA: [780, 1250], HB: [810, 1480], P: [780, 1250], DI: [800, 1090], HR: [800, 1180], EL: [830, 1260], HA: [800, 1180], WH: [430, 1200], GT: YOUG, GH: YOUG, GS: YOUG };
 const FamilyShot: React.FC = () => {
   const f = useCurrentFrame();
   const chips = n('chips');
