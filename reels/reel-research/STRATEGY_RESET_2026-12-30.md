@@ -20,8 +20,7 @@ Sources: the tracker ("Reel log", "View checks", "Test summary"), `research/comp
 **Finding A: no reel ever grew after day 1.** "View checks" shows every reel frozen: T12A1 108 → 108 → 108 over two weeks, T17B 128 → 128, etc. Instagram showed each trial reel to its first test group (~100 non-followers) and never pushed further. A reel only gets pushed when its watch time, likes and sends in that first group beat the bar. Instagram says those three are the top ranking signals, and sends matter most for reaching new people.
 
 **Finding B: even our best-held reels hit the same ceiling.** T35A Whale heart held 78 % with 6 shares and still stopped at 124. T23B (400) and T34A (424) are the only reels that reached a second wave. So content alone isn't the whole story. The **account** isn't earning distribution:
-- ~0 followers
-- almost everything posted as Trial (Trial reels don't appear on the profile grid, so a visitor sees an empty account and doesn't follow)
+- 1,159 followers (corrected 30 Dec by the posting chat) but only 1 post on the grid: almost everything went out as Trial, and **trial reels are never shown to followers** and don't appear on the grid. So our own 1,159 followers have seen almost none of the 47 reels, and a visitor sees an empty profile and doesn't follow
 - 3–4 posts a day of very similar-looking reels
 
 **Finding C: a sharp drop on 26–27 Dec (18, 20, 43, 44 views)** after ~4 posts a day. This could be the Christmas audience. It could also be an account-level throttle: Instagram weighs originality more and more, and penalises repetitive or templated content. Same blob cast, same circle, same stamps, posted 4× a day, can look like a template farm.
