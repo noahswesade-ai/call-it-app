@@ -23,11 +23,11 @@ const MESSAGE: Record<Exclude<PromoResult, 'ok'>, 'promo.notFound' | 'promo.expi
  * loud). Logged-in players type a code from the owner and get its coins and/or Premium
  * straight away (the usual gift pop-up announces it). Guests are told to log in first.
  */
-export function PromoCodeEntry() {
+export function PromoCodeEntry({ startOpen }: { startOpen?: boolean } = {}) {
   const t = useT();
   const account = useAccount();
   const loggedIn = account.mode === 'cloud' && !!account.user;
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(!!startOpen);
   const [needLogin, setNeedLogin] = useState(false);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
@@ -82,7 +82,7 @@ export function PromoCodeEntry() {
               placeholderTextColor={colors.dim}
               autoCapitalize="characters"
               autoCorrect={false}
-              autoFocus
+              autoFocus={!startOpen}
               onSubmitEditing={redeem}
               style={styles.input}
             />

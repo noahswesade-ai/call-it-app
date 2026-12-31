@@ -5,7 +5,7 @@ Three pages, plain HTML/CSS/JS (no framework, nothing to install):
 | Page | File | What it does |
 |---|---|---|
 | Home | `index.html` | Landing page: App Store / Google Play (coming soon) / Play online buttons, how it works, a playable "who are you backing?" demo, modes, FAQ. |
-| Play online | `play/index.html` | The game in the browser, **guests only**. Log-in, purchases and ads are switched off; those buttons say "Get the app". Invite links look like `…/play/?join=ABCD`. |
+| Play online | `play/index.html` | The game in the browser. Opens as a guest; players can sign up or log in (same accounts as the app) and enter promo codes. No purchases or ads. Invite links look like `…/play/?join=ABCD`. |
 | Creators | `creators/index.html` | Creator (UGC) program page with a 2-step application form. Applications go to the "Creator applications" tab of the Google Doc and to your email. |
 
 Everything you'd normally change is in **`assets/js/config.js`**: the App Store and Google Play links, the official badges switch, the form address and your contact email.

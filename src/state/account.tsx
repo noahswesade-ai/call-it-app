@@ -77,6 +77,9 @@ async function readLocal(): Promise<Record<string, LocalAccount>> {
 const writeLocal = (all: Record<string, LocalAccount>) => AsyncStorage.setItem(LOCAL_ACCOUNTS, JSON.stringify(all));
 const hashPassword = (email: string, password: string) => Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, `underdog:${email}:${password}`);
 
+/** When this device last saved the account's profile, to notice that another one saved since. */
+const SAVED_KEY = `underdog.savedAt.v1${PROFILE_KEY.slice('callit.profile.v1'.length)}`;
+
 /** The user saved with the last login (Supabase's own storage key), for offline starts. */
 async function savedSessionUser(): Promise<{ id: string; email?: string } | undefined> {
   try {
@@ -86,6 +89,18 @@ async function savedSessionUser(): Promise<{ id: string; email?: string } | unde
     return user?.id ? user : undefined;
   } catch {
     return undefined;
+  }
+}
+
+/** Did another device save this account's profile after this one last did? Offline or unsure: no. */
+async function savedElsewhere(id: string): Promise<boolean> {
+  try {
+    const mine = Date.parse((await AsyncStorage.getItem(SAVED_KEY)) ?? '');
+    if (!mine) return false;
+    const { data, error } = await getSupabase()!.from('profile_data').select('updated_at').eq('user_id', id).maybeSingle();
+    return !error && !!data?.updated_at && Date.parse(data.updated_at) > mine;
+  } catch {
+    return false;
   }
 }
 
@@ -130,6 +145,27 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   // a brand-new account, this phone's profile is uploaded). Until then nothing is saved.
   const [synced, setSynced] = useState(false);
   const pendingPull = useRef(false);
+  /** Counts pulls asked for after the start (another device saved something newer). */
+  const [pulls, setPulls] = useState(0);
+  /** The account this device is in step with (or fetching). */
+  const knownUser = useRef<string | undefined>(undefined);
+  /**
+   * Logged in, however it happened (this screen, an email link, another browser tab). A new
+   * account on this device always fetches its saved profile BEFORE anything is saved, or this
+   * device's guest profile would replace the account's coins and Premium.
+   */
+  const enter = useCallback((u: AccountUser) => {
+    if (knownUser.current !== u.id) {
+      knownUser.current = u.id;
+      pendingPull.current = true;
+      setSynced(false);
+    }
+    setUser((old) => (old?.id === u.id && old.email === u.email ? old : u));
+  }, []);
+  const leave = useCallback(() => {
+    knownUser.current = undefined;
+    setUser(null);
+  }, []);
   /** True while this phone logs itself out (vs. the account being banned or deleted). */
   const selfLogout = useRef(false);
   const pathname = usePathname();
@@ -160,14 +196,17 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         // Closed before the saved profile arrived last time: fetch it now, before saving anything.
         const waiting = !!u && (await AsyncStorage.getItem(PULL_KEY).catch(() => null)) === u.id;
         if (waiting) pendingPull.current = true;
-        if (!cancelled && u) setUser({ id: u.id, email: u.email ?? '' });
+        if (!cancelled && u) {
+          knownUser.current = u.id;
+          setUser({ id: u.id, email: u.email ?? '' });
+        }
         sb.auth.onAuthStateChange((event, session) => {
           const su = session?.user;
-          if (su) setUser({ id: su.id, email: su.email ?? '' });
+          if (su) enter({ id: su.id, email: su.email ?? '' });
           // Only an actual log-out (or deleted account) logs the player out, never a
           // failed refresh while offline.
           else if (event === 'SIGNED_OUT') {
-            setUser(null);
+            leave();
             if (!selfLogout.current) kickOut('loggedout');
             selfLogout.current = false;
           }
@@ -175,17 +214,28 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       } else {
         const email = await AsyncStorage.getItem(LOCAL_SESSION);
         const acc = email ? (await readLocal())[email] : undefined;
-        if (!cancelled && email && acc) setUser({ id: acc.id, email });
+        if (!cancelled && email && acc) {
+          knownUser.current = acc.id;
+          setUser({ id: acc.id, email });
+        }
       }
       if (!cancelled) {
-        // Same phone as last time: its profile is the newest copy, so it's what gets saved.
-        if (!pendingPull.current) setSynced(true);
         setLoaded(true);
+        if (pendingPull.current) return;
+        // Same phone as last time: its profile is the newest copy, so it's what gets saved.
+        // Unless the account was used somewhere else since (the website, another phone).
+        const known = knownUser.current;
+        if (mode === 'cloud' && known && (await savedElsewhere(known))) {
+          if (cancelled || knownUser.current !== known) return;
+          pendingPull.current = true;
+          setPulls((n) => n + 1);
+        } else if (!cancelled && !pendingPull.current) setSynced(true);
       }
     })().catch(() => setLoaded(true));
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode]);
 
   const loadSaved = useCallback(
@@ -209,7 +259,8 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         const now = new Date().toISOString();
         // Public part (seen by other players) and the private rest (only this player).
         await sb.from('profiles').upsert({ id: u.id, name: p.name, avatar: p.avatar, games_played: p.gamesPlayed, games_won: p.gamesWon, updated_at: now });
-        await sb.from('profile_data').upsert({ user_id: u.id, data, updated_at: now });
+        const r = await sb.from('profile_data').upsert({ user_id: u.id, data, updated_at: now });
+        if (!r.error) await AsyncStorage.setItem(SAVED_KEY, now).catch(() => {});
       } else {
         const all = await readLocal();
         if (all[u.email]) {
@@ -241,7 +292,9 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         if (cancelled) return;
       }
       if (cancelled) return;
-      if (saved) replaceProfile({ ...profile, ...saved, blocked: mergeBlocked(saved.blocked, profile.blocked), soundOn: profile.soundOn, hapticsOn: profile.hapticsOn, musicOn: profile.musicOn } as Profile);
+      // This device keeps its own player id: logging in while in a room mustn't turn the player
+      // into someone else (or give two devices in one room the same id).
+      if (saved) replaceProfile({ ...profile, ...saved, id: profile.id, blocked: mergeBlocked(saved.blocked, profile.blocked), soundOn: profile.soundOn, hapticsOn: profile.hapticsOn, musicOn: profile.musicOn } as Profile);
       else await save(user, profile).catch(() => {});
       await AsyncStorage.removeItem(PULL_KEY).catch(() => {});
       setSynced(true);
@@ -250,7 +303,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?.id, profileLoaded]);
+  }, [user?.id, profileLoaded, pulls]);
 
   // ----- While logged in: keep the account's copy up to date (debounced) -----
   useEffect(() => {
@@ -270,7 +323,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       if (!st.error && Array.isArray(st.data) && st.data[0]?.banned) {
         selfLogout.current = true;
         await getSupabase()!.auth.signOut({ scope: 'local' }).catch(() => {});
-        setUser(null);
+        leave();
         kickOut('banned');
         return;
       }
@@ -278,6 +331,10 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       const dev = await getSupabase()!.rpc('am_i_developer');
       if (!dev.error && typeof dev.data === 'boolean') update({ developer: dev.data });
       const { data, error } = await getSupabase()!.rpc('claim_my_gifts');
+      // Premium as the owner last set it (0011_premium_everywhere.sql), whichever device
+      // collected the gift. Developers switch their own.
+      const prem = dev.data === true ? null : await getSupabase()!.rpc('my_premium');
+      if (prem && !prem.error && typeof prem.data === 'boolean') update({ premium: prem.data });
       if (error || !Array.isArray(data) || data.length === 0) return;
       const rows = data as { premium: boolean | null; coins: number; note?: string | null }[];
       const fromFriends = rows.map((r) => r.note ?? '').filter((n) => n.startsWith('friend:')).map((n) => n.slice(7));
@@ -291,7 +348,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     } finally {
       claiming.current = false;
     }
-  }, [mode, user, addTokens, update, kickOut]);
+  }, [mode, user, addTokens, update, kickOut, leave]);
 
   // Collect on open / log-in (once this phone's profile and the account are in step),
   // and whenever the app comes back to the foreground.
@@ -315,9 +372,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         if (error) return { ok: false, error: friendly(error.message) };
         // Supabase sends a confirmation email first when "Confirm email" is on.
         if (!data.session) return { ok: true, needsConfirm: true };
-        setSynced(false);
-        pendingPull.current = true;
-        setUser({ id: data.user!.id, email });
+        enter({ id: data.user!.id, email });
         return { ok: true };
       }
       const all = await readLocal();
@@ -326,12 +381,10 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       all[email] = acc;
       await writeLocal(all);
       await AsyncStorage.setItem(LOCAL_SESSION, email);
-      setSynced(false);
-      pendingPull.current = true;
-      setUser({ id: acc.id, email });
+      enter({ id: acc.id, email });
       return { ok: true };
     },
-    [mode, profile.name],
+    [mode, profile.name, enter],
   );
 
   const logIn = useCallback(
@@ -340,26 +393,18 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       if (!validEmail(email)) return { ok: false, error: 'Enter a valid email address.' };
       if (!password) return { ok: false, error: 'Enter your password.' };
       if (mode === 'cloud') {
-        setSynced(false);
-        pendingPull.current = true;
         const { data, error } = await getSupabase()!.auth.signInWithPassword({ email, password });
-        if (error) {
-          pendingPull.current = false;
-          setSynced(true);
-          return { ok: false, error: friendly(error.message) };
-        }
-        setUser({ id: data.user.id, email });
+        if (error) return { ok: false, error: friendly(error.message) };
+        enter({ id: data.user.id, email });
         return { ok: true };
       }
       const acc = (await readLocal())[email];
       if (!acc || acc.hash !== (await hashPassword(email, password))) return { ok: false, error: friendly('invalid login') };
       await AsyncStorage.setItem(LOCAL_SESSION, email);
-      setSynced(false);
-      pendingPull.current = true;
-      setUser({ id: acc.id, email });
+      enter({ id: acc.id, email });
       return { ok: true };
     },
-    [mode],
+    [mode, enter],
   );
 
   const resetPassword = useCallback(
@@ -376,12 +421,13 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   const logOut = useCallback(async () => {
     if (user && synced) await save(user, profile).catch(() => {});
     selfLogout.current = true;
-    if (mode === 'cloud') await getSupabase()!.auth.signOut().catch(() => {});
+    // Only here: logging out in a browser doesn't log the player out of the app.
+    if (mode === 'cloud') await getSupabase()!.auth.signOut({ scope: 'local' }).catch(() => {});
     else await AsyncStorage.removeItem(LOCAL_SESSION);
-    setUser(null);
+    leave();
     // The account keeps its profile; this phone starts again as a guest.
     resetProfile();
-  }, [mode, user, synced, profile, save, resetProfile]);
+  }, [mode, user, synced, profile, save, resetProfile, leave]);
 
   const deleteAccount = useCallback(async (): Promise<AuthResult> => {
     if (!user) return { ok: false, error: 'Not logged in.' };
@@ -397,10 +443,10 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       await writeLocal(all);
       await AsyncStorage.removeItem(LOCAL_SESSION);
     }
-    setUser(null);
+    leave();
     resetProfile();
     return { ok: true };
-  }, [mode, user, resetProfile]);
+  }, [mode, user, resetProfile, leave]);
 
   const api = useMemo(
     () => ({ mode, loaded, user, signUp, logIn, resetPassword, logOut, deleteAccount, gift, dismissGift: () => setGift(undefined), claimGifts }),

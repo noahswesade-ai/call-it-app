@@ -8,6 +8,7 @@
  * the rest of the app only talks to this file.
  */
 
+import { WEB_GUEST } from '@/state/webGuest';
 import { withoutMusic } from '@/ui/musicHold';
 import { adsLive, interstitialAd, rewardedAd, type AdResult } from './ads';
 
@@ -23,9 +24,9 @@ export const SELLING = !STORE_IS_PLACEHOLDER;
 /**
  * The "Have a promo code?" box in the shop. Off: Apple doesn't allow codes that unlock paid
  * features outside its own system (rule 3.1.1). Premium and coins can still be given to an
- * account from the dashboard (the Commands tab).
+ * account from the dashboard (the Commands tab). On the website, which isn't in Apple's store, it's on.
  */
-export const PROMO_CODES: boolean = false;
+export const PROMO_CODES: boolean = WEB_GUEST;
 
 export const PREMIUM_PRICE = '$4.99';
 

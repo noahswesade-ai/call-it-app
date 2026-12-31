@@ -236,7 +236,7 @@ function Paywall() {
             loading={busy}
             onPress={async () => {
               // Website version: Premium is bought in the app.
-              if (WEB_GUEST) return router.push('/login');
+              if (WEB_GUEST) return router.push('/premium');
               setBusy(true);
               const ok = await purchasePremium();
               setBusy(false);

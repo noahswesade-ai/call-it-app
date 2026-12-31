@@ -22,8 +22,8 @@ export const premiumPrompts = { lastAt: 0 };
 export function openPremium(reason: PremiumReason = 'general') {
   premiumPrompts.lastAt = Date.now();
   if (!SELLING) {
-    // Nothing to buy yet. The website still points to the app.
-    if (WEB_GUEST) router.push('/login');
+    // Nothing to buy yet. The website explains how to get Premium (account + promo code).
+    if (WEB_GUEST) router.push('/premium');
     return;
   }
   router.push({ pathname: '/paywall', params: { reason } });

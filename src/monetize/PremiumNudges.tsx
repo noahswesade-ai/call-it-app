@@ -146,7 +146,7 @@ export function PremiumNudges() {
       if (!leftAt || Date.now() - leftAt < REOPEN_AFTER_MS || !MENU_SCREENS.includes(pathRef.current)) return;
       resetLaunch();
       if (accountRef.current.user) launch.authDone = true;
-      else router.push('/login');
+      else if (!launch.authDone) router.push('/login'); // (the website never asks by itself)
       setReopened((n) => n + 1);
     });
     return () => sub.remove();

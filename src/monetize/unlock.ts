@@ -9,7 +9,7 @@ import { showRewardedAd } from './store';
  */
 export async function unlockWithAd(): Promise<boolean> {
   if (WEB_GUEST) {
-    // The website has no ads: it points to the app.
+    // The website has no ads: it shows how to get Premium.
     openPremium('party');
     return false;
   }

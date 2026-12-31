@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useT } from '@/i18n';
 import { getSupabase } from '@/net/supabase';
-import { PASSWORD_MIN } from '@/state/account';
+import { PASSWORD_MIN, useAccount } from '@/state/account';
 import { launch } from '@/state/launch';
+import { WEB_GUEST } from '@/state/webGuest';
 import { Icon } from '@/ui/Icon';
 import { Logo } from '@/ui/Logo';
 import { Body, Button, Card, Screen } from '@/ui/kit';
@@ -27,11 +28,12 @@ function readLink(): { kind: Kind; access?: string; refresh?: string } {
     return { kind: p.get('error_code') === 'otp_expired' ? 'expired' : 'error' };
   }
   if (p.get('type') === 'recovery') return { kind: 'recovery', access: p.get('access_token') ?? undefined, refresh: p.get('refresh_token') ?? undefined };
-  return { kind: 'confirmed' };
+  return { kind: 'confirmed', access: p.get('access_token') ?? undefined, refresh: p.get('refresh_token') ?? undefined };
 }
 
 export default function Confirmed() {
   const t = useT();
+  const account = useAccount();
   const [link] = useState(readLink);
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle');
@@ -43,9 +45,18 @@ export default function Confirmed() {
     }
   }, []);
 
-  const toLogin = () => {
+  // Website: the link also logs them in, so a new player goes straight on to playing. Never
+  // swaps out an account that's already logged in here.
+  useEffect(() => {
+    if (!WEB_GUEST || link.kind !== 'confirmed' || !link.access || !link.refresh || !account.loaded || account.user) return;
+    void getSupabase()?.auth.setSession({ access_token: link.access, refresh_token: link.refresh }).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [account.loaded]);
+
+  const loggedIn = WEB_GUEST && !!account.user;
+  const next = () => {
     launch.premiumDone = true;
-    router.replace('/login');
+    router.replace(loggedIn ? '/' : '/login');
   };
 
   const savePassword = async () => {
@@ -59,7 +70,7 @@ export default function Confirmed() {
 
   const { icon, color, title, body } =
     link.kind === 'confirmed'
-      ? { icon: 'yes' as const, color: colors.green, title: t('conf.title'), body: t('conf.body') }
+      ? { icon: 'yes' as const, color: colors.green, title: t('conf.title'), body: t(loggedIn ? 'conf.bodyIn' : 'conf.body') }
       : link.kind === 'recovery'
         ? status === 'saved'
           ? { icon: 'yes' as const, color: colors.green, title: t('conf.pwSaved'), body: t('conf.pwSavedBody') }
@@ -94,7 +105,7 @@ export default function Confirmed() {
               <Button label={t('conf.pwSave')} loading={status === 'saving'} disabled={password.length < PASSWORD_MIN} onPress={savePassword} />
             </>
           ) : (
-            <Button icon="next" label={t('conf.login')} onPress={toLogin} />
+            <Button icon="next" label={t(loggedIn ? 'conf.play' : 'conf.login')} onPress={next} />
           )}
           <Text style={styles.small}>{t('conf.phoneHint')}</Text>
         </Card>

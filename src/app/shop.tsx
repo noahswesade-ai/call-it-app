@@ -53,7 +53,6 @@ export default function Shop() {
       {WEB_GUEST ? (
         <Card style={{ alignItems: 'center', gap: 10 }}>
           <Body style={{ textAlign: 'center' }}>{t(SELLING ? 'web.shopInApp' : 'web.shopInAppFree')}</Body>
-          <Button icon="phone" label={t('web.getApp')} onPress={() => router.push('/login')} />
         </Card>
       ) : null}
       {SELLING && !WEB_GUEST && STORE_IS_PLACEHOLDER && (

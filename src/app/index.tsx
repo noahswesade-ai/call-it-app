@@ -75,10 +75,12 @@ export default function Home() {
   const avail = useScreenSize().height - insets.top - insets.bottom;
   const roomy = avail >= 830;
   const isDev = !!profile.developer && !!account.user;
+  // Website guests: a clear way to log in or sign up.
+  const webGuest = WEB_GUEST && !account.user;
   const pill = !!usePresence().friends;
   // Two lines in English; a longer language can need three.
   const [tagline, setTagline] = useState(54);
-  const spare = avail - (roomy ? 594 : 496) - (pill ? 62 : 0) - (isDev ? 44 : 0) - (tagline - 54);
+  const spare = avail - (roomy ? 594 : 496) - (pill ? 62 : 0) - (isDev || webGuest ? 44 : 0) - (tagline - 54);
   const peek = spare >= 150;
   const logo = Math.round(Math.max(96, Math.min(236, peek ? spare : spare + 92)));
 
@@ -169,13 +171,19 @@ export default function Home() {
             icon="beer"
             loading={partyBusy}
             label={t('home.party')}
-            subtitle={needsAd ? t(WEB_GUEST ? 'web.getApp' : 'lx.watchUnlock') : t('home.partySub')}
+            subtitle={needsAd ? t(WEB_GUEST ? 'web.needPremium' : 'lx.watchUnlock') : t('home.partySub')}
             sticker={trialAvailable ? t('home.partyTrial') : undefined}
             disabled={!onlineAvailable}
             onPress={onParty}
           />
         </SlideIn>
       </View>
+
+      {webGuest && (
+        <Pressable onPress={() => router.push('/login')} style={{ alignSelf: 'center', padding: 8 }} accessibilityRole="button">
+          <Text style={styles.signIn}>{t('account.signIn')}</Text>
+        </Pressable>
+      )}
 
       {/* Practice with bots: Developer accounts only (the owner gives those). */}
       {isDev && (
@@ -230,6 +238,7 @@ const styles = StyleSheet.create({
     maxWidth: 170,
   },
   meName: { color: colors.white, fontFamily: fonts.bodyBold, fontSize: 14, flexShrink: 1 },
+  signIn: { color: colors.gold, fontFamily: fonts.bodyBold, fontSize: 16, textDecorationLine: 'underline' },
   helpText: { color: colors.white, fontFamily: fonts.display, fontSize: 18 },
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   tagline: { color: colors.white, fontFamily: fonts.displaySemi, fontSize: 19, lineHeight: 25, textAlign: 'center', letterSpacing: -0.2, marginTop: 4 },

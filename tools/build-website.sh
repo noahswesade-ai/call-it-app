@@ -2,13 +2,15 @@
 # Builds the public Underdog website into dist-site/:
 #   /            landing page        (website/index.html)
 #   /play/       Play online page    (website/play/index.html)
-#   /play/app/   the game, guest-only (Expo web build with EXPO_PUBLIC_WEB_GUEST=1)
+#   /play/app/   the game: guests or accounts, no ads or purchases (EXPO_PUBLIC_WEB_GUEST=1)
 #   /creators/   creator program     (website/creators/index.html)
 # Usage (from the project folder):  bash tools/build-website.sh
 # If the site will live in a sub-folder (e.g. https://name.github.io/underdog-site), pass it:
 #   SITE_BASE=/underdog-site bash tools/build-website.sh
 set -euo pipefail
 SITE_BASE="${SITE_BASE:-}"
+# The public address: links in confirmation and password emails open its /play/app/confirmed page.
+SITE_URL="${SITE_URL:-https://playunderdog.online}"
 # Game rooms run through our Supabase project (address and public key are in eas.json).
 eval "$(node -p "const e=require('./eas.json').build.base.env; ['EXPO_PUBLIC_SUPABASE_URL','EXPO_PUBLIC_SUPABASE_ANON_KEY'].map(k=>'export '+k+'='+JSON.stringify(e[k])).join('\n')")"
 BUG_URL="$(cat tools/bug-report-url.txt 2>/dev/null || true)"
@@ -21,11 +23,11 @@ mkdir -p dist-site
 cp -R website/. dist-site/
 rm -f dist-site/README.md
 
-echo "▶ Building the guest-only game for /play/app/…"
+echo "▶ Building the game for /play/app/…"
 rm -rf dist-game
 EXPO_BASE_URL="$SITE_BASE/play/app" EXPO_PUBLIC_WEB_GUEST=1 \
   EXPO_PUBLIC_BUG_REPORT_URL="$BUG_URL" EXPO_PUBLIC_APP_STORE_URL="$APP_STORE_URL" \
-  EXPO_PUBLIC_WEB_URL="$SITE_BASE" \
+  EXPO_PUBLIC_WEB_URL="$SITE_URL$SITE_BASE/play/app" \
   npx expo export -p web --output-dir dist-game >/dev/null
 # Hosts like Netlify skip any folder called node_modules when uploading, and Expo puts the
 # game's fonts and icons in assets/node_modules/. Rename it to assets/vendor/ and update the

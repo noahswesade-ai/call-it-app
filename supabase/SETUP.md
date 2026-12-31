@@ -8,18 +8,14 @@ screen says so. After these steps, accounts work across phones.
 2. In the project, open **SQL Editor** → New query. Paste all of
    `supabase/migrations/0001_initial.sql`, press Run. Then do the same with
    `supabase/migrations/0002_accounts.sql`.
-3. Open **Authentication → Sign In / Providers → Email**: keep it on. "Confirm email"
-   on is safer (players get a link to confirm); the app handles both.
-4. Open **Authentication → URL Configuration** (this is what fixes the 404 after
-   clicking the link in a confirmation email):
-   1. **Site URL**: type `https://noahswesade-ai.github.io/call-it-app` (later: your own
-      website) → **Save**.
-   2. **Redirect URLs** → **Add URL** → type
-      `https://noahswesade-ai.github.io/call-it-app/confirmed` → **Save URLs**.
-      Once you have your own website, add `https://yourwebsite/confirmed` the same way.
-   The app sends confirmation and password-reset links to that `/confirmed` page: an
-   Underdog page that says "Email confirmed! You can log in", or lets the player choose a
-   new password. If the website address ever changes, set `EXPO_PUBLIC_WEB_URL` in `.env`.
+3. Open **Authentication → Sign In / Providers → Email**: keep it on, with "Confirm email"
+   **off** (since 31 Dec 2026), so new players are in right away. The app handles both.
+4. Open **Authentication → URL Configuration** → **Site URL**:
+   `https://playunderdog.online/play/app/confirmed` → **Save**. Confirmation and
+   password-reset links open that Underdog page. If the address ever changes, change it here
+   and `SITE_URL` in `tools/build-website.sh`.
+   Supabase's own email sender only sends about 2 emails an hour: connect an email service
+   (Authentication → Emails → SMTP) before many players need password resets.
 5. Get the two values the app needs. Supabase moved these in 2025; either way works:
    - **Easiest:** on your project's main page, click the **Connect** button at the top.
      It shows the **Project URL** and the key together.
@@ -47,6 +43,9 @@ Supabase Realtime (Launch Plan, Phase 2), so test a full game after connecting.
 One-time setup: SQL Editor → New → Snippet → paste all of `supabase/migrations/0003_gifts.sql` → Run.
 Then the same with `supabase/migrations/0004_admin.sql`, `0005_friends.sql` and
 `0006_players_reports_promos.sql`, in that order (each one once).
+
+After 0007 and later, also run `supabase/migrations/0011_premium_everywhere.sql` (once): it
+keeps a player's Premium switched on wherever they log in, website included.
 
 0006 adds player cards, player reports, promo codes, friend-request pop-ups and 100-coin
 friend gifts. New commands (also in the Commands tab of the Google Doc):

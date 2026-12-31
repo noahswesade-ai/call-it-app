@@ -67,7 +67,7 @@ export function ModeRows({
         </Text>
         {interactive && locked && !on ? (
           <Text style={styles.modeSub} numberOfLines={WEB_GUEST ? 2 : 1} adjustsFontSizeToFit minimumFontScale={0.8}>
-            {t(WEB_GUEST ? 'web.getApp' : 'lobby.watchAd')}
+            {t(WEB_GUEST ? 'web.needPremium' : 'lobby.watchAd')}
           </Text>
         ) : null}
       </View>
@@ -123,7 +123,7 @@ export function AddQuestionBox({ state, small }: { state: GameState; small?: boo
     setOpen(true);
   };
   const count = state.custom?.length ?? 0;
-  const action = unlocked ? t('lobby.write') : t(!isHost ? 'lx.hostUnlocks' : WEB_GUEST ? 'web.getApp' : 'lobby.watchAd');
+  const action = unlocked ? t('lobby.write') : t(!isHost ? 'lx.hostUnlocks' : WEB_GUEST ? 'web.needPremium' : 'lobby.watchAd');
   return (
     <>
       <Pressable
