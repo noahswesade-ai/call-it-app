@@ -53,6 +53,7 @@ import { U21PovBest, U21_ID, U21_TOTAL } from './reels/u3d/U21PovBest';
 import { U22TopThree, U22_ID, U22_TOTAL } from './reels/u3d/U22TopThree';
 import { U23PartOne, U23_ID, U23_TOTAL } from './reels/u3d/U23PartOne';
 import { U24TrashTalk, U24_ID, U24_TOTAL } from './reels/u3d/U24TrashTalk';
+import { T45_COMPS, T45_TOTAL } from './reels/u3d/T45BlindPour';
 import { SAM_IDS, SamScenes, samTotal } from './reels/SamScenes';
 import { SNACK_DURATION, SNACK_VARIANTS, SnackGuess } from './reels/SnackGuess';
 import { STRAIGHT_DURATION, STRAIGHT_VARIANTS, StraightFace } from './reels/StraightFace';
@@ -145,6 +146,7 @@ export const Root: React.FC = () => (
       <Composition id={U22_ID} component={U22TopThree} durationInFrames={U22_TOTAL} {...v} />
       <Composition id={U23_ID} component={U23PartOne} durationInFrames={U23_TOTAL} {...v} />
       <Composition id={U24_ID} component={U24TrashTalk} durationInFrames={U24_TOTAL} {...v} />
+      {T45_COMPS.map((c) => <Composition key={c.id} id={c.id} component={c.component} durationInFrames={T45_TOTAL(c.id)} {...v} />)}
     </Folder>
     <Folder name="Test35-Party3D">
       {Object.keys(P3D_IDS).map((id) => (

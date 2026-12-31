@@ -339,6 +339,49 @@ LINES = {
         ("h9", "Final round? It counts double. That's times six.", 12, 1.0),
         ("h10", "Underdog. Free on the App Store and Google Play.", 12, 1.02),
     ],
+    # Test 45 (31 Dec 2026): one idea (blindfolded champagne pour at a New Year's party), three openers, each fully re-staged
+    "T45A": [
+        ("o1", "We blindfolded the bartender… and the clumsy guy…", 2, 1.08),
+        ("o2", "then bet on who pours better.", 2, 1.08),
+        ("b1", "Blindfolded pour: pour a drink to the halfway line with eyes closed. Closest wins.", 6, 1.2),
+        ("b2", "Five of six bet sips on the bartender.", 6, 1.08),
+        ("b3", "The bartender…", 6, 1.0),
+        ("b3b", "way too much.", 26, 1.0),
+        ("b4", "Kai…", 8, 1.0),
+        ("b4b", "right on the line.", 22, 1.0),
+        ("b5", "Kai wins. You backed the underdog: triple points.", 8, 1.08),
+        ("b6", "Everyone else drinks three sips.", 2, 1.08),
+        ("b7", "Send this to your bartender friend.", 8, 1.0),
+        ("b8", "Underdog. Free on the App Store and Google Play.", 6, 1.08),
+    ],
+    "T45B": [
+        ("o1", "Everyone at this party bet on the bartender.", 2, 1.02),
+        ("o2", "You bet on the guy who spills everything.", 4, 1.0),
+        ("b1", "Blindfolded pour: pour a drink to the halfway line with eyes closed. Closest wins.", 6, 1.2),
+        ("b2", "Five of six bet sips on the bartender.", 6, 1.08),
+        ("b3", "The bartender…", 6, 1.0),
+        ("b3b", "way too much.", 26, 1.0),
+        ("b4", "Kai…", 8, 1.0),
+        ("b4b", "right on the line.", 22, 1.0),
+        ("b5", "Kai wins. You backed the underdog: triple points.", 8, 1.08),
+        ("b6", "Everyone else drinks three sips.", 2, 1.08),
+        ("b7", "Send this to your bartender friend.", 8, 1.0),
+        ("b8", "Underdog. Free on the App Store and Google Play.", 6, 1.08),
+    ],
+    "T45C": [
+        ("o1", "Nobody bet on the clumsy guy.", 2, 1.0),
+        ("o2", "Big mistake.", 4, 1.0),
+        ("b1", "Blindfolded pour: pour a drink to the halfway line with eyes closed. Closest wins.", 6, 1.2),
+        ("b2", "Five of six bet sips on the bartender.", 6, 1.08),
+        ("b3", "The bartender…", 6, 1.0),
+        ("b3b", "way too much.", 26, 1.0),
+        ("b4", "Kai…", 8, 1.0),
+        ("b4b", "right on the line.", 22, 1.0),
+        ("b5", "Kai wins. You backed the underdog: triple points.", 8, 1.08),
+        ("b6", "Everyone else drinks three sips.", 2, 1.08),
+        ("b7", "Send this to your bartender friend.", 8, 1.0),
+        ("b8", "Underdog. Free on the App Store and Google Play.", 6, 1.08),
+    ],
     "U24": [
         ("k1", "This game is pure trash talk… and a LOT of betting.", 2, 1.05),
         ("k2", "Two friends face off. Everyone else bets on who wins. Points… or sips.", 6, 1.1),
@@ -353,8 +396,8 @@ LINES = {
     ],
 }
 VOICE = "kokoro:am_michael"
-TAIL = {"U3": 66, "U1": 54, "U2": 60, "U4": 60, "U5": 66, "U6": 66, "U7": 66, "U8": 66, "U9": 66, "U10": 66, "U11": 66, "U12": 66, "U13": 66, "U14": 66, "U15": 66, "U16": 66, "U17": 66, "U18": 66, "U19": 66, "U20": 66, "U21": 66, "U22": 66, "U23": 66, "U24": 66}
-VOICES = {"U5": "kokoro:af_heart", "U6": "kokoro-la:ef_dora", "U10": "kokoro:af_heart", "U12": "kokoro-la:ef_dora", "U15": "kokoro:af_heart", "U16": "kokoro-la:ef_dora", "U18": "kokoro:af_heart", "U19": "kokoro:af_heart", "U21": "kokoro:af_heart", "U22": "kokoro:af_bella", "U23": "kokoro:bm_george", "U24": "kokoro:am_puck"}  # others: VOICE
+TAIL = {"U3": 66, "U1": 54, "U2": 60, "U4": 60, "U5": 66, "U6": 66, "U7": 66, "U8": 66, "U9": 66, "U10": 66, "U11": 66, "U12": 66, "U13": 66, "U14": 66, "U15": 66, "U16": 66, "U17": 66, "U18": 66, "U19": 66, "U20": 66, "U21": 66, "U22": 66, "U23": 66, "U24": 66, "T45A": 45, "T45B": 45, "T45C": 45}
+VOICES = {"U5": "kokoro:af_heart", "U6": "kokoro-la:ef_dora", "U10": "kokoro:af_heart", "U12": "kokoro-la:ef_dora", "U15": "kokoro:af_heart", "U16": "kokoro-la:ef_dora", "U18": "kokoro:af_heart", "U19": "kokoro:af_heart", "U21": "kokoro:af_heart", "U22": "kokoro:af_bella", "U23": "kokoro:bm_george", "U24": "kokoro:am_puck", "T45A": "kokoro:af_heart", "T45B": "kokoro:am_michael", "T45C": "kokoro:af_bella"}  # others: VOICE
 LANGS = {"U6": "es", "U12": "es", "U16": "es"}  # end-card hold after the last line (frames)
 
 

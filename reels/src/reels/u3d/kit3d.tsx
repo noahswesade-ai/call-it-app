@@ -203,6 +203,7 @@ export const Armchair: React.FC<{ pos: THREE.Vector3; rotY: number; color: strin
 };
 
 export type Eyes = 'open' | 'narrow' | 'wide' | 'closed' | 'happy';
+export type Mouth = 'smile' | 'grin' | 'o' | 'flat' | 'frown';
 /**
  * The cast character: near-black pear body, glowing head, two white almond eyes.
  * gaze = pupil offset (-1..1, -1..1). dim fades the head glow to grey (the loser).
@@ -210,7 +211,11 @@ export type Eyes = 'open' | 'narrow' | 'wide' | 'closed' | 'happy';
 export const Glowy: React.FC<{
   who: Who; pos: THREE.Vector3; rotY?: number; look?: THREE.Vector3; pop: number; hop?: number; eyes?: Eyes; gaze?: [number, number];
   dim?: number; glow?: number; seed?: string; seated?: boolean; scale?: number; lean?: number; shakeHead?: number; gold?: number; tint?: string;
-}> = ({ who, pos, rotY, look, pop, hop = 0, eyes = 'open', gaze = [0, 0], dim = 0, glow = 1, seed = who, seated = true, scale = 1, lean = 0, shakeHead = 0, gold = 0, tint }) => {
+  /** Optional mouth (added 31 Dec 2026 for Test 45; strategy reset rule 7: a more expressive cast). Default: none, as before. */
+  mouth?: Mouth;
+  /** Blindfold amount 0..1 (scales the band in/out; eyes hidden while it is on). */
+  blind?: number; blindColor?: string;
+}> = ({ who, pos, rotY, look, pop, hop = 0, eyes = 'open', gaze = [0, 0], dim = 0, glow = 1, seed = who, seated = true, scale = 1, lean = 0, shakeHead = 0, gold = 0, tint, mouth, blind = 0, blindColor = '#C21E3A' }) => {
   const f = useCurrentFrame();
   const base = tint ?? COL[who];
   const c = useMemo(() => new THREE.Color(base).lerp(new THREE.Color('#6d6680'), dim).lerp(new THREE.Color('#FFC23D'), gold), [base, dim, gold]);
@@ -253,7 +258,22 @@ export const Glowy: React.FC<{
           <meshStandardMaterial color={c} emissive={c} emissiveIntensity={0.55 * glow} roughness={0.35} />
         </mesh>
         <Halo pos={[0, 0, -0.05]} color={c.getStyle()} size={2.2} o={0.55 * glow * (1 - dim * 0.8)} />
-        {[-1, 1].map((sx) => (
+        {mouth && (
+          <group position={[0, -0.18, 0.425]} rotation={[0.4, 0, 0]}>
+            {mouth === 'smile' && <mesh rotation={[0, 0, Math.PI]}><torusGeometry args={[0.1, 0.026, 10, 24, Math.PI]} /><meshBasicMaterial color="#120a24" /></mesh>}
+            {mouth === 'frown' && <mesh position={[0, -0.07, 0]}><torusGeometry args={[0.09, 0.024, 10, 24, Math.PI]} /><meshBasicMaterial color="#120a24" /></mesh>}
+            {mouth === 'grin' && <mesh position={[0, 0.03, 0.005]}><circleGeometry args={[0.13, 28, Math.PI, Math.PI]} /><meshBasicMaterial color="#120a24" side={THREE.DoubleSide} /></mesh>}
+            {mouth === 'o' && <mesh scale={[0.75, 1, 0.3]}><sphereGeometry args={[0.085, 18, 14]} /><meshBasicMaterial color="#120a24" /></mesh>}
+            {mouth === 'flat' && <mesh><boxGeometry args={[0.16, 0.035, 0.02]} /><meshBasicMaterial color="#120a24" /></mesh>}
+          </group>
+        )}
+        {blind > 0.01 && (
+          <group scale={[blind, 1, blind]}>
+            <mesh position={[0, 0.06, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.445, 0.065, 12, 48]} /><meshStandardMaterial color={blindColor} roughness={0.7} /></mesh>
+            <mesh position={[0, 0.06, -0.48]}><sphereGeometry args={[0.08, 12, 10]} /><meshStandardMaterial color={blindColor} roughness={0.7} /></mesh>
+          </group>
+        )}
+        {blind < 0.5 && [-1, 1].map((sx) => (
           <group key={sx} position={[0.165 * sx, 0.04, 0.4]} rotation={[0, 0.32 * sx, sx * (eyes === 'narrow' ? -0.38 : 0.12)]}>
             {eyes === 'happy' ? (
               <mesh position={[0, -0.03, 0.02]}>
