@@ -382,6 +382,33 @@ LINES = {
         ("b7", "Send this to your bartender friend.", 8, 1.0),
         ("b8", "Underdog. Free on the App Store and Google Play.", 6, 1.08),
     ],
+    # Test 47 (1 Jan 2027): one broad concept (the friend nobody bets on, in a face challenge), two reels that share NOTHING
+    # but the concept: different challenge, cast, set, lines, voice, music. A = one long build, B = small results on the way.
+    "T47A": [
+        ("o1", "The friend who never stops talking… challenged the swimmer.", 2, 1.14),
+        ("b1", "Who can hold their breath the longest?", 6, 1.1),
+        ("b2", "Five bet sips on the swimmer. You back the talker.", 4, 1.14),
+        ("b3", "Thirty seconds.", 10, 1.0),
+        ("b3b", "Sixty.", 30, 1.0),
+        ("b4", "The swimmer's turning purple…", 12, 1.05),
+        ("b4b", "She gasps.", 18, 1.0),
+        ("b5", "Seventy seconds of silence. A personal record.", 10, 1.12),
+        ("b6", "Only you backed the underdog: triple points. Everyone else drinks.", 4, 1.2),
+        ("b7", "Send this to the friend who never shuts up.", 6, 1.1),
+        ("b8", "Underdog. Free on the App Store and Google Play.", 4, 1.15),
+    ],
+    "T47B": [
+        ("o1", "Our poker-face friend… versus the most dramatic guy we know.", 2, 1.12),
+        ("b1", "Who can take a sip of something sour, lemon juice, pickle juice or any drink, with less of a reaction?", 4, 1.32),
+        ("b2", "Everyone bets sips on her. You take the drama king.", 4, 1.15),
+        ("b3", "Pickle juice. Zoe: nothing.", 8, 1.05),
+        ("b4", "Jordan… also nothing?!", 10, 1.0),
+        ("b5", "Then… her eye twitches.", 12, 1.0),
+        ("b6", "Jordan wins! One bet on him makes him the underdog, so your points triple.", 8, 1.18),
+        ("b7", "The five doubters? Three sips each.", 2, 1.12),
+        ("b8", "Send this to your most dramatic friend.", 6, 1.08),
+        ("b9", "Underdog. It's free on the App Store and Google Play.", 4, 1.15),
+    ],
     "U24": [
         ("k1", "This game is pure trash talk… and a LOT of betting.", 2, 1.05),
         ("k2", "Two friends face off. Everyone else bets on who wins. Points… or sips.", 6, 1.1),
@@ -396,8 +423,8 @@ LINES = {
     ],
 }
 VOICE = "kokoro:am_michael"
-TAIL = {"U3": 66, "U1": 54, "U2": 60, "U4": 60, "U5": 66, "U6": 66, "U7": 66, "U8": 66, "U9": 66, "U10": 66, "U11": 66, "U12": 66, "U13": 66, "U14": 66, "U15": 66, "U16": 66, "U17": 66, "U18": 66, "U19": 66, "U20": 66, "U21": 66, "U22": 66, "U23": 66, "U24": 66, "T45A": 45, "T45B": 45, "T45C": 45}
-VOICES = {"U5": "kokoro:af_heart", "U6": "kokoro-la:ef_dora", "U10": "kokoro:af_heart", "U12": "kokoro-la:ef_dora", "U15": "kokoro:af_heart", "U16": "kokoro-la:ef_dora", "U18": "kokoro:af_heart", "U19": "kokoro:af_heart", "U21": "kokoro:af_heart", "U22": "kokoro:af_bella", "U23": "kokoro:bm_george", "U24": "kokoro:am_puck", "T45A": "kokoro:af_heart", "T45B": "kokoro:am_michael", "T45C": "kokoro:af_bella"}  # others: VOICE
+TAIL = {"U3": 66, "U1": 54, "U2": 60, "U4": 60, "U5": 66, "U6": 66, "U7": 66, "U8": 66, "U9": 66, "U10": 66, "U11": 66, "U12": 66, "U13": 66, "U14": 66, "U15": 66, "U16": 66, "U17": 66, "U18": 66, "U19": 66, "U20": 66, "U21": 66, "U22": 66, "U23": 66, "U24": 66, "T45A": 45, "T45B": 45, "T45C": 45, "T47A": 36, "T47B": 40}
+VOICES = {"U5": "kokoro:af_heart", "U6": "kokoro-la:ef_dora", "U10": "kokoro:af_heart", "U12": "kokoro-la:ef_dora", "U15": "kokoro:af_heart", "U16": "kokoro-la:ef_dora", "U18": "kokoro:af_heart", "U19": "kokoro:af_heart", "U21": "kokoro:af_heart", "U22": "kokoro:af_bella", "U23": "kokoro:bm_george", "U24": "kokoro:am_puck", "T45A": "kokoro:af_heart", "T45B": "kokoro:am_michael", "T45C": "kokoro:af_bella", "T47A": "kokoro:bm_george", "T47B": "kokoro:af_sky"}  # others: VOICE
 LANGS = {"U6": "es", "U12": "es", "U16": "es"}  # end-card hold after the last line (frames)
 
 
